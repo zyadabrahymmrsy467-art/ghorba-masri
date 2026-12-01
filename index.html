@@ -3477,7 +3477,7 @@ async function slLoad(kind){
     if(kind === 'jobs'){
       SL.impFailed = false;
       try {
-        const ri = await sbFetch('/rest/v1/imported_jobs?select=id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at&order=posted_at.desc.nullslast&limit=400');
+        const ri = await sbFetch('/rest/v1/imported_jobs?select=id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at&order=posted_at.desc.nullslast&limit=1000');
         const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
         if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
         if(rs.ok && Array.isArray(rs.json)) SL.status = rs.json;
