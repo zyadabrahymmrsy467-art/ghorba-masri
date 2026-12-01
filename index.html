@@ -3453,6 +3453,7 @@ function shPostHtml(q, ans){
      (SH.session ? '<form data-form="x_sAnswer" data-qid="' + esc(q.id) + '" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>'
        : '<div class="muted small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="login">سجّل الدخول</a> لتكتب إجابة.</div>') + '</div>' : '') + '</div>';
 }
+EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal};
 EXT.views.cities = function(){
   const cities = allCities();
   if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
