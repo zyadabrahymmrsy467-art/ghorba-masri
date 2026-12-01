@@ -1410,10 +1410,10 @@ function showJobDetail(id){
     <h2>${escapeHtml(job.title)} </h2>
     <div style="margin-top:12px">
       <p><strong>المكان:</strong> ${escapeHtml(job.country)} — ${escapeHtml(job.city)}${job.area ? ' — ' + escapeHtml(job.area) : ''}</p>
-      <p><strong>الراتب:</strong> ${escapeHtml(job.salary || 'غير محدد')}</p>
-      <p><strong>الساعات:</strong> ${escapeHtml(job.hours || 'غير محدد')}</p>
-      <p><strong>النوع:</strong> ${escapeHtml(job.type || 'غير محدد')}</p>
-      <p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>
+      ${job.imported && !job.salary ? '' : `<p><strong>الراتب:</strong> ${escapeHtml(job.salary || 'غير محدد')}</p>`}
+      ${job.imported ? '' : `<p><strong>الساعات:</strong> ${escapeHtml(job.hours || 'غير محدد')}</p>`}
+      ${job.imported && !job.type ? '' : `<p><strong>النوع:</strong> ${escapeHtml(job.type || 'غير محدد')}</p>`}
+      ${job.imported ? '' : `<p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>`}
       <p><strong>الوصف:</strong> ${escapeHtml(job.description || '')}</p>
       ${job.imported ? `<p><strong>الشركة:</strong> ${escapeHtml(job.company || 'غير مذكورة')}</p><p><strong>تاريخ النشر:</strong> ${escapeHtml(fmtDate(job.createdAt))}</p>` : `<p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>`}
       ${job.shared && !job.imported ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
