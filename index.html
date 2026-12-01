@@ -193,6 +193,21 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .news-prefs summary{font-weight:700;cursor:pointer}
 .news-link{font-size:13px;color:var(--primary);font-weight:600;text-decoration:none}
 :root[data-theme="dark"] .news-link{color:#5eead4}
+.x-pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;font-weight:700}
+.x-ok{--xc:#059669}.x-soon{--xc:#d97706}.x-exp{--xc:#dc2626}
+.x-pill.x-ok{background:#dcfce7;color:#166534}.x-pill.x-soon{background:#fef3c7;color:#92400e}.x-pill.x-exp{background:#fee2e2;color:#991b1b}
+.x-doc{border-inline-start:5px solid var(--xc,var(--border))}
+:root[data-theme="dark"] .x-pill.x-ok{background:#12362a;color:#86efac}:root[data-theme="dark"] .x-pill.x-soon{background:#3b2f10;color:#fcd98a}:root[data-theme="dark"] .x-pill.x-exp{background:#5b1f1f;color:#fecaca}
+.x-banner{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:12px;padding:10px 14px;margin-bottom:12px;cursor:pointer}
+:root[data-theme="dark"] .x-banner{background:#4a1d1d;color:#fecaca;border-color:#7f2a2a}
+.x-pmini{cursor:pointer}
+.x-bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0 4px}.x-bar>div{height:100%;background:var(--primary);border-radius:999px;transition:width .25s}
+.x-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.x-item label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer}.x-item input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--primary);flex:none}
+.x-item.done span{text-decoration:line-through;color:var(--muted)}
+.x-list{cursor:pointer}
+#pCity,[data-xchange="pMethod"],[data-xchange="pAsr"]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+.field textarea{color:var(--text)}
 </style>
 </head>
 <body>
@@ -328,8 +343,8 @@ new MutationObserver(function(){ decorateIcons(); }).observe(document.documentEl
 document.addEventListener('DOMContentLoaded', function(){ decorateIcons(); });
 
 const DB_NAME = 'ghorba_db';
-const DB_VERSION = 2;
-const STORES = ['profile','settings','jobs','housing','news','posts','comments','groups','saved','reports','interests','tasks','expenses','messages','blocked','world','feedback'];
+const DB_VERSION = 3;
+const STORES = ['profile','settings','jobs','housing','news','posts','comments','groups','saved','reports','interests','tasks','expenses','messages','blocked','world','feedback','ext','docs','cityposts','checklists'];
 let db = null;
 let useLS = false;
 
@@ -661,6 +676,7 @@ async function loadAll(){
   data.blocked = await storeGetAll('blocked');
   data.world = await storeGetAll('world');
   data.feedback = await storeGetAll('feedback');
+  if(window.EXT) await EXT.load();
   await fetchServerData();
 }
 
@@ -694,7 +710,7 @@ function render(){
     case 'saved': html = renderSaved(); break;
     case 'search': html = renderAdvSearch(); break;
     case 'support': html = renderSupport(); break;
-    default: html = renderHome();
+    default: html = (window.EXT && EXT.views[state.view]) ? EXT.views[state.view]() : renderHome();
   }
   app.innerHTML = html;
   updateNav();
@@ -711,7 +727,7 @@ function render(){
 }
 function updateNav(){
   document.querySelectorAll('.bottomnav button').forEach(b => {
-    const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','saved','search','support'];
+    const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','saved','search','support'].concat((window.EXT && EXT.moreViews) || []);
     const cur = moreViews.indexOf(state.view) !== -1 ? 'more' : state.view;
     b.classList.toggle('active', b.dataset.view === cur);
   });
@@ -800,6 +816,7 @@ function renderHome(){
       <p class="muted">${escapeHtml(p.country)} — ${escapeHtml(p.city)}${p.homeGovernorate ? ' | الأصل: ' + escapeHtml(p.homeGovernorate) : ''}</p>
       <button class="btn btn-ghost btn-sm" style="margin-top:8px;background:rgba(255,255,255,.2);color:#fff" data-view="profile" type="button">تغيير الموقع أو البيانات</button>
     </div>
+    ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
       <input name="q" placeholder="بتدور على إيه؟ (وظيفة، سكن، …)" autocomplete="off">
       <button type="submit">بحث</button>
@@ -816,6 +833,7 @@ function renderHome(){
       <button data-view="country" type="button"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
       <button data-view="saved" type="button"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
     </div>
+    ${window.EXT ? EXT.homeShortcuts() : ''}
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
     ${regionNews.length ? regionNews.map(newsCard).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
@@ -1295,6 +1313,7 @@ function renderMore(){
       <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري (تجريبي)</span></button>
       <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
       <button type="button" data-view="messages"><span data-ic="a-messages"></span><span>الرسائل</span></button>
+      ${window.EXT ? EXT.moreLinks() : ''}
       <button type="button" data-view="profile"><span data-ic="user"></span><span>الملف الشخصي</span></button>
       <button type="button" data-view="support"><span data-ic="a-support"></span><span>الدعم والمساعدة</span></button>
       <button type="button" data-view="settings"><span data-ic="a-settings"></span><span>الإعدادات والخصوصية</span></button>
@@ -2273,6 +2292,7 @@ document.addEventListener('change', e => {
 });
 
 async function handleAction(action, el){
+  if(window.EXT && EXT.actions[action]){ await EXT.actions[action](el); return; }
   if(await handleNewAction(action, el)) return;
   if(await handleNewsAction(action, el)) return;
   switch(action){
@@ -2368,6 +2388,7 @@ async function handleAction(action, el){
 }
 
 async function handleForm(form, formType){
+  if(window.EXT && EXT.forms[formType]) return EXT.forms[formType](form);
   if(['worldPost','advSearch','support'].indexOf(formType) !== -1) return handleNewForm(form, formType);
   if(['newsPrefs','addNews'].indexOf(formType) !== -1) return handleNewsForm(form, formType);
   switch(formType){
@@ -2765,6 +2786,669 @@ init().catch(err => {
   console.error(err);
   document.getElementById('app').innerHTML = '<div class="container"><div class="empty">حدث خطأ أثناء التهيئة. أعد تحميل الصفحة.</div></div>';
 });
+</script>
+<script>
+/* =========================================================
+   إضافات: أوقات الصلاة والقبلة، تنبيهات المستندات، مجتمعات المدن، قوائم الإجراءات
+   ========================================================= */
+(function(){
+Object.assign(ART, {prayer:1, docs:1, cities:1, checklist:1});
+Object.assign(ICONS, {
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/>'
+});
+const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
+const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
+EXT.X = X;
+EXT.moreViews = ['prayer','docs','cities','checklists'];
+const esc = escapeHtml;
+
+/* ---------- storage ---------- */
+async function getExt(id, def){ const r = await storeGet('ext', id); return r || Object.assign({id:id}, def); }
+async function saveExt(rec){ await storePut('ext', rec); }
+EXT.load = async function(){
+  X.docs = await storeGetAll('docs');
+  X.cposts = await storeGetAll('cityposts');
+  X.lists = await storeGetAll('checklists');
+  X.prefs = await getExt('prayer', {cityKey:'', custom:null, method:'', asr:'standard'});
+  X.cities = await getExt('cities', {custom:[], seeded:false});
+  X.notif = await getExt('docnotif', {enabled:false, last:{}});
+  const ckseed = await getExt('ckseed', {done:false});
+  if(!X.cities.seeded){
+    for(const s of SEED_CITY_POSTS){ const x = Object.assign({}, s, {createdAt: Date.now() - s.ago, isDemo:true}); delete x.ago; await storePut('cityposts', x); }
+    X.cities.seeded = true; await saveExt(X.cities);
+    X.cposts = await storeGetAll('cityposts');
+  }
+  if(!ckseed.done){
+    for(const k of Object.keys(CK_TEMPLATES)){
+      const t = CK_TEMPLATES[k];
+      await storePut('checklists', {id:'ck_'+k, tpl:k, title:t.title, order:t.order, items:t.items.map((x,i)=>({id:'i'+i, text:x, done:false})), createdAt:Date.now()});
+    }
+    ckseed.done = true; await saveExt(ckseed);
+    X.lists = await storeGetAll('checklists');
+  }
+  EXT.checkDocNotifs();
+};
+
+/* ---------- date helpers ---------- */
+function todayLocalISO(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function isoToDays(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); if(!m) return NaN; return Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000); }
+function daysLeft(iso){ return isoToDays(iso) - isoToDays(todayLocalISO()); }
+
+/* =========================================================
+   1) أوقات الصلاة والقبلة
+   ========================================================= */
+const KAABA = {lat:21.422487, lon:39.826206};
+const METHODS = {
+  egypt:{name:'الهيئة المصرية العامة للمساحة', fajr:19.5, isha:17.5},
+  makkah:{name:'أم القرى (مكة المكرمة)', fajr:18.5, ishaMin:90},
+  mwl:{name:'رابطة العالم الإسلامي', fajr:18, isha:17},
+  isna:{name:'أمريكا الشمالية (ISNA)', fajr:15, isha:15},
+  gulf:{name:'الخليج (الإمارات)', fajr:18.2, isha:18.2},
+  kuwait:{name:'الكويت', fajr:18, isha:17.5},
+  qatar:{name:'قطر', fajr:18, ishaMin:90},
+  karachi:{name:'جامعة العلوم الإسلامية بكراتشي', fajr:18, isha:18},
+  turkey:{name:'ديانت (تركيا)', fajr:18, isha:17}
+};
+const PCITIES = [
+ ['cairo','القاهرة','مصر',30.0444,31.2357,'Africa/Cairo','egypt'],
+ ['giza','الجيزة','مصر',30.0131,31.2089,'Africa/Cairo','egypt'],
+ ['alex','الإسكندرية','مصر',31.2001,29.9187,'Africa/Cairo','egypt'],
+ ['mansoura','المنصورة','مصر',31.0409,31.3785,'Africa/Cairo','egypt'],
+ ['tanta','طنطا','مصر',30.7865,31.0004,'Africa/Cairo','egypt'],
+ ['assiut','أسيوط','مصر',27.1783,31.1859,'Africa/Cairo','egypt'],
+ ['luxor','الأقصر','مصر',25.6872,32.6396,'Africa/Cairo','egypt'],
+ ['aswan','أسوان','مصر',24.0889,32.8998,'Africa/Cairo','egypt'],
+ ['portsaid','بورسعيد','مصر',31.2653,32.3019,'Africa/Cairo','egypt'],
+ ['suez','السويس','مصر',29.9668,32.5498,'Africa/Cairo','egypt'],
+ ['riyadh','الرياض','السعودية',24.7136,46.6753,'Asia/Riyadh','makkah'],
+ ['jeddah','جدة','السعودية',21.4858,39.1925,'Asia/Riyadh','makkah'],
+ ['makkah','مكة المكرمة','السعودية',21.3891,39.8579,'Asia/Riyadh','makkah'],
+ ['madinah','المدينة المنورة','السعودية',24.5247,39.5692,'Asia/Riyadh','makkah'],
+ ['dammam','الدمام','السعودية',26.4207,50.0888,'Asia/Riyadh','makkah'],
+ ['dubai','دبي','الإمارات',25.2048,55.2708,'Asia/Dubai','gulf'],
+ ['abudhabi','أبو ظبي','الإمارات',24.4539,54.3773,'Asia/Dubai','gulf'],
+ ['sharjah','الشارقة','الإمارات',25.3463,55.4209,'Asia/Dubai','gulf'],
+ ['kuwait','مدينة الكويت','الكويت',29.3759,47.9774,'Asia/Kuwait','kuwait'],
+ ['doha','الدوحة','قطر',25.2854,51.5310,'Asia/Qatar','qatar'],
+ ['manama','المنامة','البحرين',26.2285,50.5860,'Asia/Bahrain','makkah'],
+ ['muscat','مسقط','عمان',23.5880,58.3829,'Asia/Muscat','mwl'],
+ ['amman','عمّان','الأردن',31.9454,35.9284,'Asia/Amman','mwl'],
+ ['beirut','بيروت','لبنان',33.8938,35.5018,'Asia/Beirut','mwl'],
+ ['baghdad','بغداد','العراق',33.3152,44.3661,'Asia/Baghdad','mwl'],
+ ['tripoli','طرابلس','ليبيا',32.8872,13.1913,'Africa/Tripoli','egypt'],
+ ['tunis','تونس','تونس',36.8065,10.1815,'Africa/Tunis','mwl'],
+ ['khartoum','الخرطوم','السودان',15.5007,32.5599,'Africa/Khartoum','egypt'],
+ ['istanbul','إسطنبول','تركيا',41.0082,28.9784,'Europe/Istanbul','turkey'],
+ ['berlin','برلين','ألمانيا',52.5200,13.4050,'Europe/Berlin','mwl'],
+ ['munich','ميونخ','ألمانيا',48.1351,11.5820,'Europe/Berlin','mwl'],
+ ['london','لندن','بريطانيا',51.5074,-0.1278,'Europe/London','mwl'],
+ ['paris','باريس','فرنسا',48.8566,2.3522,'Europe/Paris','mwl'],
+ ['rome','روما','إيطاليا',41.9028,12.4964,'Europe/Rome','mwl'],
+ ['toronto','تورونتو','كندا',43.6532,-79.3832,'America/Toronto','isna'],
+ ['montreal','مونتريال','كندا',45.5017,-73.5673,'America/Toronto','isna'],
+ ['newyork','نيويورك','أمريكا',40.7128,-74.0060,'America/New_York','isna'],
+ ['sydney','سيدني','أستراليا',-33.8688,151.2093,'Australia/Sydney','mwl']
+].map(a => ({key:a[0], name:a[1], country:a[2], lat:a[3], lon:a[4], tz:a[5], method:a[6]}));
+const PRAYER_NAMES = {fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', asr:'العصر', maghrib:'المغرب', isha:'العشاء'};
+const PRAYER_ORDER = ['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+
+const D2R = Math.PI/180, R2D = 180/Math.PI;
+const dsin = d => Math.sin(d*D2R), dcos = d => Math.cos(d*D2R), dtan = d => Math.tan(d*D2R);
+const darcsin = x => Math.asin(x)*R2D, darccos = x => Math.acos(x)*R2D, darctan2 = (y,x) => Math.atan2(y,x)*R2D, darccot = x => Math.atan(1/x)*R2D;
+const fixAngle = a => a - 360*Math.floor(a/360);
+const fixHour = a => a - 24*Math.floor(a/24);
+function julian(y, m, d){ if(m <= 2){ y -= 1; m += 12; } const A = Math.floor(y/100), B = 2 - A + Math.floor(A/4); return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + d + B - 1524.5; }
+function sunPosition(jd){
+  const D = jd - 2451545.0;
+  const g = fixAngle(357.529 + 0.98560028*D), q = fixAngle(280.459 + 0.98564736*D);
+  const L = fixAngle(q + 1.915*dsin(g) + 0.020*dsin(2*g));
+  const e = 23.439 - 0.00000036*D;
+  const RA = darctan2(dcos(e)*dsin(L), dcos(L))/15;
+  return {decl: darcsin(dsin(e)*dsin(L)), eqt: q/15 - fixHour(RA)};
+}
+function calcPrayerHours(y, m, d, lat, lon, tzOff, methodKey, asrMode){
+  const P = METHODS[methodKey] || METHODS.mwl;
+  const jd = julian(y, m, d) - lon/(15*24);
+  const mid = t => fixHour(12 - sunPosition(jd + t).eqt);
+  const angleTime = (angle, t, ccw) => {
+    const decl = sunPosition(jd + t).decl;
+    const v = (-dsin(angle) - dsin(decl)*dsin(lat)) / (dcos(decl)*dcos(lat));
+    if(v < -1 || v > 1) return NaN;
+    return mid(t) + (ccw ? -1 : 1) * darccos(v)/15;
+  };
+  const asrT = (t) => {
+    const decl = sunPosition(jd + t).decl;
+    const factor = asrMode === 'hanafi' ? 2 : 1;
+    const angle = -darccot(factor + dtan(Math.abs(lat - decl)));
+    return angleTime(angle, t, false);
+  };
+  const rs = 0.833;
+  let tm = {fajr:5, sunrise:6, dhuhr:12, asr:13, sunset:18, maghrib:18, isha:18};
+  for(let i = 0; i < 2; i++){
+    tm = {
+      fajr: angleTime(P.fajr, tm.fajr/24, true), sunrise: angleTime(rs, tm.sunrise/24, true),
+      dhuhr: mid(tm.dhuhr/24), asr: asrT(tm.asr/24), sunset: angleTime(rs, tm.sunset/24, false),
+      maghrib: angleTime(rs, tm.maghrib/24, false), isha: angleTime(P.isha || 18, tm.isha/24, false)
+    };
+    for(const k in tm) if(isNaN(tm[k])) tm[k] = {fajr:5, sunrise:6, dhuhr:12, asr:13, sunset:18, maghrib:18, isha:18}[k];
+  }
+  return tm;
+}
+/* full computation incl. timezone shift and high-latitude fallback */
+function calcDay(y, m, d, lat, lon, tzOff, methodKey, asrMode){
+  const P = METHODS[methodKey] || METHODS.mwl;
+  const jd = julian(y, m, d) - lon/(15*24);
+  const mid = t => fixHour(12 - sunPosition(jd + t).eqt);
+  const raw = (angle, t, ccw) => {
+    const decl = sunPosition(jd + t).decl;
+    const v = (-dsin(angle) - dsin(decl)*dsin(lat)) / (dcos(decl)*dcos(lat));
+    if(v < -1 || v > 1) return NaN;
+    return mid(t) + (ccw ? -1 : 1) * darccos(v)/15;
+  };
+  const base = calcPrayerHours(y, m, d, lat, lon, tzOff, methodKey, asrMode);
+  const shift = tzOff - lon/15;
+  const out = {};
+  for(const k in base) out[k] = base[k] + shift;
+  out.dhuhr += 1/60;
+  /* check whether fajr/isha angles are reachable (use refined sun times) */
+  const fRaw = raw(P.fajr, out.fajr/24 - shift/24, true);
+  const iRaw = P.ishaMin ? NaN : raw(P.isha || 18, out.isha/24 - shift/24, false);
+  if(P.ishaMin) out.isha = out.maghrib + P.ishaMin/60;
+  const night = fixHour(out.sunrise + 24 - out.sunset);
+  let adjusted = false;
+  if(isNaN(fRaw)){ out.fajr = out.sunrise - (P.fajr/60)*night; adjusted = true; }
+  if(!P.ishaMin && isNaN(iRaw)){ out.isha = out.sunset + ((P.isha||18)/60)*night; adjusted = true; }
+  out.adjusted = adjusted;
+  return out;
+}
+function tzOffsetHours(tz, utcMs){
+  try {
+    const p = new Intl.DateTimeFormat('en-US', {timeZone:tz, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'}).formatToParts(new Date(utcMs));
+    const g = {}; p.forEach(x => g[x.type] = +x.value);
+    const asUTC = Date.UTC(g.year, g.month-1, g.day, g.hour, g.minute, g.second);
+    return Math.round((asUTC - Math.floor(utcMs/1000)*1000)/60000)/60;
+  } catch(e){ return -new Date().getTimezoneOffset()/60; }
+}
+function datePartsInTz(tz, utcMs){
+  try {
+    const p = new Intl.DateTimeFormat('en-US', {timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date(utcMs));
+    const g = {}; p.forEach(x => g[x.type] = +x.value); return {y:g.year, m:g.month, d:g.day};
+  } catch(e){ const d = new Date(utcMs); return {y:d.getFullYear(), m:d.getMonth()+1, d:d.getDate()}; }
+}
+function prayerDay(city, y, m, d, method, asr){
+  const off = tzOffsetHours(city.tz, Date.UTC(y, m-1, d, 12, 0, 0) - 3*3600000);
+  const tm = calcDay(y, m, d, city.lat, city.lon, off, method, asr);
+  const midnight = Date.UTC(y, m-1, d, 0, 0, 0);
+  const out = {};
+  PRAYER_ORDER.forEach(k => { const hrs = Math.round(tm[k]*60)/60; out[k] = new Date(midnight + (hrs - off)*3600000); });
+  return {prayers:out, adjusted:tm.adjusted, off:off};
+}
+EXT._prayerDay = prayerDay; EXT._pc = PCITIES;
+function currentCity(){
+  const pf = X.prefs || {};
+  if(pf.custom && pf.cityKey === 'custom') return Object.assign({key:'custom', method:'mwl', country:''}, pf.custom);
+  return PCITIES.find(x => x.key === pf.cityKey) || null;
+}
+function guessCityFromProfile(){
+  const p = data.profile; if(!p) return null;
+  const n = normAr(p.city || '');
+  return PCITIES.find(c => n && normAr(c.name) === n) || null;
+}
+function currentMethod(city){ return (X.prefs && X.prefs.method) || (city && city.method) || 'mwl'; }
+function fmtTimeIn(date, tz){
+  try { return new Intl.DateTimeFormat('en-GB', {timeZone:tz, hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).format(date); }
+  catch(e){ return date.toISOString().substr(11,5); }
+}
+function fmt12(date, tz){
+  const s = fmtTimeIn(date, tz); const h = +s.slice(0,2), m = s.slice(3,5);
+  return (h % 12 === 0 ? 12 : h % 12) + ':' + m + ' ' + (h >= 12 ? 'م' : 'ص');
+}
+function nextPrayer(city, now){
+  const method = currentMethod(city), asr = X.prefs.asr || 'standard';
+  const dp = datePartsInTz(city.tz, now);
+  const today = prayerDay(city, dp.y, dp.m, dp.d, method, asr);
+  for(const k of ['fajr','dhuhr','asr','maghrib','isha']){ if(today.prayers[k].getTime() > now) return {key:k, at:today.prayers[k], today:today}; }
+  const tmr = new Date(Date.UTC(dp.y, dp.m-1, dp.d+1, 12));
+  const t2 = prayerDay(city, tmr.getUTCFullYear(), tmr.getUTCMonth()+1, tmr.getUTCDate(), method, asr);
+  return {key:'fajr', at:t2.prayers.fajr, today:today, tomorrow:true};
+}
+function fmtCountdown(ms){
+  if(ms < 0) ms = 0; const s = Math.floor(ms/1000);
+  return String(Math.floor(s/3600)).padStart(2,'0') + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+function qiblaBearing(lat, lon){
+  const f1 = lat*D2R, f2 = KAABA.lat*D2R, dl = (KAABA.lon - lon)*D2R;
+  return fixAngle(Math.atan2(Math.sin(dl), Math.cos(f1)*Math.tan(f2) - Math.sin(f1)*Math.cos(dl))*R2D);
+}
+function distKm(lat, lon){
+  const R = 6371, f1 = lat*D2R, f2 = KAABA.lat*D2R, dp = f2 - f1, dl = (KAABA.lon - lon)*D2R;
+  const a = Math.sin(dp/2)**2 + Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+EXT._qibla = qiblaBearing;
+function compassWord(b){ return ['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'][Math.round(b/45)%8]; }
+
+function compassSvg(bearing){
+  let ticks = '';
+  for(let i = 0; i < 72; i++){ const a = i*5, long = a % 90 === 0, mid = a % 30 === 0, r2 = long ? 80 : (mid ? 84 : 87);
+    ticks += '<line x1="100" y1="8" x2="100" y2="' + (100-r2) + '" stroke="currentColor" stroke-width="' + (long?2.2:1) + '" opacity="' + (long?0.9:0.45) + '" transform="rotate(' + a + ' 100 100)"/>'; }
+  const L = [['ش',0],['ق',90],['ج',180],['غ',270]].map(x => '<text x="' + (100 + 66*Math.sin(x[1]*D2R)).toFixed(1) + '" y="' + (100 - 66*Math.cos(x[1]*D2R) + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + (x[1]===0?'#ef4444':'currentColor') + '">' + x[0] + '</text>').join('');
+  return '<svg id="qSvg" viewBox="0 0 200 200" width="240" height="240" role="img" aria-label="بوصلة القبلة: ' + Math.round(bearing) + ' درجة من الشمال" style="color:var(--text);max-width:100%;height:auto">' +
+    '<g id="qDial"><circle cx="100" cy="100" r="96" fill="var(--card)" stroke="var(--border)" stroke-width="3"/>' + ticks + L +
+    '<g transform="rotate(' + bearing.toFixed(1) + ' 100 100)"><path d="M100 34 L111 100 L100 92 L89 100 Z" fill="#d99a14"/><path d="M100 172 L106 100 L94 100 Z" fill="#9ca3af" opacity=".6"/>' +
+    '<rect x="91" y="14" width="18" height="18" rx="3" fill="#111827" stroke="#d99a14" stroke-width="2"/><path d="M91 20h18" stroke="#d99a14" stroke-width="2"/></g>' +
+    '<circle cx="100" cy="100" r="7" fill="var(--primary)" stroke="#fff" stroke-width="2"/></g></svg>';
+}
+
+let _prayerTimer = null, _compassOn = false, _orient = null;
+EXT.views.prayer = function(){
+  if(!X.prefs.cityKey){ const g = guessCityFromProfile(); if(g){ X.prefs.cityKey = g.key; saveExt(X.prefs); } }
+  const city = currentCity();
+  const groups = {};
+  PCITIES.forEach(c => { (groups[c.country] = groups[c.country] || []).push(c); });
+  const sel = '<select id="pCity" data-xchange="pCity" aria-label="المدينة"><option value="">— اختر المدينة —</option>' +
+    Object.keys(groups).map(co => '<optgroup label="' + esc(co) + '">' + groups[co].map(c => '<option value="' + esc(c.key) + '"' + (city && city.key === c.key ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</optgroup>').join('') +
+    '<option value="custom"' + (city && city.key === 'custom' ? ' selected' : '') + '>' + (city && city.key === 'custom' ? esc(city.name) + ' (إدخال يدوي)' : 'مدينة أخرى (إدخال يدوي)') + '</option></select>';
+  const head = '<h1>' + ic('a-prayer','ic-h') + 'أوقات الصلاة والقبلة</h1>';
+  const pick = `<div class="card"><label class="field" style="margin-bottom:8px"><span>المدينة</span>${sel}</label>
+    <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="x_geo">${ic('pin')} استخدام موقعي (اختياري)</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-action="x_customCity">${ic('plus')} مدينة بإحداثيات</button></div></div>`;
+  if(!city){
+    return `<div class="container">${head}${pick}<div class="info-box">اختر مدينتك لعرض مواقيت الصلاة اليوم واتجاه القبلة. يُحفظ اختيارك على جهازك فقط.</div></div>`;
+  }
+  const method = currentMethod(city), now = Date.now();
+  const np = nextPrayer(city, now), day = np.today.prayers;
+  const rows = PRAYER_ORDER.map(k => {
+    const hl = (!np.tomorrow && k === np.key) ? ' style="background:var(--primary-soft);border-radius:10px;padding-inline:10px;margin-inline:-10px"' : '';
+    return `<div class="expense-item"${hl}><strong>${(!np.tomorrow && k===np.key)?'● ':''}${PRAYER_NAMES[k]}</strong><span style="font-variant-numeric:tabular-nums;font-weight:700;direction:ltr">${esc(fmt12(day[k], city.tz))}</span></div>`;
+  }).join('');
+  const bearing = qiblaBearing(city.lat, city.lon), km = Math.round(distKm(city.lat, city.lon));
+  const mopts = Object.keys(METHODS).map(k => '<option value="' + k + '"' + (k === method ? ' selected' : '') + '>' + esc(METHODS[k].name) + '</option>').join('');
+  return `<div class="container">${head}${pick}
+  <div class="hero" id="pHero">
+    <div class="muted">الصلاة القادمة${np.tomorrow ? ' (غدًا)' : ''} في ${esc(city.name)}</div>
+    <h1 style="font-size:30px;margin:2px 0">${esc(PRAYER_NAMES[np.key])} <span style="direction:ltr;display:inline-block;font-size:22px">${esc(fmt12(np.at, city.tz))}</span></h1>
+    <div style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;margin-top:6px" id="pCount" data-at="${np.at.getTime()}">${fmtCountdown(np.at.getTime() - now)}</div>
+    <div class="muted" style="text-align:center">المتبقي حتى الأذان</div>
+  </div>
+  <div class="card"><h3>مواقيت اليوم${np.tomorrow ? ' (وبعد العشاء الفجر غدًا أعلاه)' : ''}</h3>${rows}
+    ${np.today.adjusted ? '<p class="muted small">ملاحظة: في هذه المدينة والوقت من السنة لا تبلغ الشمس الزاوية المطلوبة للفجر أو العشاء، فحُسب الوقت بطريقة تقريبية لخطوط العرض العالية.</p>' : ''}
+    <details style="margin-top:8px"><summary style="font-weight:700;cursor:pointer">إعدادات الحساب</summary>
+      <label class="field" style="margin-top:8px"><span>طريقة الحساب</span><select data-xchange="pMethod">${mopts}</select></label>
+      <label class="field"><span>حساب العصر</span><select data-xchange="pAsr"><option value="standard"${X.prefs.asr!=='hanafi'?' selected':''}>الجمهور (الشافعي والمالكي والحنبلي)</option><option value="hanafi"${X.prefs.asr==='hanafi'?' selected':''}>الحنفي</option></select></label>
+      <p class="muted small">المنطقة الزمنية: ${esc(city.tz)}</p>
+    </details>
+  </div>
+  <div class="card" style="text-align:center"><h3>اتجاه القبلة</h3>
+    <div id="qWrap">${compassSvg(bearing)}</div>
+    <p style="margin:6px 0 2px;font-weight:700">${Math.round(bearing)}° من الشمال (${compassWord(bearing)})</p>
+    <p class="muted small" style="margin:0">المسافة التقريبية إلى الكعبة: ${km.toLocaleString('en-US')} كم. المربع الذهبي أعلى السهم يشير إلى الكعبة.</p>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-ghost btn-sm" type="button" data-action="x_compass">${ic('compass')} <span id="qBtnTxt">${_compassOn ? 'إيقاف البوصلة الحية' : 'تفعيل البوصلة الحية (حساس الجهاز)'}</span></button></div>
+    <p class="muted small" id="qNote">البوصلة الحية اختيارية وتحتاج إذنك لاستخدام حساس الاتجاه، ودقتها تختلف حسب الجهاز. دون تفعيلها يظهر الاتجاه بالنسبة للشمال الحقيقي، فاستعن ببوصلة الجهاز لمعرفة الشمال.</p>
+  </div>
+  <div class="demo-banner">المواقيت محسوبة تقريبيًا على جهازك بمعادلات فلكية حسب الطريقة المختارة، وتعمل دون إنترنت. قد تختلف بدقائق قليلة عن جداول المساجد أو الجهات الرسمية في مدينتك، فاعتمد جدول مسجدك عند الاختلاف.</div>
+  </div>`;
+};
+function startPrayerTimer(){
+  if(_prayerTimer) return;
+  _prayerTimer = setInterval(function(){
+    const el = document.getElementById('pCount');
+    if(el){
+      const left = +el.dataset.at - Date.now();
+      if(left <= -1000){ if(state.view === 'prayer') render(); return; }
+      el.textContent = fmtCountdown(left);
+    }
+    const hm = document.getElementById('homePrayer');
+    if(hm){ const left = +hm.dataset.at - Date.now(); if(left <= -1000){ if(state.view === 'home') render(); } else { const c = document.getElementById('homePrayerLeft'); if(c) c.textContent = fmtCountdown(left); } }
+  }, 1000);
+}
+function stopCompass(){
+  _compassOn = false;
+  if(_orient){ window.removeEventListener('deviceorientationabsolute', _orient, true); window.removeEventListener('deviceorientation', _orient, true); _orient = null; }
+  const d = document.getElementById('qDial'); if(d) d.removeAttribute('transform');
+  const t = document.getElementById('qBtnTxt'); if(t) t.textContent = 'تفعيل البوصلة الحية (حساس الجهاز)';
+}
+async function startCompass(){
+  if(typeof DeviceOrientationEvent === 'undefined'){ toast('جهازك أو متصفحك لا يدعم حساس الاتجاه', 'warn'); return; }
+  try { if(typeof DeviceOrientationEvent.requestPermission === 'function'){ const r = await DeviceOrientationEvent.requestPermission(); if(r !== 'granted'){ toast('لم يتم السماح بالوصول للحساس', 'warn'); return; } } } catch(e){ toast('تعذر طلب إذن الحساس', 'warn'); return; }
+  let got = false;
+  _orient = function(e){
+    let h = null;
+    if(typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+    else if(typeof e.alpha === 'number' && (e.absolute || e.type === 'deviceorientationabsolute')) h = 360 - e.alpha;
+    if(h === null) return;
+    got = true;
+    const d = document.getElementById('qDial'); if(d) d.setAttribute('transform', 'rotate(' + (-h).toFixed(1) + ' 100 100)');
+  };
+  window.addEventListener('deviceorientationabsolute', _orient, true);
+  window.addEventListener('deviceorientation', _orient, true);
+  _compassOn = true; const t = document.getElementById('qBtnTxt'); if(t) t.textContent = 'إيقاف البوصلة الحية';
+  setTimeout(function(){ if(_compassOn && !got) toast('لا توجد قراءة من الحساس، سيبقى الاتجاه ثابتًا بالنسبة للشمال', 'warn'); }, 2500);
+}
+EXT.changes.pCity = async function(el){
+  const v = el.value;
+  if(v === 'custom'){ showCustomCityForm(); return; }
+  X.prefs.cityKey = v; X.prefs.custom = null; X.prefs.method = ''; await saveExt(X.prefs); stopCompass(); render();
+};
+EXT.changes.pMethod = async function(el){ X.prefs.method = el.value; await saveExt(X.prefs); render(); };
+EXT.changes.pAsr = async function(el){ X.prefs.asr = el.value; await saveExt(X.prefs); render(); };
+function showCustomCityForm(){
+  showModal(`<h2>مدينة بإحداثيات</h2><p class="muted small">أدخل اسم المدينة وخط العرض والطول والمنطقة الزمنية.</p>
+  <form data-form="x_customCity">
+    <label class="field"><span>اسم المدينة</span><input name="name" maxlength="40" required></label>
+    <label class="field"><span>خط العرض (مثال 30.04)</span><input name="lat" inputmode="decimal" required placeholder="30.0444"></label>
+    <label class="field"><span>خط الطول (مثال 31.23)</span><input name="lon" inputmode="decimal" required placeholder="31.2357"></label>
+    <label class="field"><span>المنطقة الزمنية (IANA)</span><input name="tz" value="${esc(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo')}" required placeholder="Africa/Cairo"></label>
+    <div class="row"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
+}
+EXT.forms.x_customCity = async function(form){
+  const fd = new FormData(form);
+  const name = (fd.get('name')||'').toString().trim(), lat = parseFloat(fd.get('lat')), lon = parseFloat(fd.get('lon')), tz = (fd.get('tz')||'').toString().trim();
+  if(!name || isNaN(lat) || isNaN(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180){ toast('تأكد من الإحداثيات', 'error'); return; }
+  try { new Intl.DateTimeFormat('en', {timeZone:tz}); } catch(e){ toast('المنطقة الزمنية غير صحيحة', 'error'); return; }
+  X.prefs.cityKey = 'custom'; X.prefs.custom = {name:name, lat:lat, lon:lon, tz:tz}; X.prefs.method = ''; await saveExt(X.prefs);
+  closeModal(); render();
+};
+EXT.actions.x_customCity = function(){ showCustomCityForm(); };
+EXT.actions.x_geo = function(){
+  if(!navigator.geolocation){ toast('الموقع غير مدعوم في متصفحك', 'warn'); return; }
+  toast('جارٍ طلب الموقع بإذنك...', 'warn');
+  navigator.geolocation.getCurrentPosition(async function(pos){
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    let nearest = null, best = 1e9;
+    PCITIES.forEach(c => { const d = Math.hypot(c.lat - lat, (c.lon - lon)*Math.cos(lat*D2R)); if(d < best){ best = d; nearest = c; } });
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || (nearest && nearest.tz) || 'UTC';
+    X.prefs.cityKey = 'custom'; X.prefs.custom = {name:'موقعي الحالي', lat:Math.round(lat*1000)/1000, lon:Math.round(lon*1000)/1000, tz:tz};
+    X.prefs.method = best < 1.5 && nearest ? nearest.method : 'mwl'; await saveExt(X.prefs); render();
+    toast('تم تحديد موقعك. الموقع يُحفظ على جهازك فقط', 'success');
+  }, function(){ toast('لم يتم السماح بالموقع. اختر مدينتك من القائمة', 'warn'); }, {timeout:10000, maximumAge:600000});
+};
+EXT.actions.x_compass = function(){ if(_compassOn) stopCompass(); else startCompass(); };
+
+/* =========================================================
+   2) تذكير المستندات المهمة
+   ========================================================= */
+const DOC_TYPES = ['إقامة','جواز سفر','عقد عمل','فيزا / تأشيرة','رخصة قيادة','تأمين','بطاقة هوية','أخرى'];
+function docInfo(d){
+  const n = daysLeft(d.expiry);
+  if(isNaN(n)) return {n:NaN, cls:'', label:'تاريخ غير صالح', text:''};
+  if(n < 0) return {n:n, cls:'x-exp', label:'منتهي', text:'انتهى منذ ' + (-n) + ' يوم'};
+  if(n === 0) return {n:n, cls:'x-exp', label:'ينتهي اليوم', text:'ينتهي اليوم'};
+  if(n <= 30) return {n:n, cls:'x-soon', label:'ينتهي قريبًا', text:'متبقي ' + n + ' يوم'};
+  return {n:n, cls:'x-ok', label:'ساري', text:'متبقي ' + n + ' يوم'};
+}
+function sortedDocs(){ return X.docs.slice().sort((a,b) => { const x = docInfo(a).n, y = docInfo(b).n; return (isNaN(x)?1e9:x) - (isNaN(y)?1e9:y); }); }
+function urgentDocs(){ return sortedDocs().filter(d => { const n = docInfo(d).n; return !isNaN(n) && n <= 30; }); }
+EXT.views.docs = function(){
+  const list = sortedDocs();
+  const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const nOn = X.notif && X.notif.enabled && perm === 'granted';
+  return `<div class="container"><h1>${ic('a-docs','ic-h')}مستنداتي المهمة</h1>
+  <div class="info-box">تُحفظ المستندات على جهازك فقط داخل المتصفح ولا تُرسل لأي خادم. يكفي كتابة الاسم وتاريخ الانتهاء، ولا تكتب أرقامًا حساسة.</div>
+  <div class="row" style="margin-bottom:12px"><button class="btn btn-primary" type="button" data-action="x_addDoc">${ic('plus')} إضافة مستند</button>
+  ${perm === 'unsupported' ? '' : `<button class="btn btn-ghost" type="button" data-action="x_docNotif">${ic('bell')} ${nOn ? 'إيقاف التنبيهات' : 'تفعيل التنبيهات'}</button>`}</div>
+  ${perm === 'denied' ? '<div class="demo-banner">التنبيهات محظورة من إعدادات المتصفح لهذا الموقع. يمكنك السماح بها من إعدادات الموقع.</div>' : ''}
+  ${nOn ? '<p class="muted small">التنبيهات مفعّلة: يظهر تنبيه للمستندات المنتهية أو التي ينتهي موعدها خلال 30 يومًا، مرة كل يوم عند فتح التطبيق. المتصفح لا يرسل تنبيهات والتطبيق مغلق تمامًا دون خادم.</p>' : ''}
+  ${list.length ? list.map(d => { const i = docInfo(d); return `<div class="card x-doc ${i.cls}">
+     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="min-width:0"><strong>${esc(d.name || d.type)}</strong>
+     <div class="muted small">${esc(d.type)} · ينتهي ${esc(fmtDate(d.expiry))}</div>${d.notes ? '<div class="small" style="margin-top:4px;white-space:pre-wrap;word-break:break-word">' + esc(d.notes) + '</div>' : ''}</div>
+     <div style="text-align:center;flex:none"><span class="x-pill ${i.cls}">${esc(i.label)}</span><div class="small" style="margin-top:4px;font-weight:700">${esc(i.text)}</div></div></div>
+     <div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_editDoc" data-id="${esc(d.id)}">${ic('edit')} تعديل</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_delDoc" data-id="${esc(d.id)}">${ic('trash')} حذف</button></div></div>`; }).join('')
+   : '<div class="empty">لم تضف مستندات بعد. أضف الإقامة أو جواز السفر ليذكّرك التطبيق قبل الانتهاء.</div>'}
+  <p class="muted small">الترتيب حسب الأقرب انتهاءً. مدد الصلاحية وإجراءات التجديد تختلف حسب كل دولة، راجع الجهة الرسمية.</p></div>`;
+};
+function showDocForm(d){
+  d = d || {};
+  showModal(`<h2>${d.id ? 'تعديل مستند' : 'إضافة مستند'}</h2>
+  <form data-form="x_doc" data-id="${esc(d.id||'')}">
+    <label class="field"><span>نوع المستند</span><select name="type">${DOC_TYPES.map(t => '<option' + (t === d.type ? ' selected' : '') + '>' + esc(t) + '</option>').join('')}</select></label>
+    <label class="field"><span>اسم أو وصف (اختياري)</span><input name="name" maxlength="60" value="${esc(d.name||'')}" placeholder="مثال: إقامة السعودية"></label>
+    <label class="field"><span>تاريخ الانتهاء</span><input type="date" name="expiry" required value="${esc(d.expiry||'')}"></label>
+    <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" rows="2" maxlength="200">${esc(d.notes||'')}</textarea></label>
+    <div class="row"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
+}
+EXT.forms.x_doc = async function(form){
+  const fd = new FormData(form);
+  const expiry = (fd.get('expiry')||'').toString();
+  if(isNaN(isoToDays(expiry))){ toast('اختر تاريخ انتهاء صحيح', 'error'); return; }
+  const rec = {id: form.dataset.id || undefined, type:(fd.get('type')||'أخرى').toString(), name:(fd.get('name')||'').toString().trim(), expiry:expiry, notes:(fd.get('notes')||'').toString().trim(), createdAt:Date.now()};
+  if(rec.id){ const old = X.docs.find(x => x.id === rec.id); if(old) rec.createdAt = old.createdAt; }
+  await storePut('docs', rec);
+  X.docs = await storeGetAll('docs');
+  if(X.notif.last && rec.id){ delete X.notif.last[rec.id]; await saveExt(X.notif); }
+  closeModal(); render(); toast('تم حفظ المستند', 'success'); EXT.checkDocNotifs();
+};
+EXT.actions.x_addDoc = function(){ showDocForm(); };
+EXT.actions.x_editDoc = function(el){ const d = X.docs.find(x => x.id === el.id); if(d) showDocForm(d); };
+EXT.actions.x_delDoc = async function(el){
+  if(!confirm('حذف هذا المستند؟')) return;
+  await storeDelete('docs', el.id); X.docs = await storeGetAll('docs'); render(); toast('تم الحذف', 'success');
+};
+EXT.actions.x_docNotif = async function(){
+  if(!('Notification' in window)){ toast('متصفحك لا يدعم التنبيهات', 'warn'); return; }
+  if(X.notif.enabled && Notification.permission === 'granted'){ X.notif.enabled = false; await saveExt(X.notif); render(); toast('تم إيقاف التنبيهات', 'success'); return; }
+  let p = Notification.permission;
+  if(p !== 'granted'){ try { p = await Notification.requestPermission(); } catch(e){ p = 'denied'; } }
+  if(p === 'granted'){ X.notif.enabled = true; await saveExt(X.notif); render(); toast('تم تفعيل التنبيهات', 'success'); EXT.checkDocNotifs(); }
+  else { render(); toast('لم يتم السماح بالتنبيهات', 'warn'); }
+};
+EXT.checkDocNotifs = async function(){
+  try {
+    if(!X.notif || !X.notif.enabled || !('Notification' in window) || Notification.permission !== 'granted') return;
+    const today = todayLocalISO(); let changed = false;
+    for(const d of urgentDocs()){
+      if((X.notif.last || {})[d.id] === today) continue;
+      const i = docInfo(d);
+      const title = 'غربة مصري: ' + (d.name || d.type) + (i.n < 0 ? ' منتهي' : ' ينتهي قريبًا');
+      const opts = {body: i.text + ' (' + d.type + ')', icon:'icons/icon-192.png', tag:'doc-' + d.id, lang:'ar', dir:'rtl'};
+      try {
+        const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+        if(reg && reg.showNotification) await reg.showNotification(title, opts); else new Notification(title, opts);
+      } catch(e){ try { new Notification(title, opts); } catch(e2){} }
+      X.notif.last = X.notif.last || {}; X.notif.last[d.id] = today; changed = true;
+    }
+    if(changed) await saveExt(X.notif);
+  } catch(e){ console.warn('notif', e); }
+};
+
+/* =========================================================
+   3) مجتمعات المدن
+   ========================================================= */
+const BASE_CITIES = ['الرياض','جدة','دبي','أبو ظبي','مدينة الكويت','الدوحة','برلين','تورونتو'];
+const SEED_CITY_POSTS = [
+ {id:'cp_s1', city:'الرياض', type:'q', body:'وصلت الرياض حديثًا، كيف أتعرف على مصريين في نفس المنطقة؟', author:'مستخدم تجريبي', ago:86400000*2},
+ {id:'cp_s1a', city:'الرياض', type:'a', qid:'cp_s1', body:'جرّب الأنشطة والمجموعات المحلية في حيّك، وبعد فترة سيتعرف عليك الناس.', author:'مستخدم تجريبي', ago:86400000*2-3600000},
+ {id:'cp_s2', city:'جدة', type:'q', body:'أبحث عن أفكار لتوفير المصاريف الشهرية في جدة، عندكم نصائح؟', author:'مستخدم تجريبي', ago:86400000*3},
+ {id:'cp_s3', city:'دبي', type:'q', body:'ما طرق المواصلات الشائعة بين الأحياء في دبي لمن لا يملك سيارة؟', author:'مستخدم تجريبي', ago:86400000},
+ {id:'cp_s3a', city:'دبي', type:'a', qid:'cp_s3', body:'ابحث في تطبيقات المواصلات الرسمية للمدينة وقارن الخيارات بنفسك قبل الاشتراك.', author:'مستخدم تجريبي', ago:3600000*20},
+ {id:'cp_s4', city:'أبو ظبي', type:'q', body:'هل من نصيحة لاختيار حي مناسب للسكن قريب من العمل؟', author:'مستخدم تجريبي', ago:86400000*4},
+ {id:'cp_s5', city:'مدينة الكويت', type:'q', body:'كيف أجد مطاعم مصرية أو محلات للمنتجات المصرية في الكويت؟', author:'مستخدم تجريبي', ago:86400000*5},
+ {id:'cp_s6', city:'الدوحة', type:'q', body:'أول أسبوع في الدوحة، ما أهم الأشياء التي تنصحون بإنجازها أولًا؟', author:'مستخدم تجريبي', ago:86400000*2},
+ {id:'cp_s6a', city:'الدوحة', type:'a', qid:'cp_s6', body:'رتّب أوراقك الرسمية أولًا وراجع الجهات الرسمية لمعرفة المطلوب بدقة.', author:'مستخدم تجريبي', ago:3600000*30},
+ {id:'cp_s7', city:'برلين', type:'q', body:'نصائح للتعرف على مجتمع عربي في برلين وتعلّم اللغة الألمانية بسرعة؟', author:'مستخدم تجريبي', ago:86400000*6},
+ {id:'cp_s8', city:'تورونتو', type:'q', body:'كيف تتأقلمون مع الشتاء البارد في تورونتو لأول مرة؟', author:'مستخدم تجريبي', ago:86400000*3},
+ {id:'cp_s8a', city:'تورونتو', type:'a', qid:'cp_s8', body:'ملابس مناسبة وطبقات متعددة تفرق كثيرًا، وجرّب ما يناسبك حسب تجربتك.', author:'مستخدم تجريبي', ago:3600000*40}
+];
+function allCities(){ return BASE_CITIES.concat(X.cities.custom || []); }
+EXT.views.cities = function(){
+  const cities = allCities();
+  if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
+    const p = data.profile && data.profile.city; state.cityTab = cities.indexOf(p) !== -1 ? p : cities[0];
+  }
+  const c = state.cityTab;
+  const qs = X.cposts.filter(p => p.city === c && p.type === 'q').sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  const isCustom = (X.cities.custom || []).indexOf(c) !== -1;
+  return `<div class="container"><h1>${ic('a-cities','ic-h')}مجتمعات المدن</h1>
+  <div class="demo-banner">لا يوجد خادم مشترك بعد: الأسئلة والإجابات تُحفظ على هذا الجهاز فقط ولا يراها أحد غيرك. المحتوى الذي عليه وسم "تجريبي" أمثلة للتوضيح وليس من مستخدمين حقيقيين.</div>
+  <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(x) + '</button>').join('')}<button type="button" data-action="x_addCity">+ مدينة</button></div>
+  <div class="section-header"><h2>أسئلة ${esc(c)}</h2>${isCustom ? '<button type="button" data-action="x_delCity" data-city="' + esc(c) + '">حذف المدينة</button>' : ''}</div>
+  <form class="card" data-form="x_ask"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ${esc(c)}</span><textarea name="body" rows="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>
+  ${qs.length ? qs.map(q => {
+    const ans = X.cposts.filter(a => a.type === 'a' && a.qid === q.id).sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+    const open = !!(state.openQ && state.openQ[q.id]);
+    return `<div class="post-card"><div class="post-head"><div><div class="post-author">${esc(q.author)} ${q.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</div><div class="post-time">${esc(timeAgo(q.createdAt))}</div></div></div>
+    <div class="post-body">${esc(q.body)}</div>
+    <div class="post-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_toggleQ" data-id="${esc(q.id)}">${ic('message')} الإجابات (${ans.length})</button>${q.isDemo ? '' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_delPost" data-id="' + esc(q.id) + '">' + ic('trash') + ' حذف</button>'}</div>
+    ${open ? `<div class="comments">${ans.length ? ans.map(a => `<div class="comment"><div class="comment-author">${esc(a.author)} ${a.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(a.body)}</div>${a.isDemo ? '' : '<button class="btn btn-ghost btn-sm" type="button" style="margin-top:4px" data-action="x_delPost" data-id="' + esc(a.id) + '">' + ic('trash') + ' حذف</button>'}</div>`).join('') : '<div class="muted small">لا توجد إجابات بعد.</div>'}
+      <form data-form="x_answer" data-qid="${esc(q.id)}" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form></div>` : ''}</div>`;
+  }).join('') : '<div class="empty">لا توجد أسئلة في هذه المدينة بعد. كن أول من يسأل.</div>'}
+  </div>`;
+};
+function myAuthor(){ return ((data.profile && data.profile.name) || 'أنا') + ' (أنت)'; }
+function newId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+EXT.forms.x_ask = async function(form){
+  const body = (new FormData(form).get('body')||'').toString().trim(); if(!body) return;
+  await storePut('cityposts', {id:newId('cp_'), city:state.cityTab, type:'q', body:body, author:myAuthor(), createdAt:Date.now()});
+  X.cposts = await storeGetAll('cityposts'); render(); toast('تم النشر على جهازك', 'success');
+};
+EXT.forms.x_answer = async function(form){
+  const body = (new FormData(form).get('body')||'').toString().trim(); if(!body) return;
+  await storePut('cityposts', {id:newId('cp_'), city:state.cityTab, type:'a', qid:form.dataset.qid, body:body, author:myAuthor(), createdAt:Date.now()});
+  X.cposts = await storeGetAll('cityposts'); state.openQ = state.openQ || {}; state.openQ[form.dataset.qid] = true; render();
+};
+EXT.actions.x_city = function(el){ state.cityTab = el.city; render(); };
+EXT.actions.x_toggleQ = function(el){ state.openQ = state.openQ || {}; state.openQ[el.id] = !state.openQ[el.id]; render(); };
+EXT.actions.x_delPost = async function(el){
+  if(!confirm('حذف هذا المنشور؟')) return;
+  const p = X.cposts.find(x => x.id === el.id);
+  await storeDelete('cityposts', el.id);
+  if(p && p.type === 'q'){ for(const a of X.cposts.filter(x => x.qid === p.id)) await storeDelete('cityposts', a.id); }
+  X.cposts = await storeGetAll('cityposts'); render();
+};
+EXT.actions.x_addCity = function(){
+  showModal(`<h2>إضافة مدينة</h2><form data-form="x_newCity"><label class="field"><span>اسم المدينة</span><input name="name" maxlength="40" required></label>
+  <div class="row"><button class="btn btn-primary" type="submit">إضافة</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
+};
+EXT.forms.x_newCity = async function(form){
+  const name = (new FormData(form).get('name')||'').toString().trim(); if(!name) return;
+  const ex = allCities().find(c => normAr(c) === normAr(name));
+  if(ex){ toast('المدينة موجودة بالفعل', 'warn'); state.cityTab = ex; closeModal(); render(); return; }
+  X.cities.custom = (X.cities.custom || []).concat([name]); await saveExt(X.cities); state.cityTab = name; closeModal(); render();
+};
+EXT.actions.x_delCity = async function(el){
+  if(!confirm('حذف هذه المدينة وكل منشوراتها من جهازك؟')) return;
+  X.cities.custom = (X.cities.custom || []).filter(c => c !== el.city); await saveExt(X.cities);
+  for(const p of X.cposts.filter(x => x.city === el.city)) await storeDelete('cityposts', p.id);
+  X.cposts = await storeGetAll('cityposts'); state.cityTab = null; render();
+};
+
+/* =========================================================
+   4) قوائم الإجراءات
+   ========================================================= */
+const CK_TEMPLATES = {
+ travel:{order:1, title:'السفر للعمل بالخارج', items:[
+  'مراجعة صلاحية جواز السفر والتأكد أنها كافية لفترة السفر','قراءة عقد العمل بعناية وفهم بنوده قبل التوقيع','التأكد من تصريح العمل أو التأشيرة من جهة رسمية','تجنب دفع أموال لوسطاء غير موثوقين، وتحقق من الجهة أولًا','تصوير المستندات المهمة وحفظ نسخة ورقية ونسخة رقمية','ترتيب التأمين الصحي أو تأمين السفر إن لزم','حجز التذكرة وتجهيز مكان للإقامة في الأيام الأولى','تجهيز مبلغ احتياطي للأيام الأولى','إبلاغ البنك واختيار طريقة لتحويل الأموال لاحقًا','معرفة عنوان السفارة أو القنصلية المصرية في بلد الوصول','مراجعة الأمتعة المسموحة وما هو ممنوع في بلد الوصول']},
+ residency:{order:2, title:'تجديد الإقامة', items:[
+  'معرفة تاريخ انتهاء الإقامة الحالية وتسجيله في تذكير المستندات','الاطلاع على متطلبات التجديد من الموقع الرسمي للجهة المختصة','تجهيز جواز سفر ساري','تجهيز المستندات المطلوبة (عقد العمل، السكن، التأمين وغيرها حسب البلد)','التأكد من سداد أي مخالفات أو رسوم مستحقة','التواصل مع جهة العمل لإتمام ما يلزم منها','حجز موعد أو تقديم الطلب عبر القناة الرسمية','الاحتفاظ بإيصال الدفع ورقم الطلب','متابعة حالة الطلب واستلام الإقامة الجديدة','تحديث تاريخ الانتهاء في التطبيق']},
+ money:{order:3, title:'إرسال الأموال إلى مصر', items:[
+  'مقارنة سعر الصرف والرسوم بين عدة جهات مرخصة','استخدام قنوات رسمية ومرخصة فقط','التأكد من بيانات المستلم (الاسم كما في الهوية ورقم الحساب)','معرفة الحدود الدنيا والقصوى للتحويل في الخدمة التي تستخدمها','الاحتفاظ بإيصال التحويل','التأكد من وصول المبلغ مع المستلم','تسجيل التحويل في قسم المصروفات إن أردت','الحذر من الروابط والمكالمات المشبوهة التي تطلب بيانات حسابك']},
+ firstweek:{order:4, title:'أول أسبوع في بلد جديد', items:[
+  'تأمين مكان للإقامة والتعرف على الحي','شراء شريحة اتصال أو باقة إنترنت','طمأنة الأهل وإرسال عنوانك لهم','فتح حساب بنكي أو معرفة طريقة استلام الراتب','معرفة وسائل المواصلات الأساسية','حفظ أرقام الطوارئ المحلية','التعرف على أقرب مستشفى وصيدلية','إنجاز أي إجراءات رسمية مطلوبة عند الوصول','التعرف على زملاء العمل والجيران','الانضمام لمجتمع مدينتك في التطبيق']},
+ returnhome:{order:5, title:'العودة إلى مصر', items:[
+  'إنهاء العمل بشكل رسمي واستلام المستحقات حسب عقدك','الحصول على شهادات الخبرة وأي مستندات تحتاجها','إغلاق أو تحويل الحسابات البنكية والاشتراكات','إلغاء عقد السكن وتسوية الفواتير','ترتيب شحن الأغراض أو بيعها','مراجعة الأمتعة المسموحة والإجراءات الجمركية عند الوصول إلى مصر','حجز التذكرة وتجهيز وسيلة الوصول من المطار','وضع خطة للعمل أو المشروع بعد العودة','حفظ نسخ من كل مستنداتك المهمة']}
+};
+const CK_NOTE = 'هذه قوائم عامة للإرشاد فقط وقد لا تناسب كل حالة. لا تتضمن نصائح قانونية أو أرقامًا رسمية، والمتطلبات والرسوم تختلف حسب كل دولة وتتغير بمرور الوقت. تحقق دائمًا من المصادر الرسمية.';
+function sortedLists(){ return X.lists.slice().sort((a,b) => (a.order||99) - (b.order||99) || (a.createdAt||0) - (b.createdAt||0)); }
+function progressOf(l){ const t = l.items.length, d = l.items.filter(i => i.done).length; return {t:t, d:d, pct: t ? Math.round(d*100/t) : 0}; }
+EXT.views.checklists = function(){
+  const lists = sortedLists();
+  if(state.openList){
+    const l = lists.find(x => x.id === state.openList);
+    if(l){
+      const pg = progressOf(l);
+      return `<div class="container"><button class="btn btn-ghost btn-sm" type="button" data-action="x_backLists">${ic('back')} القوائم</button>
+      <h1 style="margin-top:10px">${ic('a-checklist','ic-h')}${esc(l.title)}</h1>
+      <div class="card"><div style="display:flex;justify-content:space-between;font-weight:700"><span>التقدم</span><span>${pg.d} / ${pg.t} (${pg.pct}%)</span></div>
+      <div class="x-bar" role="progressbar" aria-valuenow="${pg.pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pg.pct}%"></div></div></div>
+      <div class="card">${l.items.length ? l.items.map(it => `<div class="x-item ${it.done ? 'done' : ''}"><label><input type="checkbox" data-xchange="ckToggle" data-lid="${esc(l.id)}" data-iid="${esc(it.id)}"${it.done ? ' checked' : ''}><span>${esc(it.text)}</span></label><button class="btn btn-ghost btn-sm" type="button" aria-label="حذف البند" data-action="x_ckDelItem" data-lid="${esc(l.id)}" data-iid="${esc(it.id)}">${ic('x')}</button></div>`).join('') : '<div class="empty">القائمة فارغة. أضف بندًا.</div>'}
+      <form data-form="x_ckAdd" data-lid="${esc(l.id)}" style="display:flex;gap:6px;margin-top:10px"><input name="text" placeholder="أضف بندًا..." required maxlength="120" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إضافة</button></form></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="x_ckReset" data-lid="${esc(l.id)}">${ic('refresh')} إعادة تعيين (إلغاء كل العلامات)</button>
+      ${l.tpl ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_ckRestore" data-lid="' + esc(l.id) + '">استعادة البنود الأصلية</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_ckDelList" data-lid="' + esc(l.id) + '">' + ic('trash') + ' حذف القائمة</button>'}</div>
+      <div class="demo-banner" style="margin-top:12px">${esc(CK_NOTE)}</div></div>`;
+    }
+    state.openList = null;
+  }
+  return `<div class="container"><h1>${ic('a-checklist','ic-h')}قوائم الإجراءات</h1>
+  <div class="demo-banner">${esc(CK_NOTE)}</div>
+  <div class="row" style="margin-bottom:12px"><button class="btn btn-primary" type="button" data-action="x_ckNew">${ic('plus')} قائمة جديدة</button></div>
+  ${lists.map(l => { const pg = progressOf(l); return `<div class="card x-list" data-action="x_openList" data-lid="${esc(l.id)}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(l.title)}</strong><span class="muted small">${pg.d} / ${pg.t}</span></div>
+   <div class="x-bar"><div style="width:${pg.pct}%"></div></div><div class="muted small">${pg.pct}% مكتمل${l.tpl ? '' : ' · قائمتك'}</div></div>`; }).join('')}
+  </div>`;
+};
+async function saveList(l){ await storePut('checklists', l); X.lists = await storeGetAll('checklists'); }
+EXT.actions.x_openList = function(el){ state.openList = el.lid; render(); window.scrollTo(0,0); };
+EXT.actions.x_backLists = function(){ state.openList = null; render(); };
+EXT.changes.ckToggle = async function(el){
+  const l = X.lists.find(x => x.id === el.dataset.lid); if(!l) return;
+  const it = l.items.find(i => i.id === el.dataset.iid); if(!it) return;
+  it.done = el.checked; await saveList(l); render();
+};
+EXT.forms.x_ckAdd = async function(form){
+  const text = (new FormData(form).get('text')||'').toString().trim(); if(!text) return;
+  const l = X.lists.find(x => x.id === form.dataset.lid); if(!l) return;
+  l.items.push({id:newId('u'), text:text, done:false}); await saveList(l); render();
+};
+EXT.actions.x_ckDelItem = async function(el){ const l = X.lists.find(x => x.id === el.lid); if(!l) return; l.items = l.items.filter(i => i.id !== el.iid); await saveList(l); render(); };
+EXT.actions.x_ckReset = async function(el){ const l = X.lists.find(x => x.id === el.lid); if(!l) return; if(!confirm('إلغاء كل العلامات في هذه القائمة؟')) return; l.items.forEach(i => i.done = false); await saveList(l); render(); toast('تمت إعادة التعيين', 'success'); };
+EXT.actions.x_ckRestore = async function(el){ const l = X.lists.find(x => x.id === el.lid); if(!l || !CK_TEMPLATES[l.tpl]) return; if(!confirm('استعادة البنود الأصلية؟ ستُفقد تعديلاتك على هذه القائمة.')) return; l.items = CK_TEMPLATES[l.tpl].items.map((x,i) => ({id:'i'+i, text:x, done:false})); await saveList(l); render(); toast('تمت الاستعادة', 'success'); };
+EXT.actions.x_ckDelList = async function(el){ if(!confirm('حذف هذه القائمة؟')) return; await storeDelete('checklists', el.lid); X.lists = await storeGetAll('checklists'); state.openList = null; render(); };
+EXT.actions.x_ckNew = function(){
+  showModal(`<h2>قائمة جديدة</h2><form data-form="x_ckNew"><label class="field"><span>عنوان القائمة</span><input name="title" maxlength="60" required></label>
+  <div class="row"><button class="btn btn-primary" type="submit">إنشاء</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
+};
+EXT.forms.x_ckNew = async function(form){
+  const title = (new FormData(form).get('title')||'').toString().trim(); if(!title) return;
+  const l = {id:newId('ck_u'), title:title, order:100, items:[], createdAt:Date.now()};
+  await saveList(l); state.openList = l.id; closeModal(); render();
+};
+
+/* =========================================================
+   الصفحة الرئيسية والمزيد
+   ========================================================= */
+EXT.homeTop = function(){
+  let h = '';
+  try {
+    const u = urgentDocs();
+    if(u.length){
+      h += '<div class="x-banner" data-view="docs" role="button" tabindex="0"><strong>' + ic('alert') + ' تنبيه المستندات</strong>' +
+        u.slice(0,3).map(d => { const i = docInfo(d); return '<div class="small">' + esc(d.name || d.type) + ': ' + esc(i.n < 0 ? 'منتهي، ' + i.text : i.text) + '</div>'; }).join('') +
+        (u.length > 3 ? '<div class="small">و ' + (u.length-3) + ' مستندات أخرى</div>' : '') + '<div class="small" style="margin-top:2px;text-decoration:underline">عرض المستندات</div></div>';
+    }
+    const city = currentCity();
+    if(city){
+      const np = nextPrayer(city, Date.now());
+      h += '<div class="card x-pmini" data-view="prayer" role="button" tabindex="0" id="homePrayer" data-at="' + np.at.getTime() + '"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="muted small">الصلاة القادمة في ' + esc(city.name) + '</div><strong>' + esc(PRAYER_NAMES[np.key]) + ' ' + esc(fmt12(np.at, city.tz)) + '</strong></div><div style="direction:ltr;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums" id="homePrayerLeft">' + fmtCountdown(np.at.getTime() - Date.now()) + '</div></div></div>';
+    }
+  } catch(e){ console.warn(e); }
+  return h;
+};
+EXT.homeShortcuts = function(){
+  return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
+   '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
+   '<button data-view="docs" type="button"><span data-ic="a-docs"></span><span>مستنداتي</span></button>' +
+   '<button data-view="cities" type="button"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
+   '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button></div>';
+};
+EXT.moreLinks = function(){
+  return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
+   '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
+   '<button type="button" data-view="cities"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
+   '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
+};
+
+/* ---------- wiring ---------- */
+document.addEventListener('change', async function(e){
+  const el = e.target; const k = el.dataset && el.dataset.xchange;
+  if(k && EXT.changes[k]){ try { await EXT.changes[k](el); } catch(err){ console.error(err); toast('حدث خطأ. حاول مجددًا.', 'error'); } }
+});
+document.addEventListener('keydown', function(e){
+  const t = e.target;
+  if((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.tagName !== 'BUTTON'){ e.preventDefault(); t.click(); }
+});
+startPrayerTimer();
+setInterval(function(){ EXT.checkDocNotifs(); }, 3600000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) EXT.checkDocNotifs(); });
+})();
 </script>
 <script>
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
