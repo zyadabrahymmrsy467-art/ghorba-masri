@@ -208,6 +208,10 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .x-list{cursor:pointer}
 #pCity,[data-xchange="pMethod"],[data-xchange="pAsr"]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
 .field textarea{color:var(--text)}
+.ac-name{display:flex;gap:8px;flex-wrap:wrap}.ac-name input{flex:1;min-width:150px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.ac-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border)}.ac-item:first-of-type{border-top:0}.ac-txt{min-width:0;flex:1}.ac-main{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-danger{border:1px solid #d33}
+.modal-content{max-height:90vh;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -2863,7 +2867,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','cities','checklists'];
+EXT.moreViews = ['prayer','docs','cities','checklists','account'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -3429,7 +3433,7 @@ async function shWrite(path, body){
 function shName(x){ return (x.profiles && x.profiles.display_name) || 'عضو'; }
 function shMine(x){ return SH.session && SH.session.user_id && x.user_id === SH.session.user_id; }
 function shAuthBar(){
-  if(SH.session) return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">مسجّل الدخول باسم <b>' + esc(SH.session.name || 'عضو') + '</b></span><button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></div>';
+  if(SH.session) return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">مسجّل الدخول باسم <b>' + esc(SH.session.name || 'عضو') + '</b></span><span><button type="button" class="btn btn-ghost btn-sm" data-view="account">حسابي</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></span></div>';
   return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">يمكنك القراءة بدون حساب. للنشر أو الإبلاغ سجّل الدخول.</span><span><button type="button" class="btn btn-primary btn-sm" data-action="x_sAuth" data-mode="login">دخول</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sAuth" data-mode="signup">حساب جديد</button></span></div>';
 }
 function shAuthModal(mode){
@@ -3448,7 +3452,7 @@ EXT.actions.x_sPrivacy = function(){
    '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
    '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
-   '<p>التطبيق تجريبي. لحذف حسابك بالكامل تواصل معنا من قسم الدعم.</p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
+   '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
 async function shAuthDone(r, fallbackName){
   if(!(r.ok && r.json && r.json.access_token)){ toast(sbErr(r), 'warn'); return; }
@@ -3736,10 +3740,93 @@ EXT.homeShortcuts = function(){
    '<button data-view="cities" type="button"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
    '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button></div>';
 };
+/* ---- حسابي: الاسم، محتواي، حذف الحساب (Supabase) ---- */
+const AC = {data:null, loading:false, failed:false, at:0, uid:null};
+async function acLoad(){
+  const s = SH.session; if(!s || AC.loading) return;
+  AC.loading = true; AC.uid = s.user_id;
+  try {
+    const t = await sbToken(); if(!t) throw new Error('no token');
+    const u = encodeURIComponent(s.user_id);
+    const rs = await Promise.all([
+      sbFetch('/rest/v1/posts?user_id=eq.' + u + '&select=id,city,body,created_at&order=created_at.desc&limit=100', {}, t),
+      sbFetch('/rest/v1/answers?user_id=eq.' + u + '&select=id,body,created_at&order=created_at.desc&limit=100', {}, t),
+      sbFetch('/rest/v1/jobs?user_id=eq.' + u + '&select=id,title,city,country,created_at&order=created_at.desc&limit=100', {}, t),
+      sbFetch('/rest/v1/housing?user_id=eq.' + u + '&select=id,title,city,country,created_at&order=created_at.desc&limit=100', {}, t)
+    ]);
+    if(rs.some(r => !r.ok || !Array.isArray(r.json))) throw new Error('load');
+    AC.data = {posts:rs[0].json, answers:rs[1].json, jobs:rs[2].json, housing:rs[3].json};
+    AC.failed = false; AC.at = Date.now();
+  } catch(e){ AC.failed = true; AC.at = Date.now(); }
+  AC.loading = false;
+  if(state.view === 'account') render();
+}
+function acInvalidate(){
+  SH.data = {}; SL.jobs = null; SL.housing = null; SL.jobsAt = 0; SL.housingAt = 0;
+  try { SH.cache = {}; localStorage.removeItem(SB_CACHE); } catch(e){}
+}
+function acItems(title, arr, kind, line){
+  if(!arr.length) return '<div class="muted small">لا يوجد شيء هنا بعد.</div>';
+  return arr.map(x => '<div class="ac-item"><div class="ac-txt"><div class="ac-main">' + esc(line(x)) + '</div><div class="muted small">' + esc(timeAgo(Date.parse(x.created_at))) + '</div></div><button class="btn btn-ghost btn-sm" type="button" data-action="x_acDel" data-kind="' + kind + '" data-id="' + esc(x.id) + '">' + ic('trash') + ' حذف</button></div>').join('');
+}
+EXT.views.account = function(){
+  if(!SH.session){
+    return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1><div class="card"><p>سجّل الدخول لترى اسمك ومحتواك وتتحكم فيه.</p><div class="row"><button class="btn btn-primary" type="button" data-action="x_sAuth" data-mode="login">دخول</button> <button class="btn btn-ghost" type="button" data-action="x_sAuth" data-mode="signup">حساب جديد</button></div></div></div>';
+  }
+  if(AC.uid !== SH.session.user_id){ AC.data = null; AC.failed = false; AC.at = 0; }
+  if(!AC.loading && (!AC.data || Date.now() - AC.at > 60000) && !(AC.failed && Date.now() - AC.at < 20000)) acLoad();
+  const d = AC.data;
+  const online = d ? '' : (AC.failed ? '<div class="demo-banner">تعذّر تحميل محتواك الآن. تأكد من الاتصال ثم افتح الصفحة مرة أخرى.</div>' : '<div class="empty">جارٍ تحميل محتواك...</div>');
+  const sec = (h, body) => '<div class="card"><h3 style="margin-top:0">' + h + '</h3>' + body + '</div>';
+  return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
+   '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
+   '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></p></div>' +
+   online +
+   (d ? sec('منشوراتي في المدن (' + d.posts.length + ')', acItems('', d.posts, 'posts', x => x.city + ': ' + x.body)) +
+        sec('إجاباتي (' + d.answers.length + ')', acItems('', d.answers, 'answers', x => x.body)) +
+        sec('إعلانات الوظائف (' + d.jobs.length + ')', acItems('', d.jobs, 'jobs', x => x.title + ' - ' + x.city)) +
+        sec('إعلانات السكن (' + d.housing.length + ')', acItems('', d.housing, 'housing', x => x.title + ' - ' + x.city)) : '') +
+   '<div class="card ac-danger"><h3 style="margin-top:0">حذف الحساب</h3><p class="small">يحذف حسابك وبريدك واسمك وكل ما نشرته من منشورات وإجابات وإعلانات، نهائيًا ولا يمكن التراجع. بياناتك المحفوظة على جهازك فقط (المستندات والمهام وغيرها) لا تتأثر.</p><button class="btn btn-danger" type="button" data-action="x_acDelAcc">' + ic('trash') + ' حذف حسابي وكل محتواي</button></div></div>';
+};
+EXT.forms.x_acName = async function(form){
+  const name = (new FormData(form).get('name') || '').toString().trim();
+  if(name.length < 2 || name.length > 30){ toast('الاسم من 2 إلى 30 حرفًا', 'warn'); return; }
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/rpc/update_my_name', {method:'POST', body:{new_name:name}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    sbSaveSession(Object.assign({}, SH.session, {name:name})); acInvalidate();
+    toast('تم تغيير الاسم', 'success'); render();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+EXT.actions.x_acDel = async function(el){
+  if(!confirm('حذف هذا المحتوى للجميع؟')) return;
+  const tbl = {posts:1, answers:1, jobs:1, housing:1}[el.kind] ? el.kind : null; if(!tbl) return;
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/' + tbl + '?id=eq.' + encodeURIComponent(el.id), {method:'DELETE', headers:{Prefer:'return=minimal'}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    acInvalidate(); AC.data = null; toast('تم الحذف', 'success'); render();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+EXT.actions.x_acDelAcc = function(){
+  showModal('<h2>حذف حسابك نهائيًا؟</h2><div style="line-height:1.9;font-size:14px"><p>سيتم حذف حسابك وكل منشوراتك وإجاباتك وإعلاناتك من الخادم، ولا يمكن استرجاعها.</p><p>للتأكيد اكتب كلمة <b>حذف</b> في الخانة:</p></div><form data-form="x_acDelConfirm"><input name="w" autocomplete="off" required aria-label="اكتب حذف" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><div class="row" style="margin-top:12px"><button class="btn btn-danger" type="submit">حذف حسابي وكل محتواي</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>');
+};
+EXT.forms.x_acDelConfirm = async function(form){
+  if((new FormData(form).get('w') || '').toString().trim() !== 'حذف'){ toast('اكتب كلمة حذف للتأكيد', 'warn'); return; }
+  const t = await sbToken(); if(!t){ closeModal(); shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/rpc/delete_my_account', {method:'POST', body:{}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    sbSaveSession(null); acInvalidate(); AC.data = null; AC.uid = null;
+    closeModal(); state.view = 'home'; render(); toast('تم حذف حسابك وكل محتواك', 'success');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت. لم يُحذف شيء.', 'warn'); }
+};
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="cities"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
+   '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
    '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
 };
 
