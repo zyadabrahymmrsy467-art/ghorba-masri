@@ -162,6 +162,37 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .ic-art{width:1.15em;height:1.15em;border-radius:22%;flex:none;vertical-align:-.2em;object-fit:cover}
 .bottomnav .ic-art{width:30px;height:30px;opacity:.6;transition:opacity .15s,transform .15s}.bottomnav button.active .ic-art{opacity:1;transform:scale(1.08)}
 .shortcuts .ic-art{width:44px;height:44px}.nav-links .ic-art{width:38px;height:38px}.icon-btn .ic-art{width:26px;height:26px;vertical-align:middle}.ic-h.ic-art{width:1.3em;height:1.3em;margin-inline-end:6px;vertical-align:-.3em}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
+.chips button{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.chips button.active{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+:root[data-theme="dark"] .chips button.active{color:#5eead4;border-color:#14b8a6}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;color:var(--primary);font-weight:800}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:8px 0 2px;color:var(--text2)}
+.guide-sec h3{margin-bottom:4px}.guide-sec ul{margin:6px 0 0;padding-inline-start:20px}
+.type-badge{margin-inline-end:6px}
+.field-box{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:12px}
+.field-box .field{display:block;margin-bottom:8px}
+.field-box .field span{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.field-box input,.field-box select,.field-box textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}
+.shortcuts button{min-width:0}
+.kind-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700;margin-inline-end:4px;background:var(--soft);color:var(--text2)}
+.kind-alert{background:#fee2e2;color:#991b1b}
+.kind-post{background:#e0e7ff;color:#3730a3}
+.kind-news{background:#dcfce7;color:#166534}
+:root[data-theme="dark"] .kind-alert{background:#5b1f1f;color:#fecaca}
+:root[data-theme="dark"] .kind-post{background:#2b2f6b;color:#c7d2fe}
+:root[data-theme="dark"] .kind-news{background:#14532d;color:#bbf7d0}
+.news-alert{border-inline-start:4px solid var(--danger)}
+.news-status{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom:12px;box-shadow:var(--shadow);font-size:13px}
+.news-status .st-err{color:var(--danger)}
+.news-prefs{background:var(--card);border-radius:12px;padding:8px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.news-prefs summary{font-weight:700;cursor:pointer}
+.news-link{font-size:13px;color:var(--primary);font-weight:600;text-decoration:none}
+:root[data-theme="dark"] .news-link{color:#5eead4}
 </style>
 </head>
 <body>
@@ -269,10 +300,10 @@ const ACTION_ICONS = {
   openAddJob:'plus', openAddHousing:'plus', openCreateGroup:'plus', openCreatePost:'plus', newDemoThread:'plus',
   resetJobFilter:'refresh', resetHousingFilter:'refresh', clearAssistantChat:'trash', closeModal:'x',
   confirmDeleteProfile:'trash', deleteProfileFinal:'trash', editProfile:'edit', changeRegion:'pin', testApi:'server',
-  joinGroup:'users'
+  joinGroup:'users', saveNews:'bookmark', savePost:'bookmark', saveWorld:'bookmark', openWorldPost:'plus', openAddNews:'plus', refreshNews:'refresh', resetAdv:'refresh'
 };
 const TEXT_ICONS = [['ابدأ','check'],['بحث','search'],['تطبيق','filter'],['إرسال','send'],['نشر','send'],['إنشاء','plus'],['إضافة','plus'],['حفظ','check'],['تغيير الموقع','pin']];
-const HEAD_ICONS = [['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
+const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
 let _decorating = false;
 function decorateIcons(root){
   if(_decorating) return; _decorating = true;
@@ -297,8 +328,8 @@ new MutationObserver(function(){ decorateIcons(); }).observe(document.documentEl
 document.addEventListener('DOMContentLoaded', function(){ decorateIcons(); });
 
 const DB_NAME = 'ghorba_db';
-const DB_VERSION = 1;
-const STORES = ['profile','settings','jobs','housing','news','posts','comments','groups','saved','reports','interests','tasks','expenses','messages','blocked'];
+const DB_VERSION = 2;
+const STORES = ['profile','settings','jobs','housing','news','posts','comments','groups','saved','reports','interests','tasks','expenses','messages','blocked','world','feedback'];
 let db = null;
 let useLS = false;
 
@@ -432,7 +463,7 @@ const SEED_POSTS = [
 const data = {
   profile:null, settings:null,
   jobs:[], housing:[], news:[], posts:[], comments:[], groups:[],
-  saved:[], reports:[], interests:[], tasks:[], expenses:[], messages:[], blocked:[]
+  saved:[], reports:[], interests:[], tasks:[], expenses:[], messages:[], blocked:[], world:[], feedback:[]
 };
 const state = {
   view:'home',
@@ -607,6 +638,9 @@ async function init(){
   if((await storeGetAll('news')).length === 0) for(const n of SEED_NEWS) await storePut('news', n);
   if((await storeGetAll('groups')).length === 0) for(const g of SEED_GROUPS) await storePut('groups', g);
   if((await storeGetAll('posts')).length === 0) for(const p of SEED_POSTS) await storePut('posts', p);
+  if((await storeGetAll('world')).length === 0) for(const w of SEED_WORLD){ const x = Object.assign({}, w, {createdAt:Date.now() - w.ago}); delete x.ago; await storePut('world', x); }
+  for(const n of SEED_NEWS_EXTRA){ if(!(await storeGet('news', n.id)) && !((await storeGetAll('settings')).some(x => x.newsExtraSeeded))) await storePut('news', n); }
+  { const st = await storeGet('settings','main'); if(st && !st.newsExtraSeeded){ st.newsExtraSeeded = true; await storePut('settings', st); data.settings = st; } }
   await loadAll();
   render();
 }
@@ -625,6 +659,8 @@ async function loadAll(){
   data.expenses = await storeGetAll('expenses');
   data.messages = await storeGetAll('messages');
   data.blocked = await storeGetAll('blocked');
+  data.world = await storeGetAll('world');
+  data.feedback = await storeGetAll('feedback');
   await fetchServerData();
 }
 
@@ -653,6 +689,11 @@ function render(){
     case 'profile': html = renderProfile(); break;
     case 'settings': html = renderSettings(); break;
     case 'more': html = renderMore(); break;
+    case 'world': html = renderWorld(); break;
+    case 'country': html = renderCountry(); break;
+    case 'saved': html = renderSaved(); break;
+    case 'search': html = renderAdvSearch(); break;
+    case 'support': html = renderSupport(); break;
     default: html = renderHome();
   }
   app.innerHTML = html;
@@ -670,7 +711,7 @@ function render(){
 }
 function updateNav(){
   document.querySelectorAll('.bottomnav button').forEach(b => {
-    const moreViews = ['news','assistant','tools','messages','profile','settings','more'];
+    const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','saved','search','support'];
     const cur = moreViews.indexOf(state.view) !== -1 ? 'more' : state.view;
     b.classList.toggle('active', b.dataset.view === cur);
   });
@@ -763,6 +804,7 @@ function renderHome(){
       <input name="q" placeholder="بتدور على إيه؟ (وظيفة، سكن، …)" autocomplete="off">
       <button type="submit">بحث</button>
     </form>
+    <div style="margin:-6px 0 14px"><button class="btn btn-ghost btn-sm" type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button></div>
     <div class="shortcuts">
       <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
       <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
@@ -770,6 +812,9 @@ function renderHome(){
       <button data-view="community" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
       <button data-view="messages" type="button"><span data-ic="a-messages"></span><span>الرسائل</span></button>
+      <button data-view="world" type="button"><span data-ic="a-world"></span><span>من كل العالم</span></button>
+      <button data-view="country" type="button"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
+      <button data-view="saved" type="button"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
     </div>
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
@@ -790,9 +835,9 @@ function jobCardBrief(job){
       <span>${ic('tag')} ${escapeHtml(job.field || 'غير محدد')}</span>
     </div>
     <div class="job-actions">
-      <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${job.id}">التفاصيل</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${job.id}">أنا مهتم</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="saveJob" data-id="${job.id}">حفظ</button>
+      <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${escapeHtml(job.id)}">التفاصيل</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">حفظ</button>
     </div>
   </div>`;
 }
@@ -807,9 +852,9 @@ function housingCardBrief(h){
     </div>
     <div class="job-meta"><span>${ic('home')} ${escapeHtml(h.kind)}</span></div>
     <div class="job-actions">
-      <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${h.id}">التفاصيل</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="interestHousing" data-id="${h.id}">أنا مهتم</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="saveHousing" data-id="${h.id}">حفظ</button>
+      <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${escapeHtml(h.id)}">التفاصيل</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="saveHousing" data-id="${escapeHtml(h.id)}">حفظ</button>
     </div>
   </div>`;
 }
@@ -822,6 +867,7 @@ function newsCard(n){
     </div>
     <p class="muted small">${escapeHtml(n.source || '')}${n.date ? ' — ' + escapeHtml(fmtDate(n.date)) : ''}</p>
     <p>${escapeHtml(n.content)}</p>
+    <div class="row">${saveBtn('saveNews', n.id, 'news')}</div>
   </div>`;
 }
 
@@ -965,7 +1011,7 @@ function renderCommunity(){
             <p class="muted small" style="margin:4px 0">${escapeHtml(g.description || '')}</p>
             <p class="muted small">${ic('users')} ${g.members || 0} عضو</p>
           </div>
-          <button class="btn ${g.joined ? 'btn-ghost' : 'btn-primary'} btn-sm" type="button" data-action="joinGroup" data-id="${g.id}">${g.joined ? 'مغادرة' : 'انضمام'}</button>
+          <button class="btn ${g.joined ? 'btn-ghost' : 'btn-primary'} btn-sm" type="button" data-action="joinGroup" data-id="${escapeHtml(g.id)}">${g.joined ? 'مغادرة' : 'انضمام'}</button>
         </div>
       </div>`;
     }).join('') : '<div class="empty">لا توجد مجموعات بعد.</div>'}
@@ -989,7 +1035,7 @@ function renderPost(p){
       </div>
     </div>
     <div class="post-actions">
-      <button class="btn btn-ghost btn-sm" type="button" data-action="unblockPostAuthor" data-id="${p.id}">إلغاء الحظر</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="unblockPostAuthor" data-id="${escapeHtml(p.id)}">إلغاء الحظر</button>
     </div>
   </div>`;
   }
@@ -1004,9 +1050,10 @@ function renderPost(p){
     </div>
     <div class="post-body">${escapeHtml(p.body)}</div>
     <div class="post-actions">
-      <button class="btn btn-ghost btn-sm" type="button" data-action="likePost" data-id="${p.id}">${ic(p.likedByMe ? 'heartfill' : 'heart')} ${p.likes || 0}</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="toggleComments" data-id="${p.id}">${ic('message')} تعليقات (${comments.length})</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="reportPost" data-id="${p.id}">${ic('alert')} إبلاغ</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="likePost" data-id="${escapeHtml(p.id)}">${ic(p.likedByMe ? 'heartfill' : 'heart')} ${p.likes || 0}</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="toggleComments" data-id="${escapeHtml(p.id)}">${ic('message')} تعليقات (${comments.length})</button>
+      ${saveBtn('savePost', p.id, 'post')}
+      <button class="btn btn-ghost btn-sm" type="button" data-action="reportPost" data-id="${escapeHtml(p.id)}">${ic('alert')} إبلاغ</button>
       ${!isMine ? '<button class="btn btn-ghost btn-sm" type="button" data-action="blockPostAuthor" data-id="' + p.id + '">' + ic('ban') + ' حظر</button>' : ''}
     </div>
     ${isOpen ? `
@@ -1017,7 +1064,7 @@ function renderPost(p){
             <div>${escapeHtml(c.body)}</div>
           </div>
         `).join('')}
-        <form data-form="addComment" data-post-id="${p.id}" style="display:flex;gap:6px;margin-top:8px">
+        <form data-form="addComment" data-post-id="${escapeHtml(p.id)}" style="display:flex;gap:6px;margin-top:8px">
           <input name="body" placeholder="اكتب تعليقًا..." required maxlength="300" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px">
           <button type="submit" class="btn btn-primary btn-sm">إرسال</button>
         </form>
@@ -1026,34 +1073,6 @@ function renderPost(p){
   </div>`;
 }
 
-function renderNews(){
-  const p = data.profile;
-  const isRegion = state.newsTab === 'region';
-  let list = [];
-  if(isRegion){
-    const gov = p.homeGovernorate;
-    list = gov ? data.news.filter(n => n.scope === 'region' && (!n.gov || n.gov === gov)) : data.news.filter(n => n.scope === 'region');
-  } else {
-    list = data.news.filter(n => n.scope === 'egypt');
-  }
-  return `
-  <div class="container">
-    <h1>أخبار بلدي</h1>
-    <div class="demo-banner">كل الأخبار تجريبية. لتفعيل أخبار حقيقية يلزم مصدر أخبار خارجي عبر خادم.</div>
-    <div class="info-box">
-      <strong>المنطقة الحالية:</strong>
-      ${p.homeGovernorate ? escapeHtml(p.homeGovernorate) : 'لم تحدد محافظة بعد'}
-      ${(p.homeCity && data.settings.showHomeCity) ? ' - ' + escapeHtml(p.homeCity) : ''}
-      ${p.homeVillage && data.settings.showVillage ? ' - ' + escapeHtml(p.homeVillage) : ''}
-      <button class="btn btn-ghost btn-sm" type="button" data-action="changeRegion" style="margin-top:6px">تغيير المنطقة</button>
-    </div>
-    <div class="tabs">
-      <button type="button" class="${isRegion ? 'active' : ''}" data-action="setNewsTab" data-tab="region">أخبار منطقتي</button>
-      <button type="button" class="${!isRegion ? 'active' : ''}" data-action="setNewsTab" data-tab="egypt">أخبار مصر العامة</button>
-    </div>
-    ${list.length ? list.map(newsCard).join('') : '<div class="empty">لا توجد أخبار متاحة لهذا القسم حاليًا.</div>'}
-  </div>`;
-}
 function renderAssistant(){
   return `
   <div class="container">
@@ -1154,7 +1173,7 @@ function renderTools(){
         ${data.expenses.length ? data.expenses.map(e => `
           <div class="expense-item">
             <div>${escapeHtml(e.desc)} — ${parseFloat(e.amount).toFixed(2)}</div>
-            <button class="btn btn-danger btn-sm" type="button" data-action="deleteExpense" data-id="${e.id}">حذف</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="deleteExpense" data-id="${escapeHtml(e.id)}">حذف</button>
           </div>
         `).join('') : '<div class="empty">لا توجد مصروفات.</div>'}
       </div>`;
@@ -1169,10 +1188,10 @@ function renderTools(){
         ${data.tasks.length ? data.tasks.map(t => `
           <div class="task-item ${t.done ? 'done' : ''}">
             <label style="display:flex;align-items:center;gap:8px;flex:1">
-              <input type="checkbox" ${t.done ? 'checked' : ''} data-action="toggleTaskDone" data-id="${t.id}">
+              <input type="checkbox" ${t.done ? 'checked' : ''} data-action="toggleTaskDone" data-id="${escapeHtml(t.id)}">
               <span class="task-title">${escapeHtml(t.title)}</span>
             </label>
-            <button class="btn btn-danger btn-sm" type="button" data-action="deleteTask" data-id="${t.id}">حذف</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="deleteTask" data-id="${escapeHtml(t.id)}">حذف</button>
           </div>
         `).join('') : '<div class="empty">لا توجد مهام.</div>'}
       </div>`;
@@ -1186,8 +1205,8 @@ function renderTools(){
           <strong>${escapeHtml(j.title)}</strong>
           <p class="muted small">${escapeHtml(j.country)} — ${escapeHtml(j.city)}</p>
           <div class="row">
-            <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${j.id}">عرض</button>
-            <button class="btn btn-danger btn-sm" type="button" data-action="unsaveItem" data-saved-id="${(data.saved.find(s=>s.type==='job'&&s.itemId===j.id)||{}).id}">إزالة</button>
+            <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${escapeHtml(j.id)}">عرض</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="unsaveItem" data-saved-id="${escapeHtml((data.saved.find(s=>s.type==='job'&&s.itemId===j.id)||{}).id)}">إزالة</button>
           </div>
         </div>
       `).join('') : '<div class="empty">لا توجد وظائف محفوظة.</div>'}
@@ -1197,8 +1216,8 @@ function renderTools(){
           <strong>${escapeHtml(h.title)}</strong>
           <p class="muted small">${escapeHtml(h.country)} — ${escapeHtml(h.city)}</p>
           <div class="row">
-            <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${h.id}">عرض</button>
-            <button class="btn btn-danger btn-sm" type="button" data-action="unsaveItem" data-saved-id="${(data.saved.find(s=>s.type==='housing'&&s.itemId===h.id)||{}).id}">إزالة</button>
+            <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${escapeHtml(h.id)}">عرض</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="unsaveItem" data-saved-id="${escapeHtml((data.saved.find(s=>s.type==='housing'&&s.itemId===h.id)||{}).id)}">إزالة</button>
           </div>
         </div>
       `).join('') : '<div class="empty">لا يوجد سكن محفوظ.</div>'}`;
@@ -1230,15 +1249,15 @@ function renderMessages(){
         ${(thread.messages||[]).map(m => '<div class="msg ' + (m.from === 'me' ? 'user' : 'bot') + '">' + escapeHtml(m.text) + '</div>').join('') || '<div class="empty">لا توجد رسائل بعد.</div>'}
       </div>
       ${!isBlocked ? `
-        <form data-form="sendThreadMessage" data-thread-id="${thread.id}" style="display:flex;gap:6px;margin-bottom:8px">
+        <form data-form="sendThreadMessage" data-thread-id="${escapeHtml(thread.id)}" style="display:flex;gap:6px;margin-bottom:8px">
           <input name="text" placeholder="اكتب رسالة..." required maxlength="400" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px">
           <button type="submit" class="btn btn-primary">إرسال</button>
         </form>
       ` : ''}
       <div class="row">
         ${!isBlocked ? '<button class="btn btn-danger btn-sm" type="button" data-action="blockThread" data-id="' + thread.id + '">حظر</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="unblockThread" data-id="' + thread.id + '">إلغاء الحظر</button>'}
-        <button class="btn btn-ghost btn-sm" type="button" data-action="reportThread" data-id="${thread.id}">إبلاغ</button>
-        <button class="btn btn-danger btn-sm" type="button" data-action="deleteThread" data-id="${thread.id}">حذف</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="reportThread" data-id="${escapeHtml(thread.id)}">إبلاغ</button>
+        <button class="btn btn-danger btn-sm" type="button" data-action="deleteThread" data-id="${escapeHtml(thread.id)}">حذف</button>
       </div>
     </div>`;
   }
@@ -1252,7 +1271,7 @@ function renderMessages(){
       ${apiConfig.connected ? '<button class="btn btn-ghost" type="button" data-action="refreshMessages">' + ic('refresh') + ' تحديث</button>' : ''}
     </div>
     ${threads.length ? threads.map(t => `
-      <div class="thread-item" data-action="openThread" data-id="${t.id}">
+      <div class="thread-item" data-action="openThread" data-id="${escapeHtml(t.id)}">
         <div class="thread-info">
           <div class="thread-name">${escapeHtml(t.name)} ${data.blocked.some(b => b.name === t.name) ? '<span class="badge badge-demo">محظور</span>' : ''}</div>
           <div class="thread-last">${escapeHtml(t.lastMessage || '')}</div>
@@ -1269,10 +1288,15 @@ function renderMore(){
     <h1>المزيد</h1>
     <div class="nav-links">
       <button type="button" data-view="news"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
+      <button type="button" data-view="world"><span data-ic="a-world"></span><span>من كل العالم</span></button>
+      <button type="button" data-view="country"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
+      <button type="button" data-view="saved"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
+      <button type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button>
       <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري (تجريبي)</span></button>
       <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
       <button type="button" data-view="messages"><span data-ic="a-messages"></span><span>الرسائل</span></button>
       <button type="button" data-view="profile"><span data-ic="user"></span><span>الملف الشخصي</span></button>
+      <button type="button" data-view="support"><span data-ic="a-support"></span><span>الدعم والمساعدة</span></button>
       <button type="button" data-view="settings"><span data-ic="a-settings"></span><span>الإعدادات والخصوصية</span></button>
     </div>
   </div>`;
@@ -1385,9 +1409,9 @@ function showJobDetail(id){
       <p><strong>المصدر:</strong> ${escapeHtml(job.source || 'غير معروف')}</p>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn btn-primary" type="button" data-action="interestJob" data-id="${job.id}">أنا مهتم</button>
-      <button class="btn btn-ghost" type="button" data-action="saveJob" data-id="${job.id}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
-      <button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${job.id}">إبلاغ</button>
+      <button class="btn btn-primary" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
+      <button class="btn btn-ghost" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
+      <button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
@@ -1407,9 +1431,9 @@ function showHousingDetail(id){
       <p><strong>المصدر:</strong> ${escapeHtml(h.source || 'غير معروف')}</p>
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn btn-primary" type="button" data-action="interestHousing" data-id="${h.id}">أنا مهتم</button>
-      <button class="btn btn-ghost" type="button" data-action="saveHousing" data-id="${h.id}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
-      <button class="btn btn-ghost" type="button" data-action="reportHousing" data-id="${h.id}">إبلاغ</button>
+      <button class="btn btn-primary" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
+      <button class="btn btn-ghost" type="button" data-action="saveHousing" data-id="${escapeHtml(h.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
+      <button class="btn btn-ghost" type="button" data-action="reportHousing" data-id="${escapeHtml(h.id)}">إبلاغ</button>
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
@@ -1418,7 +1442,7 @@ function showInterestForm(type, id){
   showModal(`
     <h2>إرسال الاهتمام</h2>
     <div class="demo-banner">${apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.'}</div>
-    <form data-form="interest" data-type="${type}" data-item-id="${id}">
+    <form data-form="interest" data-type="${escapeHtml(type)}" data-item-id="${escapeHtml(id)}">
       <label class="field"><span>اسمك *</span><input name="name" required maxlength="60" value="${escapeHtml(data.profile.name)}"></label>
       <label class="field"><span>طريقة التواصل *</span><input name="contact" required maxlength="80"></label>
       <label class="field"><span>رسالة (اختياري)</span><textarea name="message" rows="3" maxlength="400"></textarea></label>
@@ -1433,7 +1457,7 @@ function showReportForm(type, id){
   showModal(`
     <h2>إبلاغ</h2>
     <div class="demo-banner">${apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.'}</div>
-    <form data-form="report" data-type="${type}" data-item-id="${id}">
+    <form data-form="report" data-type="${escapeHtml(type)}" data-item-id="${escapeHtml(id)}">
       <label class="field"><span>السبب *</span>
         <select name="reason" required>
           <option value="محتوى مضلل">محتوى مضلل</option>
@@ -1739,7 +1763,518 @@ function setTheme(t, save){
   }
 })();
 
+/* ===================== الأقسام الجديدة ===================== */
+const SEED_WORLD = [
+  {id:'w1', kind:'post', author:'مستخدم تجريبي', country:'السعودية', city:'الرياض', body:'وصلت الرياض الأسبوع الماضي. في أحد من الشباب هنا يعرف مكان كويس لتحويل الفلوس لمصر؟', likes:3, likedByMe:false, ago:2*3600000, isDemo:true},
+  {id:'w2', kind:'news', author:'أخبار تجريبية', country:'الإمارات', city:'دبي', body:'خبر تجريبي: ملتقى للجالية المصرية في دبي نهاية الشهر لتبادل الخبرات والتعارف.', likes:5, likedByMe:false, ago:5*3600000, isDemo:true},
+  {id:'w3', kind:'post', author:'مستخدم تجريبي', country:'ألمانيا', city:'برلين', body:'أي نصيحة لتعلم الألمانية بسرعة قبل التقديم على الشغل؟', likes:2, likedByMe:false, ago:20*3600000, isDemo:true},
+  {id:'w4', kind:'post', author:'مستخدم تجريبي', country:'كندا', city:'تورونتو', body:'الشتا هنا قاسي جدًا. جهزوا هدوم تقيلة قبل ما تيجوا.', likes:7, likedByMe:false, ago:30*3600000, isDemo:true},
+  {id:'w5', kind:'news', author:'أخبار تجريبية', country:'الكويت', city:'الكويت', body:'خبر تجريبي: مبادرة تطوعية لمساعدة الوافدين الجدد في ترتيب أوراقهم.', likes:1, likedByMe:false, ago:48*3600000, isDemo:true},
+  {id:'w6', kind:'post', author:'مستخدم تجريبي', country:'قطر', city:'الدوحة', body:'حد يعرف سكن مشترك مناسب للعزاب في الدوحة؟', likes:4, likedByMe:false, ago:60*3600000, isDemo:true},
+  {id:'w7', kind:'post', author:'مستخدم تجريبي', country:'السعودية', city:'جدة', body:'عندنا تجمع يوم الجمعة للمصريين في جدة، الكل مدعو.', likes:6, likedByMe:false, ago:72*3600000, isDemo:true},
+  {id:'w8', kind:'news', author:'أخبار تجريبية', country:'ألمانيا', city:'ميونخ', body:'خبر تجريبي: ورشة مجانية عن كتابة السيرة الذاتية بالألمانية للمقيمين الجدد.', likes:0, likedByMe:false, ago:90*3600000, isDemo:true}
+];
+const WORLD_COUNTRIES = ['السعودية','الإمارات','الكويت','قطر','ألمانيا','كندا'];
+const COUNTRY_GUIDES = {
+  'السعودية':{emergency:'الشرطة 999 • الإسعاف 997 • الطوارئ الموحد 911',jobs:['سوق العمل متنوع: بناء، مبيعات، ضيافة، صيانة، وظائف فنية وطبية.','غالبًا يرتبط العمل بعقد مع صاحب عمل.','احذر من أي وسيط يطلب مبالغ مقابل وعد بوظيفة.'],housing:['الإيجار يختلف كثيرًا حسب المدينة والحي.','بعض الشركات توفر سكنًا للعاملين، اسأل عنه قبل التوقيع.'],residency:['الإقامة والعمل عادة مرتبطان بصاحب العمل.','اقرأ العقد جيدًا واحتفظ بنسخة.','للتفاصيل الرسمية راجع المصادر الحكومية والسفارة.']},
+  'الإمارات':{emergency:'الشرطة 999 • الإسعاف 998 • الإطفاء 997',jobs:['قطاعات كثيرة: ضيافة، عقارات، لوجستيات، تقنية، مبيعات.','المنافسة قوية، جهز سيرة ذاتية محدثة.','تأكد من ترخيص مكتب التوظيف قبل دفع أي رسوم.'],housing:['الأسعار تتفاوت بين الإمارات وبين الأحياء.','السكن المشترك شائع للتوفير.'],residency:['تأشيرة الإقامة غالبًا ترتبط بالعمل أو بالاستثمار أو بالأسرة.','تحقق من الشروط الحالية من الجهات الرسمية.']},
+  'الكويت':{emergency:'الطوارئ الموحد 112',jobs:['فرص في الخدمات والصحة والتعليم والمقاولات.','تأكد من أن العقد مكتوب وواضح قبل السفر.'],housing:['الإيجار يختلف حسب المنطقة.','اسأل عن شروط الدفع والتأمين قبل الاتفاق.'],residency:['الإقامة ترتبط عادة بجهة العمل.','راجع السفارة والجهات الرسمية للتفاصيل المحدثة.']},
+  'قطر':{emergency:'الطوارئ 999',jobs:['فرص في الإنشاءات والضيافة والطاقة والخدمات.','اقرأ العقد جيدًا، وابتعد عن أي شروط غير مكتوبة.'],housing:['بعض الوظائف تتضمن بدل سكن أو سكنًا جاهزًا.','قارن بين المناطق قبل الاستئجار.'],residency:['تصريح الإقامة يعتمد غالبًا على جهة العمل.','تأكد من الإجراءات من المصادر الرسمية.']},
+  'ألمانيا':{emergency:'الطوارئ الطبية والإطفاء 112 • الشرطة 110',jobs:['الطلب كبير في مهن فنية وصحية وهندسية.','اللغة الألمانية تفرق كثيرًا في فرص العمل.','شهادات الدراسة قد تحتاج اعترافًا رسميًا.'],housing:['إيجاد سكن قد يستغرق وقتًا في المدن الكبيرة.','غالبًا يُطلب إثبات دخل وتأمين إيجار.'],residency:['أنواع الإقامة مختلفة: عمل، دراسة، لم شمل.','التسجيل في عنوان السكن خطوة أساسية في العادة.','للتفاصيل راجع الموقع الحكومي الرسمي والسفارة.']},
+  'كندا':{emergency:'الطوارئ 911',jobs:['فرص في التقنية والصحة والبناء والخدمات.','الخبرة المحلية والمراجع تساعد كثيرًا.','تعلم الإنجليزية أو الفرنسية مهم.'],housing:['الإيجار يختلف كثيرًا بين المدن.','تجهز لطلب مراجع وإثبات دخل.'],residency:['هناك مسارات متعددة للإقامة والهجرة.','استخدم الموقع الحكومي الرسمي فقط، وتجنب أي سماسرة غير مرخصين.']}
+};
+const FAQS = [
+  ['هل البيانات في التطبيق حقيقية؟','الإعلانات والمنشورات والأخبار المكتوب عليها "تجريبي" بيانات وهمية للعرض. ما تضيفه أنت يُحفظ على جهازك فقط.'],
+  ['أين تُحفظ بياناتي؟','داخل متصفحك على جهازك. مسح بيانات المتصفح أو تغيير الجهاز يحذفها، وما فيش حساب على خادم.'],
+  ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
+  ['كيف أبحث في كل الأقسام؟','افتح "بحث متقدم" من قائمة المزيد أو الرئيسية، واكتب كلمة البحث واختر النوع والدولة.'],
+  ['هل معلومات دليل الدولة رسمية؟','لا. هي معلومات عامة للاسترشاد فقط، تحقق دائمًا من السفارة والمصادر الحكومية الرسمية قبل أي قرار.'],
+  ['كيف أستخدم التطبيق بدون إنترنت؟','بعد أول فتح يعمل التطبيق غالبًا بدون إنترنت لأنه محفوظ على الجهاز، ويمكن تثبيته على الشاشة الرئيسية.'],
+  ['كيف أغير الوضع الليلي؟','اضغط أيقونة القمر أو الشمس أعلى الشاشة.'],
+  ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. يُحفظ على جهازك، ولا يصل لأحد حتى يوجد خادم لاستقباله.']
+];
+const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
+Object.assign(state, {worldCountry:'', guideCountry:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
+
+function normAr(s){
+  return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+}
+function isSavedItem(type, id){ return data.saved.some(s => s.type === type && s.itemId === id); }
+function savedRec(type, id){ return data.saved.find(s => s.type === type && s.itemId === id); }
+function saveBtn(action, id, type){
+  return '<button class="btn btn-ghost btn-sm" type="button" data-action="' + action + '" data-id="' + escapeHtml(id) + '">' + (isSavedItem(type, id) ? 'إلغاء الحفظ' : 'حفظ') + '</button>';
+}
+function demoBadge(x){ return x && x.isDemo ? ' <span class="badge badge-demo">تجريبي</span>' : ''; }
+
+/* ---- من كل العالم ---- */
+function worldCard(w, compact){
+  const mine = /\(أنت\)\s*$/.test(w.author || '');
+  return `
+  <div class="post-card">
+    <div class="post-head"><div>
+      <div class="post-author">${escapeHtml(w.author)}${demoBadge(w)} <span class="badge">${w.kind === 'news' ? 'خبر' : 'منشور'}</span></div>
+      <div class="post-time">${ic('pin')} ${escapeHtml(w.country)}${w.city ? ' - ' + escapeHtml(w.city) : ''} · ${escapeHtml(timeAgo(w.createdAt))}</div>
+    </div></div>
+    <div class="post-body">${escapeHtml(w.body)}</div>
+    <div class="post-actions">
+      <button class="btn btn-ghost btn-sm" type="button" data-action="likeWorld" data-id="${escapeHtml(w.id)}">${ic(w.likedByMe ? 'heartfill' : 'heart')} ${w.likes || 0}</button>
+      ${saveBtn('saveWorld', w.id, 'world')}
+      ${mine ? '<button class="btn btn-danger btn-sm" type="button" data-action="deleteWorld" data-id="' + escapeHtml(w.id) + '">حذف</button>' : ''}
+    </div>
+  </div>`;
+}
+function renderWorld(){
+  const c = state.worldCountry;
+  const list = data.world.filter(w => !c || w.country === c).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  const countries = WORLD_COUNTRIES.concat(data.world.map(w => w.country).filter(x => x && WORLD_COUNTRIES.indexOf(x) === -1).filter((x,i,a) => a.indexOf(x) === i));
+  return `
+  <div class="container">
+    <h1>من كل العالم</h1>
+    <div class="demo-banner">منشورات وأخبار من مصريين في دول مختلفة. المحتوى المكتوب عليه "تجريبي" وهمي، وما تنشره يُحفظ على جهازك فقط.</div>
+    <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="openWorldPost">منشور جديد</button></div>
+    <div class="chips">
+      <button type="button" class="${!c ? 'active' : ''}" data-action="setWorldCountry" data-c="">كل الدول</button>
+      ${countries.map(x => '<button type="button" class="' + (c === x ? 'active' : '') + '" data-action="setWorldCountry" data-c="' + escapeHtml(x) + '">' + escapeHtml(x) + '</button>').join('')}
+    </div>
+    ${list.length ? list.map(worldCard).join('') : '<div class="empty">لا توجد منشورات من هذه الدولة بعد.</div>'}
+  </div>`;
+}
+function showWorldPostForm(){
+  const def = state.worldCountry || (WORLD_COUNTRIES.indexOf(data.profile.country) !== -1 ? data.profile.country : '');
+  showModal(`
+    <h2>منشور جديد</h2>
+    <div class="demo-banner">سيُحفظ على جهازك فقط.</div>
+    <form data-form="worldPost" class="field-box">
+      <label class="field"><span>الدولة</span><input name="country" list="worldCountriesList" value="${escapeHtml(def)}" required maxlength="30" autocomplete="off">
+        <datalist id="worldCountriesList">${COUNTRIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('')}</datalist></label>
+      <label class="field"><span>المدينة (اختياري)</span><input name="city" maxlength="30" autocomplete="off"></label>
+      <label class="field"><span>النوع</span><select name="kind"><option value="post">منشور</option><option value="news">خبر</option></select></label>
+      <label class="field"><span>النص</span><textarea name="body" rows="4" required maxlength="500"></textarea></label>
+      <div class="row"><button type="submit" class="btn btn-primary">نشر</button><button type="button" class="btn btn-ghost" data-action="closeModal">إلغاء</button></div>
+    </form>`);
+}
+
+/* ---- دليل الدولة ---- */
+function renderCountry(){
+  const names = Object.keys(COUNTRY_GUIDES);
+  let c = state.guideCountry;
+  if(!COUNTRY_GUIDES[c]) c = COUNTRY_GUIDES[data.profile.country] ? data.profile.country : names[0];
+  const g = COUNTRY_GUIDES[c];
+  const sec = (title, icon, arr) => `<div class="card guide-sec"><h3>${ic(icon)} ${escapeHtml(title)}</h3><ul>${arr.map(x => '<li>' + escapeHtml(x) + '</li>').join('')}</ul></div>`;
+  return `
+  <div class="container">
+    <h1>دليل الدولة</h1>
+    <div class="demo-banner">معلومات عامة تجريبية للاسترشاد فقط، وليست نصيحة قانونية أو رسمية. لا تعتمد عليها في أي قرار: تحقق من السفارة والمصادر الحكومية الرسمية.</div>
+    <div class="chips">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setGuideCountry" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
+    ${sec('سوق العمل', 'briefcase', g.jobs)}
+    ${sec('السكن', 'building', g.housing)}
+    ${sec('الإقامة (أساسيات)', 'lock', g.residency)}
+    <div class="card guide-sec"><h3>${ic('alert')} أرقام الطوارئ</h3><p>${escapeHtml(g.emergency)}</p><p class="muted small">تحقق من الرقم من مصدر رسمي قبل الاعتماد عليه.</p></div>
+    <div class="row">
+      <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="guideHousing" data-c="${escapeHtml(c)}">سكن في ${escapeHtml(c)}</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="guideWorld" data-c="${escapeHtml(c)}">منشورات من ${escapeHtml(c)}</button>
+    </div>
+  </div>`;
+}
+
+/* ---- المحفوظات ---- */
+function savedEntries(){
+  const out = [];
+  data.saved.forEach(s => {
+    let it = null;
+    if(s.type === 'job') it = data.jobs.find(x => x.id === s.itemId);
+    else if(s.type === 'housing') it = data.housing.find(x => x.id === s.itemId);
+    else if(s.type === 'news') it = data.news.find(x => x.id === s.itemId);
+    else if(s.type === 'post') it = data.posts.find(x => x.id === s.itemId);
+    else if(s.type === 'world') it = data.world.find(x => x.id === s.itemId);
+    if(it) out.push({rec:s, item:it, type:s.type});
+  });
+  return out.sort((a,b) => (b.rec.savedAt||0) - (a.rec.savedAt||0));
+}
+function savedRow(e){
+  const it = e.item, t = e.type;
+  let title, sub, open = '';
+  if(t === 'job'){ title = it.title; sub = (it.country||'') + ' — ' + (it.city||'') + (it.salary ? ' | ' + it.salary : ''); open = 'openJobDetail'; }
+  else if(t === 'housing'){ title = it.title; sub = (it.country||'') + ' — ' + (it.city||'') + (it.price ? ' | ' + it.price : ''); open = 'openHousingDetail'; }
+  else if(t === 'news'){ title = it.title; sub = it.content; }
+  else { title = it.body; sub = (it.author||'') + (it.country ? ' — ' + it.country : ''); }
+  return `
+  <div class="card">
+    <span class="badge type-badge">${SAVE_TYPES[t]}</span>${demoBadge(it)}
+    <p style="margin:6px 0 2px"><strong>${escapeHtml(String(title).slice(0, 140))}</strong></p>
+    <p class="muted small">${escapeHtml(String(sub||'').slice(0, 140))}</p>
+    <div class="row" style="margin-top:8px">
+      ${open ? '<button class="btn btn-primary btn-sm" type="button" data-action="' + open + '" data-id="' + escapeHtml(it.id) + '">عرض</button>' : ''}
+      <button class="btn btn-danger btn-sm" type="button" data-action="unsaveItem" data-saved-id="${escapeHtml(e.rec.id)}">إزالة</button>
+    </div>
+  </div>`;
+}
+function renderSaved(){
+  const all = savedEntries();
+  const tab = state.savedTab;
+  const list = tab === 'all' ? all : all.filter(e => e.type === tab);
+  const cnt = k => k === 'all' ? all.length : all.filter(e => e.type === k).length;
+  return `
+  <div class="container">
+    <h1>المحفوظات</h1>
+    <div class="demo-banner">كل ما حفظته يظهر هنا، ومحفوظ على جهازك فقط.</div>
+    <div class="chips">${['all'].concat(Object.keys(SAVE_TYPES)).map(k => '<button type="button" class="' + (tab === k ? 'active' : '') + '" data-action="setSavedTab" data-tab="' + k + '">' + (k === 'all' ? 'الكل' : SAVE_TYPES[k]) + ' (' + cnt(k) + ')</button>').join('')}</div>
+    ${list.length ? list.map(savedRow).join('') : '<div class="empty">لا يوجد محفوظات هنا بعد. اضغط "حفظ" على أي وظيفة أو سكن أو خبر أو منشور.</div>'}
+  </div>`;
+}
+
+/* ---- بحث متقدم ---- */
+function advResults(){
+  const f = state.adv, q = normAr(f.q.trim()), city = normAr(f.city.trim());
+  const items = [];
+  data.jobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type].join(' '), country:j.country, city:j.city, it:j}));
+  data.housing.forEach(h => items.push({type:'housing', id:h.id, title:h.title, text:[h.description, h.kind, h.area, h.price].join(' '), country:h.country, city:h.city, it:h}));
+  data.posts.forEach(p => items.push({type:'post', id:p.id, title:p.body, text:p.author, country:'', city:'', it:p}));
+  data.news.forEach(n => items.push({type:'news', id:n.id, title:n.title, text:n.content, country:'', city:'', it:n}));
+  data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
+  return items.filter(x => {
+    if(f.scope !== 'all' && x.type !== f.scope) return false;
+    if(f.country && x.country !== f.country) return false;
+    if(city && normAr(x.city).indexOf(city) === -1) return false;
+    if(f.savedOnly && !isSavedItem(x.type, x.id)) return false;
+    if(q && normAr([x.title, x.text, x.country, x.city].join(' ')).indexOf(q) === -1) return false;
+    return true;
+  });
+}
+function advRow(x){
+  const act = {job:'saveJob', housing:'saveHousing', news:'saveNews', post:'savePost', world:'saveWorld'}[x.type];
+  const open = x.type === 'job' ? 'openJobDetail' : x.type === 'housing' ? 'openHousingDetail' : '';
+  return `
+  <div class="card">
+    <span class="badge type-badge">${SAVE_TYPES[x.type]}</span>${demoBadge(x.it)}
+    <p style="margin:6px 0 2px"><strong>${escapeHtml(String(x.title).slice(0, 140))}</strong></p>
+    <p class="muted small">${[x.country, x.city].filter(Boolean).map(escapeHtml).join(' — ')}${x.type === 'news' || x.type === 'post' ? escapeHtml(String(x.text||'').slice(0, 100)) : ''}</p>
+    <div class="row" style="margin-top:8px">
+      ${open ? '<button class="btn btn-primary btn-sm" type="button" data-action="' + open + '" data-id="' + escapeHtml(x.id) + '">التفاصيل</button>' : ''}
+      ${saveBtn(act, x.id, x.type)}
+    </div>
+  </div>`;
+}
+function renderAdvSearch(){
+  const f = state.adv;
+  const res = advResults();
+  const scopes = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم']];
+  return `
+  <div class="container">
+    <h1>بحث متقدم</h1>
+    <form class="field-box" data-form="advSearch">
+      <label class="field"><span>كلمة البحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="مثال: شقة، مهندس، برلين" autocomplete="off"></label>
+      <div class="row">
+        <label class="field" style="flex:1;min-width:130px"><span>النوع</span><select name="scope">${scopes.map(s => '<option value="' + s[0] + '"' + (f.scope === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join('')}</select></label>
+        <label class="field" style="flex:1;min-width:130px"><span>الدولة</span><input name="country" list="advCountries" value="${escapeHtml(f.country)}" placeholder="أي دولة" autocomplete="off"><datalist id="advCountries">${COUNTRIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('')}</datalist></label>
+        <label class="field" style="flex:1;min-width:130px"><span>المدينة</span><input name="city" value="${escapeHtml(f.city)}" placeholder="أي مدينة" autocomplete="off"></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>المحفوظات فقط</span></label>
+      <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button></div>
+    </form>
+    <div class="section-header"><h2>النتائج (${res.length})</h2></div>
+    ${res.length ? res.map(advRow).join('') : '<div class="empty">لا توجد نتائج مطابقة.</div>'}
+  </div>`;
+}
+
+/* ---- الدعم والمساعدة ---- */
+function renderSupport(){
+  const fb = data.feedback.slice().sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  return `
+  <div class="container">
+    <h1>الدعم والمساعدة</h1>
+    <div class="section-header"><h2>أسئلة شائعة</h2></div>
+    <div class="faq">${FAQS.map(f => '<details><summary>' + escapeHtml(f[0]) + '</summary><p>' + escapeHtml(f[1]) + '</p></details>').join('')}</div>
+    <div class="section-header"><h2>تواصل معنا</h2></div>
+    <div class="demo-banner">نموذج تجريبي: الرسالة تُحفظ على جهازك فقط، لأنه لا يوجد خادم لاستقبالها حاليًا.</div>
+    <form class="field-box" data-form="support">
+      <label class="field"><span>النوع</span><select name="kind"><option>سؤال</option><option>مشكلة</option><option>اقتراح</option></select></label>
+      <label class="field"><span>رسالتك</span><textarea name="body" rows="4" required maxlength="600"></textarea></label>
+      <label class="field"><span>وسيلة تواصل (اختياري)</span><input name="contact" maxlength="80" autocomplete="off"></label>
+      <button type="submit" class="btn btn-primary">إرسال</button>
+    </form>
+    ${fb.length ? '<div class="section-header"><h2>رسائلك المحفوظة (' + fb.length + ')</h2></div>' + fb.map(m => `
+      <div class="card"><span class="badge">${escapeHtml(m.kind)}</span> <span class="muted small">${escapeHtml(timeAgo(m.createdAt))}</span>
+        <p>${escapeHtml(m.body)}</p>
+        <button class="btn btn-danger btn-sm" type="button" data-action="deleteFeedback" data-id="${escapeHtml(m.id)}">حذف</button></div>`).join('') : ''}
+  </div>`;
+}
+
+async function toggleLikeWorld(id){
+  const w = data.world.find(x => x.id === id); if(!w) return;
+  if(w.likedByMe){ w.likes = Math.max(0, (w.likes||0) - 1); w.likedByMe = false; } else { w.likes = (w.likes||0) + 1; w.likedByMe = true; }
+  await storePut('world', w);
+  render();
+}
+async function handleNewForm(form, formType){
+  const fd = new FormData(form);
+  const s = k => (fd.get(k) || '').toString().trim();
+  if(formType === 'worldPost'){
+    if(!s('body') || !s('country')) return;
+    await storePut('world', {kind:s('kind') === 'news' ? 'news' : 'post', author:data.profile.name + ' (أنت)', country:s('country'), city:s('city'), body:s('body'), likes:0, likedByMe:false, createdAt:Date.now()});
+    data.world = await storeGetAll('world');
+    closeModal(); state.worldCountry = ''; render(); toast('تم النشر', 'success');
+  } else if(formType === 'advSearch'){
+    state.adv = {q:s('q'), scope:s('scope') || 'all', country:s('country'), city:s('city'), savedOnly:fd.get('savedOnly') === 'on'};
+    render();
+  } else if(formType === 'support'){
+    if(!s('body')) return;
+    await storePut('feedback', {kind:s('kind'), body:s('body'), contact:s('contact'), createdAt:Date.now()});
+    data.feedback = await storeGetAll('feedback');
+    render(); toast('تم حفظ رسالتك على جهازك', 'success');
+  }
+}
+async function handleNewAction(action, el){
+  switch(action){
+    case 'saveNews': await toggleSave('news', el.id); return true;
+    case 'savePost': await toggleSave('post', el.id); return true;
+    case 'saveWorld': await toggleSave('world', el.id); return true;
+    case 'likeWorld': await toggleLikeWorld(el.id); return true;
+    case 'openWorldPost': showWorldPostForm(); return true;
+    case 'deleteWorld': await storeDelete('world', el.id); data.world = await storeGetAll('world'); render(); toast('تم الحذف', 'success'); return true;
+    case 'setWorldCountry': state.worldCountry = el.c || ''; render(); return true;
+    case 'setGuideCountry': state.guideCountry = el.c; render(); return true;
+    case 'guideJobs': state.jobFilter = {q:'',country:el.c,city:'',field:'',type:''}; navigate('jobs'); return true;
+    case 'guideHousing': state.housingFilter = {q:'',country:el.c,city:'',kind:'',maxPrice:'',currency:''}; navigate('housing'); return true;
+    case 'guideWorld': state.worldCountry = el.c; navigate('world'); return true;
+    case 'setSavedTab': state.savedTab = el.tab; render(); return true;
+    case 'resetAdv': state.adv = {q:'', scope:'all', country:'', city:'', savedOnly:false}; render(); return true;
+    case 'deleteFeedback': await storeDelete('feedback', el.id); data.feedback = await storeGetAll('feedback'); render(); toast('تم الحذف', 'success'); return true;
+  }
+  return false;
+}
+
+/* ===================== أخبار بلدي (مطوّر) ===================== */
+const SEED_NEWS_EXTRA = [
+  {id:'n7', kind:'news', scope:'abroad', country:'السعودية', gov:'', city:'', village:'', title:'عنوان تجريبي — خبر للمصريين في السعودية', content:'نص تجريبي. ليس خبرًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
+  {id:'n8', kind:'news', scope:'abroad', country:'الإمارات', gov:'', city:'', village:'', title:'عنوان تجريبي — خبر للمصريين في الإمارات', content:'نص تجريبي. ليس خبرًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
+  {id:'n9', kind:'alert', scope:'abroad', country:'ألمانيا', gov:'', city:'', village:'', title:'تنبيه تجريبي — تحديث متطلبات التسجيل', content:'مثال على شكل التنبيه المهم. ليس تنبيهًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
+  {id:'n10', kind:'alert', scope:'egypt', country:'', gov:'', city:'', village:'', title:'تنبيه تجريبي — طقس غير مستقر', content:'مثال على شكل التنبيه المهم. ليس تنبيهًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true}
+];
+const NEWS_KINDS = {news:'خبر', post:'منشور مستخدم', alert:'تنبيه مهم'};
+const LIVE_TTL = 10*60*1000;
+const RSS_PROXY = 'https://api.rss2json.com/v1/api.json?rss_url=';
+const live = {cache:{}, loading:false, error:'', lastAttempt:0};
+try { live.cache = JSON.parse(localStorage.getItem('ghorba_live_cache') || '{}') || {}; } catch(e){ live.cache = {}; }
+try { state.newsCountry = localStorage.getItem('ghorba_news_country') || ''; } catch(e){ state.newsCountry = ''; }
+state.newsTab = 'all';
+
+function newsPrefs(){
+  const s = data.settings || {};
+  if(!s.newsPrefs) s.newsPrefs = {enabled:true, gov:(data.profile && data.profile.homeGovernorate) || '', city:(data.profile && data.profile.homeCity) || '', village:'', showDemo:true};
+  return s.newsPrefs;
+}
+function newsTs(n){ return n.createdAt || (n.date ? Date.parse(n.date) : 0) || 0; }
+function newsScope(n){ return n.scope === 'abroad' ? 'abroad' : 'egypt'; }
+function newsKind(n){ return n.kind === 'alert' || n.kind === 'post' ? n.kind : 'news'; }
+function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
+function matchesEgyptPrefs(n){
+  const p = newsPrefs();
+  if(!p.enabled || !p.gov) return true;
+  if(!n.gov) return true;
+  if(n.gov !== p.gov) return false;
+  if(p.city && n.city && n.city !== p.city) return false;
+  if(p.village && n.village && n.village !== p.village) return false;
+  return true;
+}
+function feedsForView(){
+  const tab = state.newsTab, p = newsPrefs(), out = [];
+  if(tab !== 'abroad'){
+    out.push({key:'eg-youm7-65', url:'https://www.youm7.com/rss/SectionRss?SectionID=65', scope:'egypt', gov:'', country:'', src:'اليوم السابع', raw:true});
+    out.push({key:'eg-youm7-203', url:'https://www.youm7.com/rss/SectionRss?SectionID=203', scope:'egypt', gov:'', country:'', src:'اليوم السابع', raw:true});
+    out.push({key:'eg-egyind', url:'https://www.egyptindependent.com/feed/', scope:'egypt', gov:'', country:'', src:'Egypt Independent', raw:true});
+    out.push({key:'eg-dne', url:'https://www.dailynewsegypt.com/feed/', scope:'egypt', gov:'', country:'', src:'Daily News Egypt', raw:true});
+    if(p.enabled && p.gov) out.push({key:'gov-' + p.gov, url:'https://news.google.com/rss/search?q=' + encodeURIComponent('محافظة ' + p.gov + ' when:7d') + '&hl=ar&gl=EG&ceid=EG:ar', scope:'egypt', gov:p.gov, country:'', src:'أخبار Google'});
+  }
+  if(tab !== 'egypt'){
+    const c = state.newsCountry;
+    out.push({key:'ab-' + (c || 'all'), url:'https://news.google.com/rss/search?q=' + encodeURIComponent((c ? 'المصريين في ' + c : 'المصريين بالخارج') + ' when:7d') + '&hl=ar&gl=EG&ceid=EG:ar', scope:'abroad', gov:'', country:c, src:'أخبار Google'});
+  }
+  return out;
+}
+function plainText(h){
+  try { return (new DOMParser().parseFromString(String(h||''), 'text/html').body.textContent || '').replace(/\s+/g,' ').trim(); } catch(e){ return ''; }
+}
+function parseFeedItems(d, f){
+  return (d.items || []).slice(0, 10).map((it, i) => {
+    let title = plainText(it.title), source = f.src;
+    if(!f.raw){ const k = title.lastIndexOf(' - '); if(k > 10){ source = title.slice(k + 3).trim() || source; title = title.slice(0, k).trim(); } }
+    const dt = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z');
+    return {id:f.key + '-' + i, kind:'news', scope:f.scope, country:f.country, gov:f.gov, title:title, content:f.raw ? plainText(it.description).slice(0, 180) : '', source:source, ts:isNaN(dt) ? 0 : dt, link:safeUrl(it.link), live:true};
+  }).filter(x => x.title);
+}
+async function fetchFeed(f){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const res = await fetch(RSS_PROXY + encodeURIComponent(f.url), {signal:ctrl.signal});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    if(d.status !== 'ok') throw new Error('feed');
+    live.cache[f.key] = {at:Date.now(), items:parseFeedItems(d, f)};
+    return true;
+  } finally { clearTimeout(timer); }
+}
+async function loadLiveNews(force){
+  if(live.loading) return;
+  const feeds = feedsForView().filter(f => force || !live.cache[f.key] || Date.now() - live.cache[f.key].at > LIVE_TTL);
+  if(!feeds.length) return;
+  if(!force && Date.now() - live.lastAttempt < (feeds.some(f => !live.cache[f.key]) ? 8000 : 30000)) return;
+  live.loading = true; live.lastAttempt = Date.now(); live.error = '';
+  updateNewsDynamic();
+  const rs = await Promise.allSettled(feeds.map(fetchFeed));
+  const ok = rs.filter(r => r.status === 'fulfilled').length;
+  if(ok < rs.length) live.error = ok ? 'تعذر تحديث بعض المصادر.' : (navigator.onLine === false ? 'لا يوجد اتصال بالإنترنت.' : 'تعذر الاتصال بمصدر الأخبار الآن.');
+  try { localStorage.setItem('ghorba_live_cache', JSON.stringify(live.cache)); } catch(e){}
+  live.loading = false;
+  updateNewsDynamic();
+}
+setInterval(() => { if(state.view === 'news' && !document.hidden && data.profile) loadLiveNews(false); }, 60000);
+
+function visibleNews(){
+  const tab = state.newsTab, c = state.newsCountry, p = newsPrefs();
+  const keep = n => {
+    const sc = newsScope(n);
+    if(tab === 'egypt' && sc !== 'egypt') return false;
+    if(tab === 'abroad' && sc !== 'abroad') return false;
+    if(sc === 'egypt' && !matchesEgyptPrefs(n)) return false;
+    if(sc === 'abroad' && c && n.country !== c) return false;
+    return true;
+  };
+  const liveItems = [];
+  feedsForView().forEach(f => { const e = live.cache[f.key]; if(e) e.items.forEach(i => liveItems.push(i)); });
+  const seen = {};
+  const liveF = liveItems.filter(keep).filter(i => { if(seen[i.title]) return false; seen[i.title] = 1; return true; });
+  const stored = data.news.filter(keep);
+  liveF.sort((a,b) => (b.ts||0) - (a.ts||0)); liveF.splice(40);
+  return {live:liveF, user:stored.filter(n => !n.isDemo), demo:p.showDemo === false ? [] : stored.filter(n => n.isDemo)};
+}
+function newsItemCard(n){
+  const k = newsKind(n);
+  const when = n.ts ? fmtDate(n.ts) : (n.createdAt ? fmtDate(n.createdAt) : (n.date ? fmtDate(n.date) : ''));
+  const place = newsScope(n) === 'abroad' ? n.country : [n.gov, n.city, n.village].filter(Boolean).join(' - ');
+  const mine = !n.isDemo && !n.live;
+  return `
+  <div class="card${k === 'alert' ? ' news-alert' : ''}">
+    <div><span class="kind-badge kind-${k}">${NEWS_KINDS[k]}</span>${n.isDemo ? '<span class="badge badge-demo">تجريبي — ليس خبرًا حقيقيًا</span>' : ''}${n.live ? '<span class="badge badge-remote">مصدر مباشر</span>' : ''}</div>
+    <p style="margin:6px 0 2px"><strong>${escapeHtml(n.title)}</strong></p>
+    ${n.content ? '<p>' + escapeHtml(n.content) + '</p>' : ''}
+    <p class="muted small">${n.source ? 'المصدر: ' + escapeHtml(n.source) : ''}${n.source && when ? ' — ' : ''}${when ? escapeHtml(when) : ''}${place ? ' · ' + escapeHtml(place) : ''}</p>
+    <div class="row" style="margin-top:6px">
+      ${n.link ? '<a class="news-link" href="' + escapeHtml(n.link) + '" target="_blank" rel="noopener noreferrer">فتح المصدر</a>' : ''}
+      ${!n.live ? saveBtn('saveNews', n.id, 'news') : ''}
+      ${mine ? '<button class="btn btn-danger btn-sm" type="button" data-action="deleteNews" data-id="' + escapeHtml(n.id) + '">حذف</button>' : ''}
+    </div>
+  </div>`;
+}
+function newsStatusHtml(){
+  const feeds = feedsForView();
+  const times = feeds.map(f => live.cache[f.key] && live.cache[f.key].at).filter(Boolean);
+  const last = times.length ? Math.min.apply(null, times) : 0;
+  let st;
+  if(live.loading) st = 'جارٍ التحديث...';
+  else if(last) st = 'آخر تحديث: ' + escapeHtml(timeAgo(last));
+  else st = 'لم يتم التحديث بعد';
+  return `<span>${st}${live.error ? ' <span class="st-err">— ' + escapeHtml(live.error) + '</span>' : ''}</span>
+    <button class="btn btn-ghost btn-sm" type="button" data-action="refreshNews"${live.loading ? ' disabled' : ''}>تحديث الآن</button>`;
+}
+function newsListHtml(){
+  const v = visibleNews();
+  const main = v.live.concat(v.user).sort((a,b) => newsTs(b) - newsTs(a));
+  let h = '';
+  if(main.length) h += main.map(newsItemCard).join('');
+  else h += '<div class="empty">' + (live.loading ? 'جارٍ تحميل الأخبار...' : (live.error ? 'لا توجد أخبار لعرضها. ' + escapeHtml(live.error) : 'لا توجد أخبار حقيقية لعرضها حاليًا في هذا القسم.')) + '</div>';
+  if(v.demo.length) h += '<div class="section-header"><h2>أمثلة تجريبية (ليست أخبارًا حقيقية)</h2></div>' + v.demo.map(newsItemCard).join('');
+  return h;
+}
+function updateNewsDynamic(){
+  if(state.view !== 'news') return;
+  const s = document.getElementById('newsStatus'), l = document.getElementById('newsList');
+  if(s) s.innerHTML = newsStatusHtml();
+  if(l) l.innerHTML = newsListHtml();
+}
+function renderNews(){
+  const tab = state.newsTab, p = newsPrefs();
+  setTimeout(() => loadLiveNews(false), 0);
+  const tabs = [['all','الكل'],['egypt','أخبار مصر'],['abroad','أخبار المصريين بالخارج']];
+  return `
+  <div class="container">
+    <h1>أخبار بلدي</h1>
+    <div class="demo-banner">الأخبار الحية تُجلب من مصادر خارجية عبر خدمة RSS وقد تتأخر أو تتعطل. الأمثلة المكتوب عليها "تجريبي" ليست أخبارًا حقيقية، وما تضيفه أنت يُحفظ على جهازك فقط.</div>
+    <div class="tabs">${tabs.map(t => '<button type="button" class="' + (tab === t[0] ? 'active' : '') + '" data-action="setNewsTab" data-tab="' + t[0] + '">' + t[1] + '</button>').join('')}</div>
+    ${tab !== 'egypt' ? `<label class="field-box" style="display:block"><span class="muted small">دولة المصريين بالخارج</span>
+      <select data-action-change="newsCountry"><option value="">كل الدول</option>${COUNTRIES.filter(x => x !== 'مصر').map(x => '<option value="' + escapeHtml(x) + '"' + (state.newsCountry === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('')}</select></label>` : ''}
+    ${tab !== 'abroad' ? `<details class="news-prefs"${p.enabled && p.gov ? '' : ' open'}><summary>تخصيص أخبار مصر لمنطقتي${p.enabled && p.gov ? ' (' + escapeHtml(p.gov) + ')' : ' (غير مفعّل)'}</summary>
+      <form class="field-box" data-form="newsPrefs" style="margin-top:8px">
+        <label class="field"><span>المحافظة</span><select name="gov"><option value="">بدون تحديد</option>${EGYPT_GOVERNORATES.map(g => '<option value="' + escapeHtml(g) + '"' + (p.gov === g ? ' selected' : '') + '>' + escapeHtml(g) + '</option>').join('')}</select></label>
+        <label class="field"><span>المدينة أو المركز (اختياري)</span><input name="city" value="${escapeHtml(p.city)}" maxlength="40" autocomplete="off"></label>
+        <label class="field"><span>القرية أو المنطقة (اختياري)</span><input name="village" value="${escapeHtml(p.village)}" maxlength="40" autocomplete="off"></label>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" name="enabled" style="width:auto"${p.enabled ? ' checked' : ''}> <span>تفعيل التخصيص (إلغاؤه يعرض كل أخبار مصر)</span></label>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" name="showDemo" style="width:auto"${p.showDemo !== false ? ' checked' : ''}> <span>إظهار الأمثلة التجريبية</span></label>
+        <div class="row"><button type="submit" class="btn btn-primary">حفظ التخصيص</button><button type="button" class="btn btn-ghost" data-action="clearNewsPrefs">مسح وإخفاء</button></div>
+      </form></details>` : ''}
+    <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="openAddNews">إضافة خبر أو منشور أو تنبيه</button></div>
+    <div class="news-status" id="newsStatus">${newsStatusHtml()}</div>
+    <div id="newsList">${newsListHtml()}</div>
+  </div>`;
+}
+function showAddNewsForm(){
+  showModal(`
+    <h2>إضافة محتوى</h2>
+    <div class="demo-banner">سيُحفظ على جهازك فقط، ويظهر بعلامة نوعه.</div>
+    <form data-form="addNews" class="field-box">
+      <label class="field"><span>النوع</span><select name="kind"><option value="news">خبر</option><option value="post">منشور</option><option value="alert">تنبيه مهم</option></select></label>
+      <label class="field"><span>القسم</span><select name="scope"><option value="egypt">أخبار مصر</option><option value="abroad"${state.newsTab === 'abroad' ? ' selected' : ''}>أخبار المصريين بالخارج</option></select></label>
+      <label class="field"><span>الدولة (للمصريين بالخارج)</span><input name="country" list="newsCountriesList" value="${escapeHtml(state.newsCountry)}" maxlength="30" autocomplete="off"><datalist id="newsCountriesList">${COUNTRIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('')}</datalist></label>
+      <label class="field"><span>المحافظة (لأخبار مصر، اختياري)</span><select name="gov"><option value="">عامة</option>${EGYPT_GOVERNORATES.map(g => '<option value="' + escapeHtml(g) + '">' + escapeHtml(g) + '</option>').join('')}</select></label>
+      <label class="field"><span>المدينة (اختياري)</span><input name="city" maxlength="40" autocomplete="off"></label>
+      <label class="field"><span>القرية أو المنطقة (اختياري)</span><input name="village" maxlength="40" autocomplete="off"></label>
+      <label class="field"><span>العنوان</span><input name="title" required maxlength="120" autocomplete="off"></label>
+      <label class="field"><span>التفاصيل</span><textarea name="content" rows="3" maxlength="600"></textarea></label>
+      <label class="field"><span>المصدر (اختياري)</span><input name="source" maxlength="80" autocomplete="off"></label>
+      <div class="row"><button type="submit" class="btn btn-primary">نشر</button><button type="button" class="btn btn-ghost" data-action="closeModal">إلغاء</button></div>
+    </form>`);
+}
+async function handleNewsForm(form, formType){
+  const fd = new FormData(form);
+  const s = k => (fd.get(k) || '').toString().trim();
+  if(formType === 'newsPrefs'){
+    const p = newsPrefs();
+    Object.assign(p, {gov:s('gov'), city:s('city'), village:s('village'), enabled:fd.get('enabled') === 'on', showDemo:fd.get('showDemo') === 'on'});
+    await storePut('settings', data.settings);
+    toast('تم حفظ التخصيص', 'success'); render();
+  } else if(formType === 'addNews'){
+    if(!s('title')) return;
+    const kind = ['news','post','alert'].indexOf(s('kind')) !== -1 ? s('kind') : 'news';
+    const scope = s('scope') === 'abroad' ? 'abroad' : 'egypt';
+    await storePut('news', {kind:kind, scope:scope, country:scope === 'abroad' ? s('country') : '', gov:scope === 'egypt' ? s('gov') : '', city:s('city'), village:s('village'), title:s('title'), content:s('content'), source:s('source') || 'مستخدم', createdAt:Date.now(), date:new Date().toISOString().slice(0,10), isUser:true});
+    data.news = await storeGetAll('news');
+    closeModal(); state.newsTab = 'all'; render(); toast('تم النشر', 'success');
+  }
+}
+async function handleNewsAction(action, el){
+  switch(action){
+    case 'setNewsTab': state.newsTab = el.tab; render(); return true;
+    case 'refreshNews': loadLiveNews(true); return true;
+    case 'openAddNews': showAddNewsForm(); return true;
+    case 'deleteNews': await storeDelete('news', el.id); data.news = await storeGetAll('news'); render(); toast('تم الحذف', 'success'); return true;
+    case 'clearNewsPrefs': { const p = newsPrefs(); Object.assign(p, {gov:'', city:'', village:'', enabled:false}); await storePut('settings', data.settings); render(); toast('تم إخفاء التخصيص', 'success'); return true; }
+  }
+  return false;
+}
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset && el.dataset.actionChange === 'newsCountry'){
+    state.newsCountry = el.value;
+    try { localStorage.setItem('ghorba_news_country', el.value); } catch(x){}
+    render();
+  }
+});
+
 async function handleAction(action, el){
+  if(await handleNewAction(action, el)) return;
+  if(await handleNewsAction(action, el)) return;
   switch(action){
     case 'closeModal': closeModal(); break;
     case 'openJobDetail': showJobDetail(el.id); break;
@@ -1833,6 +2368,8 @@ async function handleAction(action, el){
 }
 
 async function handleForm(form, formType){
+  if(['worldPost','advSearch','support'].indexOf(formType) !== -1) return handleNewForm(form, formType);
+  if(['newsPrefs','addNews'].indexOf(formType) !== -1) return handleNewsForm(form, formType);
   switch(formType){
     case 'onboard': {
       const fd = new FormData(form);
