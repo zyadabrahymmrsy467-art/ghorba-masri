@@ -159,6 +159,9 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .search-box button,.assistant-input button,.section-header button{display:inline-flex;align-items:center;gap:6px}
 .hero-logo{display:block;margin:0 auto 12px;width:120px;height:120px;border-radius:26px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .theme-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ic-art{width:1.15em;height:1.15em;border-radius:22%;flex:none;vertical-align:-.2em;object-fit:cover}
+.bottomnav .ic-art{width:30px;height:30px;opacity:.6;transition:opacity .15s,transform .15s}.bottomnav button.active .ic-art{opacity:1;transform:scale(1.08)}
+.shortcuts .ic-art{width:44px;height:44px}.nav-links .ic-art{width:38px;height:38px}.icon-btn .ic-art{width:26px;height:26px;vertical-align:middle}.ic-h.ic-art{width:1.3em;height:1.3em;margin-inline-end:6px;vertical-align:-.3em}
 </style>
 </head>
 <body>
@@ -167,17 +170,17 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
   <div class="topbar-actions">
     <span class="api-dot" id="apiDot" title="حالة الخادم"></span>
     <button class="icon-btn" data-action="toggleTheme" id="themeBtn" aria-label="تبديل الوضع الليلي" type="button"><span data-ic="moon"></span></button>
-    <button class="icon-btn" data-view="settings" aria-label="الإعدادات" type="button"><span data-ic="settings"></span></button>
+    <button class="icon-btn" data-view="settings" aria-label="الإعدادات" type="button"><span data-ic="a-settings"></span></button>
   </div>
 </header>
 
 <main id="app"></main>
 
 <nav class="bottomnav">
-  <button data-view="home" type="button"><span data-ic="home"></span><span>الرئيسية</span></button>
-  <button data-view="jobs" type="button"><span data-ic="briefcase"></span><span>وظائف</span></button>
-  <button data-view="housing" type="button"><span data-ic="building"></span><span>سكن</span></button>
-  <button data-view="community" type="button"><span data-ic="users"></span><span>المجتمع</span></button>
+  <button data-view="home" type="button"><span data-ic="a-home"></span><span>الرئيسية</span></button>
+  <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span></button>
+  <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>سكن</span></button>
+  <button data-view="community" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
   <button data-view="more" type="button"><span data-ic="more"></span><span>المزيد</span></button>
 </nav>
 
@@ -252,7 +255,9 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
 chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
+const ART = {home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1};
 function ic(name, cls){
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -267,14 +272,14 @@ const ACTION_ICONS = {
   joinGroup:'users'
 };
 const TEXT_ICONS = [['ابدأ','check'],['بحث','search'],['تطبيق','filter'],['إرسال','send'],['نشر','send'],['إنشاء','plus'],['إضافة','plus'],['حفظ','check'],['تغيير الموقع','pin']];
-const HEAD_ICONS = [['وظائف محفوظة','bookmark'],['سكن محفوظ','bookmark'],['وظائف','briefcase'],['الوظائف','briefcase'],['سكن','building'],['السكن','building'],['المجتمع','users'],['المجموعات','users'],['المنشورات','message'],['أخبار بلدي','news'],['اسأل','bot'],['الأدوات','tools'],['الرسائل','mail'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','lock'],['الإشعارات','bell'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','coins'],['إجمالي المصروفات','coins'],['إضافة مهمة','list'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
+const HEAD_ICONS = [['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
 let _decorating = false;
 function decorateIcons(root){
   if(_decorating) return; _decorating = true;
   try {
     (root || document).querySelectorAll('[data-ic]').forEach(function(el){ if(!el.firstChild) el.innerHTML = ic(el.dataset.ic); });
     (root || document).querySelectorAll('button').forEach(function(b){
-      if(b.querySelector('svg') || b.classList.contains('icon-btn') || b.closest('.tabs')) return;
+      if(b.querySelector('svg,.ic-art') || b.classList.contains('icon-btn') || b.closest('.tabs')) return;
       var name = b.dataset.action && ACTION_ICONS[b.dataset.action];
       var txt = (b.textContent || '').trim();
       if(b.dataset.action === 'saveJob' || b.dataset.action === 'saveHousing') name = 'bookmark';
@@ -282,7 +287,7 @@ function decorateIcons(root){
       if(name && txt) b.insertAdjacentHTML('afterbegin', ic(name));
     });
     (root || document).querySelectorAll('h1,h2,h3').forEach(function(h){
-      if(h.querySelector('svg') || h.closest('.hero') && h.tagName === 'H1' && h.textContent.indexOf('أهلاً') === 0) { return; }
+      if(h.querySelector('svg,.ic-art') || h.closest('.hero') && h.tagName === 'H1' && h.textContent.indexOf('أهلاً') === 0) { return; }
       var t = h.textContent.trim();
       for(var i=0;i<HEAD_ICONS.length;i++){ if(t.indexOf(HEAD_ICONS[i][0]) === 0){ h.insertAdjacentHTML('afterbegin', ic(HEAD_ICONS[i][1], 'ic-h')); break; } }
     });
@@ -759,12 +764,12 @@ function renderHome(){
       <button type="submit">بحث</button>
     </form>
     <div class="shortcuts">
-      <button data-view="jobs" type="button"><span data-ic="briefcase"></span><span>الوظائف</span></button>
-      <button data-view="housing" type="button"><span data-ic="building"></span><span>السكن</span></button>
-      <button data-view="assistant" type="button"><span data-ic="bot"></span><span>المساعد</span></button>
-      <button data-view="community" type="button"><span data-ic="users"></span><span>المجتمع</span></button>
-      <button data-view="news" type="button"><span data-ic="news"></span><span>أخبار بلدي</span></button>
-      <button data-view="messages" type="button"><span data-ic="mail"></span><span>الرسائل</span></button>
+      <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
+      <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
+      <button data-view="assistant" type="button"><span data-ic="a-assistant"></span><span>المساعد</span></button>
+      <button data-view="community" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
+      <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
+      <button data-view="messages" type="button"><span data-ic="a-messages"></span><span>الرسائل</span></button>
     </div>
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
@@ -1263,12 +1268,12 @@ function renderMore(){
   <div class="container">
     <h1>المزيد</h1>
     <div class="nav-links">
-      <button type="button" data-view="news"><span data-ic="news"></span><span>أخبار بلدي</span></button>
-      <button type="button" data-view="assistant"><span data-ic="bot"></span><span>اسأل غربة مصري (تجريبي)</span></button>
-      <button type="button" data-view="tools"><span data-ic="tools"></span><span>الأدوات والحاسبة والمهام</span></button>
-      <button type="button" data-view="messages"><span data-ic="mail"></span><span>الرسائل</span></button>
+      <button type="button" data-view="news"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
+      <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري (تجريبي)</span></button>
+      <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
+      <button type="button" data-view="messages"><span data-ic="a-messages"></span><span>الرسائل</span></button>
       <button type="button" data-view="profile"><span data-ic="user"></span><span>الملف الشخصي</span></button>
-      <button type="button" data-view="settings"><span data-ic="settings"></span><span>الإعدادات والخصوصية</span></button>
+      <button type="button" data-view="settings"><span data-ic="a-settings"></span><span>الإعدادات والخصوصية</span></button>
     </div>
   </div>`;
 }
