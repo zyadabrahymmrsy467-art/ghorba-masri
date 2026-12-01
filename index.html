@@ -230,7 +230,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
   <button data-view="home" type="button"><span data-ic="a-home"></span><span>الرئيسية</span></button>
   <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span></button>
   <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>سكن</span></button>
-  <button data-view="community" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
+  <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
   <button data-view="more" type="button"><span data-ic="more"></span><span>المزيد</span></button>
 </nav>
 
@@ -436,48 +436,11 @@ function storeDelete(store, key){
   });
 }
 
-const SEED_JOBS = [
-  {id:'j1', title:'عامل مطبخ', country:'السعودية', city:'الرياض', area:'حي العليا', field:'المطاعم والكافيهات', salary:'2500 ريال + سكن وأكل', hours:'10 ساعات يوميًا', type:'دوام كامل', description:'مطلوب عامل مطبخ لمطعم مصري في الرياض. الخبرة غير مطلوبة.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j2', title:'عامل مصنع تعبئة', country:'الإمارات', city:'دبي', area:'جبل علي', field:'المصانع', salary:'1800 درهم', hours:'12 ساعة', type:'دوام كامل', description:'مطلوب عمال لمصنع تعبئة مواد غذائية. توفير سكن ومواصلات.', contact:'اتصال: 04xxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j3', title:'سباك', country:'الكويت', city:'حولي', area:'', field:'البناء والتشييد', salary:'بالاتفاق', hours:'8 ساعات', type:'دوام كامل', description:'مطلوب سباك محترف للعمل بشركة صيانة.', contact:'واتساب: 9xxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j4', title:'عامل نظافة', country:'قطر', city:'الدوحة', area:'', field:'النظافة', salary:'1500 ريال + سكن', hours:'9 ساعات', type:'دوام كامل', description:'شركة نظافة تطلب عمال. الراتب يشمل سكن ومواصلات.', contact:'بريد: hr@example.com', source:'إعلان تجريبي', verified:true, isDemo:true},
-  {id:'j5', title:'سائق توصيل', country:'السعودية', city:'جدة', area:'', field:'التوصيل', salary:'3000 ريال', hours:'مرن', type:'دوام جزئي', description:'مطلوب سائق توصيل لديه رخصة سارية وسيارة.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j6', title:'بائع في محل ملابس', country:'الإمارات', city:'أبوظبي', area:'', field:'المحلات والمبيعات', salary:'2000 درهم + عمولة', hours:'9 ساعات', type:'دوام كامل', description:'مطلوب بائع لديه خبرة في البيع.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j7', title:'نجار موبيليا', country:'الأردن', city:'عمّان', area:'', field:'الحرف والمهن الفنية', salary:'بالاتفاق', hours:'8 ساعات', type:'دوام كامل', description:'مطلوب نجار موبيليا لديه أدواته.', contact:'اتصال: 07xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j8', title:'مهندس مدني', country:'ألمانيا', city:'برلين', area:'', field:'الوظائف المتخصصة', salary:'3500 يورو', hours:'40 ساعة/أسبوع', type:'دوام كامل', description:'شركة هندسية تطلب مهندسًا مدنيًا.', contact:'بريد: jobs@example.com', source:'إعلان تجريبي', verified:true, isDemo:true},
-  {id:'j9', title:'عمل يومي في مخبز', country:'مصر', city:'الإسكندرية', area:'سيدي بشر', field:'العمل اليومي والمؤقت', salary:'250 جنيه/يوم', hours:'8 ساعات', type:'عمل يومي', description:'مطلوب عمال للمساعدة في مخبز. الدفع يومي.', contact:'اتصال: 01xxxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j10', title:'عاملة منزل', country:'لبنان', city:'بيروت', area:'', field:'النظافة', salary:'400 دولار + سكن', hours:'10 ساعات', type:'دوام كامل', description:'مطلوبة عاملة منزل. توفير سكن وأكل.', contact:'واتساب: 03xxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j11', title:'فني تكييف', country:'السعودية', city:'الدمام', area:'', field:'الحرف والمهن الفنية', salary:'2800 ريال', hours:'10 ساعات', type:'دوام كامل', description:'مطلوب فني تكييف لديه خبرة.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'j12', title:'كاشير في كافيه', country:'تركيا', city:'إسطنبول', area:'', field:'المطاعم والكافيهات', salary:'15000 ليرة', hours:'8 ساعات', type:'دوام كامل', description:'كافيه يطلب كاشير يتحدث العربية.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true}
-];
-const SEED_HOUSING = [
-  {id:'h1', title:'شقة غرفتين في الرياض', country:'السعودية', city:'الرياض', area:'حي النرجس', kind:'شقة للإيجار', price:'1800 ريال/شهر', description:'شقة مفروشة قريبة من الخدمات والمواصلات.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h2', title:'غرفة مشتركة في دبي', country:'الإمارات', city:'دبي', area:'ديرة', kind:'سكن مشترك', price:'800 درهم/شهر', description:'غرفة مشتركة مع سرير ورف، تشمل الكهرباء والماء.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h3', title:'سكن قريب من المصنع', country:'الإمارات', city:'جبل علي', area:'', kind:'سكن قريب من العمل', price:'600 درهم/شهر', description:'سكن عمال قريب من المنطقة الصناعية.', contact:'اتصال: 04xxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h4', title:'استوديو مفروش في الدوحة', country:'قطر', city:'الدوحة', area:'النجمة', kind:'شقة للإيجار', price:'2500 ريال/شهر', description:'استوديو مفروش مناسب لفرد أو فردين.', contact:'واتساب: 3xxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h5', title:'غرفة للطلاب في القاهرة', country:'مصر', city:'القاهرة', area:'الدقي', kind:'غرفة', price:'2500 جنيه/شهر', description:'غرفة في شقة مشتركة للطلاب، قريبة من المترو.', contact:'اتصال: 01xxxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h6', title:'شقة في برلين', country:'ألمانيا', city:'برلين', area:'', kind:'شقة للإيجار', price:'900 يورو/شهر', description:'شقة غرفة وصالة مناسبة لفردين.', contact:'بريد: rent@example.com', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h7', title:'غرفة في إسطنبول', country:'تركيا', city:'إسطنبول', area:'فاتح', kind:'سكن مشترك', price:'3000 ليرة/شهر', description:'غرفة مشتركة مع طلاب عرب.', contact:'واتساب: 05xxxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true},
-  {id:'h8', title:'شقة في الكويت', country:'الكويت', city:'السالمية', area:'', kind:'شقة للإيجار', price:'350 دينار/شهر', description:'شقة غرفتين وصالة.', contact:'واتساب: 9xxxxxxx', source:'إعلان تجريبي', verified:false, isDemo:true}
-];
-const SEED_NEWS = [
-  {id:'n1', scope:'egypt', gov:'', city:'', village:'', title:'عنوان خبر تجريبي عن مصر', content:'هذا نص تجريبي لخبر عام عن مصر. لا يمثل خبرًا حقيقيًا.', source:'محتوى تجريبي', date:'2024-01-01', isDemo:true},
-  {id:'n2', scope:'region', gov:'القاهرة', city:'', village:'', title:'خبر تجريبي — القاهرة', content:'نص تجريبي لخبر يخص محافظة القاهرة.', source:'محتوى تجريبي', date:'2024-01-02', isDemo:true},
-  {id:'n3', scope:'region', gov:'الجيزة', city:'', village:'', title:'خبر تجريبي — الجيزة', content:'نص تجريبي لخبر يخص محافظة الجيزة.', source:'محتوى تجريبي', date:'2024-01-03', isDemo:true},
-  {id:'n4', scope:'region', gov:'الإسكندرية', city:'', village:'', title:'خبر تجريبي — الإسكندرية', content:'نص تجريبي لخبر يخص محافظة الإسكندرية.', source:'محتوى تجريبي', date:'2024-01-04', isDemo:true},
-  {id:'n5', scope:'egypt', gov:'', city:'', title:'خبر تجريبي — اقتصاد', content:'خبر تجريبي عن الاقتصاد المصري.', source:'محتوى تجريبي', date:'2024-01-05', isDemo:true},
-  {id:'n6', scope:'region', gov:'الدقهلية', city:'', village:'', title:'خبر تجريبي — الدقهلية', content:'نص تجريبي لخبر يخص محافظة الدقهلية.', source:'محتوى تجريبي', date:'2024-01-06', isDemo:true}
-];
-const SEED_GROUPS = [
-  {id:'g1', name:'مصريون في السعودية', description:'مجموعة للمصريين المقيمين في السعودية', kind:'country', country:'السعودية', members:12, isDemo:true, joined:false},
-  {id:'g2', name:'مصريون في الإمارات', description:'للتواصل والمساعدة في الإمارات', kind:'country', country:'الإمارات', members:8, isDemo:true, joined:false},
-  {id:'g3', name:'أبناء القاهرة', description:'مجموعة لأبناء محافظة القاهرة', kind:'governorate', gov:'القاهرة', members:20, isDemo:true, joined:false},
-  {id:'g4', name:'فرص عمل للمصريين', description:'تبادل فرص العمل حول العالم', kind:'interest', members:35, isDemo:true, joined:false}
-];
-const SEED_POSTS = [
-  {id:'p1', author:'مستخدم تجريبي', body:'أهلاً بكم، هل هناك مصريون في الرياض؟', likes:0, likedByMe:false, createdAt:Date.now()-86400000, isDemo:true},
-  {id:'p2', author:'مستخدم تجريبي', body:'أبحث عن سكن مشترك في دبي، أي نصائح؟', likes:0, likedByMe:false, createdAt:Date.now()-3600000, isDemo:true}
-];
+const SEED_JOBS = [];
+const SEED_HOUSING = [];
+const SEED_NEWS = [];
+const SEED_GROUPS = [];
+const SEED_POSTS = [];
 
 const data = {
   profile:null, settings:null,
@@ -639,6 +602,26 @@ function navigate(view){
   window.scrollTo(0,0);
 }
 
+async function purgeDemoData(){
+  /* Earlier versions stored sample content on devices. Remove it once, so only real content remains. */
+  try {
+    const st = await storeGet('settings','main');
+    if(st && st.demoPurged === 2) return;
+    const gone = [];
+    for(const store of ['jobs','housing','news','groups','posts','world','cityposts','comments']){
+      const all = await storeGetAll(store);
+      for(const x of all){
+        if(x.isDemo || x.source === 'محتوى تجريبي' || x.source === 'إعلان تجريبي' || x.author === 'مستخدم تجريبي' || x.author === 'أخبار تجريبية'){
+          gone.push(x.id); await storeDelete(store, x.id);
+        }
+      }
+    }
+    for(const sv of await storeGetAll('saved')){ if(gone.indexOf(sv.itemId) !== -1) await storeDelete('saved', sv.id); }
+    for(const c of await storeGetAll('comments')){ if(gone.indexOf(c.postId) !== -1) await storeDelete('comments', c.id); }
+    const st2 = await storeGet('settings','main');
+    if(st2){ st2.demoPurged = 2; await storePut('settings', st2); data.settings = st2; }
+  } catch(e){ console.warn(e); }
+}
 async function init(){
   await openDB();
   loadApiConfig();
@@ -652,14 +635,7 @@ async function init(){
     const r = await testApiConnection();
     if(r.ok) startMessagePolling();
   }
-  if((await storeGetAll('jobs')).length === 0) for(const j of SEED_JOBS) await storePut('jobs', j);
-  if((await storeGetAll('housing')).length === 0) for(const h of SEED_HOUSING) await storePut('housing', h);
-  if((await storeGetAll('news')).length === 0) for(const n of SEED_NEWS) await storePut('news', n);
-  if((await storeGetAll('groups')).length === 0) for(const g of SEED_GROUPS) await storePut('groups', g);
-  if((await storeGetAll('posts')).length === 0) for(const p of SEED_POSTS) await storePut('posts', p);
-  if((await storeGetAll('world')).length === 0) for(const w of SEED_WORLD){ const x = Object.assign({}, w, {createdAt:Date.now() - w.ago}); delete x.ago; await storePut('world', x); }
-  for(const n of SEED_NEWS_EXTRA){ if(!(await storeGet('news', n.id)) && !((await storeGetAll('settings')).some(x => x.newsExtraSeeded))) await storePut('news', n); }
-  { const st = await storeGet('settings','main'); if(st && !st.newsExtraSeeded){ st.newsExtraSeeded = true; await storePut('settings', st); data.settings = st; } }
+  await purgeDemoData();
   await loadAll();
   render();
 }
@@ -701,7 +677,7 @@ function render(){
     case 'home': html = renderHome(); break;
     case 'jobs': html = renderJobs(); break;
     case 'housing': html = renderHousing(); break;
-    case 'community': html = renderCommunity(); break;
+    case 'community': state.view = 'cities'; html = EXT.views.cities(); break;
     case 'news': html = renderNews(); break;
     case 'assistant': html = renderAssistant(); break;
     case 'tools': html = renderTools(); break;
@@ -732,7 +708,7 @@ function render(){
 function updateNav(){
   document.querySelectorAll('.bottomnav button').forEach(b => {
     const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','saved','search','support'].concat((window.EXT && EXT.moreViews) || []);
-    const cur = moreViews.indexOf(state.view) !== -1 ? 'more' : state.view;
+    const cur = state.view === 'cities' ? 'community' : (moreViews.indexOf(state.view) !== -1 ? 'more' : state.view);
     b.classList.toggle('active', b.dataset.view === cur);
   });
 }
@@ -830,10 +806,8 @@ function renderHome(){
       <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
       <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
       <button data-view="assistant" type="button"><span data-ic="a-assistant"></span><span>المساعد</span></button>
-      <button data-view="community" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
+      <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
-      <button data-view="messages" type="button"><span data-ic="a-messages"></span><span>الرسائل</span></button>
-      <button data-view="world" type="button"><span data-ic="a-world"></span><span>من كل العالم</span></button>
       <button data-view="country" type="button"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
       <button data-view="saved" type="button"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
     </div>
@@ -847,7 +821,7 @@ function jobCardBrief(job){
   const isRemote = !job.isDemo && !!apiConfig.connected;
   return `
   <div class="card job-card">
-    <div class="job-title">${escapeHtml(job.title)} ${job.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
+    <div class="job-title">${escapeHtml(job.title)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
     <div class="job-meta">
       <span>${ic('pin')} ${escapeHtml(job.country)} - ${escapeHtml(job.city)}</span>
       <span>${ic('coins')} ${escapeHtml(job.salary || 'غير محدد')}</span>
@@ -868,7 +842,7 @@ function housingCardBrief(h){
   const isRemote = !h.isDemo && !!apiConfig.connected;
   return `
   <div class="card job-card">
-    <div class="job-title">${escapeHtml(h.title)} ${h.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
+    <div class="job-title">${escapeHtml(h.title)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
     <div class="job-meta">
       <span>${ic('pin')} ${escapeHtml(h.country)} - ${escapeHtml(h.city)}</span>
       <span>${ic('coins')} ${escapeHtml(h.price || 'غير محدد')}</span>
@@ -887,7 +861,7 @@ function newsCard(n){
   <div class="card">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
       <strong>${escapeHtml(n.title)}</strong>
-      ${n.isDemo ? '<span class="badge badge-demo">محتوى تجريبي</span>' : ''}
+      
     </div>
     <p class="muted small">${escapeHtml(n.source || '')}${n.date ? ' — ' + escapeHtml(fmtDate(n.date)) : ''}</p>
     <p>${escapeHtml(n.content)}</p>
@@ -921,7 +895,7 @@ function renderJobs(){
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
-      : 'تعذّر الاتصال بالخادم المشترك. تظهر الآن الإعلانات المحفوظة على جهازك فقط (التجريبية منها وهمية للعرض)، وأي إعلان تضيفه يبقى على جهازك.');
+      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
   return `
   <div class="container">
     <h1>الوظائف</h1>
@@ -994,7 +968,7 @@ function renderHousing(){
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
-      : 'تعذّر الاتصال بالخادم المشترك. تظهر الآن الإعلانات المحفوظة على جهازك فقط (التجريبية منها وهمية للعرض)، وأي إعلان تضيفه يبقى على جهازك.');
+      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
   return `
   <div class="container">
     <h1>السكن</h1>
@@ -1051,7 +1025,7 @@ function renderCommunity(){
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
           <div>
             <strong>${escapeHtml(g.name)}</strong>
-            ${g.isDemo ? ' <span class="badge badge-demo">تجريبي</span>' : ''}${isRemote ? ' <span class="badge badge-remote">من الخادم</span>' : ''}
+            ${isRemote ? ' <span class="badge badge-remote">من الخادم</span>' : ''}
             <p class="muted small" style="margin:4px 0">${escapeHtml(g.description || '')}</p>
             <p class="muted small">${ic('users')} ${g.members || 0} عضو</p>
           </div>
@@ -1087,7 +1061,7 @@ function renderPost(p){
   <div class="post-card">
     <div class="post-head">
       <div>
-        <div class="post-author">${escapeHtml(p.author)} ${p.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
+        <div class="post-author">${escapeHtml(p.author)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
         <div class="post-time">${escapeHtml(timeAgo(p.createdAt))}</div>
       </div>
       ${isBlocked ? '<span class="badge badge-demo">محظور</span>' : ''}
@@ -1121,7 +1095,7 @@ function renderAssistant(){
   return `
   <div class="container">
     <h1>اسأل غربة مصري</h1>
-    <div class="demo-banner">نموذج تجريبي: الردود محلية بقواعد بسيطة، ليست ذكاءً اصطناعيًا حقيقيًا.</div>
+    <div class="demo-banner">مساعد بردود جاهزة عن أقسام التطبيق. ليس ذكاءً اصطناعيًا، ولا يعطي نصائح قانونية أو رسمية.</div>
     <div class="card">
       <div class="assistant-chat" id="assistantChat"></div>
       <form class="assistant-input" data-form="assistantAsk">
@@ -1138,7 +1112,7 @@ function renderAssistantChat(){
   const el = document.getElementById('assistantChat');
   if(!el) return;
   if(state.assistantChat.length === 0){
-    el.innerHTML = '<div class="msg bot">مرحبًا، أنا «اسأل غربة مصري» — نسخة تجريبية. اسألني عن أقسام التطبيق: وظائف، سكن، مجتمع، أخبار، أدوات، إعدادات.</div>';
+    el.innerHTML = '<div class="msg bot">أهلاً، أنا مساعد بردود جاهزة. اسألني عن أقسام التطبيق: وظائف، سكن، مجتمعات المدن، أخبار، أدوات.</div>';
     return;
   }
   el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + escapeHtml(m.text) + '</div>').join('');
@@ -1147,25 +1121,23 @@ function renderAssistantChat(){
 function assistantReplyEn(text){
   const t = (text||'').toLowerCase();
   const has = (...w) => w.some(x => t.indexOf(x) !== -1);
-  if(has('job','work','وظيفة','شغل')) return 'The Jobs section lists demo ads. You can filter them and post your own.';
-  if(has('housing','rent','apartment','room','سكن','شقة','إيجار')) return 'The Housing section has demo listings with filters (country, city, type, max price and currency). You can add your own.';
+  if(has('job','work','وظيفة','شغل')) return 'The Jobs section shows ads posted by app users. Sign in to post your own, and use the filters to narrow the list.';
+  if(has('housing','rent','apartment','room','سكن','شقة','إيجار')) return 'The Housing section shows listings posted by app users. Sign in to post yours, and filter by country, city, type and price.';
   if(has('expense','money','مصروف')) return 'Go to More > Tools > Expenses.';
   if(has('task','todo','مهمة','مهام')) return 'Go to More > Tools > Tasks.';
-  if(has('news','أخبار')) return 'The News section shows demo news by governorate and for Egypt in general.';
-  if(has('message','chat','رسائل')) return 'Messages between users work only when an API server is enabled.';
-  if(has('server','api','خادم')) return 'In Settings > Server (optional), enter a compatible server URL and test the connection.';
-  return 'This is a demo. Ask me about jobs, housing, news, tools or settings.';
+  if(has('news','أخبار')) return 'The News section shows live headlines from news sites, with a link to the source.';
+  if(has('community','city','مجتمع')) return 'City communities are shared: sign in to ask and answer questions.';
+  return 'I can point you to a section. Ask me about jobs, housing, city communities, news or tools.';
 }
 function assistantReply(text){
   const t = (text||'').toLowerCase();
-  if(t.indexOf('وظيفة') !== -1 || t.indexOf('عمل') !== -1 || t.indexOf('شغل') !== -1) return 'قسم «الوظائف» يعرض إعلانات تجريبية، ويمكنك إضافة إعلانك الخاص. استخدم الفلاتر (دولة/مدينة/مجال/نوع).';
-  if(t.indexOf('سكن') !== -1 || t.indexOf('إيجار') !== -1 || t.indexOf('شقة') !== -1) return 'قسم «السكن» به إعلانات تجريبية مع فلاتر (دولة/مدينة/نوع/سعر). يمكنك إضافة إعلانك.';
-  if(t.indexOf('مصروف') !== -1 || t.indexOf('مصاريف') !== -1) return 'من «المزيد» → «الأدوات» → «المصروفات».';
-  if(t.indexOf('مهمة') !== -1 || t.indexOf('مهام') !== -1) return 'من «المزيد» → «الأدوات» → «المهام».';
-  if(t.indexOf('أخبار') !== -1 || t.indexOf('خبر') !== -1) return 'قسم «أخبار بلدي» حسب المحافظة. الأخبار تجريبية.';
-  if(t.indexOf('رسائل') !== -1 || t.indexOf('محادثة') !== -1) return 'الرسائل تعمل بين المستخدمين فقط عند تفعيل خادم API.';
-  if(t.indexOf('خادم') !== -1 || t.indexOf('api') !== -1) return 'من «الإعدادات» → «الخادم (اختياري)» أدخل عنوان خادم متوافق واختبر الاتصال.';
-  return 'نسخة تجريبية. اسألني عن الوظائف أو السكن أو الإعدادات أو الخادم.';
+  if(t.indexOf('وظيفة') !== -1 || t.indexOf('عمل') !== -1 || t.indexOf('شغل') !== -1) return 'قسم «الوظائف» فيه إعلانات ينشرها مستخدمو التطبيق. سجّل دخولك لتنشر إعلانك، واستخدم الفلاتر (دولة/مدينة/مجال/نوع).';
+  if(t.indexOf('سكن') !== -1 || t.indexOf('إيجار') !== -1 || t.indexOf('شقة') !== -1) return 'قسم «السكن» فيه إعلانات ينشرها مستخدمو التطبيق مع فلاتر (دولة/مدينة/نوع/سعر). سجّل دخولك لتنشر إعلانك.';
+  if(t.indexOf('مصروف') !== -1 || t.indexOf('مصاريف') !== -1) return 'من «المزيد» ← «الأدوات» ← «المصروفات».';
+  if(t.indexOf('مهمة') !== -1 || t.indexOf('مهام') !== -1) return 'من «المزيد» ← «الأدوات» ← «المهام».';
+  if(t.indexOf('أخبار') !== -1 || t.indexOf('خبر') !== -1) return 'قسم «أخبار بلدي» يعرض عناوين حية من مواقع إخبارية مع رابط المصدر.';
+  if(t.indexOf('مجتمع') !== -1 || t.indexOf('مدينة') !== -1) return 'تبويب «المجتمع» فيه مجتمعات المدن. سجّل دخولك لتسأل وتجاوب، وكل المستخدمين يشوفوا ما تنشره.';
+  return 'أقدر أدلّك على القسم المناسب. اسألني عن الوظائف أو السكن أو المجتمع أو الأخبار أو الأدوات.';
 }
 
 function renderTools(){
@@ -1182,7 +1154,7 @@ function renderTools(){
       <div class="demo-banner">معلومات عامة فقط، ليست نصائح قانونية أو رسمية.</div>
       <div class="card">
         <h3>${escapeHtml(data.profile.country)}</h3>
-        <p class="muted">معلومات عامة تجريبية. تحقق من المصادر الرسمية.</p>
+        <p class="muted">معلومات عامة. تحقق من المصادر الرسمية. تفاصيل بلدك وأرقام الطوارئ في «المزيد» ← «دليل الدولة».</p>
         <ul>
           <li>تحقق من متطلبات الإقامة من السفارة.</li>
           <li>احتفظ بنسخ وثائقك.</li>
@@ -1332,13 +1304,11 @@ function renderMore(){
     <h1>المزيد</h1>
     <div class="nav-links">
       <button type="button" data-view="news"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
-      <button type="button" data-view="world"><span data-ic="a-world"></span><span>من كل العالم</span></button>
       <button type="button" data-view="country"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
       <button type="button" data-view="saved"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
       <button type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button>
-      <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري (تجريبي)</span></button>
+      <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري</span></button>
       <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
-      <button type="button" data-view="messages"><span data-ic="a-messages"></span><span>الرسائل</span></button>
       ${window.EXT ? EXT.moreLinks() : ''}
       <button type="button" data-view="profile"><span data-ic="user"></span><span>الملف الشخصي</span></button>
       <button type="button" data-view="support"><span data-ic="a-support"></span><span>الدعم والمساعدة</span></button>
@@ -1378,21 +1348,6 @@ function renderSettings(){
   <div class="container">
     <h1>الإعدادات</h1>
     <div class="card">
-      <h3>الخادم (اختياري)</h3>
-      <p class="muted small">اتركه فارغًا للعمل محليًا. عند تعيينه، تُزامَن بعض الأقسام مع الأجهزة المتصلة بنفس الخادم. يحتاج تشغيل خادم متوافق بشكل منفصل.</p>
-      <form data-form="saveApiUrl">
-        <label class="field"><span>عنوان الخادم</span>
-          <input name="url" placeholder="http://localhost:3000" value="${escapeHtml(apiConfig.url)}" autocomplete="off">
-        </label>
-        <div class="row">
-          <button type="submit" class="btn btn-primary">حفظ واختبار</button>
-          <button type="button" class="btn btn-ghost" data-action="testApi">اختبار الاتصال</button>
-        </div>
-        <p class="muted small" style="margin-top:8px">الحالة: <strong>${apiStatusText}</strong></p>
-      </form>
-    </div>
-
-    <div class="card">
       <h3>المظهر</h3>
       <div class="theme-row"><span>الوضع الليلي</span>
         <button type="button" class="btn btn-ghost" data-action="toggleTheme" data-theme-label="1">${document.documentElement.getAttribute('data-theme') === 'dark' ? ic('sun') + ' تشغيل الوضع النهاري' : ic('moon') + ' تشغيل الوضع الليلي'}</button>
@@ -1409,24 +1364,6 @@ function renderSettings(){
         <input type="checkbox" name="showVillage" ${s.showVillage ? 'checked' : ''}>
         <span style="margin:0">إظهار القرية/المنطقة في الأخبار</span>
       </label>
-      <h3>الإشعارات (تجريبي)</h3>
-      <label class="field" style="display:flex;align-items:center;gap:8px">
-        <input type="checkbox" name="notifJobs" ${s.notifications.jobs ? 'checked' : ''}>
-        <span style="margin:0">إشعارات الوظائف</span>
-      </label>
-      <label class="field" style="display:flex;align-items:center;gap:8px">
-        <input type="checkbox" name="notifHousing" ${s.notifications.housing ? 'checked' : ''}>
-        <span style="margin:0">إشعارات السكن</span>
-      </label>
-      <label class="field" style="display:flex;align-items:center;gap:8px">
-        <input type="checkbox" name="notifNews" ${s.notifications.news ? 'checked' : ''}>
-        <span style="margin:0">إشعارات الأخبار</span>
-      </label>
-      <label class="field" style="display:flex;align-items:center;gap:8px">
-        <input type="checkbox" name="notifMessages" ${s.notifications.messages ? 'checked' : ''}>
-        <span style="margin:0">إشعارات الرسائل</span>
-      </label>
-      <p class="muted small">تُحفظ التفضيلات فقط، ولا تُرسل إشعارات فعلية بدون خادم إشعارات.</p>
       <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
     </form>
 
@@ -1442,7 +1379,7 @@ function showJobDetail(id){
   if(!job) return;
   const isSaved = data.saved.some(s => s.type === 'job' && s.itemId === id);
   showModal(`
-    <h2>${escapeHtml(job.title)} ${job.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</h2>
+    <h2>${escapeHtml(job.title)} </h2>
     <div style="margin-top:12px">
       <p><strong>المكان:</strong> ${escapeHtml(job.country)} — ${escapeHtml(job.city)}${job.area ? ' — ' + escapeHtml(job.area) : ''}</p>
       <p><strong>الراتب:</strong> ${escapeHtml(job.salary || 'غير محدد')}</p>
@@ -1469,7 +1406,7 @@ function showHousingDetail(id){
   if(!h) return;
   const isSaved = data.saved.some(s => s.type === 'housing' && s.itemId === id);
   showModal(`
-    <h2>${escapeHtml(h.title)} ${h.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</h2>
+    <h2>${escapeHtml(h.title)} </h2>
     <div style="margin-top:12px">
       <p><strong>المكان:</strong> ${escapeHtml(h.country)} — ${escapeHtml(h.city)}${h.area ? ' — ' + escapeHtml(h.area) : ''}</p>
       <p><strong>النوع:</strong> ${escapeHtml(h.kind)}</p>
@@ -1816,34 +1753,25 @@ function setTheme(t, save){
 })();
 
 /* ===================== الأقسام الجديدة ===================== */
-const SEED_WORLD = [
-  {id:'w1', kind:'post', author:'مستخدم تجريبي', country:'السعودية', city:'الرياض', body:'وصلت الرياض الأسبوع الماضي. في أحد من الشباب هنا يعرف مكان كويس لتحويل الفلوس لمصر؟', likes:3, likedByMe:false, ago:2*3600000, isDemo:true},
-  {id:'w2', kind:'news', author:'أخبار تجريبية', country:'الإمارات', city:'دبي', body:'خبر تجريبي: ملتقى للجالية المصرية في دبي نهاية الشهر لتبادل الخبرات والتعارف.', likes:5, likedByMe:false, ago:5*3600000, isDemo:true},
-  {id:'w3', kind:'post', author:'مستخدم تجريبي', country:'ألمانيا', city:'برلين', body:'أي نصيحة لتعلم الألمانية بسرعة قبل التقديم على الشغل؟', likes:2, likedByMe:false, ago:20*3600000, isDemo:true},
-  {id:'w4', kind:'post', author:'مستخدم تجريبي', country:'كندا', city:'تورونتو', body:'الشتا هنا قاسي جدًا. جهزوا هدوم تقيلة قبل ما تيجوا.', likes:7, likedByMe:false, ago:30*3600000, isDemo:true},
-  {id:'w5', kind:'news', author:'أخبار تجريبية', country:'الكويت', city:'الكويت', body:'خبر تجريبي: مبادرة تطوعية لمساعدة الوافدين الجدد في ترتيب أوراقهم.', likes:1, likedByMe:false, ago:48*3600000, isDemo:true},
-  {id:'w6', kind:'post', author:'مستخدم تجريبي', country:'قطر', city:'الدوحة', body:'حد يعرف سكن مشترك مناسب للعزاب في الدوحة؟', likes:4, likedByMe:false, ago:60*3600000, isDemo:true},
-  {id:'w7', kind:'post', author:'مستخدم تجريبي', country:'السعودية', city:'جدة', body:'عندنا تجمع يوم الجمعة للمصريين في جدة، الكل مدعو.', likes:6, likedByMe:false, ago:72*3600000, isDemo:true},
-  {id:'w8', kind:'news', author:'أخبار تجريبية', country:'ألمانيا', city:'ميونخ', body:'خبر تجريبي: ورشة مجانية عن كتابة السيرة الذاتية بالألمانية للمقيمين الجدد.', likes:0, likedByMe:false, ago:90*3600000, isDemo:true}
-];
+const SEED_WORLD = [];
 const WORLD_COUNTRIES = ['السعودية','الإمارات','الكويت','قطر','ألمانيا','كندا'];
 const COUNTRY_GUIDES = {
-  'السعودية':{emergency:'الشرطة 999 • الإسعاف 997 • الطوارئ الموحد 911',jobs:['سوق العمل متنوع: بناء، مبيعات، ضيافة، صيانة، وظائف فنية وطبية.','غالبًا يرتبط العمل بعقد مع صاحب عمل.','احذر من أي وسيط يطلب مبالغ مقابل وعد بوظيفة.'],housing:['الإيجار يختلف كثيرًا حسب المدينة والحي.','بعض الشركات توفر سكنًا للعاملين، اسأل عنه قبل التوقيع.'],residency:['الإقامة والعمل عادة مرتبطان بصاحب العمل.','اقرأ العقد جيدًا واحتفظ بنسخة.','للتفاصيل الرسمية راجع المصادر الحكومية والسفارة.']},
-  'الإمارات':{emergency:'الشرطة 999 • الإسعاف 998 • الإطفاء 997',jobs:['قطاعات كثيرة: ضيافة، عقارات، لوجستيات، تقنية، مبيعات.','المنافسة قوية، جهز سيرة ذاتية محدثة.','تأكد من ترخيص مكتب التوظيف قبل دفع أي رسوم.'],housing:['الأسعار تتفاوت بين الإمارات وبين الأحياء.','السكن المشترك شائع للتوفير.'],residency:['تأشيرة الإقامة غالبًا ترتبط بالعمل أو بالاستثمار أو بالأسرة.','تحقق من الشروط الحالية من الجهات الرسمية.']},
-  'الكويت':{emergency:'الطوارئ الموحد 112',jobs:['فرص في الخدمات والصحة والتعليم والمقاولات.','تأكد من أن العقد مكتوب وواضح قبل السفر.'],housing:['الإيجار يختلف حسب المنطقة.','اسأل عن شروط الدفع والتأمين قبل الاتفاق.'],residency:['الإقامة ترتبط عادة بجهة العمل.','راجع السفارة والجهات الرسمية للتفاصيل المحدثة.']},
-  'قطر':{emergency:'الطوارئ 999',jobs:['فرص في الإنشاءات والضيافة والطاقة والخدمات.','اقرأ العقد جيدًا، وابتعد عن أي شروط غير مكتوبة.'],housing:['بعض الوظائف تتضمن بدل سكن أو سكنًا جاهزًا.','قارن بين المناطق قبل الاستئجار.'],residency:['تصريح الإقامة يعتمد غالبًا على جهة العمل.','تأكد من الإجراءات من المصادر الرسمية.']},
-  'ألمانيا':{emergency:'الطوارئ الطبية والإطفاء 112 • الشرطة 110',jobs:['الطلب كبير في مهن فنية وصحية وهندسية.','اللغة الألمانية تفرق كثيرًا في فرص العمل.','شهادات الدراسة قد تحتاج اعترافًا رسميًا.'],housing:['إيجاد سكن قد يستغرق وقتًا في المدن الكبيرة.','غالبًا يُطلب إثبات دخل وتأمين إيجار.'],residency:['أنواع الإقامة مختلفة: عمل، دراسة، لم شمل.','التسجيل في عنوان السكن خطوة أساسية في العادة.','للتفاصيل راجع الموقع الحكومي الرسمي والسفارة.']},
-  'كندا':{emergency:'الطوارئ 911',jobs:['فرص في التقنية والصحة والبناء والخدمات.','الخبرة المحلية والمراجع تساعد كثيرًا.','تعلم الإنجليزية أو الفرنسية مهم.'],housing:['الإيجار يختلف كثيرًا بين المدن.','تجهز لطلب مراجع وإثبات دخل.'],residency:['هناك مسارات متعددة للإقامة والهجرة.','استخدم الموقع الحكومي الرسمي فقط، وتجنب أي سماسرة غير مرخصين.']}
+  'السعودية':{emergency:'الشرطة 999 • الإسعاف 997 • الدفاع المدني 998 • الرقم الموحد 911',src:'https://my.gov.sa/en/emergency-contact',srcName:'بوابة الخدمات الحكومية السعودية',jobs:['سوق العمل متنوع: بناء، مبيعات، ضيافة، صيانة، وظائف فنية وطبية.','غالبًا يرتبط العمل بعقد مع صاحب عمل.','احذر من أي وسيط يطلب مبالغ مقابل وعد بوظيفة.'],housing:['الإيجار يختلف كثيرًا حسب المدينة والحي.','بعض الشركات توفر سكنًا للعاملين، اسأل عنه قبل التوقيع.'],residency:['الإقامة والعمل عادة مرتبطان بصاحب العمل.','اقرأ العقد جيدًا واحتفظ بنسخة.','للتفاصيل الرسمية راجع المصادر الحكومية والسفارة.']},
+  'الإمارات':{emergency:'الشرطة 999 • الإسعاف 998 • الإطفاء (الدفاع المدني) 997',src:'https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies',srcName:'البوابة الرسمية لحكومة الإمارات u.ae',jobs:['قطاعات كثيرة: ضيافة، عقارات، لوجستيات، تقنية، مبيعات.','المنافسة قوية، جهز سيرة ذاتية محدثة.','تأكد من ترخيص مكتب التوظيف قبل دفع أي رسوم.'],housing:['الأسعار تتفاوت بين الإمارات وبين الأحياء.','السكن المشترك شائع للتوفير.'],residency:['تأشيرة الإقامة غالبًا ترتبط بالعمل أو بالاستثمار أو بالأسرة.','تحقق من الشروط الحالية من الجهات الرسمية.']},
+  'الكويت':{emergency:'الشرطة والإسعاف والإطفاء 112',src:'https://e.gov.kw/sites/kgoenglish/Pages/Visitors/TourismInKuwait/EssintialServicesEmergencies.aspx',srcName:'بوابة الحكومة الإلكترونية الكويتية',jobs:['فرص في الخدمات والصحة والتعليم والمقاولات.','تأكد من أن العقد مكتوب وواضح قبل السفر.'],housing:['الإيجار يختلف حسب المنطقة.','اسأل عن شروط الدفع والتأمين قبل الاتفاق.'],residency:['الإقامة ترتبط عادة بجهة العمل.','راجع السفارة والجهات الرسمية للتفاصيل المحدثة.']},
+  'قطر':{emergency:'الشرطة والدفاع المدني والطوارئ 999',src:'https://portal.moi.gov.qa/UNCCPCJDoha/English/Important_Numbers.html',srcName:'وزارة الداخلية القطرية',jobs:['فرص في الإنشاءات والضيافة والطاقة والخدمات.','اقرأ العقد جيدًا، وابتعد عن أي شروط غير مكتوبة.'],housing:['بعض الوظائف تتضمن بدل سكن أو سكنًا جاهزًا.','قارن بين المناطق قبل الاستئجار.'],residency:['تصريح الإقامة يعتمد غالبًا على جهة العمل.','تأكد من الإجراءات من المصادر الرسمية.']},
+  'ألمانيا':{emergency:'الطوارئ الطبية والإطفاء 112',src:'https://gesund.bund.de/notfallnummern',srcName:'بوابة الصحة الاتحادية gesund.bund.de',jobs:['الطلب كبير في مهن فنية وصحية وهندسية.','اللغة الألمانية تفرق كثيرًا في فرص العمل.','شهادات الدراسة قد تحتاج اعترافًا رسميًا.'],housing:['إيجاد سكن قد يستغرق وقتًا في المدن الكبيرة.','غالبًا يُطلب إثبات دخل وتأمين إيجار.'],residency:['أنواع الإقامة مختلفة: عمل، دراسة، لم شمل.','التسجيل في عنوان السكن خطوة أساسية في العادة.','للتفاصيل راجع الموقع الحكومي الرسمي والسفارة.']},
+  'كندا':{emergency:'الطوارئ 911 (شرطة وإسعاف وإطفاء)',src:'https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/health-care/find-doctors.html',srcName:'حكومة كندا (الهجرة واللاجئون والجنسية)',jobs:['فرص في التقنية والصحة والبناء والخدمات.','الخبرة المحلية والمراجع تساعد كثيرًا.','تعلم الإنجليزية أو الفرنسية مهم.'],housing:['الإيجار يختلف كثيرًا بين المدن.','تجهز لطلب مراجع وإثبات دخل.'],residency:['هناك مسارات متعددة للإقامة والهجرة.','استخدم الموقع الحكومي الرسمي فقط، وتجنب أي سماسرة غير مرخصين.']}
 };
 const FAQS = [
-  ['هل البيانات في التطبيق حقيقية؟','الإعلانات والمنشورات والأخبار المكتوب عليها "تجريبي" بيانات وهمية للعرض. ما تضيفه أنت يُحفظ على جهازك فقط.'],
-  ['أين تُحفظ بياناتي؟','داخل متصفحك على جهازك. مسح بيانات المتصفح أو تغيير الجهاز يحذفها، وما فيش حساب على خادم.'],
+  ['هل المحتوى في التطبيق حقيقي؟','نعم. الوظائف والسكن والمجتمع ينشرها مستخدمون حقيقيون بحسابات مسجلة، والأخبار عناوين حية من مواقع إخبارية. لا يوجد محتوى وهمي. وإذا لم يوجد محتوى بعد في قسم، ستجده فارغًا حتى ينشر أحد.'],
+  ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). أما المستندات والمصروفات والمهام والمحفوظات وإعدادات الصلاة فتُحفظ على جهازك فقط.'],
   ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
   ['كيف أبحث في كل الأقسام؟','افتح "بحث متقدم" من قائمة المزيد أو الرئيسية، واكتب كلمة البحث واختر النوع والدولة.'],
-  ['هل معلومات دليل الدولة رسمية؟','لا. هي معلومات عامة للاسترشاد فقط، تحقق دائمًا من السفارة والمصادر الحكومية الرسمية قبل أي قرار.'],
-  ['كيف أستخدم التطبيق بدون إنترنت؟','بعد أول فتح يعمل التطبيق غالبًا بدون إنترنت لأنه محفوظ على الجهاز، ويمكن تثبيته على الشاشة الرئيسية.'],
-  ['كيف أغير الوضع الليلي؟','اضغط أيقونة القمر أو الشمس أعلى الشاشة.'],
-  ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. يُحفظ على جهازك، ولا يصل لأحد حتى يوجد خادم لاستقباله.']
+  ['هل معلومات دليل الدولة رسمية؟','أرقام الطوارئ مأخوذة من مواقع حكومية رسمية ومكتوب مصدر كل رقم. باقي النصائح عامة للاسترشاد فقط، وتحقق دائمًا من السفارة والمصادر الحكومية قبل أي قرار.'],
+  ['كيف أستخدم التطبيق بدون إنترنت؟','بعد أول فتح يفتح التطبيق بدون إنترنت ويعرض آخر نسخة محفوظة. النشر والأخبار الحية يحتاجان اتصالًا، ويمكن تثبيت التطبيق على الشاشة الرئيسية.'],
+  ['كيف أحذف حسابي؟','من المزيد ← حسابي ← "حذف حسابي وكل محتواي". يُحذف الحساب وكل ما نشرته نهائيًا.'],
+  ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. رسالتك تصل فعلًا إلى فريق التطبيق.']
 ];
 const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
 Object.assign(state, {worldCountry:'', guideCountry:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
@@ -1856,7 +1784,7 @@ function savedRec(type, id){ return data.saved.find(s => s.type === type && s.it
 function saveBtn(action, id, type){
   return '<button class="btn btn-ghost btn-sm" type="button" data-action="' + action + '" data-id="' + escapeHtml(id) + '">' + (isSavedItem(type, id) ? 'إلغاء الحفظ' : 'حفظ') + '</button>';
 }
-function demoBadge(x){ return x && x.isDemo ? ' <span class="badge badge-demo">تجريبي</span>' : ''; }
+function demoBadge(x){ return ''; }
 
 /* ---- من كل العالم ---- */
 function worldCard(w, compact){
@@ -1882,7 +1810,7 @@ function renderWorld(){
   return `
   <div class="container">
     <h1>من كل العالم</h1>
-    <div class="demo-banner">منشورات وأخبار من مصريين في دول مختلفة. المحتوى المكتوب عليه "تجريبي" وهمي، وما تنشره يُحفظ على جهازك فقط.</div>
+    <div class="demo-banner">منشورات وأخبار من مصريين في دول مختلفة. </div>
     <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="openWorldPost">منشور جديد</button></div>
     <div class="chips">
       <button type="button" class="${!c ? 'active' : ''}" data-action="setWorldCountry" data-c="">كل الدول</button>
@@ -1916,16 +1844,15 @@ function renderCountry(){
   return `
   <div class="container">
     <h1>دليل الدولة</h1>
-    <div class="demo-banner">معلومات عامة تجريبية للاسترشاد فقط، وليست نصيحة قانونية أو رسمية. لا تعتمد عليها في أي قرار: تحقق من السفارة والمصادر الحكومية الرسمية.</div>
+    <div class="demo-banner">أرقام الطوارئ من مواقع حكومية رسمية (المصدر تحت كل رقم). باقي المعلومات عامة للاسترشاد فقط وليست نصيحة قانونية أو رسمية: تحقق من السفارة والمصادر الحكومية.</div>
     <div class="chips">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setGuideCountry" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
     ${sec('سوق العمل', 'briefcase', g.jobs)}
     ${sec('السكن', 'building', g.housing)}
     ${sec('الإقامة (أساسيات)', 'lock', g.residency)}
-    <div class="card guide-sec"><h3>${ic('alert')} أرقام الطوارئ</h3><p>${escapeHtml(g.emergency)}</p><p class="muted small">تحقق من الرقم من مصدر رسمي قبل الاعتماد عليه.</p></div>
+    <div class="card guide-sec"><h3>${ic('alert')} أرقام الطوارئ</h3><p>${escapeHtml(g.emergency)}</p>${g.src ? '<p class="muted small">المصدر الرسمي: <a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.srcName) + '</a></p>' : ''}</div>
     <div class="row">
       <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="guideHousing" data-c="${escapeHtml(c)}">سكن في ${escapeHtml(c)}</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="guideWorld" data-c="${escapeHtml(c)}">منشورات من ${escapeHtml(c)}</button>
     </div>
   </div>`;
 }
@@ -2039,14 +1966,14 @@ function renderSupport(){
     <div class="section-header"><h2>أسئلة شائعة</h2></div>
     <div class="faq">${FAQS.map(f => '<details><summary>' + escapeHtml(f[0]) + '</summary><p>' + escapeHtml(f[1]) + '</p></details>').join('')}</div>
     <div class="section-header"><h2>تواصل معنا</h2></div>
-    <div class="demo-banner">نموذج تجريبي: الرسالة تُحفظ على جهازك فقط، لأنه لا يوجد خادم لاستقبالها حاليًا.</div>
+    <div class="demo-banner">رسالتك تُرسل إلى فريق التطبيق. لا نردّ إلا إذا تركت وسيلة تواصل.</div>
     <form class="field-box" data-form="support">
       <label class="field"><span>النوع</span><select name="kind"><option>سؤال</option><option>مشكلة</option><option>اقتراح</option></select></label>
       <label class="field"><span>رسالتك</span><textarea name="body" rows="4" required maxlength="600"></textarea></label>
       <label class="field"><span>وسيلة تواصل (اختياري)</span><input name="contact" maxlength="80" autocomplete="off"></label>
       <button type="submit" class="btn btn-primary">إرسال</button>
     </form>
-    ${fb.length ? '<div class="section-header"><h2>رسائلك المحفوظة (' + fb.length + ')</h2></div>' + fb.map(m => `
+    ${fb.length ? '<div class="section-header"><h2>رسائلك المرسلة (' + fb.length + ')</h2></div>' + fb.map(m => `
       <div class="card"><span class="badge">${escapeHtml(m.kind)}</span> <span class="muted small">${escapeHtml(timeAgo(m.createdAt))}</span>
         <p>${escapeHtml(m.body)}</p>
         <button class="btn btn-danger btn-sm" type="button" data-action="deleteFeedback" data-id="${escapeHtml(m.id)}">حذف</button></div>`).join('') : ''}
@@ -2072,9 +1999,15 @@ async function handleNewForm(form, formType){
     render();
   } else if(formType === 'support'){
     if(!s('body')) return;
-    await storePut('feedback', {kind:s('kind'), body:s('body'), contact:s('contact'), createdAt:Date.now()});
-    data.feedback = await storeGetAll('feedback');
-    render(); toast('تم حفظ رسالتك على جهازك', 'success');
+    if(s('body').length < 2) return;
+    let r = null;
+    try {
+      const tk = EXT.sb.SH.session ? await EXT.sb.sbToken() : null;
+      r = await EXT.sb.sbFetch('/rest/v1/feedback', {method:'POST', headers:{Prefer:'return=minimal'}, body:{kind:s('kind'), body:s('body').slice(0,600), contact:s('contact').slice(0,80) || null}}, tk);
+    } catch(e){ r = null; }
+    if(r && r.ok){ await storePut('feedback', {kind:s('kind'), body:s('body'), contact:s('contact'), createdAt:Date.now()}); data.feedback = await storeGetAll('feedback'); render(); toast('وصلت رسالتك. شكرًا', 'success'); }
+    else if(r && r.status === 400 && JSON.stringify(r.json||'').indexOf('feedback_rate_limit') !== -1){ toast('الرسائل كثيرة الآن. جرّب بعد قليل', 'warn'); }
+    else { toast('تعذّر الإرسال. تأكد من الاتصال وحاول مرة أخرى', 'warn'); }
   }
 }
 async function handleNewAction(action, el){
@@ -2098,12 +2031,7 @@ async function handleNewAction(action, el){
 }
 
 /* ===================== أخبار بلدي (مطوّر) ===================== */
-const SEED_NEWS_EXTRA = [
-  {id:'n7', kind:'news', scope:'abroad', country:'السعودية', gov:'', city:'', village:'', title:'عنوان تجريبي — خبر للمصريين في السعودية', content:'نص تجريبي. ليس خبرًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
-  {id:'n8', kind:'news', scope:'abroad', country:'الإمارات', gov:'', city:'', village:'', title:'عنوان تجريبي — خبر للمصريين في الإمارات', content:'نص تجريبي. ليس خبرًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
-  {id:'n9', kind:'alert', scope:'abroad', country:'ألمانيا', gov:'', city:'', village:'', title:'تنبيه تجريبي — تحديث متطلبات التسجيل', content:'مثال على شكل التنبيه المهم. ليس تنبيهًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true},
-  {id:'n10', kind:'alert', scope:'egypt', country:'', gov:'', city:'', village:'', title:'تنبيه تجريبي — طقس غير مستقر', content:'مثال على شكل التنبيه المهم. ليس تنبيهًا حقيقيًا.', source:'محتوى تجريبي', date:'', isDemo:true}
-];
+const SEED_NEWS_EXTRA = [];
 const NEWS_KINDS = {news:'خبر', post:'منشور مستخدم', alert:'تنبيه مهم'};
 const LIVE_TTL = 10*60*1000;
 const RSS_PROXY = 'https://api.rss2json.com/v1/api.json?rss_url=';
@@ -2209,7 +2137,7 @@ function newsItemCard(n){
   const mine = !n.isDemo && !n.live;
   return `
   <div class="card${k === 'alert' ? ' news-alert' : ''}">
-    <div><span class="kind-badge kind-${k}">${NEWS_KINDS[k]}</span>${n.isDemo ? '<span class="badge badge-demo">تجريبي — ليس خبرًا حقيقيًا</span>' : ''}${n.live ? '<span class="badge badge-remote">مصدر مباشر</span>' : ''}</div>
+    <div><span class="kind-badge kind-${k}">${NEWS_KINDS[k]}</span>${n.live ? '<span class="badge badge-remote">مصدر مباشر</span>' : ''}</div>
     <p style="margin:6px 0 2px"><strong>${escapeHtml(n.title)}</strong></p>
     ${n.content ? '<p>' + escapeHtml(n.content) + '</p>' : ''}
     <p class="muted small">${n.source ? 'المصدر: ' + escapeHtml(n.source) : ''}${n.source && when ? ' — ' : ''}${when ? escapeHtml(when) : ''}${place ? ' · ' + escapeHtml(place) : ''}</p>
@@ -2237,7 +2165,6 @@ function newsListHtml(){
   let h = '';
   if(main.length) h += main.map(newsItemCard).join('');
   else h += '<div class="empty">' + (live.loading ? 'جارٍ تحميل الأخبار...' : (live.error ? 'لا توجد أخبار لعرضها. ' + escapeHtml(live.error) : 'لا توجد أخبار حقيقية لعرضها حاليًا في هذا القسم.')) + '</div>';
-  if(v.demo.length) h += '<div class="section-header"><h2>أمثلة تجريبية (ليست أخبارًا حقيقية)</h2></div>' + v.demo.map(newsItemCard).join('');
   return h;
 }
 function updateNewsDynamic(){
@@ -2253,7 +2180,7 @@ function renderNews(){
   return `
   <div class="container">
     <h1>أخبار بلدي</h1>
-    <div class="demo-banner">الأخبار الحية تُجلب من مصادر خارجية عبر خدمة RSS وقد تتأخر أو تتعطل. الأمثلة المكتوب عليها "تجريبي" ليست أخبارًا حقيقية، وما تضيفه أنت يُحفظ على جهازك فقط.</div>
+    <div class="demo-banner">الأخبار الحية تُجلب من مصادر خارجية عبر خدمة RSS وقد تتأخر أو تتعطل. اضغط «فتح المصدر» لقراءة الخبر كاملًا عند الناشر.</div>
     <div class="tabs">${tabs.map(t => '<button type="button" class="' + (tab === t[0] ? 'active' : '') + '" data-action="setNewsTab" data-tab="' + t[0] + '">' + t[1] + '</button>').join('')}</div>
     ${tab !== 'egypt' ? `<label class="field-box" style="display:block"><span class="muted small">دولة المصريين بالخارج</span>
       <select data-action-change="newsCountry"><option value="">كل الدول</option>${COUNTRIES.filter(x => x !== 'مصر').map(x => '<option value="' + escapeHtml(x) + '"' + (state.newsCountry === x ? ' selected' : '') + '>' + escapeHtml(x) + '</option>').join('')}</select></label>` : ''}
@@ -2263,10 +2190,8 @@ function renderNews(){
         <label class="field"><span>المدينة أو المركز (اختياري)</span><input name="city" value="${escapeHtml(p.city)}" maxlength="40" autocomplete="off"></label>
         <label class="field"><span>القرية أو المنطقة (اختياري)</span><input name="village" value="${escapeHtml(p.village)}" maxlength="40" autocomplete="off"></label>
         <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" name="enabled" style="width:auto"${p.enabled ? ' checked' : ''}> <span>تفعيل التخصيص (إلغاؤه يعرض كل أخبار مصر)</span></label>
-        <label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" name="showDemo" style="width:auto"${p.showDemo !== false ? ' checked' : ''}> <span>إظهار الأمثلة التجريبية</span></label>
         <div class="row"><button type="submit" class="btn btn-primary">حفظ التخصيص</button><button type="button" class="btn btn-ghost" data-action="clearNewsPrefs">مسح وإخفاء</button></div>
       </form></details>` : ''}
-    <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="openAddNews">إضافة خبر أو منشور أو تنبيه</button></div>
     <div class="news-status" id="newsStatus">${newsStatusHtml()}</div>
     <div id="newsList">${newsListHtml()}</div>
   </div>`;
@@ -2867,7 +2792,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','cities','checklists','account'];
+EXT.moreViews = ['prayer','docs','checklists','account'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -2881,11 +2806,6 @@ EXT.load = async function(){
   X.cities = await getExt('cities', {custom:[], seeded:false});
   X.notif = await getExt('docnotif', {enabled:false, last:{}});
   const ckseed = await getExt('ckseed', {done:false});
-  if(!X.cities.seeded){
-    for(const s of SEED_CITY_POSTS){ const x = Object.assign({}, s, {createdAt: Date.now() - s.ago, isDemo:true}); delete x.ago; await storePut('cityposts', x); }
-    X.cities.seeded = true; await saveExt(X.cities);
-    X.cposts = await storeGetAll('cityposts');
-  }
   if(!ckseed.done){
     for(const k of Object.keys(CK_TEMPLATES)){
       const t = CK_TEMPLATES[k];
@@ -3323,20 +3243,7 @@ EXT.checkDocNotifs = async function(){
    3) مجتمعات المدن
    ========================================================= */
 const BASE_CITIES = ['الرياض','جدة','دبي','أبو ظبي','مدينة الكويت','الدوحة','برلين','تورونتو'];
-const SEED_CITY_POSTS = [
- {id:'cp_s1', city:'الرياض', type:'q', body:'وصلت الرياض حديثًا، كيف أتعرف على مصريين في نفس المنطقة؟', author:'مستخدم تجريبي', ago:86400000*2},
- {id:'cp_s1a', city:'الرياض', type:'a', qid:'cp_s1', body:'جرّب الأنشطة والمجموعات المحلية في حيّك، وبعد فترة سيتعرف عليك الناس.', author:'مستخدم تجريبي', ago:86400000*2-3600000},
- {id:'cp_s2', city:'جدة', type:'q', body:'أبحث عن أفكار لتوفير المصاريف الشهرية في جدة، عندكم نصائح؟', author:'مستخدم تجريبي', ago:86400000*3},
- {id:'cp_s3', city:'دبي', type:'q', body:'ما طرق المواصلات الشائعة بين الأحياء في دبي لمن لا يملك سيارة؟', author:'مستخدم تجريبي', ago:86400000},
- {id:'cp_s3a', city:'دبي', type:'a', qid:'cp_s3', body:'ابحث في تطبيقات المواصلات الرسمية للمدينة وقارن الخيارات بنفسك قبل الاشتراك.', author:'مستخدم تجريبي', ago:3600000*20},
- {id:'cp_s4', city:'أبو ظبي', type:'q', body:'هل من نصيحة لاختيار حي مناسب للسكن قريب من العمل؟', author:'مستخدم تجريبي', ago:86400000*4},
- {id:'cp_s5', city:'مدينة الكويت', type:'q', body:'كيف أجد مطاعم مصرية أو محلات للمنتجات المصرية في الكويت؟', author:'مستخدم تجريبي', ago:86400000*5},
- {id:'cp_s6', city:'الدوحة', type:'q', body:'أول أسبوع في الدوحة، ما أهم الأشياء التي تنصحون بإنجازها أولًا؟', author:'مستخدم تجريبي', ago:86400000*2},
- {id:'cp_s6a', city:'الدوحة', type:'a', qid:'cp_s6', body:'رتّب أوراقك الرسمية أولًا وراجع الجهات الرسمية لمعرفة المطلوب بدقة.', author:'مستخدم تجريبي', ago:3600000*30},
- {id:'cp_s7', city:'برلين', type:'q', body:'نصائح للتعرف على مجتمع عربي في برلين وتعلّم اللغة الألمانية بسرعة؟', author:'مستخدم تجريبي', ago:86400000*6},
- {id:'cp_s8', city:'تورونتو', type:'q', body:'كيف تتأقلمون مع الشتاء البارد في تورونتو لأول مرة؟', author:'مستخدم تجريبي', ago:86400000*3},
- {id:'cp_s8a', city:'تورونتو', type:'a', qid:'cp_s8', body:'ملابس مناسبة وطبقات متعددة تفرق كثيرًا، وجرّب ما يناسبك حسب تجربتك.', author:'مستخدم تجريبي', ago:3600000*40}
-];
+const SEED_CITY_POSTS = [];
 function allCities(){ return BASE_CITIES.concat(X.cities.custom || []); }
 function localCitiesView(offline){
   const cities = allCities();
@@ -3347,17 +3254,17 @@ function localCitiesView(offline){
   const qs = X.cposts.filter(p => p.city === c && p.type === 'q').sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
   const isCustom = (X.cities.custom || []).indexOf(c) !== -1;
   return `<div class="container"><h1>${ic('a-cities','ic-h')}مجتمعات المدن</h1>
-  <div class="demo-banner">${offline ? 'لا يوجد اتصال بالمجتمع المشترك الآن، فهذا هو الوضع المحلي. ' : 'هذه مدينة أضفتها بنفسك. '}الأسئلة والإجابات هنا تُحفظ على هذا الجهاز فقط ولا يراها أحد غيرك. المحتوى الذي عليه وسم "تجريبي" أمثلة للتوضيح وليس من مستخدمين حقيقيين.</div>
+  <div class="demo-banner">${offline ? 'لا يوجد اتصال بالمجتمع المشترك الآن، فهذا هو الوضع المحلي. ' : 'هذه مدينة أضفتها بنفسك. '}الأسئلة والإجابات هنا تُحفظ على هذا الجهاز فقط ولا يراها أحد غيرك.</div>
   <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(x) + '</button>').join('')}<button type="button" data-action="x_addCity">+ مدينة</button></div>
   <div class="section-header"><h2>أسئلة ${esc(c)}</h2>${isCustom ? '<button type="button" data-action="x_delCity" data-city="' + esc(c) + '">حذف المدينة</button>' : ''}</div>
   <form class="card" data-form="x_ask"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ${esc(c)}</span><textarea name="body" rows="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>
   ${qs.length ? qs.map(q => {
     const ans = X.cposts.filter(a => a.type === 'a' && a.qid === q.id).sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
     const open = !!(state.openQ && state.openQ[q.id]);
-    return `<div class="post-card"><div class="post-head"><div><div class="post-author">${esc(q.author)} ${q.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</div><div class="post-time">${esc(timeAgo(q.createdAt))}</div></div></div>
+    return `<div class="post-card"><div class="post-head"><div><div class="post-author">${esc(q.author)} </div><div class="post-time">${esc(timeAgo(q.createdAt))}</div></div></div>
     <div class="post-body">${esc(q.body)}</div>
     <div class="post-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_toggleQ" data-id="${esc(q.id)}">${ic('message')} الإجابات (${ans.length})</button>${q.isDemo ? '' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_delPost" data-id="' + esc(q.id) + '">' + ic('trash') + ' حذف</button>'}</div>
-    ${open ? `<div class="comments">${ans.length ? ans.map(a => `<div class="comment"><div class="comment-author">${esc(a.author)} ${a.isDemo ? '<span class="badge badge-demo">تجريبي</span>' : ''}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(a.body)}</div>${a.isDemo ? '' : '<button class="btn btn-ghost btn-sm" type="button" style="margin-top:4px" data-action="x_delPost" data-id="' + esc(a.id) + '">' + ic('trash') + ' حذف</button>'}</div>`).join('') : '<div class="muted small">لا توجد إجابات بعد.</div>'}
+    ${open ? `<div class="comments">${ans.length ? ans.map(a => `<div class="comment"><div class="comment-author">${esc(a.author)} </div><div style="white-space:pre-wrap;word-break:break-word">${esc(a.body)}</div>${a.isDemo ? '' : '<button class="btn btn-ghost btn-sm" type="button" style="margin-top:4px" data-action="x_delPost" data-id="' + esc(a.id) + '">' + ic('trash') + ' حذف</button>'}</div>`).join('') : '<div class="muted small">لا توجد إجابات بعد.</div>'}
       <form data-form="x_answer" data-qid="${esc(q.id)}" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form></div>` : ''}</div>`;
   }).join('') : '<div class="empty">لا توجد أسئلة في هذه المدينة بعد. كن أول من يسأل.</div>'}
   </div>`;
@@ -3737,7 +3644,6 @@ EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
    '<button data-view="docs" type="button"><span data-ic="a-docs"></span><span>مستنداتي</span></button>' +
-   '<button data-view="cities" type="button"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
    '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button></div>';
 };
 /* ---- حسابي: الاسم، محتواي، حذف الحساب (Supabase) ---- */
@@ -3825,7 +3731,6 @@ EXT.forms.x_acDelConfirm = async function(form){
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
-   '<button type="button" data-view="cities"><span data-ic="a-cities"></span><span>مجتمعات المدن</span></button>' +
    '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
    '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
 };
