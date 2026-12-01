@@ -823,17 +823,19 @@ function jobCardBrief(job){
   <div class="card job-card">
     <div class="job-title">${escapeHtml(job.title)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
     <div class="job-meta">
-      <span>${ic('pin')} ${escapeHtml(job.country)} - ${escapeHtml(job.city)}</span>
+      <span>${ic('pin')} ${escapeHtml(job.country)}${job.city ? ' - ' + escapeHtml(job.city) : ''}</span>
       <span>${ic('coins')} ${escapeHtml(job.salary || 'غير محدد')}</span>
     </div>
-    <div class="job-meta">
+    ${job.imported ? '' : `<div class="job-meta">
       <span>${ic('clock')} ${escapeHtml(job.hours || 'غير محدد')}</span>
       <span>${ic('tag')} ${escapeHtml(job.field || 'غير محدد')}</span>
-    </div>
-    ${job.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(job.author)}</span><span>${escapeHtml(timeAgo(job.createdAt))}</span></div>` : ''}
+    </div>`}
+    ${job.imported ? `<div class="job-meta"><span>${ic('briefcase')} ${escapeHtml(job.company || 'شركة غير مذكورة')}</span><span>${escapeHtml(timeAgo(job.createdAt))}</span></div>
+      <div class="job-meta"><span class="badge badge-remote">مستورد من ${escapeHtml(job.source)}</span>${job.remote ? '<span class="badge">عن بعد</span>' : ''}</div>`
+      : (job.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(job.author)}</span><span>${escapeHtml(timeAgo(job.createdAt))}</span></div><div class="job-meta"><span class="badge badge-verified">نشره مستخدم</span></div>` : '')}
     <div class="job-actions">
       <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${escapeHtml(job.id)}">التفاصيل</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
+      ${job.imported ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer nofollow">الإعلان الأصلي</a>` : `<button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>`}
       <button class="btn btn-ghost btn-sm" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">حفظ</button>
     </div>
   </div>`;
@@ -881,8 +883,26 @@ function filteredJobs(src){
     if(f.city && (j.city||'').indexOf(f.city) === -1) return false;
     if(f.field && j.field !== f.field) return false;
     if(f.type && j.type !== f.type) return false;
+    if(f.origin === 'user' && j.imported) return false;
+    if(f.origin === 'imported' && !j.imported) return false;
     return true;
   });
+}
+function jobsSourcesNote(f){
+  const SL = EXT.sb.SL, st = Array.isArray(SL.status) ? SL.status : [];
+  const okSrc = st.filter(x => x.ok && x.last_ok);
+  const bad = st.filter(x => x.ok === false);
+  let h = '';
+  if(okSrc.length){
+    const names = []; okSrc.forEach(x => { const n = x.source_name + ' (' + x.country + ')'; if(names.indexOf(n) === -1) names.push(n); });
+    const last = Math.max.apply(null, okSrc.map(x => Date.parse(x.last_ok) || 0));
+    h += '<p class="muted small">وظائف مستوردة من مصادر خارجية: ' + names.map(escapeHtml).join('، ') + '. كل إعلان مستورد عليه اسم مصدره ورابط الإعلان الأصلي، والتقديم يتم على موقع المصدر. آخر تحديث ' + escapeHtml(timeAgo(last)) + '.</p>';
+  }
+  if(bad.length) h += '<p class="muted small">تعذّر آخر تحديث من: ' + bad.map(x => escapeHtml(x.source_name + ' (' + x.country + ')')).join('، ') + '. تظهر آخر نسخة محفوظة.</p>';
+  if(SL.impFailed) h += '<p class="muted small">تعذّر تحميل الوظائف المستوردة الآن.</p>';
+  if(f.country && f.country !== 'عن بعد' && !okSrc.some(x => x.country === f.country))
+    h += '<p class="muted small">لا يوجد مصدر وظائف مستورد لـ ' + escapeHtml(f.country) + ' حتى الآن. الإعلانات هنا ينشرها المستخدمون فقط.</p>';
+  return h;
 }
 function renderJobs(){
   const f = state.jobFilter;
@@ -924,6 +944,13 @@ function renderJobs(){
           </select>
         </label>
       </div>
+      <label class="field"><span>مصدر الإعلان</span>
+        <select name="origin">
+          <option value="">الكل</option>
+          <option value="user"${f.origin === 'user' ? ' selected' : ''}>نشرها مستخدمو التطبيق</option>
+          <option value="imported"${f.origin === 'imported' ? ' selected' : ''}>مستوردة من مواقع وظائف</option>
+        </select>
+      </label>
       <div class="row">
         <button type="submit" class="btn btn-primary">تطبيق</button>
         <button type="button" class="btn btn-ghost" data-action="resetJobFilter">إعادة تعيين</button>
@@ -931,7 +958,8 @@ function renderJobs(){
       </div>
     </form>
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
-    ${list.length ? list.map(jobCardBrief).join('') : (shared ? '<div class="empty">لا توجد إعلانات وظائف مشتركة بعد. كن أول من ينشر.</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
+    ${shared ? jobsSourcesNote(f) : ''}
+    ${list.length ? list.slice(0, state.jobLimit || 40).map(jobCardBrief).join('') + (list.length > (state.jobLimit || 40) ? '<button type="button" class="btn btn-ghost" data-action="moreJobs" style="width:100%;margin-top:8px">عرض المزيد (' + (list.length - (state.jobLimit || 40)) + ')</button>' : '') : (shared ? '<div class="empty">' + ((f.q || f.country || f.city || f.field || f.type || f.origin) ? 'لا توجد وظائف مطابقة للفلاتر.' : 'لا توجد إعلانات وظائف بعد. كن أول من ينشر.') + '</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
   </div>`;
 }
 
@@ -1131,7 +1159,7 @@ function assistantReplyEn(text){
 }
 function assistantReply(text){
   const t = (text||'').toLowerCase();
-  if(t.indexOf('وظيفة') !== -1 || t.indexOf('عمل') !== -1 || t.indexOf('شغل') !== -1) return 'قسم «الوظائف» فيه إعلانات ينشرها مستخدمو التطبيق. سجّل دخولك لتنشر إعلانك، واستخدم الفلاتر (دولة/مدينة/مجال/نوع).';
+  if(t.indexOf('وظيفة') !== -1 || t.indexOf('عمل') !== -1 || t.indexOf('شغل') !== -1) return 'قسم «الوظائف» فيه إعلانات ينشرها مستخدمو التطبيق وإعلانات مستوردة من مواقع وظائف (مكتوب عليها المصدر ورابط الأصل). سجّل دخولك لتنشر إعلانك، واستخدم الفلاتر (دولة/مدينة/مجال/نوع).';
   if(t.indexOf('سكن') !== -1 || t.indexOf('إيجار') !== -1 || t.indexOf('شقة') !== -1) return 'قسم «السكن» فيه إعلانات ينشرها مستخدمو التطبيق مع فلاتر (دولة/مدينة/نوع/سعر). سجّل دخولك لتنشر إعلانك.';
   if(t.indexOf('مصروف') !== -1 || t.indexOf('مصاريف') !== -1) return 'من «المزيد» ← «الأدوات» ← «المصروفات».';
   if(t.indexOf('مهمة') !== -1 || t.indexOf('مهام') !== -1) return 'من «المزيد» ← «الأدوات» ← «المهام».';
@@ -1387,16 +1415,17 @@ function showJobDetail(id){
       <p><strong>النوع:</strong> ${escapeHtml(job.type || 'غير محدد')}</p>
       <p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>
       <p><strong>الوصف:</strong> ${escapeHtml(job.description || '')}</p>
-      <p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>
-      ${job.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
-      <p><strong>المصدر:</strong> ${escapeHtml(job.source || 'غير معروف')}</p>
+      ${job.imported ? `<p><strong>الشركة:</strong> ${escapeHtml(job.company || 'غير مذكورة')}</p><p><strong>تاريخ النشر:</strong> ${escapeHtml(fmtDate(job.createdAt))}</p>` : `<p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>`}
+      ${job.shared && !job.imported ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
+      <p><strong>المصدر:</strong> ${job.imported ? 'مستورد من ' + escapeHtml(job.source) : 'نشره مستخدم في التطبيق'}</p>
+      ${job.imported ? '<p class="muted small">هذا إعلان من موقع خارجي. التقديم والتفاصيل الكاملة على موقع المصدر. لا تدفع أي مبالغ مقابل وعد بوظيفة.</p>' : ''}
     </div>
     <div class="row" style="margin-top:12px">
-      <button class="btn btn-primary" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
+      ${job.imported ? `<a class="btn btn-primary" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer nofollow">فتح الإعلان الأصلي</a>` : `<button class="btn btn-primary" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>`}
       <button class="btn btn-ghost" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
       ${job.shared && job.mine
         ? `<button class="btn btn-ghost" type="button" data-action="x_lDel" data-kind="jobs" data-id="${escapeHtml(job.id)}">حذف إعلاني</button>`
-        : `<button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>`}
+        : (job.imported ? '' : `<button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>`)}
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
@@ -1764,7 +1793,7 @@ const COUNTRY_GUIDES = {
   'كندا':{emergency:'الطوارئ 911 (شرطة وإسعاف وإطفاء)',src:'https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/health-care/find-doctors.html',srcName:'حكومة كندا (الهجرة واللاجئون والجنسية)',jobs:['فرص في التقنية والصحة والبناء والخدمات.','الخبرة المحلية والمراجع تساعد كثيرًا.','تعلم الإنجليزية أو الفرنسية مهم.'],housing:['الإيجار يختلف كثيرًا بين المدن.','تجهز لطلب مراجع وإثبات دخل.'],residency:['هناك مسارات متعددة للإقامة والهجرة.','استخدم الموقع الحكومي الرسمي فقط، وتجنب أي سماسرة غير مرخصين.']}
 };
 const FAQS = [
-  ['هل المحتوى في التطبيق حقيقي؟','نعم. الوظائف والسكن والمجتمع ينشرها مستخدمون حقيقيون بحسابات مسجلة، والأخبار عناوين حية من مواقع إخبارية. لا يوجد محتوى وهمي. وإذا لم يوجد محتوى بعد في قسم، ستجده فارغًا حتى ينشر أحد.'],
+  ['هل المحتوى في التطبيق حقيقي؟','نعم. السكن والمجتمع ينشرها مستخدمون حقيقيون بحسابات مسجلة. الوظائف بعضها ينشره مستخدمون وبعضها مستورد من مواقع وظائف معروفة وعليه اسم المصدر ورابط الإعلان الأصلي. الأخبار عناوين حية من مواقع إخبارية. لا يوجد محتوى وهمي. وإذا لم يوجد محتوى بعد في قسم، ستجده فارغًا حتى ينشر أحد.'],
   ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). أما المستندات والمصروفات والمهام والمحفوظات وإعدادات الصلاة فتُحفظ على جهازك فقط.'],
   ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
   ['كيف أبحث في كل الأقسام؟','افتح "بحث متقدم" من قائمة المزيد أو الرئيسية، واكتب كلمة البحث واختر النوع والدولة.'],
@@ -2259,7 +2288,8 @@ async function handleAction(action, el){
     case 'interestJob': showInterestForm('job', el.id); break;
     case 'saveJob': await toggleSave('job', el.id); break;
     case 'reportJob': showReportForm('job', el.id); break;
-    case 'resetJobFilter': state.jobFilter = {q:'',country:'',city:'',field:'',type:''}; render(); toast('تمت إعادة التعيين', 'success'); break;
+    case 'moreJobs': state.jobLimit = (state.jobLimit || 40) + 40; render(); break;
+    case 'resetJobFilter': state.jobLimit = 40; state.jobFilter = {q:'',country:'',city:'',field:'',type:''}; render(); toast('تمت إعادة التعيين', 'success'); break;
     case 'openAddJob': showAddJobForm(); break;
     case 'openHousingDetail': showHousingDetail(el.id); break;
     case 'interestHousing': showInterestForm('housing', el.id); break;
@@ -2389,8 +2419,10 @@ async function handleForm(form, formType){
         country:(fd.get('country')||'').toString(),
         city:(fd.get('city')||'').toString(),
         field:(fd.get('field')||'').toString(),
-        type:(fd.get('type')||'').toString()
+        type:(fd.get('type')||'').toString(),
+        origin:(fd.get('origin')||'').toString()
       };
+      state.jobLimit = 40;
       render();
       break;
     }
@@ -3430,13 +3462,28 @@ function slMap(x){
     createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
     author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
 }
+function slMapImp(x){
+  return {id:'imp-' + x.id, title:x.title, country:x.country, city:x.city || '', area:'', field:'', type:x.job_type || '', salary:x.salary || '', hours:'',
+    kind:'', price:'', description:x.description || '', contact:'', createdAt:Date.parse(x.posted_at || x.fetched_at) || Date.now(), user_id:null,
+    author:'', mine:false, shared:true, isDemo:false, imported:true, company:x.company || '', url:x.url, remote:!!x.remote, source:x.source_name};
+}
 async function slLoad(kind){
   if(SL[kind + 'Loading']) return;
   SL[kind + 'Loading'] = true;
   try {
     const r = await sbFetch('/rest/v1/' + kind + '?select=' + SL_COLS[kind] + '&order=created_at.desc&limit=100');
     if(!r.ok || !Array.isArray(r.json)) throw new Error(kind + ' ' + r.status);
-    SL[kind] = r.json.map(slMap);
+    let imp = [];
+    if(kind === 'jobs'){
+      SL.impFailed = false;
+      try {
+        const ri = await sbFetch('/rest/v1/imported_jobs?select=id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at&order=posted_at.desc.nullslast&limit=400');
+        const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
+        if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
+        if(rs.ok && Array.isArray(rs.json)) SL.status = rs.json;
+      } catch(e){ SL.impFailed = true; }
+    }
+    SL[kind] = r.json.map(slMap).concat(imp).sort((a, b) => b.createdAt - a.createdAt);
     SL[kind + 'At'] = Date.now();
     SL[kind + 'Failed'] = false;
     SH.cache['_' + kind] = {list:SL[kind], at:Date.now()};
