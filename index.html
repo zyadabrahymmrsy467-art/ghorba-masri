@@ -852,6 +852,7 @@ function jobCardBrief(job){
       <span>${ic('clock')} ${escapeHtml(job.hours || 'غير محدد')}</span>
       <span>${ic('tag')} ${escapeHtml(job.field || 'غير محدد')}</span>
     </div>
+    ${job.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(job.author)}</span><span>${escapeHtml(timeAgo(job.createdAt))}</span></div>` : ''}
     <div class="job-actions">
       <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${escapeHtml(job.id)}">التفاصيل</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
@@ -869,6 +870,7 @@ function housingCardBrief(h){
       <span>${ic('coins')} ${escapeHtml(h.price || 'غير محدد')}</span>
     </div>
     <div class="job-meta"><span>${ic('home')} ${escapeHtml(h.kind)}</span></div>
+    ${h.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(h.author)}</span><span>${escapeHtml(timeAgo(h.createdAt))}</span></div>` : ''}
     <div class="job-actions">
       <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${escapeHtml(h.id)}">التفاصيل</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
@@ -889,9 +891,9 @@ function newsCard(n){
   </div>`;
 }
 
-function filteredJobs(){
+function filteredJobs(src){
   const f = state.jobFilter;
-  return data.jobs.filter(j => {
+  return (src || data.jobs).filter(j => {
     if(f.q){
       const q = f.q.toLowerCase();
       const hay = ((j.title||'')+' '+(j.country||'')+' '+(j.city||'')+' '+(j.field||'')+' '+(j.description||'')).toLowerCase();
@@ -906,11 +908,20 @@ function filteredJobs(){
 }
 function renderJobs(){
   const f = state.jobFilter;
-  const list = filteredJobs();
+  slEnsure('jobs');
+  const shared = slList('jobs');
+  if(!shared && !SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  const list = shared ? filteredJobs(shared) : filteredJobs();
+  const banner = shared && !SL.jobsFailed
+    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
+    : (shared
+      ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
+      : 'تعذّر الاتصال بالخادم المشترك. تظهر الآن الإعلانات المحفوظة على جهازك فقط (التجريبية منها وهمية للعرض)، وأي إعلان تضيفه يبقى على جهازك.');
   return `
   <div class="container">
     <h1>الوظائف</h1>
-    <div class="demo-banner">الإعلانات التجريبية بيانات وهمية للعرض. يمكنك إضافة إعلانك الخاص — يُحفظ محليًا على جهازك.</div>
+    <div class="demo-banner">${banner}</div>
+    ${shAuthBar()}
     <form class="card" data-form="jobFilter">
       <label class="field"><span>بحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="اسم الوظيفة أو الوصف" autocomplete="off"></label>
       <div class="row" style="gap:8px">
@@ -941,13 +952,13 @@ function renderJobs(){
       </div>
     </form>
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
-    ${list.length ? list.map(jobCardBrief).join('') : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>'}
+    ${list.length ? list.map(jobCardBrief).join('') : (shared ? '<div class="empty">لا توجد إعلانات وظائف مشتركة بعد. كن أول من ينشر.</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
   </div>`;
 }
 
-function filteredHousing(){
+function filteredHousing(src){
   const f = state.housingFilter;
-  return data.housing.filter(h => {
+  return (src || data.housing).filter(h => {
     if(f.q){
       const q = f.q.toLowerCase();
       const hay = ((h.title||'')+' '+(h.country||'')+' '+(h.city||'')+' '+(h.kind||'')+' '+(h.description||'')).toLowerCase();
@@ -969,11 +980,20 @@ function filteredHousing(){
 }
 function renderHousing(){
   const f = state.housingFilter;
-  const list = filteredHousing();
+  slEnsure('housing');
+  const shared = slList('housing');
+  if(!shared && !SL.housingFailed) return '<div class="container"><h1>السكن</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  const list = shared ? filteredHousing(shared) : filteredHousing();
+  const banner = shared && !SL.housingFailed
+    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
+    : (shared
+      ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
+      : 'تعذّر الاتصال بالخادم المشترك. تظهر الآن الإعلانات المحفوظة على جهازك فقط (التجريبية منها وهمية للعرض)، وأي إعلان تضيفه يبقى على جهازك.');
   return `
   <div class="container">
     <h1>السكن</h1>
-    <div class="demo-banner">الإعلانات التجريبية بيانات وهمية للعرض. يمكنك إضافة إعلانك الخاص — يُحفظ محليًا.</div>
+    <div class="demo-banner">${banner}</div>
+    ${shAuthBar()}
     <form class="card" data-form="housingFilter">
       <label class="field"><span>بحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="كلمة بحث" autocomplete="off"></label>
       <div class="row" style="gap:8px">
@@ -1002,7 +1022,7 @@ function renderHousing(){
       </div>
     </form>
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
-    ${list.length ? list.map(housingCardBrief).join('') : '<div class="empty">لا يوجد سكن مطابق.</div>'}
+    ${list.length ? list.map(housingCardBrief).join('') : (shared ? '<div class="empty">لا توجد إعلانات سكن مشتركة بعد. كن أول من ينشر.</div>' : '<div class="empty">لا يوجد سكن مطابق.</div>')}
   </div>`;
 }
 
@@ -1412,7 +1432,7 @@ function renderSettings(){
 }
 
 function showJobDetail(id){
-  const job = data.jobs.find(j => j.id === id);
+  const job = (slList('jobs') || []).find(j => j.id === id) || data.jobs.find(j => j.id === id);
   if(!job) return;
   const isSaved = data.saved.some(s => s.type === 'job' && s.itemId === id);
   showModal(`
@@ -1425,18 +1445,21 @@ function showJobDetail(id){
       <p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>
       <p><strong>الوصف:</strong> ${escapeHtml(job.description || '')}</p>
       <p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>
+      ${job.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
       <p><strong>المصدر:</strong> ${escapeHtml(job.source || 'غير معروف')}</p>
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn btn-primary" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>
       <button class="btn btn-ghost" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
-      <button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>
+      ${job.shared && job.mine
+        ? `<button class="btn btn-ghost" type="button" data-action="x_lDel" data-kind="jobs" data-id="${escapeHtml(job.id)}">حذف إعلاني</button>`
+        : `<button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>`}
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
 }
 function showHousingDetail(id){
-  const h = data.housing.find(x => x.id === id);
+  const h = (slList('housing') || []).find(x => x.id === id) || data.housing.find(x => x.id === id);
   if(!h) return;
   const isSaved = data.saved.some(s => s.type === 'housing' && s.itemId === id);
   showModal(`
@@ -1447,12 +1470,15 @@ function showHousingDetail(id){
       <p><strong>السعر:</strong> ${escapeHtml(h.price || 'غير محدد')}</p>
       <p><strong>الوصف:</strong> ${escapeHtml(h.description || '')}</p>
       <p><strong>التواصل:</strong> ${escapeHtml(h.contact || '')}</p>
+      ${h.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(h.author)} — ${escapeHtml(timeAgo(h.createdAt))}</p>` : ''}
       <p><strong>المصدر:</strong> ${escapeHtml(h.source || 'غير معروف')}</p>
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn btn-primary" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
       <button class="btn btn-ghost" type="button" data-action="saveHousing" data-id="${escapeHtml(h.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
-      <button class="btn btn-ghost" type="button" data-action="reportHousing" data-id="${escapeHtml(h.id)}">إبلاغ</button>
+      ${h.shared && h.mine
+        ? `<button class="btn btn-ghost" type="button" data-action="x_lDel" data-kind="housing" data-id="${escapeHtml(h.id)}">حذف إعلاني</button>`
+        : `<button class="btn btn-ghost" type="button" data-action="reportHousing" data-id="${escapeHtml(h.id)}">إبلاغ</button>`}
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
@@ -1473,9 +1499,10 @@ function showInterestForm(type, id){
   `);
 }
 function showReportForm(type, id){
+  const sharedIt = (type === 'job' || type === 'housing') ? slSharedItem(type, id) : null;
   showModal(`
     <h2>إبلاغ</h2>
-    <div class="demo-banner">${apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.'}</div>
+    <div class="demo-banner">${sharedIt ? 'يُرسَل البلاغ إلى الخادم المشترك باسم حسابك. المحتوى الذي يبلّغ عنه 3 مستخدمين يختفي للجميع.' : (apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.')}</div>
     <form data-form="report" data-type="${escapeHtml(type)}" data-item-id="${escapeHtml(id)}">
       <label class="field"><span>السبب *</span>
         <select name="reason" required>
@@ -1527,7 +1554,7 @@ function showCreateGroupForm(){
 function showAddJobForm(){
   showModal(`
     <h2>إضافة إعلان وظيفة</h2>
-    <div class="demo-banner">${apiConfig.connected ? 'سيُرسَل إلى الخادم ويظهر للمتصلين.' : 'سيُحفظ محليًا فقط.'}</div>
+    <div class="demo-banner">${slList('jobs') ? (SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
     <form data-form="addJob">
       <label class="field"><span>العنوان *</span><input name="title" required maxlength="80"></label>
       <div class="row" style="gap:8px">
@@ -1561,7 +1588,7 @@ function showAddJobForm(){
 function showAddHousingForm(){
   showModal(`
     <h2>إضافة إعلان سكن</h2>
-    <div class="demo-banner">${apiConfig.connected ? 'سيُرسَل إلى الخادم.' : 'سيُحفظ محليًا فقط.'}</div>
+    <div class="demo-banner">${slList('housing') ? (SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
     <form data-form="addHousing">
       <label class="field"><span>العنوان *</span><input name="title" required maxlength="80"></label>
       <div class="row" style="gap:8px">
@@ -1902,8 +1929,8 @@ function savedEntries(){
   const out = [];
   data.saved.forEach(s => {
     let it = null;
-    if(s.type === 'job') it = data.jobs.find(x => x.id === s.itemId);
-    else if(s.type === 'housing') it = data.housing.find(x => x.id === s.itemId);
+    if(s.type === 'job') it = (slList('jobs') || []).find(x => x.id === s.itemId) || data.jobs.find(x => x.id === s.itemId);
+    else if(s.type === 'housing') it = (slList('housing') || []).find(x => x.id === s.itemId) || data.housing.find(x => x.id === s.itemId);
     else if(s.type === 'news') it = data.news.find(x => x.id === s.itemId);
     else if(s.type === 'post') it = data.posts.find(x => x.id === s.itemId);
     else if(s.type === 'world') it = data.world.find(x => x.id === s.itemId);
@@ -2469,6 +2496,21 @@ async function handleForm(form, formType){
     }
     case 'report': {
       const fd = new FormData(form);
+      const rType = form.dataset.type, rId = form.dataset.itemId;
+      const sharedIt = (rType === 'job' || rType === 'housing') ? slSharedItem(rType, rId) : null;
+      if(sharedIt){
+        if(!SH.session){ closeModal(); toast('سجّل الدخول للإبلاغ', 'warn'); shAuthModal('login'); return; }
+        let reason = (fd.get('reason')||'').toString();
+        const details = (fd.get('details')||'').toString().trim();
+        if(details) reason = (reason + ' — ' + details).slice(0, 300);
+        const rr = await shWrite('/rest/v1/reports', {target_type: rType === 'job' ? 'job' : 'housing', target_id: rId, reason: reason});
+        if(!rr) return;
+        if(!rr.ok){ toast(sbErr(rr), 'warn'); return; }
+        closeModal();
+        toast('تم إرسال البلاغ، شكرًا لك', 'success');
+        slRefresh(rType === 'job' ? 'jobs' : 'housing');
+        return;
+      }
       const payload = {
         type: form.dataset.type,
         itemId: form.dataset.itemId,
@@ -2639,6 +2681,16 @@ async function handleForm(form, formType){
         isDemo:false
       };
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
+      if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
+      if(slList('jobs')){
+        const sr = await shWrite('/rest/v1/jobs', {title:payload.title, country:payload.country, city:payload.city, area:'', field:payload.field, job_type:payload.type, salary:payload.salary, hours:payload.hours, description:payload.description, contact:payload.contact});
+        if(!sr) return;
+        if(!sr.ok){ toast(sbErr(sr), 'warn'); return; }
+        closeModal();
+        toast('تم نشر إعلانك للجميع', 'success');
+        slRefresh('jobs');
+        return;
+      }
       let serverId = null;
       if(apiConfig.connected){
         try { const r = await apiRequest('/api/jobs', 'POST', payload); if(r && r.id) serverId = r.id; }
@@ -2667,6 +2719,16 @@ async function handleForm(form, formType){
         isDemo:false
       };
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
+      if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
+      if(slList('housing')){
+        const sr = await shWrite('/rest/v1/housing', {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact});
+        if(!sr) return;
+        if(!sr.ok){ toast(sbErr(sr), 'warn'); return; }
+        closeModal();
+        toast('تم نشر إعلانك للجميع', 'success');
+        slRefresh('housing');
+        return;
+      }
       let serverId = null;
       if(apiConfig.connected){
         try { const r = await apiRequest('/api/housing', 'POST', payload); if(r && r.id) serverId = r.id; }
@@ -3326,6 +3388,7 @@ function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
   if(m.indexOf('rate_limit') !== -1) return 'تنشر بسرعة كبيرة. انتظر قليلًا ثم حاول مرة أخرى.';
+  if(m.indexOf('check constraint') !== -1) return 'أحد الحقول أقصر أو أطول من المسموح. راجع البيانات وحاول مرة أخرى.';
   if(r && r.status === 401) return 'انتهت جلستك. سجّل الدخول مرة أخرى.';
   if(r && r.status === 409) return 'سبق أن أبلغت عن هذا المحتوى.';
   if(m.indexOf('already') !== -1 || m.indexOf('registered') !== -1) return 'هذا البريد مسجّل بالفعل. جرّب تسجيل الدخول.';
@@ -3381,8 +3444,8 @@ EXT.actions.x_sAuth = function(el){ shAuthModal(el.mode); };
 EXT.actions.x_sPrivacy = function(){
   showModal('<h2>ملاحظة الخصوصية</h2><div style="line-height:1.9;font-size:14px">' +
    '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.</p>' +
-   '<p>الأسئلة والإجابات التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك.</p>' +
-   '<p>لا تتم مراجعة المنشورات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
+   '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
+   '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
    '<p>التطبيق تجريبي. لحذف حسابك بالكامل تواصل معنا من قسم الدعم.</p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
 async function shAuthDone(r, fallbackName){
@@ -3441,6 +3504,60 @@ EXT.actions.x_sReport = async function(el){
   if(!r.ok){ toast(sbErr(r), 'warn'); return; }
   toast('تم إرسال البلاغ، شكرًا لك', 'success');
 };
+/* ---- إعلانات الوظائف والسكن المشتركة (Supabase) ---- */
+const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
+const SL_COLS = {
+  jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,created_at,user_id,profiles(display_name)',
+  housing:'id,title,country,city,area,kind,price,description,contact,created_at,user_id,profiles(display_name)'
+};
+function slMap(x){
+  return {id:x.id, title:x.title, country:x.country, city:x.city, area:x.area || '',
+    field:x.field || '', type:x.job_type || '', salary:x.salary || '', hours:x.hours || '',
+    kind:x.kind || '', price:x.price || '', description:x.description || '', contact:x.contact || '',
+    createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
+    author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
+}
+async function slLoad(kind){
+  if(SL[kind + 'Loading']) return;
+  SL[kind + 'Loading'] = true;
+  try {
+    const r = await sbFetch('/rest/v1/' + kind + '?select=' + SL_COLS[kind] + '&order=created_at.desc&limit=100');
+    if(!r.ok || !Array.isArray(r.json)) throw new Error(kind + ' ' + r.status);
+    SL[kind] = r.json.map(slMap);
+    SL[kind + 'At'] = Date.now();
+    SL[kind + 'Failed'] = false;
+    SH.cache['_' + kind] = {list:SL[kind], at:Date.now()};
+    try { localStorage.setItem(SB_CACHE, JSON.stringify(SH.cache)); } catch(e){}
+  } catch(e){ SL[kind + 'Failed'] = true; SL[kind + 'FailAt'] = Date.now(); }
+  SL[kind + 'Loading'] = false;
+  if(state.view === (kind === 'jobs' ? 'jobs' : 'housing')) render();
+}
+function slRefresh(kind){ SL[kind + 'At'] = 0; SL[kind + 'Loading'] = false; return slLoad(kind); }
+function slList(kind){
+  if(SL[kind]) return SL[kind];
+  const c = SH.cache['_' + kind];
+  return (c && Array.isArray(c.list)) ? c.list : null;
+}
+function slEnsure(kind){
+  const fresh = !!SL[kind] && Date.now() - (SL[kind + 'At'] || 0) < 60000;
+  const recentFail = SL[kind + 'Failed'] && Date.now() - (SL[kind + 'FailAt'] || 0) < 20000;
+  if(!fresh && !SL[kind + 'Loading'] && !recentFail) slLoad(kind);
+}
+function slSharedItem(type, id){
+  const kind = type === 'job' ? 'jobs' : 'housing';
+  const l = slList(kind);
+  return l ? (l.find(x => x.id === id) || null) : null;
+}
+EXT.actions.x_lDel = async function(el){
+  if(!confirm('حذف هذا الإعلان للجميع؟')) return;
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/' + el.kind + '?id=eq.' + encodeURIComponent(el.id), {method:'DELETE', headers:{Prefer:'return=minimal'}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    closeModal(); toast('تم حذف إعلانك', 'success');
+    await slRefresh(el.kind); render();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
 function shPostHtml(q, ans){
   const open = !!(state.openQ && state.openQ[q.id]);
   const acts = (x, k) => shMine(x)
@@ -3453,7 +3570,7 @@ function shPostHtml(q, ans){
      (SH.session ? '<form data-form="x_sAnswer" data-qid="' + esc(q.id) + '" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>'
        : '<div class="muted small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="login">سجّل الدخول</a> لتكتب إجابة.</div>') + '</div>' : '') + '</div>';
 }
-EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal};
+EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh};
 EXT.views.cities = function(){
   const cities = allCities();
   if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
