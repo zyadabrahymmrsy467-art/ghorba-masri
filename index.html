@@ -908,11 +908,12 @@ function filteredJobs(src){
 }
 function renderJobs(){
   const f = state.jobFilter;
-  slEnsure('jobs');
-  const shared = slList('jobs');
-  if(!shared && !SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  const sbx = window.EXT && EXT.sb ? EXT.sb : null;
+  if(sbx) sbx.slEnsure('jobs');
+  const shared = sbx ? sbx.slList('jobs') : null;
+  if(sbx && !shared && !EXT.sb.SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
   const list = shared ? filteredJobs(shared) : filteredJobs();
-  const banner = shared && !SL.jobsFailed
+  const banner = shared && !EXT.sb.SL.jobsFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
@@ -921,7 +922,7 @@ function renderJobs(){
   <div class="container">
     <h1>الوظائف</h1>
     <div class="demo-banner">${banner}</div>
-    ${shAuthBar()}
+    ${EXT.sb.shAuthBar()}
     <form class="card" data-form="jobFilter">
       <label class="field"><span>بحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="اسم الوظيفة أو الوصف" autocomplete="off"></label>
       <div class="row" style="gap:8px">
@@ -980,11 +981,12 @@ function filteredHousing(src){
 }
 function renderHousing(){
   const f = state.housingFilter;
-  slEnsure('housing');
-  const shared = slList('housing');
-  if(!shared && !SL.housingFailed) return '<div class="container"><h1>السكن</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  const sbx = window.EXT && EXT.sb ? EXT.sb : null;
+  if(sbx) sbx.slEnsure('housing');
+  const shared = sbx ? sbx.slList('housing') : null;
+  if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
   const list = shared ? filteredHousing(shared) : filteredHousing();
-  const banner = shared && !SL.housingFailed
+  const banner = shared && !EXT.sb.SL.housingFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
@@ -993,7 +995,7 @@ function renderHousing(){
   <div class="container">
     <h1>السكن</h1>
     <div class="demo-banner">${banner}</div>
-    ${shAuthBar()}
+    ${EXT.sb.shAuthBar()}
     <form class="card" data-form="housingFilter">
       <label class="field"><span>بحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="كلمة بحث" autocomplete="off"></label>
       <div class="row" style="gap:8px">
@@ -1432,7 +1434,7 @@ function renderSettings(){
 }
 
 function showJobDetail(id){
-  const job = (slList('jobs') || []).find(j => j.id === id) || data.jobs.find(j => j.id === id);
+  const job = (EXT.sb.slList('jobs') || []).find(j => j.id === id) || data.jobs.find(j => j.id === id);
   if(!job) return;
   const isSaved = data.saved.some(s => s.type === 'job' && s.itemId === id);
   showModal(`
@@ -1459,7 +1461,7 @@ function showJobDetail(id){
   `);
 }
 function showHousingDetail(id){
-  const h = (slList('housing') || []).find(x => x.id === id) || data.housing.find(x => x.id === id);
+  const h = (EXT.sb.slList('housing') || []).find(x => x.id === id) || data.housing.find(x => x.id === id);
   if(!h) return;
   const isSaved = data.saved.some(s => s.type === 'housing' && s.itemId === id);
   showModal(`
@@ -1499,7 +1501,7 @@ function showInterestForm(type, id){
   `);
 }
 function showReportForm(type, id){
-  const sharedIt = (type === 'job' || type === 'housing') ? slSharedItem(type, id) : null;
+  const sharedIt = (type === 'job' || type === 'housing') ? EXT.sb.slSharedItem(type, id) : null;
   showModal(`
     <h2>إبلاغ</h2>
     <div class="demo-banner">${sharedIt ? 'يُرسَل البلاغ إلى الخادم المشترك باسم حسابك. المحتوى الذي يبلّغ عنه 3 مستخدمين يختفي للجميع.' : (apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.')}</div>
@@ -1554,7 +1556,7 @@ function showCreateGroupForm(){
 function showAddJobForm(){
   showModal(`
     <h2>إضافة إعلان وظيفة</h2>
-    <div class="demo-banner">${slList('jobs') ? (SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
+    <div class="demo-banner">${EXT.sb.slList('jobs') ? (EXT.sb.SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(EXT.sb.SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
     <form data-form="addJob">
       <label class="field"><span>العنوان *</span><input name="title" required maxlength="80"></label>
       <div class="row" style="gap:8px">
@@ -1588,7 +1590,7 @@ function showAddJobForm(){
 function showAddHousingForm(){
   showModal(`
     <h2>إضافة إعلان سكن</h2>
-    <div class="demo-banner">${slList('housing') ? (SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
+    <div class="demo-banner">${EXT.sb.slList('housing') ? (EXT.sb.SH.session ? 'سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (' + escapeHtml(EXT.sb.SH.session.name || 'عضو') + '). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.' : 'تحتاج تسجيل الدخول لنشر إعلانك لكل المستخدمين.') : 'لا يوجد اتصال بالخادم المشترك. سيُحفظ إعلانك على جهازك فقط ولن يراه أحد غيرك.'}</div>
     <form data-form="addHousing">
       <label class="field"><span>العنوان *</span><input name="title" required maxlength="80"></label>
       <div class="row" style="gap:8px">
@@ -1929,8 +1931,8 @@ function savedEntries(){
   const out = [];
   data.saved.forEach(s => {
     let it = null;
-    if(s.type === 'job') it = (slList('jobs') || []).find(x => x.id === s.itemId) || data.jobs.find(x => x.id === s.itemId);
-    else if(s.type === 'housing') it = (slList('housing') || []).find(x => x.id === s.itemId) || data.housing.find(x => x.id === s.itemId);
+    if(s.type === 'job') it = (EXT.sb.slList('jobs') || []).find(x => x.id === s.itemId) || data.jobs.find(x => x.id === s.itemId);
+    else if(s.type === 'housing') it = (EXT.sb.slList('housing') || []).find(x => x.id === s.itemId) || data.housing.find(x => x.id === s.itemId);
     else if(s.type === 'news') it = data.news.find(x => x.id === s.itemId);
     else if(s.type === 'post') it = data.posts.find(x => x.id === s.itemId);
     else if(s.type === 'world') it = data.world.find(x => x.id === s.itemId);
@@ -2497,18 +2499,18 @@ async function handleForm(form, formType){
     case 'report': {
       const fd = new FormData(form);
       const rType = form.dataset.type, rId = form.dataset.itemId;
-      const sharedIt = (rType === 'job' || rType === 'housing') ? slSharedItem(rType, rId) : null;
+      const sharedIt = (rType === 'job' || rType === 'housing') ? EXT.sb.slSharedItem(rType, rId) : null;
       if(sharedIt){
-        if(!SH.session){ closeModal(); toast('سجّل الدخول للإبلاغ', 'warn'); shAuthModal('login'); return; }
+        if(!EXT.sb.SH.session){ closeModal(); toast('سجّل الدخول للإبلاغ', 'warn'); EXT.sb.shAuthModal('login'); return; }
         let reason = (fd.get('reason')||'').toString();
         const details = (fd.get('details')||'').toString().trim();
         if(details) reason = (reason + ' — ' + details).slice(0, 300);
-        const rr = await shWrite('/rest/v1/reports', {target_type: rType === 'job' ? 'job' : 'housing', target_id: rId, reason: reason});
+        const rr = await EXT.sb.shWrite('/rest/v1/reports', {target_type: rType === 'job' ? 'job' : 'housing', target_id: rId, reason: reason});
         if(!rr) return;
-        if(!rr.ok){ toast(sbErr(rr), 'warn'); return; }
+        if(!rr.ok){ toast(EXT.sb.sbErr(rr), 'warn'); return; }
         closeModal();
         toast('تم إرسال البلاغ، شكرًا لك', 'success');
-        slRefresh(rType === 'job' ? 'jobs' : 'housing');
+        EXT.sb.slRefresh(rType === 'job' ? 'jobs' : 'housing');
         return;
       }
       const payload = {
@@ -2682,13 +2684,13 @@ async function handleForm(form, formType){
       };
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
-      if(slList('jobs')){
-        const sr = await shWrite('/rest/v1/jobs', {title:payload.title, country:payload.country, city:payload.city, area:'', field:payload.field, job_type:payload.type, salary:payload.salary, hours:payload.hours, description:payload.description, contact:payload.contact});
+      if(EXT.sb.slList('jobs')){
+        const sr = await EXT.sb.shWrite('/rest/v1/jobs', {title:payload.title, country:payload.country, city:payload.city, area:'', field:payload.field, job_type:payload.type, salary:payload.salary, hours:payload.hours, description:payload.description, contact:payload.contact});
         if(!sr) return;
-        if(!sr.ok){ toast(sbErr(sr), 'warn'); return; }
+        if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
         closeModal();
         toast('تم نشر إعلانك للجميع', 'success');
-        slRefresh('jobs');
+        EXT.sb.slRefresh('jobs');
         return;
       }
       let serverId = null;
@@ -2720,13 +2722,13 @@ async function handleForm(form, formType){
       };
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
-      if(slList('housing')){
-        const sr = await shWrite('/rest/v1/housing', {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact});
+      if(EXT.sb.slList('housing')){
+        const sr = await EXT.sb.shWrite('/rest/v1/housing', {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact});
         if(!sr) return;
-        if(!sr.ok){ toast(sbErr(sr), 'warn'); return; }
+        if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
         closeModal();
         toast('تم نشر إعلانك للجميع', 'success');
-        slRefresh('housing');
+        EXT.sb.slRefresh('housing');
         return;
       }
       let serverId = null;
@@ -3570,7 +3572,7 @@ function shPostHtml(q, ans){
      (SH.session ? '<form data-form="x_sAnswer" data-qid="' + esc(q.id) + '" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>'
        : '<div class="muted small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="login">سجّل الدخول</a> لتكتب إجابة.</div>') + '</div>' : '') + '</div>';
 }
-EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh};
+EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
 EXT.views.cities = function(){
   const cities = allCities();
   if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
