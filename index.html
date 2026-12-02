@@ -933,11 +933,18 @@ function renderJobs(){
   if(sbx && !shared && !EXT.sb.SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
   const list = shared ? filteredJobs(shared) : filteredJobs();
   const jaC = (window.jaCountry ? window.jaCountry() : '');
-  state._jaNewIds = (shared && window.jaNotifOn && window.jaNotifOn()) ? window.jaNewList(jaC).map(j => j.id) : [];
+  /* Compute the new set once per country and keep it sticky across re-renders;
+     mark the country seen a few seconds after the list is actually on screen. */
+  if(shared && window.jaNotifOn && window.jaNotifOn()){
+    if(state._jaFor !== jaC){ state._jaFor = jaC; state._jaNewIds = window.jaNewList(jaC).map(j => j.id); }
+  } else { state._jaNewIds = []; }
   const jaBanner = state._jaNewIds.length
     ? '<div class="demo-banner" style="border-color:#16a34a">🔔 عندك <b>' + state._jaNewIds.length + '</b> وظيفة جديدة في ' + escapeHtml(jaC) + ' منذ آخر زيارة. الجديد عليه علامة خضراء.</div>'
     : '';
-  if(shared && jaC && window.jaMarkSeen) window.jaMarkSeen(jaC);
+  if(shared && jaC && window.jaMarkSeen){
+    clearTimeout(state._jaT);
+    state._jaT = setTimeout(function(){ window.jaMarkSeen(jaC); }, 8000);
+  }
   const banner = shared && !EXT.sb.SL.jobsFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
