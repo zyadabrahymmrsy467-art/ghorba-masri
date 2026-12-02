@@ -86,7 +86,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .onboarding{max-width:520px;margin:0 auto;padding:18px}
 .onboarding .hero{margin-bottom:16px}
 .assistant-chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;min-height:120px}
-.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;word-break:break-word}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;word-break:break-word;white-space:pre-wrap}
 .msg.user{align-self:flex-start;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
 .msg.bot{align-self:flex-end;background:var(--soft);color:var(--text);border-bottom-left-radius:4px}
 .assistant-input{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
@@ -454,6 +454,7 @@ const state = {
   newsTab:'region',
   toolsTab:'guide',
   assistantChat:[],
+  assistantBusy:false,
   openComments:{},
   openThreadId:null
 };
@@ -1121,18 +1122,25 @@ function renderPost(p){
 }
 
 function renderAssistant(){
+  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const chips = en
+    ? ['Residency steps in my country','How do I find housing?','Find a job in the app','Emergency numbers']
+    : ['إجراءات الإقامة في بلدي','ألاقي سكن إزاي؟','أدور على شغل في التطبيق','أرقام الطوارئ'];
   return `
   <div class="container">
-    <h1>اسأل غربة مصري</h1>
-    <div class="demo-banner">مساعد بردود جاهزة عن أقسام التطبيق. ليس ذكاءً اصطناعيًا، ولا يعطي نصائح قانونية أو رسمية.</div>
+    <h1>${en ? 'Ask Ghorba Masri' : 'اسأل غربة مصري'}</h1>
+    <div class="demo-banner">${en
+      ? 'AI assistant. It can be wrong and it is not legal or official advice, so check the official sources. Do not type your national ID, passport number or bank details. Your question is sent to Google Gemini to be answered, and on the free plan Google may use it to improve its products.'
+      : 'مساعد ذكاء اصطناعي. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق دائمًا من الجهات الرسمية. متكتبش رقمك القومي أو رقم الجواز أو بياناتك البنكية. سؤالك بيتبعت لخدمة Google Gemini عشان يترد عليه، ولو المفتاح على الخطة المجانية ممكن جوجل تستخدمه لتحسين خدماتها.'}</div>
     <div class="card">
       <div class="assistant-chat" id="assistantChat"></div>
+      <div class="chips">${chips.map(c => '<button type="button" data-action="assistantChip" data-q="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>').join('')}</div>
       <form class="assistant-input" data-form="assistantAsk">
-        <input name="q" id="assistantInput" placeholder="اكتب سؤالك..." autocomplete="off" required>
-        <button type="submit">إرسال</button>
+        <input name="q" id="assistantInput" placeholder="${en ? 'Type your question...' : 'اكتب سؤالك...'}" autocomplete="off" required maxlength="600">
+        <button type="submit">${en ? 'Send' : 'إرسال'}</button>
       </form>
       <div class="row" style="margin-top:8px">
-        <button class="btn btn-ghost btn-sm" type="button" data-action="clearAssistantChat">مسح المحادثة</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="clearAssistantChat">${en ? 'Clear chat' : 'مسح المحادثة'}</button>
       </div>
     </div>
   </div>`;
@@ -1140,35 +1148,47 @@ function renderAssistant(){
 function renderAssistantChat(){
   const el = document.getElementById('assistantChat');
   if(!el) return;
+  const en = (data.profile && data.profile.assistantLang) === 'en';
   if(state.assistantChat.length === 0){
-    el.innerHTML = '<div class="msg bot">أهلاً، أنا مساعد بردود جاهزة. اسألني عن أقسام التطبيق: وظائف، سكن، مجتمعات المدن، أخبار، أدوات.</div>';
+    el.innerHTML = '<div class="msg bot">' + (en
+      ? 'Hi. Ask me about residency, work, housing or emergency numbers in your country, or about any section of the app.'
+      : 'أهلاً. اسألني عن الإقامة أو الشغل أو السكن أو أرقام الطوارئ في بلدك، أو عن أي قسم في التطبيق.') + '</div>';
     return;
   }
-  el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + escapeHtml(m.text) + '</div>').join('');
+  el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + escapeHtml(m.text) + '</div>').join('')
+    + (state.assistantBusy ? '<div class="msg bot muted">...</div>' : '');
   el.scrollTop = el.scrollHeight;
 }
-function assistantReplyEn(text){
-  const t = (text||'').toLowerCase();
-  const has = (...w) => w.some(x => t.indexOf(x) !== -1);
-  if(has('job','work','وظيفة','شغل')) return 'The Jobs section shows ads posted by app users. Sign in to post your own, and use the filters to narrow the list.';
-  if(has('housing','rent','apartment','room','سكن','شقة','إيجار')) return 'The Housing section shows listings posted by app users. Sign in to post yours, and filter by country, city, type and price.';
-  if(has('expense','money','مصروف')) return 'Go to More > Tools > Expenses.';
-  if(has('task','todo','مهمة','مهام')) return 'Go to More > Tools > Tasks.';
-  if(has('news','أخبار')) return 'The News section shows live headlines from news sites, with a link to the source.';
-  if(has('community','city','مجتمع')) return 'City communities are shared: sign in to ask and answer questions.';
-  return 'I can point you to a section. Ask me about jobs, housing, city communities, news or tools.';
+function assistantErrorText(r){
+  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const code = (r && r.code) || '';
+  const scope = (r && r.scope) || '';
+  if(code === 'rate_limited' && scope === 'ip') return en ? 'You reached the daily question limit. Try again tomorrow.' : 'وصلت للحد اليومي من الأسئلة. جرّب تاني بكرة.';
+  if(code === 'rate_limited' || code === 'busy') return en ? 'The assistant is busy right now. Try again in a little while.' : 'المساعد مشغول دلوقتي. جرّب تاني بعد شوية.';
+  if(code === 'not_configured') return en ? 'The AI assistant is not switched on right now.' : 'المساعد الذكي مش متفعّل حاليًا.';
+  if(code === 'blocked') return en ? 'I cannot answer that one. Try wording it differently.' : 'مش قادر أرد على السؤال ده. جرّب تصيغه بطريقة تانية.';
+  if(code === 'offline') return en ? 'No internet connection. Try again.' : 'مفيش اتصال بالإنترنت. جرّب تاني.';
+  return en ? 'Could not reach the assistant right now. Try again.' : 'تعذّر الوصول للمساعد دلوقتي. جرّب تاني.';
 }
-function assistantReply(text){
-  const t = (text||'').toLowerCase();
-  if(t.indexOf('وظيفة') !== -1 || t.indexOf('عمل') !== -1 || t.indexOf('شغل') !== -1) return 'قسم «الوظائف» فيه إعلانات ينشرها مستخدمو التطبيق وإعلانات مستوردة من مواقع وظائف (مكتوب عليها المصدر ورابط الأصل). سجّل دخولك لتنشر إعلانك، واستخدم الفلاتر (دولة/مدينة/مجال/نوع).';
-  if(t.indexOf('سكن') !== -1 || t.indexOf('إيجار') !== -1 || t.indexOf('شقة') !== -1) return 'قسم «السكن» فيه إعلانات ينشرها مستخدمو التطبيق مع فلاتر (دولة/مدينة/نوع/سعر). سجّل دخولك لتنشر إعلانك.';
-  if(t.indexOf('مصروف') !== -1 || t.indexOf('مصاريف') !== -1) return 'من «المزيد» ← «الأدوات» ← «المصروفات».';
-  if(t.indexOf('مهمة') !== -1 || t.indexOf('مهام') !== -1) return 'من «المزيد» ← «الأدوات» ← «المهام».';
-  if(t.indexOf('أخبار') !== -1 || t.indexOf('خبر') !== -1) return 'قسم «أخبار بلدي» يعرض عناوين حية من مواقع إخبارية مع رابط المصدر.';
-  if(t.indexOf('مجتمع') !== -1 || t.indexOf('مدينة') !== -1) return 'تبويب «المجتمع» فيه مجتمعات المدن. سجّل دخولك لتسأل وتجاوب، وكل المستخدمين يشوفوا ما تنشره.';
-  return 'أقدر أدلّك على القسم المناسب. اسألني عن الوظائف أو السكن أو المجتمع أو الأخبار أو الأدوات.';
+async function assistantAskServer(q){
+  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const sbx = window.EXT && EXT.sb ? EXT.sb : null;
+  if(!sbx || !sbx.SB) return {ok:false, code:'offline'};
+  const history = state.assistantChat.slice(0, -1).slice(-6).map(m => ({role: m.role === 'user' ? 'user' : 'bot', text: m.text}));
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const res = await fetch(sbx.SB.url + '/functions/v1/assistant', {
+      method:'POST',
+      headers:{apikey:sbx.SB.key, Authorization:'Bearer ' + sbx.SB.key, 'Content-Type':'application/json'},
+      body: JSON.stringify({q:q, lang: en ? 'en' : 'ar', country:(data.profile && data.profile.country) || '', city:(data.profile && data.profile.city) || '', history:history}),
+      signal: ctl.signal
+    });
+    let j = null; try { j = await res.json(); } catch(e){}
+    if(res.ok && j && j.answer) return {ok:true, answer:String(j.answer)};
+    return {ok:false, code:(j && j.error) || ('HTTP ' + res.status), scope:(j && j.scope) || ''};
+  } catch(e){ return {ok:false, code:'offline'}; }
+  finally { clearTimeout(to); }
 }
-
 function renderTools(){
   const tabs = [
     {key:'guide', label:'دليل الدولة'},
@@ -1798,6 +1818,7 @@ const FAQS = [
   ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). أما المستندات والمصروفات والمهام والمحفوظات وإعدادات الصلاة فتُحفظ على جهازك فقط.'],
   ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
   ['كيف أبحث في كل الأقسام؟','افتح "بحث متقدم" من قائمة المزيد أو الرئيسية، واكتب كلمة البحث واختر النوع والدولة.'],
+  ['المساعد بيرد إزاي؟','المساعد مساعد ذكاء اصطناعي (Google Gemini) بيرد على أسئلتك عن الإقامة والشغل والسكن وأرقام الطوارئ. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق من السفارة والجهات الحكومية. سؤالك بيتبعت للخدمة عشان يترد عليه، فمتكتبش فيه بيانات شخصية زي الرقم القومي أو الجواز. عنده حد يومي للأسئلة لكل مستخدم.'],
   ['هل معلومات دليل الدولة رسمية؟','أرقام الطوارئ مأخوذة من مواقع حكومية رسمية ومكتوب مصدر كل رقم. باقي النصائح عامة للاسترشاد فقط، وتحقق دائمًا من السفارة والمصادر الحكومية قبل أي قرار.'],
   ['كيف أستخدم التطبيق بدون إنترنت؟','بعد أول فتح يفتح التطبيق بدون إنترنت ويعرض آخر نسخة محفوظة. النشر والأخبار الحية يحتاجان اتصالًا، ويمكن تثبيت التطبيق على الشاشة الرئيسية.'],
   ['كيف أحذف حسابي؟','من المزيد ← حسابي ← "حذف حسابي وكل محتواي". يُحذف الحساب وكل ما نشرته نهائيًا.'],
@@ -2309,6 +2330,12 @@ async function handleAction(action, el){
     case 'setNewsTab': state.newsTab = el.tab; render(); break;
     case 'changeRegion': showChangeRegionForm(); break;
     case 'clearAssistantChat': state.assistantChat = []; renderAssistantChat(); toast('تم مسح المحادثة', 'success'); break;
+    case 'assistantChip': {
+      const input = document.getElementById('assistantInput');
+      const f = document.querySelector('form[data-form="assistantAsk"]');
+      if(input && f){ input.value = el.dataset.q || ''; if(f.requestSubmit) f.requestSubmit(); }
+      return true;
+    }
     case 'setToolsTab': state.toolsTab = el.tab; render(); break;
     case 'deleteExpense': await deleteExpense(el.id); break;
     case 'toggleTaskDone': await toggleTaskDone(el.id); break;
@@ -2731,15 +2758,14 @@ async function handleForm(form, formType){
     case 'assistantAsk': {
       const fd = new FormData(form);
       const q = (fd.get('q')||'').toString().trim();
-      if(!q) return;
+      if(!q || state.assistantBusy) return;
       state.assistantChat.push({role:'user', text:q});
-      let reply = null;
-      if(apiConfig.connected){
-        try { const r = await apiRequest('/api/assistant', 'POST', {q:q}); if(r && r.answer) reply = r.answer; } catch(e){}
-      }
-      if(!reply) reply = (data.profile && data.profile.assistantLang === 'en') ? assistantReplyEn(q) : assistantReply(q);
-      state.assistantChat.push({role:'bot', text:reply});
       form.reset();
+      state.assistantBusy = true;
+      renderAssistantChat();
+      const r = await assistantAskServer(q);
+      state.assistantBusy = false;
+      state.assistantChat.push({role:'bot', text: r.ok ? r.answer : assistantErrorText(r)});
       renderAssistantChat();
       const input = document.getElementById('assistantInput');
       if(input) input.focus();
@@ -3392,6 +3418,7 @@ EXT.actions.x_sPrivacy = function(){
    '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
    '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
+   '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
    '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
 async function shAuthDone(r, fallbackName){
@@ -3539,7 +3566,7 @@ function shPostHtml(q, ans){
      (SH.session ? '<form data-form="x_sAnswer" data-qid="' + esc(q.id) + '" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>'
        : '<div class="muted small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="login">سجّل الدخول</a> لتكتب إجابة.</div>') + '</div>' : '') + '</div>';
 }
-EXT.sb = {SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
+EXT.sb = {SB:SB, SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
 EXT.views.cities = function(){
   const cities = allCities();
   if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
