@@ -3478,7 +3478,15 @@ async function slLoad(kind){
     if(kind === 'jobs'){
       SL.impFailed = false;
       try {
-        const ri = await sbFetch('/rest/v1/imported_jobs?select=id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at&order=posted_at.desc.nullslast&limit=1000');
+        /* The server returns at most 1000 rows per request, so read every page (newest first) or whole countries go missing. */
+        const impCols = 'id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at';
+        let ri = {ok:true, json:[]};
+        for(let off = 0; off < 8000; off += 1000){
+          const pg = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + '&order=posted_at.desc.nullslast,id.asc&limit=1000&offset=' + off);
+          if(!pg.ok || !Array.isArray(pg.json)){ if(off === 0) ri = pg; break; }
+          ri.json = ri.json.concat(pg.json);
+          if(pg.json.length < 1000) break;
+        }
         const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
         if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
         if(rs.ok && Array.isArray(rs.json)) SL.status = rs.json;
