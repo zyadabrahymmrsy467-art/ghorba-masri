@@ -3396,6 +3396,7 @@ EXT.forms.x_sResetForm = async function(form){
     SH.recovery = null; closeModal(); render(); toast('تم تغيير كلمة المرور وتم تسجيل دخولك', 'success');
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
+window.handleAuthRedirect = handleAuthRedirect;
 function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
