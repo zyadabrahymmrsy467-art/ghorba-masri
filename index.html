@@ -3926,6 +3926,136 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) E
 })();
 </script>
 <script>
+/* Real sources: housing portals + live Immolibero (DE) + Expatriates Stack Exchange (CC BY-SA). No stored copies. */
+(function(){
+var P = function(n,u){ return {n:n,u:u}; };
+var BAYUT = {sa:'https://www.bayut.sa',ae:'https://www.bayut.com',qa:'https://www.bayut.qa',bh:'https://www.bayut.bh',om:'https://www.bayut.om',eg:'https://www.bayut.eg'};
+var OPEN = P('السوق المفتوح (OpenSooq)','https://www.opensooq.com/ar');
+var C = {
+ 'مصر':{en:'Egypt',tag:'egypt',p:[P('Property Finder مصر','https://www.propertyfinder.eg'),P('Bayut مصر',BAYUT.eg),P('عقار ماب','https://aqarmap.com.eg')]},
+ 'السعودية':{en:'Saudi Arabia',tag:'saudi-arabia',p:[P('Bayut السعودية',BAYUT.sa),P('عقار','https://sa.aqar.fm')]},
+ 'الإمارات':{en:'United Arab Emirates',tag:'united-arab-emirates',p:[P('Property Finder الإمارات','https://www.propertyfinder.ae'),P('Bayut الإمارات',BAYUT.ae),P('Dubizzle','https://dubai.dubizzle.com')]},
+ 'الكويت':{en:'Kuwait',tag:'kuwait',p:[P('4Sale (Q84Sale)','https://www.q84sale.com'),OPEN]},
+ 'قطر':{en:'Qatar',tag:'qatar',p:[P('Property Finder قطر','https://www.propertyfinder.qa'),P('Bayut قطر',BAYUT.qa)]},
+ 'البحرين':{en:'Bahrain',tag:'bahrain',p:[P('Bayut البحرين',BAYUT.bh)]},
+ 'عمان':{en:'Oman',tag:'oman',p:[P('Bayut عمان',BAYUT.om)]},
+ 'الأردن':{en:'Jordan',tag:'jordan',p:[OPEN]},
+ 'لبنان':{en:'Lebanon',p:[OPEN]},'سوريا':{en:'Syria',p:[OPEN]},'العراق':{en:'Iraq',p:[OPEN]},'فلسطين':{en:'Palestine',p:[OPEN]},
+ 'اليمن':{en:'Yemen',p:[OPEN]},'السودان':{en:'Sudan',p:[OPEN]},'ليبيا':{en:'Libya',p:[OPEN]},'تونس':{en:'Tunisia',p:[OPEN]},
+ 'الجزائر':{en:'Algeria',p:[OPEN]},'المغرب':{en:'Morocco',p:[OPEN]},
+ 'تركيا':{en:'Turkey',tag:'turkey',p:[P('Sahibinden','https://www.sahibinden.com'),P('Hepsiemlak','https://www.hepsiemlak.com')]},
+ 'ألمانيا':{en:'Germany',tag:'germany',de:1,p:[P('WG-Gesucht','https://www.wg-gesucht.de'),P('ImmoScout24','https://www.immobilienscout24.de')]},
+ 'فرنسا':{en:'France',tag:'france',p:[P('SeLoger','https://www.seloger.com'),P('Leboncoin','https://www.leboncoin.fr')]},
+ 'إيطاليا':{en:'Italy',tag:'italy',p:[P('Immobiliare.it','https://www.immobiliare.it')]},
+ 'إسبانيا':{en:'Spain',tag:'spain',p:[P('Idealista','https://www.idealista.com')]},
+ 'البرتغال':{en:'Portugal',tag:'portugal',p:[P('Idealista Portugal','https://www.idealista.pt')]},
+ 'المملكة المتحدة':{en:'United Kingdom',tag:'united-kingdom',p:[P('Rightmove','https://www.rightmove.co.uk'),P('Zoopla','https://www.zoopla.co.uk'),P('SpareRoom','https://www.spareroom.co.uk')]},
+ 'أيرلندا':{en:'Ireland',tag:'ireland',p:[P('Daft.ie','https://www.daft.ie')]},
+ 'هولندا':{en:'Netherlands',tag:'netherlands',p:[P('Funda','https://www.funda.nl'),P('Pararius','https://www.pararius.com')]},
+ 'بلجيكا':{en:'Belgium',tag:'belgium',p:[P('Immoweb','https://www.immoweb.be')]},
+ 'سويسرا':{en:'Switzerland',tag:'switzerland',p:[P('Homegate','https://www.homegate.ch')]},
+ 'النمسا':{en:'Austria',tag:'austria',p:[P('Willhaben','https://www.willhaben.at')]},
+ 'السويد':{en:'Sweden',tag:'sweden',p:[P('Blocket Bostad','https://bostad.blocket.se')]},
+ 'النرويج':{en:'Norway',tag:'norway',p:[P('Finn.no','https://www.finn.no/realestate')]},
+ 'الدنمارك':{en:'Denmark',tag:'denmark',p:[P('Boligportal','https://www.boligportal.dk')]},
+ 'فنلندا':{en:'Finland',tag:'finland',p:[P('Vuokraovi','https://www.vuokraovi.com')]},
+ 'بولندا':{en:'Poland',tag:'poland',p:[P('Otodom','https://www.otodom.pl')]},
+ 'الولايات المتحدة':{en:'United States',tag:'united-states',p:[P('Zillow','https://www.zillow.com'),P('Apartments.com','https://www.apartments.com')]},
+ 'كندا':{en:'Canada',tag:'canada',p:[P('Rentals.ca','https://rentals.ca'),P('Kijiji','https://www.kijiji.ca')]},
+ 'أستراليا':{en:'Australia',tag:'australia',p:[P('realestate.com.au','https://www.realestate.com.au'),P('Domain','https://www.domain.com.au')]},
+ 'اليابان':{en:'Japan',tag:'japan',p:[P('SUUMO','https://suumo.jp')]},
+ 'سنغافورة':{en:'Singapore',tag:'singapore',p:[P('PropertyGuru','https://www.propertyguru.com.sg')]},
+ 'ماليزيا':{en:'Malaysia',tag:'malaysia',p:[P('iProperty','https://www.iproperty.com.my')]}
+};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function dec(s){ var t=document.createElement('textarea'); t.innerHTML=s; return t.value; }
+function cur(){ try{ return (typeof data!=='undefined' && data.profile) || {}; }catch(e){ return {}; } }
+function cache(k,ttl){ try{ var o=JSON.parse(sessionStorage.getItem(k)); if(o && Date.now()-o.t<ttl) return o.v; }catch(e){} return null; }
+function put(k,v){ try{ sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v})); }catch(e){} }
+var EXTRA = {};
+function housingCountry(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; return f.country || cur().country || ''; }
+function housingCity(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; return f.city || (f.country?'':cur().city) || ''; }
+
+function housingBlock(){
+  var c = housingCountry(), city = housingCity(), info = C[c];
+  var h = '<div class="section-header"><h2>مصادر سكن حقيقية' + (c?' في '+esc(c):'') + '</h2></div>';
+  h += '<div class="demo-banner">هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها، وتفاصيل الأسعار والتوفر تأكدها من الموقع نفسه.</div>';
+  if(info && info.de){ h += '<div id="deLive"><div class="empty">جارٍ جلب إعلانات الإيجار الحية من Immolibero...</div></div>'; setTimeout(loadDE,0); }
+  var links = (info && info.p) ? info.p.slice() : [];
+  var q = encodeURIComponent('شقق للإيجار ' + (city?city+' ':'') + c);
+  h += '<div class="card">';
+  if(links.length){ h += links.map(function(l){ return '<p style="margin:6px 0"><a href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.n)+' ↗</a></p>'; }).join(''); }
+  else { h += '<p class="muted small">لا أعرف موقعًا عقاريًا موثوقًا ومؤكدًا لهذه الدولة، فأضع لك بحثًا عامًا بدلًا من اختراع مصدر.</p>'; }
+  h += '<p style="margin:6px 0"><a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener noreferrer">بحث عام عن سكن'+(city?' في '+esc(city):'')+' ↗</a></p></div>';
+  return h;
+}
+function loadDE(){
+  var box = document.getElementById('deLive'); if(!box) return;
+  var city = housingCity();
+  var url = 'https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=8' + (city?'&q='+encodeURIComponent(city):'');
+  var ck = 'de:'+url, hit = cache(ck, 900000);
+  function show(items,total){
+    var b = document.getElementById('deLive'); if(!b) return;
+    if(!items.length){ b.innerHTML = '<div class="empty">لا توجد إعلانات إيجار حاليًا في Immolibero' + (city?' لمدينة '+esc(city):'') + '. جرّب المواقع بالأسفل.</div>'; return; }
+    b.innerHTML = '<div class="card"><strong>إعلانات إيجار حية في ألمانيا (المصدر: Immolibero)</strong><p class="muted small">يظهر ' + items.length + ' من ' + total + '. الصور وبقية التفاصيل في صفحة الإعلان.</p>' +
+      items.map(function(l){
+        var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? (l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR') + (l.price.unit==='month'?' / شهر':'') + ' (' + esc(l.price.label||'') + ')' : 'السعر عند الطلب';
+        var a = l.address||{}; var meta = [a.city,a.district].filter(Boolean).join(' - ');
+        var extra = [l.rooms?l.rooms+' غرف':'', l.living_area_sqm?l.living_area_sqm+' م²':''].filter(Boolean).join(' | ');
+        return '<div style="border-top:1px solid #0001;padding:8px 0"><div><a href="'+esc(l.expose_url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.title)+' ↗</a></div><div class="muted small">'+esc(meta)+(extra?' | '+esc(extra):'')+'</div><div><strong>'+pr+'</strong></div></div>';
+      }).join('') + '</div>';
+  }
+  if(hit){ show(hit.items,hit.total); return; }
+  fetch(url,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    var v={items:j.data||[],total:(j.meta&&j.meta.total)||(j.data||[]).length}; put(ck,v); show(v.items,v.total);
+  }).catch(function(){ var b=document.getElementById('deLive'); if(b) b.innerHTML='<div class="empty">تعذّر الاتصال بـ Immolibero الآن. جرّب المواقع بالأسفل.</div>'; });
+}
+
+var seCountry = null;
+function communityBlock(){
+  var c = seCountry || cur().country || 'ألمانيا';
+  var opts = Object.keys(C).concat([]).map(function(k){ return '<option value="'+esc(k)+'"'+(k===c?' selected':'')+'>'+esc(k)+'</option>'; }).join('');
+  setTimeout(loadSE,0);
+  return '<div class="section-header"><h2>أسئلة وأجوبة المغتربين</h2></div>' +
+   '<div class="demo-banner">أسئلة حقيقية من مجتمع Expatriates Stack Exchange (بالإنجليزية). المحتوى بترخيص CC BY-SA 4.0 ومملوك لأصحابه، وكل سؤال يفتح في موقع المصدر.</div>' +
+   '<label class="field-box" style="display:block"><span class="muted small">الدولة</span><select id="seCountry">'+opts+'</select></label>' +
+   '<div id="seList"><div class="empty">جارٍ جلب الأسئلة...</div></div>' +
+   '<p class="muted small">المصدر: <a href="https://expatriates.stackexchange.com" target="_blank" rel="noopener noreferrer">Expatriates Stack Exchange</a> | الترخيص: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>';
+}
+function loadSE(){
+  var box = document.getElementById('seList'); if(!box) return;
+  var c = seCountry || cur().country || 'ألمانيا', info = C[c] || {};
+  var en = info.en || c;
+  var tag = info.tag || en.toLowerCase().replace(/\s+/g,'-');
+  var url = 'https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=votes&site=expatriates&pagesize=10&tagged='+encodeURIComponent(tag);
+  var hit = cache('se:'+url, 3600000);
+  function show(items){
+    var b = document.getElementById('seList'); if(!b) return;
+    if(!items.length){ b.innerHTML = '<div class="empty">لا توجد أسئلة عن '+esc(c)+' في هذا المصدر حاليًا. <a href="https://expatriates.stackexchange.com/questions" target="_blank" rel="noopener noreferrer">تصفح كل الأسئلة ↗</a></div>'; return; }
+    b.innerHTML = items.map(function(q){
+      return '<div class="post-card"><div class="post-author"><a href="'+esc(q.link)+'" target="_blank" rel="noopener noreferrer">'+esc(dec(q.title))+' ↗</a></div>' +
+       '<div class="post-time">'+esc(q.score)+' تقييم | '+esc(q.answer_count)+' إجابات | بقلم '+esc(dec((q.owner&&q.owner.display_name)||''))+'</div></div>';
+    }).join('');
+  }
+  if(hit){ show(hit); return; }
+  fetch(url).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ var it=(j.items||[]).map(function(q){return {title:q.title,link:q.link,score:q.score,answer_count:q.answer_count,owner:{display_name:q.owner&&q.owner.display_name}};}); put('se:'+url,it); show(it); })
+  .catch(function(){ var b=document.getElementById('seList'); if(b) b.innerHTML='<div class="empty">تعذّر الاتصال بالمصدر الآن.</div>'; });
+}
+document.addEventListener('change',function(e){ if(e.target && e.target.id==='seCountry'){ seCountry=e.target.value; var b=document.getElementById('seList'); if(b) b.innerHTML='<div class="empty">جارٍ جلب الأسئلة...</div>'; loadSE(); } });
+
+var rh = window.renderHousing;
+window.renderHousing = renderHousing = function(){ var h = rh(); var i = h.lastIndexOf('</div>'); return i>-1 ? h.slice(0,i) + housingBlock() + h.slice(i) : h + housingBlock(); };
+function wrapCities(){
+  if(!(window.EXT && EXT.views && EXT.views.cities) || EXT.views.cities.__w) return;
+  var rc = EXT.views.cities;
+  EXT.views.cities = function(){ var h = rc.apply(this,arguments); var i = h.lastIndexOf('</div>'); return i>-1 ? h.slice(0,i) + communityBlock() + h.slice(i) : h + communityBlock(); };
+  EXT.views.cities.__w = 1;
+}
+wrapCities();
+if(!(EXT.views.cities && EXT.views.cities.__w)) window.addEventListener('load',function(){ wrapCities(); });
+})();
+</script>
+<script>
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
