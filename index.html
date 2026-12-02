@@ -3675,7 +3675,9 @@ function jaNotifOn(){ return !!(data.settings && data.settings.notifications && 
 function jaNewList(country){
   if(!country) return [];
   const l = slList('jobs'); if(!l) return [];
-  const seen = jaSeenMap()[country] || 0;
+  const m = jaSeenMap();
+  /* First visit: count only jobs imported in the last 24h as new, not the whole back catalog. */
+  const seen = (country in m) ? m[country] : Date.now() - 86400000;
   return l.filter(j => j.country === country && (j.fetchedAt || j.createdAt) > seen);
 }
 function jaMarkSeen(country){
