@@ -309,7 +309,7 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
 chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
-const ART = {home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1};
+const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1};
 function ic(name, cls){
   if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
@@ -326,7 +326,7 @@ const ACTION_ICONS = {
   joinGroup:'users', saveNews:'bookmark', savePost:'bookmark', saveWorld:'bookmark', openWorldPost:'plus', openAddNews:'plus', refreshNews:'refresh', resetAdv:'refresh'
 };
 const TEXT_ICONS = [['ابدأ','check'],['بحث','search'],['تطبيق','filter'],['إرسال','send'],['نشر','send'],['إنشاء','plus'],['إضافة','plus'],['حفظ','check'],['تغيير الموقع','pin']];
-const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
+const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['أول 30 يوم','a-checklist'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
 let _decorating = false;
 function decorateIcons(root){
   if(_decorating) return; _decorating = true;
@@ -694,6 +694,7 @@ function render(){
     case 'more': html = renderMore(); break;
     case 'world': html = renderWorld(); break;
     case 'country': html = renderCountry(); break;
+    case 'first30': html = renderFirst30(); break;
     case 'saved': html = renderSaved(); break;
     case 'search': html = renderAdvSearch(); break;
     case 'support': html = renderSupport(); break;
@@ -714,7 +715,7 @@ function render(){
 }
 function updateNav(){
   document.querySelectorAll('.bottomnav button').forEach(b => {
-    const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','saved','search','support'].concat((window.EXT && EXT.moreViews) || []);
+    const moreViews = ['news','assistant','tools','messages','profile','settings','more','world','country','first30','saved','search','support'].concat((window.EXT && EXT.moreViews) || []);
     const cur = state.view === 'cities' ? 'community' : (moreViews.indexOf(state.view) !== -1 ? 'more' : state.view);
     b.classList.toggle('active', b.dataset.view === cur);
   });
@@ -829,6 +830,7 @@ function renderHome(){
       <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
       <button data-view="country" type="button"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
+      <button data-view="first30" type="button"><span data-ic="a-checklist"></span><span>أول 30 يوم</span></button>
       <button data-view="saved" type="button"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
     </div>
     ${window.EXT ? EXT.homeShortcuts() : ''}
@@ -1391,6 +1393,7 @@ function renderMore(){
     <div class="nav-links">
       <button type="button" data-view="news"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
       <button type="button" data-view="country"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
+      <button type="button" data-view="first30"><span data-ic="a-checklist"></span><span>أول 30 يوم</span></button>
       <button type="button" data-view="saved"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
       <button type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button>
       <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري</span></button>
@@ -1862,7 +1865,7 @@ const FAQS = [
   ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. رسالتك تصل فعلًا إلى فريق التطبيق.']
 ];
 const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
-Object.assign(state, {worldCountry:'', guideCountry:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
+Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
 
 function normAr(s){
   return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -1922,6 +1925,31 @@ function showWorldPostForm(){
     </form>`);
 }
 
+const F30_DATE='2026-12-02';
+const F30_STEPS=[['permit','الإقامة والتأشيرة','اعرف نوع الإقامة أو التأشيرة المناسب لوضعك (عمل، دراسة، أسرة) وقدّم في الموعد المحدد.'],['bank','فتح حساب بنكي','افتح حساب بنكي محلي. غالبًا تحتاج جواز السفر وإثبات إقامة أو عنوان، والشروط تختلف من بنك لآخر.'],['health','التأمين الصحي','رتّب تأمينك الصحي أو سجّل في نظام الصحة الحكومي حسب وضعك.'],['address','تسجيل العنوان / الهوية المحلية','سجّل أو حدّث عنوانك أو بيانات هويتك لدى الجهة المحلية إن كان ذلك مطلوبًا في دولتك.'],['transport','المواصلات','اعرف وسائل المواصلات والاشتراكات المتاحة في مدينتك.']];
+const F30_DATA={"ألمانيا": {"permit": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/visa-residence/types"}, "bank": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/finances-insurance/bank-account"}, "health": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/finances-insurance/health-insurance"}, "address": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/arrival/registration"}, "transport": {"t": "op", "n": "السكك الحديدية الألمانية Deutsche Bahn", "u": "https://www.bahn.de/en"}}, "المملكة المتحدة": {"permit": {"t": "gov", "n": "GOV.UK", "u": "https://www.gov.uk/browse/visas-immigration"}, "health": {"t": "gov", "n": "هيئة الصحة الوطنية NHS", "u": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"}, "transport": {"t": "op", "n": "هيئة مواصلات لندن TfL", "u": "https://tfl.gov.uk/fares/"}}, "فرنسا": {"permit": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.fr/particuliers/vosdroits/N110"}, "bank": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2413"}, "health": {"t": "gov", "n": "التأمين الصحي الفرنسي ameli", "u": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-france"}, "address": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.fr/particuliers/vosdroits/N31"}, "transport": {"t": "op", "n": "هيئة مواصلات باريس RATP", "u": "https://www.ratp.fr/en"}}, "إيطاليا": {"permit": {"t": "gov", "n": "بوابة الهجرة الإيطالية", "u": "https://www.portaleimmigrazione.it/"}, "bank": {"t": "gov", "n": "بنك إيطاليا (المركزي)", "u": "https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/conosci-il-conto-di-base-averlo-un-tuo-diritto/"}, "health": {"t": "gov", "n": "وزارة الصحة الإيطالية", "u": "https://www.salute.gov.it/portale/temi/p2_6.jsp?lingua=english&id=1224&area=Servizi_per_cittadini_stranieri"}, "transport": {"t": "op", "n": "القطارات الإيطالية Trenitalia", "u": "https://www.trenitalia.com/en.html"}}, "إسبانيا": {"permit": {"t": "gov", "n": "وزارة الإدماج والهجرة", "u": "https://inclusion.gob.es/web/migraciones/vivir-en-espana"}, "bank": {"t": "gov", "n": "بنك إسبانيا (المركزي)", "u": "https://clientebancario.bde.es/pcb/en/"}, "health": {"t": "gov", "n": "وزارة الصحة الإسبانية", "u": "https://www.sanidad.gob.es/en/"}, "transport": {"t": "op", "n": "القطارات الإسبانية Renfe", "u": "https://www.renfe.com/es/en"}}, "هولندا": {"permit": {"t": "gov", "n": "دائرة الهجرة والتجنيس IND", "u": "https://ind.nl/en"}, "health": {"t": "gov", "n": "حكومة هولندا", "u": "https://www.government.nl/topics/health-insurance"}, "address": {"t": "gov", "n": "حكومة هولندا", "u": "https://www.government.nl/documents/question-and-answer/when-should-i-register-with-the-personal-records-database-as-a-resident"}, "transport": {"t": "op", "n": "القطارات الهولندية NS", "u": "https://www.ns.nl/en"}}, "كندا": {"permit": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card.html"}, "bank": {"t": "gov", "n": "حكومة كندا (وكالة حماية المستهلك المالي)", "u": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"}, "health": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/health-care.html"}, "address": {"t": "gov", "n": "حكومة كندا (ماذا تفعل بعد الوصول)", "u": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/corporate/publications-manuals/welcome_to_canada_important_things_to_do_after_you_arrive_e.pdf"}, "transport": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/transportation.html"}}, "الولايات المتحدة": {"permit": {"t": "gov", "n": "USCIS", "u": "https://www.uscis.gov/green-card"}, "bank": {"t": "gov", "n": "مكتب حماية المستهلك المالي CFPB", "u": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/"}, "health": {"t": "gov", "n": "HealthCare.gov", "u": "https://www.healthcare.gov/immigrants/"}, "address": {"t": "gov", "n": "هيئة البريد الأمريكية USPS", "u": "https://www.usps.com/manage/forward.htm"}, "transport": {"t": "gov", "n": "USA.gov", "u": "https://www.usa.gov/non-citizen-driving"}}, "أستراليا": {"permit": {"t": "gov", "n": "وزارة الداخلية الأسترالية", "u": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"}, "health": {"t": "gov", "n": "Services Australia", "u": "https://www.servicesaustralia.gov.au/medicare"}, "address": {"t": "gov", "n": "Services Australia", "u": "https://www.servicesaustralia.gov.au/changing-your-address-if-youre-moving-house"}}, "تركيا": {"permit": {"t": "gov", "n": "رئاسة إدارة الهجرة التركية", "u": "https://en.goc.gov.tr/about-residence-permit-applications"}, "health": {"t": "gov", "n": "مؤسسة الضمان الاجتماعي SGK", "u": "https://www.sgk.gov.tr/"}, "address": {"t": "gov", "n": "مديرية النفوس والمواطنة NVI", "u": "https://www.nvi.gov.tr/"}}, "الإمارات": {"permit": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/visa-and-emirates-id"}, "bank": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/finance-and-investment/banking-in-uae"}, "health": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/health-and-fitness/healthcare-access-and-insurance/getting-a-health-insurance"}, "address": {"t": "gov", "n": "البوابة الرسمية u.ae (الهوية الإماراتية)", "u": "https://u.ae/en/information-and-services/visa-and-emirates-id/emirates-id"}, "transport": {"t": "op", "n": "هيئة الطرق والمواصلات RTA (بطاقة نول)", "u": "https://www.rta.ae/wps/portal/rta/ae/public-transport/About-Nol-Card"}}, "السعودية": {"permit": {"t": "gov", "n": "منصة أبشر", "u": "https://www.absher.sa/"}, "bank": {"t": "gov", "n": "البنك المركزي السعودي", "u": "https://www.sama.gov.sa/en-US/Pages/default.aspx"}, "address": {"t": "gov", "n": "المنصة الوطنية الموحدة", "u": "https://my.gov.sa/en"}}, "قطر": {"permit": {"t": "gov", "n": "وزارة الداخلية القطرية", "u": "https://portal.moi.gov.qa/wps/portal/MOINEW/"}, "health": {"t": "gov", "n": "وزارة الصحة العامة القطرية", "u": "https://www.moph.gov.qa/english/Pages/default.aspx"}, "address": {"t": "gov", "n": "بوابة حكومي", "u": "https://hukoomi.gov.qa/en"}}, "الكويت": {"bank": {"t": "gov", "n": "بنك الكويت المركزي", "u": "https://www.cbk.gov.kw/en"}}, "النمسا": {"permit": {"t": "gov", "n": "بوابة الهجرة النمساوية", "u": "https://www.migration.gv.at/en/"}, "health": {"t": "gov", "n": "بوابة الصحة النمساوية", "u": "https://www.gesundheit.gv.at/"}, "address": {"t": "gov", "n": "البوابة الحكومية النمساوية", "u": "https://www.oesterreich.gv.at/en"}, "transport": {"t": "op", "n": "السكك الحديدية النمساوية ÖBB", "u": "https://www.oebb.at/en/"}}, "السويد": {"permit": {"t": "gov", "n": "مصلحة الهجرة السويدية", "u": "https://www.migrationsverket.se/en"}, "address": {"t": "gov", "n": "مصلحة الضرائب السويدية Skatteverket", "u": "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden.4.7be5268414bea064694c40c.html"}, "transport": {"t": "op", "n": "السكك الحديدية السويدية SJ", "u": "https://www.sj.se/en"}}};
+
+function renderFirst30(){
+  const names = Object.keys(F30_DATA);
+  let c = state.f30Country;
+  if(!F30_DATA[c]) c = F30_DATA[data.profile.country] ? data.profile.country : names[0];
+  const g = F30_DATA[c];
+  const tl = {gov:'مصدر حكومي رسمي', op:'جهة تشغيل رسمية'};
+  const steps = F30_STEPS.map((s, i) => {
+    const l = g[s[0]];
+    return `<div class="card guide-sec"><h3><span class="badge">${i+1}</span> ${escapeHtml(s[1])}</h3><p>${escapeHtml(s[2])}</p>` + (l
+      ? `<p class="small"><a href="${escapeHtml(l.u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.n)}</a> <span class="badge">${tl[l.t]}</span></p><p class="muted small">تم فحص الرابط بتاريخ ${F30_DATE}.</p>`
+      : `<p class="muted small">لا يوجد رابط رسمي تم التحقق منه لهذه الخطوة بعد. ابحث في موقع الحكومة أو اسأل السفارة.</p>`) + `</div>`;
+  }).join('');
+  return `
+  <div class="container">
+    <h1>أول 30 يوم</h1>
+    <div class="demo-banner">خطوات أساسية لأول شهر في الدولة، كل خطوة بلينك الموقع الرسمي. الروابط اتفحصت وشغالة بتاريخ ${F30_DATE}. الشرح عام للاسترشاد وليس نصيحة قانونية، والشروط والرسوم تتغير، فاعتمد دائمًا على الموقع الرسمي.</div>
+    <div class="chips">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setF30Country" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
+    ${steps}
+    <p class="muted small">الدليل يغطي ${names.length} دولة حاليًا، والباقي بيتضاف تدريجيًا.</p>
+  </div>`;
+}
 /* ---- دليل الدولة ---- */
 function renderCountry(){
   const names = Object.keys(COUNTRY_GUIDES);
@@ -2107,6 +2135,7 @@ async function handleNewAction(action, el){
     case 'openWorldPost': showWorldPostForm(); return true;
     case 'deleteWorld': await storeDelete('world', el.id); data.world = await storeGetAll('world'); render(); toast('تم الحذف', 'success'); return true;
     case 'setWorldCountry': state.worldCountry = el.c || ''; render(); return true;
+    case 'setF30Country': state.f30Country = el.c; render(); return true;
     case 'setGuideCountry': state.guideCountry = el.c; render(); return true;
     case 'guideJobs': state.jobFilter = {q:'',country:el.c,city:'',field:'',type:''}; navigate('jobs'); return true;
     case 'guideHousing': state.housingFilter = {q:'',country:el.c,city:'',kind:'',maxPrice:'',currency:''}; navigate('housing'); return true;
