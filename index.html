@@ -762,8 +762,10 @@ function renderOnboarding(){
 function suggestedJobs(){
   if(!data.profile) return [];
   const p = data.profile;
-  let list = data.jobs.filter(j => j.country === p.country || (p.city && j.city === p.city));
-  if(list.length < 2) list = data.jobs.slice(0, 4);
+  const sh = window.EXT && EXT.sb ? EXT.sb.slList('jobs') : null;
+  const pool = (sh && sh.length) ? sh : data.jobs;
+  let list = pool.filter(j => j.country === p.country || (p.city && j.city === p.city));
+  if(list.length < 2) list = pool.slice(0, 4);
   if(p.jobField && p.jobField !== 'غير محدد'){
     list = list.slice().sort((a,b) => (b.field === p.jobField ? 1 : 0) - (a.field === p.jobField ? 1 : 0));
   }
@@ -772,8 +774,10 @@ function suggestedJobs(){
 function suggestedHousing(){
   if(!data.profile) return [];
   const p = data.profile;
-  let list = data.housing.filter(h => h.country === p.country || (p.city && h.city === p.city));
-  if(list.length < 2) list = data.housing.slice(0, 4);
+  const sh = window.EXT && EXT.sb ? EXT.sb.slList('housing') : null;
+  const pool = (sh && sh.length) ? sh : data.housing;
+  let list = pool.filter(h => h.country === p.country || (p.city && h.city === p.city));
+  if(list.length < 2) list = pool.slice(0, 4);
   return list.slice(0, 4);
 }
 function getRegionNews(){
@@ -782,11 +786,19 @@ function getRegionNews(){
   if(!gov) return data.news.filter(n => n.scope === 'region');
   return data.news.filter(n => n.scope === 'region' && (!n.gov || n.gov === gov));
 }
+function homeLiveNews(){
+  const out = [];
+  try { feedsForView().forEach(f => { const e = live.cache[f.key]; if(e) e.items.forEach(i => out.push(i)); }); } catch(e){}
+  return out.sort((a,b) => newsTs(b) - newsTs(a)).slice(0, 3);
+}
 function renderHome(){
   const p = data.profile;
+  if(window.EXT && EXT.sb){ EXT.sb.slEnsure('jobs'); EXT.sb.slEnsure('housing'); }
+  setTimeout(() => { try { loadLiveNews(false); } catch(e){} }, 0);
   const jobs = suggestedJobs();
   const housing = suggestedHousing();
-  const regionNews = getRegionNews().slice(0,3);
+  let regionNews = getRegionNews().slice(0,3);
+  if(!regionNews.length) regionNews = homeLiveNews();
   const jobsHtml = `<div class="section-header"><h2>${p.lookingForJob ? 'وظائف مقترحة لك' : 'وظائف'}</h2><button type="button" data-view="jobs">عرض الكل</button></div>
     ${jobs.length ? jobs.map(jobCardBrief).join('') : '<div class="empty">لا توجد وظائف مقترحة حاليًا. استعرض قسم الوظائف.</div>'}`;
   const housingHtml = `<div class="section-header"><h2>${p.lookingForHousing ? 'سكن مقترح لك' : 'سكن'}</h2><button type="button" data-view="housing">عرض الكل</button></div>
@@ -817,7 +829,7 @@ function renderHome(){
     ${window.EXT ? EXT.homeShortcuts() : ''}
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
-    ${regionNews.length ? regionNews.map(newsCard).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
+    ${regionNews.length ? regionNews.map(n => (n.url || n.link) && typeof newsItemCard === 'function' ? newsItemCard(n) : newsCard(n)).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
   </div>`;
 }
 function jobCardBrief(job){
@@ -2224,6 +2236,7 @@ function newsListHtml(){
   return h;
 }
 function updateNewsDynamic(){
+  if(state.view === 'home' && !state._homeNews && homeLiveNews().length){ state._homeNews = 1; render(); return; }
   if(state.view !== 'news') return;
   const s = document.getElementById('newsStatus'), l = document.getElementById('newsList');
   if(s) s.innerHTML = newsStatusHtml();
@@ -3594,7 +3607,7 @@ async function slLoad(kind){
     try { localStorage.setItem(SB_CACHE, JSON.stringify(SH.cache)); } catch(e){}
   } catch(e){ SL[kind + 'Failed'] = true; SL[kind + 'FailAt'] = Date.now(); }
   SL[kind + 'Loading'] = false;
-  if(state.view === (kind === 'jobs' ? 'jobs' : 'housing')) render();
+  if(state.view === (kind === 'jobs' ? 'jobs' : 'housing') || state.view === 'home') render();
 }
 function slRefresh(kind){ SL[kind + 'At'] = 0; SL[kind + 'Loading'] = false; return slLoad(kind); }
 function slList(kind){
