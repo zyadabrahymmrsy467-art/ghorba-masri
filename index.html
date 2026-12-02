@@ -3444,15 +3444,16 @@ function shAuthBar(){
   if(SH.session) return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">مسجّل الدخول باسم <b>' + esc(SH.session.name || 'عضو') + '</b></span><span><button type="button" class="btn btn-ghost btn-sm" data-view="account">حسابي</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></span></div>';
   return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">يمكنك القراءة بدون حساب. للنشر أو الإبلاغ سجّل الدخول.</span><span><button type="button" class="btn btn-primary btn-sm" data-action="x_sAuth" data-mode="login">دخول</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sAuth" data-mode="signup">حساب جديد</button></span></div>';
 }
+const EMAILS_ON = false; // emails off until custom SMTP is set; flip to true to restore verification/reset UI
 function shAuthModal(mode){
   const su = mode === 'signup';
   showModal('<h2>' + (su ? 'حساب جديد' : 'تسجيل الدخول') + '</h2><form data-form="' + (su ? 'x_sSignup' : 'x_sLogin') + '">' +
     (su ? '<label class="field"><span>الاسم الظاهر للجميع (2 إلى 30 حرفًا)</span><input name="name" minlength="2" maxlength="30" required></label>' : '') +
     '<label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>' +
     '<label class="field"><span>كلمة المرور (8 أحرف على الأقل)</span><input name="password" type="password" minlength="8" required autocomplete="' + (su ? 'new-password' : 'current-password') + '" dir="ltr"></label>' +
-    '<p class="muted small">' + (su ? 'سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. ' : '') + 'الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></p>' +
+    '<p class="muted small">' + (su && EMAILS_ON ? 'سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. ' : '') + 'الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></p>' +
     '<div class="row"><button class="btn btn-primary" type="submit">' + (su ? 'إنشاء الحساب' : 'دخول') + '</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div>' +
-    '<p class="small" style="margin-top:8px">' + (su ? '' : '<a href="#" data-action="x_sForgot">نسيت كلمة المرور؟</a> · ') + '<a href="#" data-action="x_sAuth" data-mode="' + (su ? 'login' : 'signup') + '">' + (su ? 'لدي حساب بالفعل' : 'إنشاء حساب جديد') + '</a></p></form>');
+    '<p class="small" style="margin-top:8px">' + (su || !EMAILS_ON ? '' : '<a href="#" data-action="x_sForgot">نسيت كلمة المرور؟</a> · ') + '<a href="#" data-action="x_sAuth" data-mode="' + (su ? 'login' : 'signup') + '">' + (su ? 'لدي حساب بالفعل' : 'إنشاء حساب جديد') + '</a></p></form>');
 }
 EXT.actions.x_sAuth = function(el){ shAuthModal(el.mode); };
 function shCheckEmailModal(email, kind){
@@ -3478,7 +3479,7 @@ EXT.forms.x_sForgotForm = async function(form){
 };
 EXT.actions.x_sPrivacy = function(){
   showModal('<h2>ملاحظة الخصوصية</h2><div style="line-height:1.9;font-size:14px">' +
-   '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات. نرسل فقط رسائل تأكيد البريد وإعادة تعيين كلمة المرور.</p>' +
+   '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.' + (EMAILS_ON ? ' نرسل فقط رسائل تأكيد البريد وإعادة تعيين كلمة المرور.' : '') + '</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
    '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
    '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
@@ -3498,7 +3499,7 @@ EXT.forms.x_sSignup = async function(form){
   try {
     const email = (f.get('email')||'').toString().trim();
     const r = await sbFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(SB_SITE), {method:'POST', body:{email:email, password:(f.get('password')||'').toString(), data:{display_name:name}}});
-    if(r.ok && r.json && !r.json.access_token){ shCheckEmailModal(email, 'signup'); return; }
+    if(EMAILS_ON && r.ok && r.json && !r.json.access_token){ shCheckEmailModal(email, 'signup'); return; }
     await shAuthDone(r, name);
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
@@ -3507,7 +3508,7 @@ EXT.forms.x_sLogin = async function(form){
   try {
     const email = (f.get('email')||'').toString().trim();
     const r = await sbFetch('/auth/v1/token?grant_type=password', {method:'POST', body:{email:email, password:(f.get('password')||'').toString()}});
-    if(!r.ok && JSON.stringify((r && r.json) || {}).indexOf('email_not_confirmed') !== -1){ shCheckEmailModal(email, 'unconfirmed'); return; }
+    if(EMAILS_ON && !r.ok && JSON.stringify((r && r.json) || {}).indexOf('email_not_confirmed') !== -1){ shCheckEmailModal(email, 'unconfirmed'); return; }
     await shAuthDone(r);
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
@@ -3837,7 +3838,7 @@ EXT.views.account = function(){
   return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
    '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
    '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></p>' +
-   '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p></div>' +
+   (EMAILS_ON ? '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p>' : '') + '</div>' +
    online +
    (d ? sec('منشوراتي في المدن (' + d.posts.length + ')', acItems('', d.posts, 'posts', x => x.city + ': ' + x.body)) +
         sec('إجاباتي (' + d.answers.length + ')', acItems('', d.answers, 'answers', x => x.body)) +
