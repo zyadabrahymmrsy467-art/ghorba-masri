@@ -3671,7 +3671,7 @@ function shPostHtml(q, ans){
 
 /* ===== تنبيهات الوظايف: جديد منذ آخر زيارة + اشتراك الإيميل ===== */
 const JA_KEY = 'gh_jobseen_v1';
-const JA = {subs:null, loading:false, at:0};
+const JA = {subs:null, loading:false, at:0, tok:null};
 function jaSeenMap(){ try { return JSON.parse(localStorage.getItem(JA_KEY) || '{}'); } catch(e){ return {}; } }
 function jaSaveSeen(m){ try { localStorage.setItem(JA_KEY, JSON.stringify(m)); } catch(e){} }
 function jaCountry(){
@@ -3706,6 +3706,8 @@ function renderJobAlertsCard(){
       + '<p class="small muted">سجّل دخولك عشان يوصلك إيميل بالوظايف الجديدة اللي بتنزل في دولتك، مرة واحدة في اليوم كحد أقصى.</p>'
       + '<button class="btn btn-primary btn-sm" type="button" data-action="x_sAuth" data-mode="login">تسجيل الدخول</button></div>';
   }
+  const tok = s && s.access_token;
+  if(JA.tok !== tok){ JA.tok = tok; JA.subs = null; JA.at = 0; }
   jaEnsureSubs();
   const c = jaCountry();
   const subs = JA.subs;
