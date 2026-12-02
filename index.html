@@ -640,6 +640,7 @@ async function init(){
   await purgeDemoData();
   await loadAll();
   render();
+  handleAuthRedirect();
 }
 
 async function loadAll(){
@@ -3335,6 +3336,7 @@ function localCitiesView(offline){
 /* ---- المجتمع المشترك (Supabase) ---- */
 const SB = {url:'https://lxcrfmfakwkyropfpgut.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4Y3JmbWZha3dreXJvcGZwZ3V0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTcxNTAsImV4cCI6MjExMTczMzE1MH0.XBMK_xUsGCEXzy2pXBwI2QxfGH8EDhAzqfrJKkZGlyQ'};
 const SB_SESS = 'ghorba_sb_session', SB_CACHE = 'ghorba_sb_cache';
+const SB_SITE = location.origin + location.pathname;
 const SH = {data:{}, loading:{}, failed:{}, session:null};
 try { SH.session = JSON.parse(localStorage.getItem(SB_SESS) || 'null'); } catch(e){ SH.session = null; }
 try { SH.cache = JSON.parse(localStorage.getItem(SB_CACHE) || '{}') || {}; } catch(e){ SH.cache = {}; }
@@ -3360,6 +3362,40 @@ async function sbToken(){
   } catch(e){}
   return s.access_token;
 }
+async function handleAuthRedirect(){
+  const h = location.hash || '';
+  if(h.indexOf('access_token=') === -1 && h.indexOf('error=') === -1) return;
+  const t = {}; new URLSearchParams(h.replace(/^#/, '')).forEach((v, k) => { t[k] = v; });
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  if(t.error){ toast(t.error_code === 'otp_expired' ? 'لينك البريد منتهي الصلاحية. اطلب لينك جديد من صفحة الدخول.' : 'لينك البريد غير صالح أو استُخدم من قبل. اطلب لينك جديد.', 'warn'); return; }
+  if(!t.access_token) return;
+  const exp = Math.floor(Date.now()/1000) + (parseInt(t.expires_in, 10) || 3600);
+  if(t.type === 'recovery'){ SH.recovery = {access_token:t.access_token, refresh_token:t.refresh_token || '', expires_at:exp}; shResetModal(); return; }
+  try {
+    const r = await sbFetch('/auth/v1/user', {}, t.access_token);
+    if(r.ok && r.json && r.json.id){
+      const name = (r.json.user_metadata && r.json.user_metadata.display_name) || 'عضو';
+      sbSaveSession({access_token:t.access_token, refresh_token:t.refresh_token, expires_at:exp, user_id:r.json.id, name:name});
+      render(); toast('تم تأكيد بريدك الإلكتروني وتم تسجيل دخولك', 'success');
+    }
+  } catch(e){}
+}
+function shResetModal(){
+  if(!SH.recovery) return;
+  showModal('<h2>كلمة مرور جديدة</h2><form data-form="x_sResetForm"><p class="small" style="line-height:1.9">اختر كلمة مرور جديدة لحسابك (8 أحرف على الأقل).</p><label class="field"><span>كلمة المرور الجديدة</span><input name="password" type="password" minlength="8" required autocomplete="new-password" dir="ltr"></label><div class="row"><button class="btn btn-primary" type="submit">حفظ وتسجيل الدخول</button></div></form>');
+}
+EXT.forms.x_sResetForm = async function(form){
+  const pw = (new FormData(form).get('password') || '').toString();
+  const rec = SH.recovery;
+  if(!rec){ closeModal(); toast('لينك إعادة التعيين غير صالح. اطلب لينك جديد.', 'warn'); return; }
+  try {
+    const r = await sbFetch('/auth/v1/user', {method:'PUT', body:{password:pw}}, rec.access_token);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    const name = (r.json && r.json.user_metadata && r.json.user_metadata.display_name) || 'عضو';
+    sbSaveSession({access_token:rec.access_token, refresh_token:rec.refresh_token, expires_at:rec.expires_at, user_id:r.json && r.json.id, name:name});
+    SH.recovery = null; closeModal(); render(); toast('تم تغيير كلمة المرور وتم تسجيل دخولك', 'success');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
 function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
@@ -3369,6 +3405,7 @@ function sbErr(r){
   if(r && r.status === 409) return 'سبق أن أبلغت عن هذا المحتوى.';
   if(m.indexOf('already') !== -1 || m.indexOf('registered') !== -1) return 'هذا البريد مسجّل بالفعل. جرّب تسجيل الدخول.';
   if(m.indexOf('Invalid login') !== -1 || m.indexOf('invalid_credentials') !== -1) return 'البريد أو كلمة المرور غير صحيحة.';
+  if(m.indexOf('email_not_confirmed') !== -1) return 'بريدك لم يُؤكد بعد. افتح رسالة التأكيد في بريدك.';
   if(m.indexOf('weak_password') !== -1 || m.indexOf('Password should') !== -1) return 'كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.';
   if(m.indexOf('over_request_rate_limit') !== -1 || (r && r.status === 429)) return 'محاولات كثيرة. انتظر قليلًا.';
   return 'تعذّر تنفيذ الطلب. حاول لاحقًا.';
@@ -3412,14 +3449,35 @@ function shAuthModal(mode){
     (su ? '<label class="field"><span>الاسم الظاهر للجميع (2 إلى 30 حرفًا)</span><input name="name" minlength="2" maxlength="30" required></label>' : '') +
     '<label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>' +
     '<label class="field"><span>كلمة المرور (8 أحرف على الأقل)</span><input name="password" type="password" minlength="8" required autocomplete="' + (su ? 'new-password' : 'current-password') + '" dir="ltr"></label>' +
-    '<p class="muted small">لا نرسل رسالة تأكيد للبريد ولا توجد استعادة لكلمة المرور حاليًا، فاحفظ كلمة المرور. ' + 'الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></p>' +
+    '<p class="muted small">' + (su ? 'سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. ' : '') + 'الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></p>' +
     '<div class="row"><button class="btn btn-primary" type="submit">' + (su ? 'إنشاء الحساب' : 'دخول') + '</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div>' +
-    '<p class="small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="' + (su ? 'login' : 'signup') + '">' + (su ? 'لدي حساب بالفعل' : 'إنشاء حساب جديد') + '</a></p></form>');
+    '<p class="small" style="margin-top:8px">' + (su ? '' : '<a href="#" data-action="x_sForgot">نسيت كلمة المرور؟</a> · ') + '<a href="#" data-action="x_sAuth" data-mode="' + (su ? 'login' : 'signup') + '">' + (su ? 'لدي حساب بالفعل' : 'إنشاء حساب جديد') + '</a></p></form>');
 }
 EXT.actions.x_sAuth = function(el){ shAuthModal(el.mode); };
+function shCheckEmailModal(email, kind){
+  showModal('<h2>راجع بريدك الإلكتروني</h2><div style="line-height:1.9;font-size:14px"><p>' + (kind === 'unconfirmed' ? 'حسابك موجود لكن بريدك لم يُؤكد بعد. ' : '') + 'أرسلنا رسالة تأكيد إلى <b dir="ltr">' + esc(email) + '</b>. افتحها واضغط لينك التأكيد، وبعدها سجّل الدخول.</p><p class="muted small">لو لم تجد الرسالة، راجع مجلد الرسائل غير المرغوبة (Spam).</p></div><div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="x_sResend" data-email="' + esc(email) + '">إعادة إرسال رسالة التأكيد</button><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
+}
+EXT.actions.x_sResend = async function(el){
+  try {
+    const r = await sbFetch('/auth/v1/resend', {method:'POST', body:{type:'signup', email:el.email}});
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    toast('أُرسلت رسالة تأكيد جديدة', 'success');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+EXT.actions.x_sForgot = function(){
+  showModal('<h2>إعادة تعيين كلمة المرور</h2><form data-form="x_sForgotForm"><p class="small" style="line-height:1.9">اكتب بريدك المسجّل وسنرسل لك لينك لاختيار كلمة مرور جديدة.</p><label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label><div class="row"><button class="btn btn-primary" type="submit">إرسال اللينك</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>');
+};
+EXT.forms.x_sForgotForm = async function(form){
+  const email = (new FormData(form).get('email') || '').toString().trim();
+  try {
+    const r = await sbFetch('/auth/v1/recover?redirect_to=' + encodeURIComponent(SB_SITE), {method:'POST', body:{email:email}});
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    showModal('<h2>راجع بريدك الإلكتروني</h2><p class="small" style="line-height:1.9">إذا كان هذا البريد مسجّلًا لدينا فقد أرسلنا إليه لينك إعادة التعيين. اللينك صالح لمدة ساعة. راجع مجلد الرسائل غير المرغوبة إن لم تجده.</p><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
 EXT.actions.x_sPrivacy = function(){
   showModal('<h2>ملاحظة الخصوصية</h2><div style="line-height:1.9;font-size:14px">' +
-   '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.</p>' +
+   '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات. نرسل فقط رسائل تأكيد البريد وإعادة تعيين كلمة المرور.</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
    '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
    '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
@@ -3437,14 +3495,18 @@ EXT.forms.x_sSignup = async function(form){
   const f = new FormData(form); const name = (f.get('name')||'').toString().trim();
   if(name.length < 2 || name.length > 30){ toast('الاسم من 2 إلى 30 حرفًا', 'warn'); return; }
   try {
-    const r = await sbFetch('/auth/v1/signup', {method:'POST', body:{email:(f.get('email')||'').toString().trim(), password:(f.get('password')||'').toString(), data:{display_name:name}}});
+    const email = (f.get('email')||'').toString().trim();
+    const r = await sbFetch('/auth/v1/signup?redirect_to=' + encodeURIComponent(SB_SITE), {method:'POST', body:{email:email, password:(f.get('password')||'').toString(), data:{display_name:name}}});
+    if(r.ok && r.json && !r.json.access_token){ shCheckEmailModal(email, 'signup'); return; }
     await shAuthDone(r, name);
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
 EXT.forms.x_sLogin = async function(form){
   const f = new FormData(form);
   try {
-    const r = await sbFetch('/auth/v1/token?grant_type=password', {method:'POST', body:{email:(f.get('email')||'').toString().trim(), password:(f.get('password')||'').toString()}});
+    const email = (f.get('email')||'').toString().trim();
+    const r = await sbFetch('/auth/v1/token?grant_type=password', {method:'POST', body:{email:email, password:(f.get('password')||'').toString()}});
+    if(!r.ok && JSON.stringify((r && r.json) || {}).indexOf('email_not_confirmed') !== -1){ shCheckEmailModal(email, 'unconfirmed'); return; }
     await shAuthDone(r);
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
@@ -3773,7 +3835,8 @@ EXT.views.account = function(){
   const sec = (h, body) => '<div class="card"><h3 style="margin-top:0">' + h + '</h3>' + body + '</div>';
   return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
    '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
-   '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></p></div>' +
+   '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></p>' +
+   '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p></div>' +
    online +
    (d ? sec('منشوراتي في المدن (' + d.posts.length + ')', acItems('', d.posts, 'posts', x => x.city + ': ' + x.body)) +
         sec('إجاباتي (' + d.answers.length + ')', acItems('', d.answers, 'answers', x => x.body)) +
@@ -3790,6 +3853,17 @@ EXT.forms.x_acName = async function(form){
     if(!r.ok){ toast(sbErr(r), 'warn'); return; }
     sbSaveSession(Object.assign({}, SH.session, {name:name})); acInvalidate();
     toast('تم تغيير الاسم', 'success'); render();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+EXT.actions.x_acPwReset = async function(){
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const u = await sbFetch('/auth/v1/user', {}, t);
+    const email = u.ok && u.json && u.json.email;
+    if(!email){ toast('تعذّر معرفة بريدك. حاول لاحقًا.', 'warn'); return; }
+    const r = await sbFetch('/auth/v1/recover?redirect_to=' + encodeURIComponent(SB_SITE), {method:'POST', body:{email:email}});
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    toast('أرسلنا لينك تغيير كلمة المرور إلى بريدك', 'success');
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
 EXT.actions.x_acDel = async function(el){
