@@ -644,7 +644,7 @@ async function init(){
   await loadAll();
   render();
   handleAuthRedirect();
-  jaHandleUnsubLink();
+  if(window.jaHandleUnsubLink) jaHandleUnsubLink();
 }
 
 async function loadAll(){
@@ -3760,8 +3760,10 @@ EXT.actions.x_jaDisable = async function(el){
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
 async function jaHandleUnsubLink(){
+  if(jaHandleUnsubLink.done) return;
   const m = (location.search + location.hash).match(/unsub=([0-9a-fA-F-]{36})/);
   if(!m) return;
+  jaHandleUnsubLink.done = true;
   try {
     const r = await sbFetch('/rest/v1/rpc/unsub_job_alert', {method:'POST', body:{tok:m[1]}});
     if(r.ok && r.json === true) toast('اتوقفت تنبيهات الوظايف على بريدك', 'success');
@@ -3769,6 +3771,8 @@ async function jaHandleUnsubLink(){
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
   try { history.replaceState(null, '', location.pathname); } catch(e){}
 }
+
+window.addEventListener('load', function(){ jaHandleUnsubLink(); });
 
 EXT.sb = {SB:SB, SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
 EXT.views.cities = function(){
