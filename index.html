@@ -3444,7 +3444,7 @@ function shAuthBar(){
   if(SH.session) return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">مسجّل الدخول باسم <b>' + esc(SH.session.name || 'عضو') + '</b></span><span><button type="button" class="btn btn-ghost btn-sm" data-view="account">حسابي</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></span></div>';
   return '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small">يمكنك القراءة بدون حساب. للنشر أو الإبلاغ سجّل الدخول.</span><span><button type="button" class="btn btn-primary btn-sm" data-action="x_sAuth" data-mode="login">دخول</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sAuth" data-mode="signup">حساب جديد</button></span></div>';
 }
-const EMAILS_ON = false; // emails off until custom SMTP is set; flip to true to restore verification/reset UI
+const EMAILS_ON = true; // emails off until custom SMTP is set; flip to true to restore verification/reset UI
 function shAuthModal(mode){
   const su = mode === 'signup';
   showModal('<h2>' + (su ? 'حساب جديد' : 'تسجيل الدخول') + '</h2><form data-form="' + (su ? 'x_sSignup' : 'x_sLogin') + '">' +
