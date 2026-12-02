@@ -3400,7 +3400,7 @@ window.handleAuthRedirect = handleAuthRedirect;
 function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
-  if(m.indexOf('rate_limit') !== -1) return 'تنشر بسرعة كبيرة. انتظر قليلًا ثم حاول مرة أخرى.';
+  if(m.indexOf('rate_limit') !== -1) return 'طلبات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى.';
   if(m.indexOf('check constraint') !== -1) return 'أحد الحقول أقصر أو أطول من المسموح. راجع البيانات وحاول مرة أخرى.';
   if(r && r.status === 401) return 'انتهت جلستك. سجّل الدخول مرة أخرى.';
   if(r && r.status === 409) return 'سبق أن أبلغت عن هذا المحتوى.';
