@@ -66,6 +66,9 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .badge-demo{background:var(--warn-bg);color:var(--warn-fg)}
 .badge-verified{background:var(--ok-bg,#dcfce7);color:var(--ok-fg,#166534)}
 .badge-remote{background:var(--rem-bg,#dbeafe);color:var(--rem-fg,#1e40af)}
+.badge-new{background:#dcfce7;color:#166534}
+.bottomnav button{position:relative}
+.nav-badge{position:absolute;top:2px;inset-inline-start:calc(50% - 24px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#dc2626;color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:700;pointer-events:none}
 .job-card{display:flex;flex-direction:column;gap:6px}
 .job-title{font-weight:700;font-size:16px}
 .job-meta{color:var(--muted);font-size:13px}
@@ -229,7 +232,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 
 <nav class="bottomnav">
   <button data-view="home" type="button"><span data-ic="a-home"></span><span>الرئيسية</span></button>
-  <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span></button>
+  <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span><span class="nav-badge" id="jobsNavBadge" hidden></span></button>
   <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>سكن</span></button>
   <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
   <button data-view="more" type="button"><span data-ic="more"></span><span>المزيد</span></button>
@@ -641,6 +644,7 @@ async function init(){
   await loadAll();
   render();
   handleAuthRedirect();
+  jaHandleUnsubLink();
 }
 
 async function loadAll(){
@@ -714,6 +718,7 @@ function updateNav(){
     const cur = state.view === 'cities' ? 'community' : (moreViews.indexOf(state.view) !== -1 ? 'more' : state.view);
     b.classList.toggle('active', b.dataset.view === cur);
   });
+  if(window.jaUpdateBadge) jaUpdateBadge();
 }
 
 function renderOnboarding(){
@@ -836,7 +841,7 @@ function jobCardBrief(job){
   const isRemote = !job.isDemo && !!apiConfig.connected;
   return `
   <div class="card job-card">
-    <div class="job-title">${escapeHtml(job.title)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
+    <div class="job-title">${escapeHtml(job.title)} ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''} ${state._jaNewIds && state._jaNewIds.indexOf(job.id) !== -1 ? '<span class="badge badge-new">جديد</span>' : ''}</div>
     <div class="job-meta">
       <span>${ic('pin')} ${escapeHtml(job.country)}${job.city ? ' - ' + escapeHtml(job.city) : ''}</span>
       <span>${ic('coins')} ${escapeHtml(job.salary || 'غير محدد')}</span>
@@ -927,6 +932,12 @@ function renderJobs(){
   const shared = sbx ? sbx.slList('jobs') : null;
   if(sbx && !shared && !EXT.sb.SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
   const list = shared ? filteredJobs(shared) : filteredJobs();
+  const jaC = (window.jaCountry ? jaCountry() : '');
+  state._jaNewIds = (shared && window.jaNotifOn && jaNotifOn()) ? jaNewList(jaC).map(j => j.id) : [];
+  const jaBanner = state._jaNewIds.length
+    ? '<div class="demo-banner" style="border-color:#16a34a">🔔 عندك <b>' + state._jaNewIds.length + '</b> وظيفة جديدة في ' + escapeHtml(jaC) + ' منذ آخر زيارة. الجديد عليه علامة خضراء.</div>'
+    : '';
+  if(shared && jaC && window.jaMarkSeen) jaMarkSeen(jaC);
   const banner = shared && !EXT.sb.SL.jobsFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
@@ -973,6 +984,8 @@ function renderJobs(){
         <button type="button" class="btn btn-ghost" data-action="openAddJob">إضافة إعلان</button>
       </div>
     </form>
+    ${window.renderJobAlertsCard ? renderJobAlertsCard() : ''}
+    ${jaBanner}
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
     ${shared ? jobsSourcesNote(f) : ''}
     ${list.length ? list.slice(0, state.jobLimit || 40).map(jobCardBrief).join('') + (list.length > (state.jobLimit || 40) ? '<button type="button" class="btn btn-ghost" data-action="moreJobs" style="width:100%;margin-top:8px">عرض المزيد (' + (list.length - (state.jobLimit || 40)) + ')</button>' : '') : (shared ? '<div class="empty">' + ((f.q || f.country || f.city || f.field || f.type || f.origin) ? 'لا توجد وظائف مطابقة للفلاتر.' : 'لا توجد إعلانات وظائف بعد. كن أول من ينشر.') + '</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
@@ -3573,7 +3586,7 @@ function slMap(x){
 }
 function slMapImp(x){
   return {id:'imp-' + x.id, title:x.title, country:x.country, city:x.city || '', area:'', field:'', type:x.job_type || '', salary:x.salary || '', hours:'',
-    kind:'', price:'', description:x.description || '', contact:'', createdAt:Date.parse(x.posted_at || x.fetched_at) || Date.now(), user_id:null,
+    kind:'', price:'', description:x.description || '', contact:'', createdAt:Date.parse(x.posted_at || x.fetched_at) || Date.now(), fetchedAt:Date.parse(x.fetched_at) || 0, user_id:null,
     author:'', mine:false, shared:true, isDemo:false, imported:true, company:x.company || '', url:x.url, remote:!!x.remote, source:x.source_name};
 }
 async function slLoad(kind){
@@ -3607,6 +3620,7 @@ async function slLoad(kind){
     try { localStorage.setItem(SB_CACHE, JSON.stringify(SH.cache)); } catch(e){}
   } catch(e){ SL[kind + 'Failed'] = true; SL[kind + 'FailAt'] = Date.now(); }
   SL[kind + 'Loading'] = false;
+  if(kind === 'jobs' && window.jaUpdateBadge) jaUpdateBadge();
   if(state.view === (kind === 'jobs' ? 'jobs' : 'housing') || state.view === 'home') render();
 }
 function slRefresh(kind){ SL[kind + 'At'] = 0; SL[kind + 'Loading'] = false; return slLoad(kind); }
@@ -3647,6 +3661,113 @@ function shPostHtml(q, ans){
      (SH.session ? '<form data-form="x_sAnswer" data-qid="' + esc(q.id) + '" style="display:flex;gap:6px;margin-top:8px"><input name="body" placeholder="اكتب إجابتك..." required maxlength="400" style="flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إرسال</button></form>'
        : '<div class="muted small" style="margin-top:8px"><a href="#" data-action="x_sAuth" data-mode="login">سجّل الدخول</a> لتكتب إجابة.</div>') + '</div>' : '') + '</div>';
 }
+
+/* ===== تنبيهات الوظايف: جديد منذ آخر زيارة + اشتراك الإيميل ===== */
+const JA_KEY = 'gh_jobseen_v1';
+const JA = {subs:null, loading:false, at:0};
+function jaSeenMap(){ try { return JSON.parse(localStorage.getItem(JA_KEY) || '{}'); } catch(e){ return {}; } }
+function jaSaveSeen(m){ try { localStorage.setItem(JA_KEY, JSON.stringify(m)); } catch(e){} }
+function jaCountry(){
+  const f = state.jobFilter || {};
+  return f.country || (data.profile && data.profile.country) || '';
+}
+function jaNotifOn(){ return !!(data.settings && data.settings.notifications && data.settings.notifications.jobs); }
+function jaNewList(country){
+  if(!country) return [];
+  const l = slList('jobs'); if(!l) return [];
+  const seen = jaSeenMap()[country] || 0;
+  return l.filter(j => j.country === country && (j.fetchedAt || j.createdAt) > seen);
+}
+function jaMarkSeen(country){
+  if(!country) return;
+  const m = jaSeenMap(); m[country] = Date.now(); jaSaveSeen(m);
+}
+function jaUpdateBadge(){
+  const el = document.getElementById('jobsNavBadge'); if(!el) return;
+  let n = 0;
+  if(jaNotifOn() && state.view !== 'jobs') n = jaNewList(jaCountry()).length;
+  el.hidden = !n;
+  el.textContent = n > 99 ? '99+' : String(n);
+}
+function renderJobAlertsCard(){
+  if(!window.EXT || !EXT.sb) return '';
+  const s = EXT.sb.SH.session;
+  if(!s){
+    return '<div class="card"><h3 style="margin-top:0">🔔 تنبيهات الوظايف الجديدة</h3>'
+      + '<p class="small muted">سجّل دخولك عشان يوصلك إيميل بالوظايف الجديدة اللي بتنزل في دولتك، مرة واحدة في اليوم كحد أقصى.</p>'
+      + '<button class="btn btn-primary btn-sm" type="button" data-action="x_sAuth" data-mode="login">تسجيل الدخول</button></div>';
+  }
+  jaEnsureSubs();
+  const c = jaCountry();
+  const subs = JA.subs;
+  let body;
+  if(!subs){
+    body = '<p class="small muted">جارٍ تحميل حالة التنبيهات...</p>';
+  } else {
+    const has = c && subs.some(x => x.country === c);
+    let h = '';
+    if(has) h += '<p class="small">✅ التنبيهات شغالة لـ <b>' + esc(c) + '</b> على بريدك المسجّل.</p>';
+    else if(c) h += '<p class="small">فعّل التنبيهات لـ <b>' + esc(c) + '</b> وهيوصلك إيميل أول ما تنزل وظايف جديدة فيها.</p>'
+      + '<button class="btn btn-primary btn-sm" type="button" data-action="x_jaEnable">تفعيل التنبيهات لـ ' + esc(c) + '</button>';
+    else h += '<p class="small muted">اختار دولة من الفلتر بالأعلى أو أكمل ملفك الشخصي عشان تفعّل التنبيهات.</p>';
+    if(subs.length){
+      h += '<div class="small muted" style="margin-top:8px">تنبيهاتك الحالية: ' + subs.map(x =>
+        esc(x.country) + ' <button class="btn btn-ghost btn-sm" type="button" data-action="x_jaDisable" data-id="' + esc(x.id) + '">إيقاف</button>'
+      ).join(' • ') + '</div>';
+    }
+    body = h;
+  }
+  return '<div class="card"><h3 style="margin-top:0">🔔 تنبيهات الوظايف الجديدة</h3>' + body
+    + '<p class="small muted" style="margin-bottom:0">إيميل واحد في اليوم كحد أقصى لكل دولة، وبداخله لينك إيقاف فوري. الوظايف هي نفسها المعروضة هنا من المصادر الخارجية.</p></div>';
+}
+async function jaEnsureSubs(){
+  if(JA.loading || !SH.session) return;
+  if(JA.subs && Date.now() - JA.at < 60000) return;
+  JA.loading = true;
+  try {
+    const t = await sbToken(); if(t){
+      const r = await sbFetch('/rest/v1/job_alert_subs?select=id,country,created_at&order=created_at.desc', {}, t);
+      if(r.ok && Array.isArray(r.json)){ JA.subs = r.json; JA.at = Date.now(); }
+    }
+  } catch(e){}
+  JA.loading = false;
+  if(state.view === 'jobs') render();
+}
+EXT.actions.x_jaEnable = async function(){
+  const c = jaCountry();
+  if(!c){ toast('اختار دولة الأول', 'warn'); return; }
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    if(JA.subs && JA.subs.some(x => x.country === c)){ toast('التنبيهات مفعّلة بالفعل لـ ' + c, 'success'); return; }
+    const u = await sbFetch('/auth/v1/user', {}, t);
+    const email = u.ok && u.json && u.json.email;
+    if(!email){ toast('تعذّر معرفة بريدك. حاول لاحقًا.', 'warn'); return; }
+    const r = await sbFetch('/rest/v1/job_alert_subs', {method:'POST', headers:{Prefer:'return=minimal'}, body:{email:email, country:c}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    toast('اتفعلت التنبيهات لـ ' + c, 'success');
+    JA.subs = null; jaEnsureSubs();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+EXT.actions.x_jaDisable = async function(el){
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/job_alert_subs?id=eq.' + encodeURIComponent(el.id), {method:'DELETE', headers:{Prefer:'return=minimal'}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    toast('اتوقفت التنبيهات', 'success');
+    JA.subs = null; jaEnsureSubs();
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+};
+async function jaHandleUnsubLink(){
+  const m = (location.search + location.hash).match(/unsub=([0-9a-fA-F-]{36})/);
+  if(!m) return;
+  try {
+    const r = await sbFetch('/rest/v1/rpc/unsub_job_alert', {method:'POST', body:{tok:m[1]}});
+    if(r.ok && r.json === true) toast('اتوقفت تنبيهات الوظايف على بريدك', 'success');
+    else toast('لينك الإيقاف ده غير صالح أو التنبيه متوقف بالفعل', 'warn');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+}
+
 EXT.sb = {SB:SB, SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
 EXT.views.cities = function(){
   const cities = allCities();
