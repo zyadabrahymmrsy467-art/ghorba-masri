@@ -210,7 +210,7 @@ function loadApp(force){
   }).then(function(r){
     S.appBusy = false;
     if(!r.ok || !Array.isArray(r.json)){ S.appFailed = true; S.app = null; }
-    else S.app = r.json.filter(function(p){ return p.status === 'approved' || (SHs().session && p.user_id === SHs().session.user_id); });
+    else { S.appAt = Date.now(); S.app = r.json.filter(function(p){ return p.status === 'approved' || (SHs().session && p.user_id === SHs().session.user_id); }); }
     drawAll(); refreshPanel();
   }).catch(function(){ S.appBusy = false; S.appFailed = true; S.app = null; refreshPanel(); });
 }
@@ -462,7 +462,7 @@ function reg(){
   EXT.forms.x_mpSave = function(form){ return G.save(form); };
   return true;
 }
-G.afterRender = function(){ G.mount(); };
+G.afterRender = function(){ G.mount(); if(S.appAt && Date.now() - S.appAt > 60000 && !S.appBusy) loadApp(true); };
 G.reg = reg;
 G.askAnd = function(){ G.askLocation(); };
 reg();
