@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=52"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=53"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4805,6 +4805,70 @@ function wrapCities(){
 }
 wrapCities();
 if(!(EXT.views.cities && EXT.views.cities.__w)) window.addEventListener('load',function(){ wrapCities(); });
+/* generic tap-to-pick for every free-text country/city field */
+var GPK = null, GSEQ = 0;
+(function(){ var st = document.createElement('style'); st.textContent = '.gpk-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:flex-end;justify-content:center}.gpk-sheet{background:var(--card,#fff);color:var(--text,#111);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:14px;max-height:80vh;display:flex;flex-direction:column;box-sizing:border-box}.gpk-sheet h3{margin:0 0 8px}.gpk-sheet input[type=search]{width:100%;margin-bottom:8px;padding:10px;border-radius:10px;border:1px solid var(--border,#0003);background:var(--bg,transparent);color:inherit;font:inherit;box-sizing:border-box}.gpk-list{overflow:auto;flex:1}'; document.head.appendChild(st); })();
+function gpkCountryOpts(){ return COUNTRIES.map(function(n){ return {l:n, v:n}; }); }
+function gpkEnhance(){
+  var inputs = document.querySelectorAll('input[name=country]:not([type=hidden]),input[name=city]:not([type=hidden])');
+  Array.prototype.forEach.call(inputs, function(inp){
+    var form = inp.form || inp.closest('form'); if(!form) return;
+    var k = inp.name, lab = inp.closest('label');
+    if(!lab) return;
+    if(k === 'city' && !form.querySelector('[name=country]')) return;
+    var gid = 'g' + (++GSEQ), req = inp.required, ph = inp.getAttribute('placeholder') || '';
+    var hid = document.createElement('input'); hid.type = 'hidden'; hid.name = k; hid.value = inp.value; hid.setAttribute('data-gid', gid); if(req) hid.setAttribute('data-req', '1');
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pk-btn'; btn.setAttribute('data-action', 'x_gpk'); btn.setAttribute('data-gid', gid); btn.setAttribute('data-k', k);
+    btn.textContent = (inp.value || (k === 'country' ? 'اختر الدولة' : 'اختر المدينة')) + ' ▾';
+    inp.parentNode.insertBefore(hid, inp); inp.parentNode.insertBefore(btn, inp); inp.remove();
+  });
+}
+function gpkSchedule(){ if(gpkSchedule.t) return; gpkSchedule.t = requestAnimationFrame(function(){ gpkSchedule.t = 0; try{ gpkEnhance(); }catch(e){} }); }
+new MutationObserver(gpkSchedule).observe(document.body, {childList:true, subtree:true});
+gpkSchedule();
+function gpkList(q){
+  q = normAr((q||'').trim());
+  var o = GPK.opts.filter(function(x){ return !q || normAr(x.l).indexOf(q) !== -1; });
+  var other = GPK.k === 'city' ? '<button type="button" class="pk-opt" data-action="x_gpkSel" data-i="-2">مدينة أخرى (اكتب الاسم)</button>' : '';
+  return o.map(function(x){ return '<button type="button" class="pk-opt" data-action="x_gpkSel" data-i="' + GPK.opts.indexOf(x) + '">' + esc(x.l) + '</button>'; }).join('') + other + (o.length ? '' : '<p class="muted small">لا توجد نتائج.</p>');
+}
+EXT.actions.x_gpk = function(el){
+  var hid = document.querySelector('input[data-gid="' + el.gid + '"]'); if(!hid) return;
+  var form = hid.form, k = el.k, opts;
+  if(k === 'country') opts = gpkCountryOpts();
+  else {
+    var c = form.querySelector('input[name=country]'); c = c ? c.value : '';
+    if(!c){ toast('اختر الدولة أولًا'); return; }
+    opts = pkCities('housingFilter', c);
+  }
+  GPK = {gid:el.gid, k:k, opts:opts, req:hid.getAttribute('data-req') === '1'};
+  var ov = document.createElement('div'); ov.className = 'gpk-ov'; ov.id = 'gpkOv'; ov.setAttribute('data-action', 'x_gpkBack');
+  ov.innerHTML = '<div class="gpk-sheet" onclick="event.stopPropagation()"><h3>' + (k === 'country' ? 'اختر الدولة' : 'اختر المدينة') + '</h3><input id="gpkQ" type="search" placeholder="بحث..." autocomplete="off"><div class="gpk-list" id="gpkList">' + gpkList('') + '</div><div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-action="x_gpkClose">إلغاء</button></div></div>';
+  document.body.appendChild(ov);
+};
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'gpkQ' && GPK){ var b = document.getElementById('gpkList'); if(b) b.innerHTML = gpkList(e.target.value); } });
+EXT.actions.x_gpkClose = function(){ var o = document.getElementById('gpkOv'); if(o) o.remove(); };
+EXT.actions.x_gpkBack = function(){ EXT.actions.x_gpkClose(); };
+EXT.actions.x_gpkSel = function(el){
+  if(!GPK) return; var i = parseInt(el.i, 10), v = '';
+  if(i === -2){ v = (prompt('اكتب اسم المدينة') || '').trim(); if(!v) return; }
+  else if(i >= 0 && GPK.opts[i]) v = GPK.opts[i].v;
+  var hid = document.querySelector('input[data-gid="' + GPK.gid + '"]');
+  if(hid){
+    hid.value = v;
+    var btn = document.querySelector('button[data-gid="' + GPK.gid + '"]');
+    if(btn) btn.textContent = (v || (GPK.k === 'country' ? 'اختر الدولة' : 'اختر المدينة')) + ' ▾';
+    if(GPK.k === 'country'){
+      var ch = hid.form.querySelector('input[name=city]'); if(ch){ ch.value = ''; var cb = hid.form.querySelector('button[data-k=city]'); if(cb) cb.textContent = 'اختر المدينة ▾'; }
+    }
+  }
+  EXT.actions.x_gpkClose();
+};
+window.addEventListener('submit', function(e){
+  var f = e.target; if(!f || !f.querySelectorAll) return;
+  var miss = Array.prototype.filter.call(f.querySelectorAll('input[data-req="1"]'), function(h){ return !h.value.trim(); });
+  if(miss.length){ e.preventDefault(); e.stopImmediatePropagation(); toast(miss[0].name === 'country' ? 'اختر الدولة' : 'اختر المدينة'); }
+}, true);
 })();
 </script>
 <script>
