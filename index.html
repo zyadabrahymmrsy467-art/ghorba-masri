@@ -4569,11 +4569,13 @@ window.renderHousing = renderHousing = function(){
   var j = h.indexOf('</h1>') + 5, r = h.indexOf('<div class="section-header"><h2>النتائج ('), end = h.lastIndexOf('</div>');
   if(r < 0) return h;
   var head = h.slice(0, j), mid = h.slice(j, r), res = h.slice(r, end);
-  mid = collapseForm(mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
+  var fi = mid.indexOf('<form class="card" data-form="housingFilter">'), pre = fi > 0 ? mid.slice(0, fi) : '';
+  mid = collapseForm(fi > 0 ? mid.slice(fi) : mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
   var hasAds = res.indexOf('class="empty"') < 0;
   res = hasAds ? res.replace('<h2>النتائج (', '<h2>إعلانات الأعضاء (') : '<p class="muted small" style="margin:4px 0 12px">لا توجد إعلانات من أعضاء بعد' + ((f.country||f.city||f.q||f.kind||f.maxPrice) ? ' بهذه التصفية' : '') + '. المصادر الحقيقية بالأسفل، وتقدر تضيف إعلانك من «تصفية وبحث».</p>';
   var blk = f.country ? housingBlock() : housingAll();
-  return head + mid + res + blk + h.slice(end);
+  var add = '<div class="row" style="margin:0 0 12px"><button type="button" class="btn btn-ghost btn-sm" data-action="openAddHousing">إضافة إعلان</button></div>';
+  return head + mid + res + add + blk + pre + h.slice(end);
 };
 var rj = window.renderJobs;
 window.renderJobs = renderJobs = function(){ var h = rj(); return collapseForm(h, 'jobFilter', 'تصفية وبحث في الوظائف'); };
