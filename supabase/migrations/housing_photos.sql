@@ -13,3 +13,6 @@ alter table public.housing add column if not exists photos text[]
 -- storage needs a select policy for deletes to find the rows
 drop policy if exists housing_photos_sel on storage.objects;
 create policy housing_photos_sel on storage.objects for select to authenticated using (bucket_id = 'housing-photos' and ((storage.foldername(name))[1] = auth.uid()::text or is_admin()));
+
+-- avatars: delete/upsert need a select policy
+drop policy if exists avatars_sel on storage.objects; create policy avatars_sel on storage.objects for select to authenticated using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
