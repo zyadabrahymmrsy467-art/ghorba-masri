@@ -120,7 +120,18 @@ const GUIDES = {
       "هناك مسارات متعددة للإقامة والهجرة.",
       "استخدم الموقع الحكومي الرسمي فقط، وتجنب أي سماسرة غير مرخصين."
     ]
-  }
+  },
+  "بريطانيا": {"emergency": "999 أو 112 (الطوارئ الوطنية)", "src": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers", "srcName": "حكومة المملكة المتحدة GOV.UK", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.gov.uk/browse/visas-immigration", "immiName": "التأشيرات والهجرة (GOV.UK)"},
+  "إيطاليا": {"emergency": "112 الرقم الموحد • 113 الشرطة • 115 الإطفاء • 118 الإسعاف • 1530 خفر السواحل", "src": "https://www.interno.gov.it/it/numeri-utili", "srcName": "وزارة الداخلية الإيطالية (رقم 118 من صفحة وزارة الصحة salute.gov.it)", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.portaleimmigrazione.it", "immiName": "بوابة الهجرة الإيطالية"},
+  "فرنسا": {"emergency": "15 الإسعاف (SAMU) • 17 الشرطة • 18 الإطفاء • 114 للصم وضعاف السمع • 112 الرقم الأوروبي", "src": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954", "srcName": "Service-Public.fr", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.immigration.interieur.gouv.fr/en", "immiName": "بوابة الهجرة الفرنسية"},
+  "الولايات المتحدة": {"emergency": "911", "src": "https://www.usa.gov/report-crime", "srcName": "USA.gov", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.uscis.gov", "immiName": "USCIS (الهجرة الأمريكية)"},
+  "هولندا": {"emergency": "112", "src": "https://www.government.nl/documents/question-and-answer/emergency-number-112/when-can-i-call-112", "srcName": "حكومة هولندا", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.ind.nl/en", "immiName": "IND (الهجرة الهولندية)"},
+  "النمسا": {"emergency": "112 الرقم الأوروبي • الإطفاء 122 • الشرطة 133 • الإسعاف 144 • طبيب الطوارئ 141", "src": "https://www.gesundheit.gv.at/service/notruf/notrufnummern.html", "srcName": "gesundheit.gv.at", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."]},
+  "سويسرا": {"emergency": "112 • الشرطة 117 • الإطفاء 118 • الإسعاف 144", "src": "https://www.ch.ch/en/safety-and-justice/emergencies-and-danger/", "srcName": "ch.ch (بوابة الحكومة السويسرية)", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."]},
+  "إسبانيا": {"emergency": "112", "src": "https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/asistencia-sanitaria/numeros-urgencia", "srcName": "الإدارة العامة الإسبانية", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."]},
+  "السويد": {"emergency": "112 • الشرطة (غير الطارئ) 114 14", "src": "https://polisen.se/en/contacting-the-police/", "srcName": "شرطة السويد (و SOS Alarm)", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://www.migrationsverket.se/en", "immiName": "مصلحة الهجرة السويدية"},
+  "أستراليا": {"emergency": "000 (ومن الموبايل يعمل 112 أيضًا)", "src": "https://www.infrastructure.gov.au/media-communications/phone/triple-zero/how-call-triple-zero-000", "srcName": "حكومة أستراليا", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."], "immi": "https://immi.homeaffairs.gov.au", "immiName": "وزارة الشؤون الداخلية (الهجرة)"},
+  "البحرين": {"emergency": "الإسعاف والدفاع المدني والشرطة 999 • حوادث المرور 199", "src": "https://www.bahrain.bh/wps/portal/en/BNP/DirectoryOfEmergencyHotlineNumbers", "srcName": "بوابة البحرين الوطنية", "jobs": [], "housing": [], "residency": ["شروط الإقامة والعمل تتغير. ارجع للمصدر الرسمي وللسفارة قبل أي قرار."]}
 };
 const APP_SECTIONS = [
   [
@@ -195,6 +206,7 @@ function guideBlock(country) {
   if (g.emergency) lines.push('أرقام الطوارئ: ' + g.emergency);
   if (g.src) lines.push('المصدر الرسمي: ' + (g.srcName || '') + ' ' + g.src);
   if (g.residency?.length) lines.push('الإقامة: ' + g.residency.join(' '));
+  if (g.immi) lines.push('بوابة الهجرة الرسمية: ' + (g.immiName || '') + ' ' + g.immi);
   if (g.jobs?.length) lines.push('العمل: ' + g.jobs.join(' '));
   if (g.housing?.length) lines.push('السكن: ' + g.housing.join(' '));
   return lines.join('\n');
