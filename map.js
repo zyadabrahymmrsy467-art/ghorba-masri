@@ -225,7 +225,7 @@ function drawApp(){
 }
 
 /* ---------- أماكن قريبة من OpenStreetMap (Overpass) ---------- */
-var OVP = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+var OVP = ['https://overpass.openstreetmap.fr/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 var ovCache = {};
 G.toggleCat = function(id){ S.sel[id] = !S.sel[id]; refreshPanel(); clearTimeout(G._t); G._t = setTimeout(G.searchHere, 800); };
 G.searchHere = function(){
@@ -243,7 +243,7 @@ G.searchHere = function(){
   var i = 0;
   (function next(){
     if(i >= OVP.length){ S.osmBusy = false; S.osmMsg = L('خدمة الأماكن (OpenStreetMap) مشغولة أو لا تستجيب الآن. جرّب بعد قليل.', 'The places service (OpenStreetMap) is busy or not responding. Try again shortly.'); refreshPanel(); return; }
-    fetchJson(OVP[i++], {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8', Accept:'application/json'}, body:'data=' + encodeURIComponent(q)}, 28000).then(function(j){
+    fetchJson(OVP[i++], {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8', Accept:'application/json'}, body:'data=' + encodeURIComponent(q)}, 15000).then(function(j){
       if(!j || !Array.isArray(j.elements)) throw new Error('bad');
       ovCache[key] = {at:Date.now(), els:j.elements}; useOsm(j.elements, ids);
     }).catch(function(){ next(); });
