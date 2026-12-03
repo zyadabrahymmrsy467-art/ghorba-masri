@@ -329,7 +329,7 @@ const ACTION_ICONS = {
   joinGroup:'users', saveNews:'bookmark', savePost:'bookmark', saveWorld:'bookmark', openWorldPost:'plus', openAddNews:'plus', refreshNews:'refresh', resetAdv:'refresh'
 };
 const TEXT_ICONS = [['ابدأ','check'],['بحث','search'],['تطبيق','filter'],['إرسال','send'],['نشر','send'],['إنشاء','plus'],['إضافة','plus'],['حفظ','check'],['تغيير الموقع','pin']];
-const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['أول 30 يوم','a-checklist'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash']];
+const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['أول 30 يوم','a-checklist'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash'],['احذر النصب','alert']];
 let _decorating = false;
 function decorateIcons(root){
   if(_decorating) return; _decorating = true;
@@ -2923,7 +2923,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -3991,12 +3991,56 @@ EXT.homeTop = function(){
   } catch(e){ console.warn(e); }
   return h;
 };
+/* ---- احذر النصب: تحذيرات وروابط الإبلاغ الرسمية لكل دولة (مصادر حكومية/معترف بها، اتفحصت بتاريخ SCAM_DATE) ---- */
+const SCAM_DATE = '2026-12-03';
+const SCAM_SIGNS = [
+ 'وظيفة تطلب منك دفع رسوم توظيف أو تأمين أو فيزا قبل ما تبدأ: الوظيفة الحقيقية بتدفعلك، مش بتاخد منك.',
+ 'وعد بتأشيرة أو إقامة "مضمونة" مقابل فلوس.',
+ 'سكن بعربون أو إيجار قبل المعاينة أو بدون عقد مكتوب.',
+ 'التواصل كله على واتساب أو تلجرام، ومرتب عالي جدًا بدون مقابلة عمل حقيقية.',
+ 'ضغط واستعجال: "العرض بينتهي النهارده" أو "ابعت الفلوس دلوقتي".',
+ 'طلب الدفع بحوالة غير رسمية أو عملات رقمية أو بطاقات هدايا.',
+ 'انتحال اسم شركة معروفة بإيميل مجاني أو رقم شخصي.'
+];
+const SCAM_DATA = {
+ 'السعودية': [['تحذير','خدمة الإبلاغ عن الاتصالات المشبوهة 330330 - هيئة الاتصالات والفضاء والتقنية','https://www.cst.gov.sa/services/330330-Service'],['بلاغ','بلاغات الجرائم المعلوماتية - المنصة الوطنية الموحدة','https://my.gov.sa/ar/services/398352'],['بلاغ','الإبلاغ عن الاحتيال المالي - المنصة الوطنية الموحدة','https://my.gov.sa/en/services/538742']],
+ 'الإمارات': [['تحذير','الأمن السيبراني والسلامة الرقمية - البوابة الرسمية u.ae','https://u.ae/en/information-and-services/justice-safety-and-the-law/safety/cyber-safety-and-digital-security'],['بلاغ','الإبلاغ عن الجرائم الاقتصادية - البوابة الرسمية u.ae','https://u.ae/en/information-and-services/business/important-digital-services/reporting-economic-crimes'],['بلاغ','الإبلاغ عن جريمة إلكترونية - شرطة دبي (eCrime)','https://www.dubaipolice.gov.ae/app/services/ecrime']],
+ 'الكويت': [['تحذير','إدارة حماية المستهلك - وزارة التجارة والصناعة','https://www.moci.gov.kw/ar/about-us/deputies-and-departments/assistant-agency-supervision-and-consumer-protection/consumer-protection-department/'],['بلاغ','خدمات حماية المستهلك والشكاوى - البوابة الإلكترونية الرسمية لدولة الكويت','https://e.gov.kw/sites/kgoarabic/Pages/eServices/MOCI/ConsumerProtectionServices.aspx']],
+ 'قطر': [['تحذير','إدارة حماية المستهلك ومكافحة الغش التجاري - وزارة التجارة والصناعة','https://www.moci.gov.qa/departments/adart-hmayt-almsthlk-wmkafht-alghsh-altjary'],['بلاغ','الخط الساخن لمكافحة الاحتيال والإبلاغ "بلاغ" - بوابة حكومي','https://hukoomi.gov.qa/en/services/antifraud-and-whistleblowing-hotline-service-balagh']],
+ 'ألمانيا': [['تحذير','تحذير مراكز حماية المستهلك من إعلانات الوظائف المزيفة (Job-Scamming)','https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/gefaelschte-stellenanzeigen-was-ist-jobscamming-28475'],['بلاغ','تقديم بلاغ جنائي (Onlinewache) - الشرطة الجنائية الاتحادية BKA','https://www.bka.de/DE/KontaktAufnehmen/Strafanzeige/strafanzeige_node.html']],
+ 'فرنسا': [['تحذير','مساعدة ضحايا الجرائم الإلكترونية - Cybermalveillance (حكومي)','https://www.cybermalveillance.gouv.fr/'],['بلاغ','الإبلاغ عن نصب أو ممارسات تجارية مسيئة - SignalConso (حكومي)','https://signal.conso.gouv.fr/fr/arnaque-escroquerie']],
+ 'إيطاليا': [['تحذير','نصائح الشرطة البريدية ضد النصب الإلكتروني - شرطة الدولة','https://www.poliziadistato.it/articolo/falso-trading-online--i-consigli-della-polizia-postale'],['بلاغ','بلاغ إلكتروني عن الجرائم المعلوماتية - الشرطة البريدية','https://www.commissariatodips.it/special/denuncia-per-reati-telematici/index.html']],
+ 'إسبانيا': [['تحذير','كيف تبلّغ لو وقعت ضحية احتيال - المعهد الوطني للأمن السيبراني INCIBE','https://www.incibe.es/ciudadania/ayuda/denuncia'],['بلاغ','البلاغ الإلكتروني - الشرطة الوطنية','https://denuncias.policia.es/home']],
+ 'هولندا': [['تحذير','الخط الوطني لمساعدة ضحايا الاحتيال - Fraudehelpdesk','https://www.fraudehelpdesk.nl/fraude-melden/particulier/'],['بلاغ','تقديم بلاغ احتيال - الشرطة الهولندية','https://www.politie.nl/aangifte-of-melding-doen/aangifte-van-oplichting.html']],
+ 'النمسا': [['تحذير','تحذيرات الاحتيال على الإنترنت ومساعدة الضحايا - Watchlist Internet','https://www.watchlist-internet.at/beratung-und-hilfe/'],['بلاغ','جهات الإبلاغ الرسمية عن الجرائم الإلكترونية - البوابة الحكومية','https://www.onlinesicherheit.gv.at/Themen/Erste-Hilfe/Meldestellen.html']],
+ 'السويد': [['تحذير','تحذيرات الاحتيال - هيئة المستهلك السويدية Konsumentverket','https://www.konsumentverket.se/omrade/bluffar-och-bedragerier'],['بلاغ','كيف تبلّغ الشرطة عن احتيال - الشرطة السويدية','https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/']],
+ 'المملكة المتحدة': [['تحذير','تعرف على النصب وكيفية الإبلاغ عنه - Citizens Advice (المشورة الرسمية للمستهلك)','https://www.citizensadvice.org.uk/consumer/scams/reporting-a-scam/'],['بلاغ','الإبلاغ عن احتيال أو جريمة إلكترونية - Action Fraud','https://www.actionfraud.police.uk/how-to-report-fraud']],
+ 'الولايات المتحدة': [['تحذير','النصب والاحتيال - الدليل الحكومي USAGov','https://www.usa.gov/scams-and-fraud'],['بلاغ','الإبلاغ عن الاحتيال - لجنة التجارة الفيدرالية FTC','https://reportfraud.ftc.gov/']],
+ 'كندا': [['تحذير','كيف تبلّغ عن النصب - مكتب المنافسة الكندي','https://competition-bureau.canada.ca/en/fraud-and-scams/tips-and-advice/how-report-fraud-and-scams-canada'],['بلاغ','المركز الكندي لمكافحة الاحتيال CAFC','https://antifraudcentre.ca/index-eng.htm']],
+ 'أستراليا': [['تحذير','تحذيرات نصب الوظائف والتوظيف - Scamwatch الحكومية','https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams'],['بلاغ','الإبلاغ عن جريمة إلكترونية - ReportCyber','https://www.cyber.gov.au/report-and-recover/report']],
+ 'تركيا': [['بلاغ','تقديم شكوى رسمية - مركز اتصال رئاسة الجمهورية CİMER','https://www.cimer.gov.tr/'],['بلاغ','الإبلاغ عن روابط وحوادث الاحتيال الإلكتروني - USOM','https://www.usom.gov.tr/ihbar']]
+};
+EXT.views.scams = function(){
+  const names = Object.keys(SCAM_DATA);
+  let c = state.scamCountry;
+  if(!SCAM_DATA[c]) c = SCAM_DATA[data.profile.country] ? data.profile.country : names[0];
+  const links = SCAM_DATA[c].map(l => '<p style="margin:8px 0"><span class="badge">' + esc(l[0]) + '</span> <a href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[1]) + '</a></p>').join('');
+  return '<div class="container"><h1>' + ic('alert','ic-h') + 'احذر النصب</h1>'
+   + '<div class="demo-banner">علامات التحذير عامة للاسترشاد، وروابط التحذير والإبلاغ من مواقع حكومية أو جهات معترف بها رسميًا، اتفحصت وشغالة بتاريخ ' + SCAM_DATE + '. لو وقعت في نصب بلّغ الجهة الرسمية في دولتك فورًا، ولو دفعت فلوس كلم بنكك في الحال.</div>'
+   + '<div class="card guide-sec"><h3>' + ic('alert') + ' علامات النصب الشائعة</h3><ul>' + SCAM_SIGNS.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul><p class="muted small">العلامات مجمّعة من صفحات التوعية الرسمية المذكورة تحت كل دولة.</p></div>'
+   + '<div class="chips">' + names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="x_scamCountry" data-c="' + esc(n) + '">' + esc(n) + '</button>').join('') + '</div>'
+   + '<div class="card guide-sec"><h3>' + ic('flag') + ' ' + esc(c) + '</h3>' + links + '</div>'
+   + '<p class="muted small">الدليل يغطي ' + names.length + ' دولة حاليًا والباقي بيتضاف تدريجيًا. لو دولتك مش موجودة، بلّغ عند الجهة الرسمية فيها (الشرطة أو حماية المستهلك).</p>'
+   + '</div>';
+};
+EXT.actions.x_scamCountry = function(el){ state.scamCountry = el.c; render(); };
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
    '<button data-view="apps" type="button"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
    '<button data-view="docs" type="button"><span data-ic="a-docs"></span><span>مستنداتي</span></button>' +
-   '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button></div>';
+   '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>' +
+   '<button data-view="scams" type="button"><span data-ic="alert"></span><span>احذر النصب</span></button></div>';
 };
 /* ---- حسابي: الاسم، محتواي، حذف الحساب (Supabase) ---- */
 const AC = {data:null, loading:false, failed:false, at:0, uid:null};
@@ -4237,6 +4281,7 @@ EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="apps"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
+   '<button type="button" data-view="scams"><span data-ic="alert"></span><span>احذر النصب</span></button>' +
    '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
    '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
 };
