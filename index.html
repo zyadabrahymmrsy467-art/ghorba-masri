@@ -226,6 +226,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
   <div class="brand">غربة مصري</div>
   <div class="topbar-actions">
     <span class="api-dot" id="apiDot" title="حالة الخادم"></span>
+    <button class="icon-btn" data-view="inbox" aria-label="الإشعارات" type="button" style="position:relative"><span data-ic="bell"></span><span class="nav-badge" id="ibxBadge" hidden style="top:-2px;inset-inline-start:auto;inset-inline-end:-2px"></span></button>
     <button class="icon-btn" data-view="search" aria-label="بحث" type="button"><span data-ic="a-advsearch"></span></button>
     <button class="icon-btn" data-action="toggleTheme" id="themeBtn" aria-label="تبديل الوضع الليلي" type="button"><span data-ic="moon"></span></button>
     <button class="icon-btn" data-view="settings" aria-label="الإعدادات" type="button"><span data-ic="a-settings"></span></button>
@@ -4443,6 +4444,51 @@ document.addEventListener('keydown', function(e){
   const t = e.target;
   if((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.tagName !== 'BUTTON'){ e.preventDefault(); t.click(); }
 });
+/* ---- مركز الإشعارات: صندوق واحد للمستندات والوظائف الجديدة والمقابلات ---- */
+const IBX = {key:'gm_inbox_read'};
+function ibxRead(){ try { return JSON.parse(localStorage.getItem(IBX.key) || '{}') || {}; } catch(e){ return {}; } }
+function ibxSave(m){ try { localStorage.setItem(IBX.key, JSON.stringify(m)); } catch(e){} }
+function ibxItems(){
+  const out = [];
+  try { (X.docs ? urgentDocs() : []).forEach(d => { const i = docInfo(d); out.push({id:'doc-' + d.id + '-' + (d.expiry || ''), kind:'doc', icon:'⚠️', title:(d.name || d.type || 'مستند') + ' - ' + i.label, text:i.text + (d.type ? ' (' + d.type + ')' : ''), view:'docs', sort:i.n}); }); } catch(e){}
+  try {
+    const c = window.jaCountry ? window.jaCountry() : ''; const l = c && window.jaNewList ? window.jaNewList(c) : [];
+    if(l.length) out.push({id:'jobs-' + c + '-' + l.length + '-' + l[0].id, kind:'jobs', icon:'💼', title:l.length + ' وظيفة جديدة في ' + c, text:'وظائف اتضافت من آخر زيارة لك لقسم الوظائف.', view:'jobs', sort:50});
+  } catch(e){}
+  try {
+    if(SH.session && AP.data){ AP.data.filter(a => a.status === 'interview' && a.interview_at).forEach(a => { const ms = Date.parse(a.interview_at) - Date.now(); if(ms > 0 && ms < 7 * 864e5){ out.push({id:'iv-' + a.id + '-' + a.interview_at, kind:'iv', icon:'📅', title:'مقابلة: ' + a.title + (a.company ? ' - ' + a.company : ''), text:apFmtDT(a.interview_at), view:'apps', sort:Math.round(ms / 864e5)}); } }); }
+  } catch(e){}
+  return out.sort((a, b) => a.sort - b.sort);
+}
+function ibxUnread(){ const r = ibxRead(); return ibxItems().filter(x => !r[x.id]).length; }
+function ibxBadge(){
+  const b = document.getElementById('ibxBadge'); if(!b) return;
+  const n = ibxUnread(); b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n);
+}
+EXT.views.inbox = function(){
+  if(SH.session && !AP.data && !AP.loading && !AP.failed) apLoad().then(function(){ if(state.view === 'inbox') render(); });
+  const items = ibxItems(), r = ibxRead();
+  const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const on = X.notif && X.notif.enabled && perm === 'granted';
+  let h = '<div class="container"><h1>' + ic('bell', 'ic-h') + 'الإشعارات</h1>';
+  if(!items.length) h += '<div class="empty">مفيش إشعارات دلوقتي. هنا هتلاقي تنبيهات المستندات اللي قربت تنتهي، والوظائف الجديدة في دولتك، ومواعيد مقابلاتك.</div>';
+  else {
+    h += '<div style="margin:0 0 10px"><button class="btn btn-ghost btn-sm" type="button" data-action="x_ibxAll">تعليم الكل كمقروء</button></div>';
+    h += items.map(x => '<button type="button" class="card" data-action="x_ibxOpen" data-id="' + escapeHtml(x.id) + '" data-v="' + x.view + '" style="width:100%;text-align:right;display:block;font:inherit;color:inherit;' + (r[x.id] ? 'opacity:.65' : 'border-inline-start:4px solid var(--primary)') + '"><b>' + x.icon + ' ' + escapeHtml(x.title) + '</b><div class="small muted" style="margin-top:4px">' + escapeHtml(x.text) + '</div></button>').join('');
+  }
+  if(!SH.session) h += '<div class="info-box">سجّل دخولك عشان تظهر هنا مواعيد مقابلاتك.</div>';
+  if(perm !== 'unsupported') h += '<div class="card"><b>إشعارات الجهاز</b><p class="small muted">' + (on ? 'مفعّلة: بيجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. الإيميلات للوظائف والمقابلات بتتفعّل من أقسامها.' : 'فعّلها عشان يجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. على الآيفون بتشتغل بس لو ضفت التطبيق للشاشة الرئيسية.') + '</p><button class="btn btn-ghost btn-sm" type="button" data-action="x_docNotif">' + ic('bell') + ' ' + (on ? 'إيقاف' : 'تفعيل') + '</button></div>';
+  return h + '</div>';
+};
+EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.dataset.id] = Date.now(); ibxSave(m); navigate(el.dataset.v); };
+EXT.actions.x_ibxAll = function(){ const m = ibxRead(); ibxItems().forEach(x => { m[x.id] = Date.now(); }); ibxSave(m); render(); };
+if(EXT.moreViews.indexOf('inbox') === -1) EXT.moreViews.push('inbox');
+(function(){
+  const un = window.updateNav;
+  window.updateNav = function(){ un(); try { ibxBadge(); } catch(e){} };
+  setInterval(function(){ try { ibxBadge(); if(SH.session && !AP.data && !AP.loading && !AP.failed) apLoad().then(ibxBadge); } catch(e){} }, 60000);
+  setTimeout(function(){ try { if(SH.session && !AP.data && !AP.loading) apLoad().then(ibxBadge); ibxBadge(); } catch(e){} }, 4000);
+})();
 startPrayerTimer();
 setInterval(function(){ EXT.checkDocNotifs(); }, 3600000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) EXT.checkDocNotifs(); });
