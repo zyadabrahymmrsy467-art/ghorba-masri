@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=56"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=57"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4733,6 +4733,88 @@ var CUR_CITIES = {
  'أستراليا':[['سيدني','Sydney'],['ملبورن','Melbourne'],['بريزبان','Brisbane'],['بيرث','Perth']],
  'تركيا':[['إسطنبول','Istanbul'],['أنقرة','Ankara'],['إزمير','Izmir']]
 };
+/* hand-written major cities for every country in the list (Arabic|English) */
+(function(){
+  var RAW = {
+   'مصر':'القاهرة|Cairo,الجيزة|Giza,الإسكندرية|Alexandria,الإسماعيلية|Ismailia,أسوان|Aswan,أسيوط|Asyut,الأقصر|Luxor,البحيرة (دمنهور)|Damanhur,بني سويف|Beni Suef,بورسعيد|Port Said,جنوب سيناء (شرم الشيخ)|Sharm El Sheikh,الدقهلية (المنصورة)|Mansoura,دمياط|Damietta,سوهاج|Sohag,السويس|Suez,الشرقية (الزقازيق)|Zagazig,شمال سيناء (العريش)|Arish,الغربية (طنطا)|Tanta,الفيوم|Fayoum,القليوبية (بنها)|Banha,قنا|Qena,كفر الشيخ|Kafr El Sheikh,مطروح|Marsa Matruh,المنوفية (شبين الكوم)|Shebin El Kom,المنيا|Minya,الوادي الجديد (الخارجة)|Kharga,البحر الأحمر (الغردقة)|Hurghada,6 أكتوبر|6th of October,العاشر من رمضان|10th of Ramadan,القاهرة الجديدة|New Cairo,العاصمة الإدارية|New Administrative Capital,المحلة الكبرى|Mahalla,شبرا الخيمة|Shubra El Kheima',
+   'البحرين':'المنامة|Manama,المحرق|Muharraq,الرفاع|Riffa,مدينة عيسى|Isa Town,سترة|Sitra',
+   'عمان':'مسقط|Muscat,صلالة|Salalah,صحار|Sohar,نزوى|Nizwa,صور|Sur,السيب|Seeb',
+   'الأردن':'عمّان|Amman,إربد|Irbid,الزرقاء|Zarqa,العقبة|Aqaba,السلط|Salt,مادبا|Madaba',
+   'لبنان':'بيروت|Beirut,طرابلس|Tripoli,صيدا|Sidon,صور|Tyre,زحلة|Zahle,جونيه|Jounieh',
+   'سوريا':'دمشق|Damascus,حلب|Aleppo,حمص|Homs,اللاذقية|Latakia,حماة|Hama,طرطوس|Tartus',
+   'العراق':'بغداد|Baghdad,البصرة|Basra,الموصل|Mosul,أربيل|Erbil,النجف|Najaf,كربلاء|Karbala,السليمانية|Sulaymaniyah',
+   'فلسطين':'القدس|Jerusalem,رام الله|Ramallah,غزة|Gaza,نابلس|Nablus,الخليل|Hebron,بيت لحم|Bethlehem',
+   'اليمن':'صنعاء|Sanaa,عدن|Aden,تعز|Taiz,الحديدة|Hodeidah,المكلا|Mukalla',
+   'السودان':'الخرطوم|Khartoum,أم درمان|Omdurman,بورتسودان|Port Sudan,كسلا|Kassala,نيالا|Nyala',
+   'ليبيا':'طرابلس|Tripoli,بنغازي|Benghazi,مصراتة|Misrata,سبها|Sabha,طبرق|Tobruk',
+   'تونس':'تونس العاصمة|Tunis,صفاقس|Sfax,سوسة|Sousse,القيروان|Kairouan,بنزرت|Bizerte',
+   'الجزائر':'الجزائر العاصمة|Algiers,وهران|Oran,قسنطينة|Constantine,عنابة|Annaba,سطيف|Setif',
+   'المغرب':'الدار البيضاء|Casablanca,الرباط|Rabat,مراكش|Marrakesh,فاس|Fes,طنجة|Tangier,أكادير|Agadir',
+   'موريتانيا':'نواكشوط|Nouakchott,نواذيبو|Nouadhibou,روصو|Rosso,كيهيدي|Kaedi',
+   'الصومال':'مقديشو|Mogadishu,هرجيسا|Hargeisa,كيسمايو|Kismayo,بوصاصو|Bosaso',
+   'جيبوتي':'جيبوتي|Djibouti,علي صبيح|Ali Sabieh,تاجورة|Tadjoura,أبخ|Obock',
+   'جزر القمر':'موروني|Moroni,موتسامودو|Mutsamudu,فومبوني|Fomboni',
+   'تركيا':'إسطنبول|Istanbul,أنقرة|Ankara,إزمير|Izmir,بورصة|Bursa,أنطاليا|Antalya,غازي عنتاب|Gaziantep',
+   'ألمانيا':'برلين|Berlin,ميونخ|Munich,هامبورغ|Hamburg,فرانكفورت|Frankfurt,كولونيا|Cologne,دوسلدورف|Düsseldorf,شتوتغارت|Stuttgart,لايبزيغ|Leipzig,دريسدن|Dresden,هانوفر|Hanover,نورمبرغ|Nuremberg,بريمن|Bremen,دورتموند|Dortmund,إيسن|Essen',
+   'فرنسا':'باريس|Paris,ليون|Lyon,مرسيليا|Marseille,تولوز|Toulouse,نيس|Nice,نانت|Nantes,ستراسبورغ|Strasbourg,بوردو|Bordeaux,ليل|Lille',
+   'إيطاليا':'روما|Rome,ميلانو|Milan,نابولي|Naples,تورينو|Turin,بولونيا|Bologna,فلورنسا|Florence,البندقية|Venice,جنوة|Genoa',
+   'إسبانيا':'مدريد|Madrid,برشلونة|Barcelona,فالنسيا|Valencia,إشبيلية|Seville,بلباو|Bilbao,ملقة|Malaga,سرقسطة|Zaragoza',
+   'البرتغال':'لشبونة|Lisbon,بورتو|Porto,براغا|Braga,فارو|Faro,كويمبرا|Coimbra',
+   'المملكة المتحدة':'لندن|London,مانشستر|Manchester,برمنغهام|Birmingham,إدنبرة|Edinburgh,ليفربول|Liverpool,غلاسكو|Glasgow,ليدز|Leeds,بريستول|Bristol,كارديف|Cardiff',
+   'أيرلندا':'دبلن|Dublin,كورك|Cork,غالواي|Galway,ليمريك|Limerick',
+   'هولندا':'أمستردام|Amsterdam,روتردام|Rotterdam,لاهاي|The Hague,أوتريخت|Utrecht,أيندهوفن|Eindhoven,غرونينغن|Groningen',
+   'بلجيكا':'بروكسل|Brussels,أنتويرب|Antwerp,غنت|Ghent,لييج|Liège,بروج|Bruges',
+   'سويسرا':'زيورخ|Zurich,جنيف|Geneva,بازل|Basel,برن|Bern,لوزان|Lausanne',
+   'النمسا':'فيينا|Vienna,غراتس|Graz,سالزبورغ|Salzburg,لينتس|Linz,إنسبروك|Innsbruck',
+   'السويد':'ستوكهولم|Stockholm,غوتنبرغ|Gothenburg,مالمو|Malmö,أوبسالا|Uppsala',
+   'النرويج':'أوسلو|Oslo,بيرغن|Bergen,تروندهايم|Trondheim,ستافنغر|Stavanger',
+   'الدنمارك':'كوبنهاغن|Copenhagen,آرهوس|Aarhus,أودنسه|Odense,آلبورغ|Aalborg',
+   'فنلندا':'هلسنكي|Helsinki,تامبيري|Tampere,توركو|Turku,إسبو|Espoo',
+   'بولندا':'وارسو|Warsaw,كراكوف|Krakow,فروتسواف|Wroclaw,غدانسك|Gdansk,بوزنان|Poznan',
+   'التشيك':'براغ|Prague,برنو|Brno,أوسترافا|Ostrava,بيلزن|Pilsen',
+   'رومانيا':'بوخارست|Bucharest,كلوج نابوكا|Cluj-Napoca,تيميشوارا|Timisoara,ياش|Iasi,كونستانتا|Constanta',
+   'اليونان':'أثينا|Athens,سالونيك|Thessaloniki,باتراس|Patras,هيراكليون|Heraklion',
+   'روسيا':'موسكو|Moscow,سانت بطرسبورغ|Saint Petersburg,نوفوسيبيرسك|Novosibirsk,قازان|Kazan,يكاترينبورغ|Yekaterinburg',
+   'أوكرانيا':'كييف|Kyiv,لفيف|Lviv,أوديسا|Odesa,خاركيف|Kharkiv,دنيبرو|Dnipro',
+   'الولايات المتحدة':'نيويورك|New York,لوس أنجلوس|Los Angeles,شيكاغو|Chicago,هيوستن|Houston,واشنطن|Washington,سان فرانسيسكو|San Francisco,ميامي|Miami,بوسطن|Boston,سياتل|Seattle,دالاس|Dallas,أتلانتا|Atlanta,ديترويت|Detroit,فيلادلفيا|Philadelphia',
+   'كندا':'تورونتو|Toronto,مونتريال|Montreal,فانكوفر|Vancouver,كالجاري|Calgary,أوتاوا|Ottawa,إدمونتون|Edmonton,وينيبيغ|Winnipeg,مسيساجا|Mississauga',
+   'المكسيك':'مكسيكو سيتي|Mexico City,غوادالاخارا|Guadalajara,مونتيري|Monterrey,كانكون|Cancun,بويبلا|Puebla',
+   'البرازيل':'ساو باولو|Sao Paulo,ريو دي جانيرو|Rio de Janeiro,برازيليا|Brasilia,سلفادور|Salvador,كوريتيبا|Curitiba',
+   'الأرجنتين':'بوينس آيرس|Buenos Aires,قرطبة|Cordoba,روساريو|Rosario,مندوزا|Mendoza',
+   'تشيلي':'سانتياغو|Santiago,فالبارايسو|Valparaiso,كونسبسيون|Concepcion,أنتوفاغاستا|Antofagasta',
+   'كولومبيا':'بوغوتا|Bogota,ميديين|Medellin,كالي|Cali,بارانكيا|Barranquilla,قرطاجنة|Cartagena',
+   'بيرو':'ليما|Lima,أريكويبا|Arequipa,كوسكو|Cusco,تروخيو|Trujillo',
+   'أستراليا':'سيدني|Sydney,ملبورن|Melbourne,بريزبان|Brisbane,بيرث|Perth,أديلايد|Adelaide,كانبرا|Canberra,غولد كوست|Gold Coast',
+   'نيوزيلندا':'أوكلاند|Auckland,ولينغتون|Wellington,كرايستشيرش|Christchurch,هاميلتون|Hamilton',
+   'اليابان':'طوكيو|Tokyo,أوساكا|Osaka,كيوتو|Kyoto,يوكوهاما|Yokohama,ناغويا|Nagoya,فوكوكا|Fukuoka,سابورو|Sapporo',
+   'الصين':'بكين|Beijing,شنغهاي|Shanghai,قوانغتشو|Guangzhou,شنتشن|Shenzhen,هونغ كونغ|Hong Kong,تشنغدو|Chengdu,ووهان|Wuhan,هانغتشو|Hangzhou',
+   'كوريا الجنوبية':'سيول|Seoul,بوسان|Busan,إنتشون|Incheon,دايغو|Daegu,دايجون|Daejeon',
+   'الهند':'نيودلهي|New Delhi,مومباي|Mumbai,بنغالور|Bengaluru,حيدر أباد|Hyderabad,تشيناي|Chennai,كولكاتا|Kolkata,بيون|Pune,أحمد آباد|Ahmedabad',
+   'باكستان':'كراتشي|Karachi,لاهور|Lahore,إسلام آباد|Islamabad,روالبندي|Rawalpindi,فيصل آباد|Faisalabad,بيشاور|Peshawar',
+   'بنغلاديش':'دكا|Dhaka,شيتاغونغ|Chittagong,خولنا|Khulna,راجشاهي|Rajshahi,سيلهيت|Sylhet',
+   'إندونيسيا':'جاكرتا|Jakarta,سورابايا|Surabaya,باندونغ|Bandung,ميدان|Medan,بالي (دنباسار)|Denpasar',
+   'ماليزيا':'كوالالمبور|Kuala Lumpur,جورج تاون (بينانغ)|George Town,جوهور بارو|Johor Bahru,بوتراجايا|Putrajaya,كوتشينغ|Kuching',
+   'سنغافورة':'سنغافورة|Singapore',
+   'تايلاند':'بانكوك|Bangkok,شيانغ ماي|Chiang Mai,بوكيت|Phuket,باتايا|Pattaya,خون كاين|Khon Kaen',
+   'الفلبين':'مانيلا|Manila,كويزون سيتي|Quezon City,سيبو|Cebu,دافاو|Davao,ماكاتي|Makati',
+   'فيتنام':'هانوي|Hanoi,هوشي منه|Ho Chi Minh City,دا نانغ|Da Nang,هايفونغ|Hai Phong,كان ثو|Can Tho',
+   'جنوب أفريقيا':'جوهانسبورغ|Johannesburg,كيب تاون|Cape Town,ديربان|Durban,بريتوريا|Pretoria,بورت إليزابيث|Gqeberha',
+   'نيجيريا':'لاغوس|Lagos,أبوجا|Abuja,كانو|Kano,إبادان|Ibadan,بورت هاركورت|Port Harcourt',
+   'كينيا':'نيروبي|Nairobi,مومباسا|Mombasa,كيسومو|Kisumu,ناكورو|Nakuru,إلدوريت|Eldoret',
+   'إثيوبيا':'أديس أبابا|Addis Ababa,دير داوا|Dire Dawa,بحر دار|Bahir Dar,مقلي|Mekelle,هواسا|Hawassa',
+   'غانا':'أكرا|Accra,كوماسي|Kumasi,تاماليه|Tamale,تاكورادي|Takoradi,كيب كوست|Cape Coast',
+   'تنزانيا':'دار السلام|Dar es Salaam,دودوما|Dodoma,أروشا|Arusha,موانزا|Mwanza,زنجبار|Zanzibar',
+   'أوغندا':'كمبالا|Kampala,إنتيبي|Entebbe,غولو|Gulu,جينجا|Jinja,مبارارا|Mbarara'
+  };
+  var ADD = {'السعودية':'الطائف|Taif,تبوك|Tabuk,أبها|Abha,بريدة|Buraydah,حائل|Hail,جازان|Jazan,نجران|Najran,الجبيل|Jubail,ينبع|Yanbu',
+   'الإمارات':'رأس الخيمة|Ras Al Khaimah,العين|Al Ain,الفجيرة|Fujairah,أم القيوين|Umm Al Quwain',
+   'الكويت':'الأحمدي|Ahmadi,الجهراء|Jahra,الفروانية|Farwaniya,الفحيحيل|Fahaheel',
+   'قطر':'أم صلال|Umm Salal,الخور|Al Khor,الشمال|Al Shamal,الشحانية|Al Shahaniya'};
+  window.CUR_CITIES_EXTRA = {};
+  function parse(s){ return s.split(',').map(function(x){ var p = x.split('|'); return [p[0].trim(), (p[1] || p[0]).trim()]; }); }
+  Object.keys(RAW).forEach(function(k){ if(!CUR_CITIES[k]) CUR_CITIES[k] = parse(RAW[k]); });
+  Object.keys(ADD).forEach(function(k){ var have = {}; (CUR_CITIES[k] || (CUR_CITIES[k] = [])).forEach(function(p){ have[p[0]] = 1; }); parse(ADD[k]).forEach(function(p){ if(!have[p[0]]) CUR_CITIES[k].push(p); }); });
+})();
 var PK = null;
 function pkCleanCity(c){ c = String(c||'').replace(/^\d+\s*/, '').split(',')[0].trim(); return c.length > 1 && c.length < 40 ? c : ''; }
 function pkCities(fk, country){
