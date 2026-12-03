@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=76"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=77"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=76" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=77" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -935,7 +935,7 @@ function housingCardBrief(h){
       <span>${ic('pin')} ${escapeHtml(h.country)} - ${escapeHtml(h.city)}</span>
       <span>${ic('coins')} ${escapeHtml(h.price || 'غير محدد')}</span>
     </div>
-    <div class="job-meta"><span>${ic('home')} ${escapeHtml(h.kind)}</span></div>
+    <div class="job-meta"><span>${ic('home')} ${escapeHtml(h.kind)}</span>${houseFacts(h).map(f => '<span>' + escapeHtml(f) + '</span>').join('')}${h.availableFrom ? '<span>' + escapeHtml(T2('متاح من ','Available ') + h.availableFrom) + '</span>' : ''}${(h.lat != null && h.lon != null) ? '<span>' + escapeHtml(T2('موقع دقيق على الخريطة','Exact map pin')) + '</span>' : ''}</div>
     ${h.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(h.author)}</span><span>${escapeHtml(timeAgo(h.createdAt))}</span></div>` : ''}
     <div class="job-actions">
       <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${escapeHtml(h.id)}">التفاصيل</button>
@@ -1572,6 +1572,9 @@ function showHousingDetail(id){
       <p><strong>المكان:</strong> ${escapeHtml(h.country)} — ${escapeHtml(h.city)}${h.area ? ' — ' + escapeHtml(h.area) : ''}</p>
       <p><strong>النوع:</strong> ${escapeHtml(h.kind)}</p>
       <p><strong>السعر:</strong> ${escapeHtml(h.price || 'غير محدد')}</p>
+      ${houseFacts(h).length ? '<p><strong>' + T2('التفاصيل', 'Details') + ':</strong> ' + escapeHtml(houseFacts(h).join(' | ')) + '</p>' : ''}
+      ${h.availableFrom ? '<p><strong>' + T2('متاح من', 'Available from') + ':</strong> ' + escapeHtml(h.availableFrom) + '</p>' : ''}
+      ${(h.lat != null && h.lon != null) ? '<p><a href="https://www.openstreetmap.org/?mlat=' + h.lat + '&mlon=' + h.lon + '#map=17/' + h.lat + '/' + h.lon + '" target="_blank" rel="noopener noreferrer">' + T2('عرض الموقع على الخريطة', 'View location on the map') + ' ↗</a></p>' : ''}
       <p><strong>الوصف:</strong> ${escapeHtml(h.description || '')}</p>
       <p><strong>التواصل:</strong> ${escapeHtml(h.contact || '')}</p>
       ${h.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(h.author)} — ${escapeHtml(timeAgo(h.createdAt))}</p>` : ''}
@@ -1656,6 +1659,14 @@ function showCreateGroupForm(){
   `);
 }
 function gmEn(){ try { return localStorage.getItem('gm_lang') === 'en'; } catch(e){ return false; } }
+function T2(ar,en){ return gmEn() ? en : ar; }
+function houseFacts(h){
+  var a = [];
+  if(h.rooms != null) a.push(h.rooms === 0 ? T2('استوديو','Studio') : h.rooms + ' ' + T2('غرف','rooms'));
+  if(h.sizeM2) a.push(h.sizeM2 + ' ' + T2('م²','m²'));
+  if(h.furnished === 'yes') a.push(T2('مفروش','Furnished')); else if(h.furnished === 'no') a.push(T2('غير مفروش','Unfurnished'));
+  return a;
+}
 function pinOf(fd){
   const la = parseFloat(fd.get('lat')), lo = parseFloat(fd.get('lon'));
   return (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) ? {lat:Math.round(la * 1e4) / 1e4, lon:Math.round(lo * 1e4) / 1e4} : {};
@@ -1728,6 +1739,14 @@ function showAddHousingForm(){
           <select name="kind">${HOUSING_KINDS.map(f => '<option value="' + escapeHtml(f) + '">' + escapeHtml(f) + '</option>').join('')}</select>
         </label>
         <label class="field" style="flex:1"><span>السعر</span><input name="price" maxlength="80"></label>
+      </div>
+      <div class="row" style="gap:8px">
+        <label class="field" style="flex:1;min-width:110px"><span>${T2('عدد الغرف (0 = استوديو)','Rooms (0 = studio)')}</span><input name="rooms" type="number" min="0" max="20" inputmode="numeric"></label>
+        <label class="field" style="flex:1;min-width:110px"><span>${T2('المساحة (م²)','Size (m²)')}</span><input name="size_m2" type="number" min="5" max="3000" inputmode="numeric"></label>
+      </div>
+      <div class="row" style="gap:8px">
+        <label class="field" style="flex:1;min-width:130px"><span>${T2('متاح من','Available from')}</span><input name="available_from" type="date"></label>
+        <label class="field" style="flex:1;min-width:130px"><span>${T2('الفرش','Furnishing')}</span><select name="furnished"><option value="">${T2('غير محدد','Not specified')}</option><option value="yes">${T2('مفروش','Furnished')}</option><option value="no">${T2('غير مفروش','Unfurnished')}</option></select></label>
       </div>
       <label class="field"><span>الوصف</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
       <label class="field"><span>التواصل *</span><input name="contact" required maxlength="120"></label>
@@ -3015,7 +3034,7 @@ async function handleForm(form, formType){
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
       if(EXT.sb.slList('housing')){
-        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact}));
+        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact, rooms:(fd.get('rooms') !== '' && fd.get('rooms') != null && isFinite(+fd.get('rooms')) ? Math.max(0, Math.min(20, Math.round(+fd.get('rooms')))) : null), size_m2:(+fd.get('size_m2') >= 5 && +fd.get('size_m2') <= 3000 ? Math.round(+fd.get('size_m2')) : null), available_from:((fd.get('available_from') || '').toString() || null), furnished:((fd.get('furnished') || '').toString() || null)}));
         if(!sr) return;
         if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
         closeModal();
@@ -3859,12 +3878,12 @@ EXT.actions.x_sReport = async function(el){
 const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
 const SL_COLS = {
   jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,lat,lon,created_at,user_id,profiles(display_name)',
-  housing:'id,title,country,city,area,kind,price,description,contact,lat,lon,created_at,user_id,profiles(display_name)'
+  housing:'id,title,country,city,area,kind,price,description,contact,rooms,size_m2,available_from,furnished,lat,lon,created_at,user_id,profiles(display_name)'
 };
 function slMap(x){
   return {id:x.id, title:x.title, country:x.country, city:x.city, area:x.area || '',
     field:x.field || '', type:x.job_type || '', salary:x.salary || '', hours:x.hours || '',
-    kind:x.kind || '', price:x.price || '', description:x.description || '', contact:x.contact || '',
+    kind:x.kind || '', price:x.price || '', rooms:(typeof x.rooms === 'number' ? x.rooms : null), sizeM2:(typeof x.size_m2 === 'number' ? x.size_m2 : null), availableFrom:x.available_from || '', furnished:x.furnished || '', description:x.description || '', contact:x.contact || '',
     createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
     lat:(typeof x.lat === 'number' ? x.lat : null), lon:(typeof x.lon === 'number' ? x.lon : null),
     author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
@@ -4350,7 +4369,7 @@ EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتو�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '76';
+window.GM_BUILD = '77';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
@@ -4858,13 +4877,16 @@ function loadDE(){
   function show(items,total){
     var b = document.getElementById('deLive'); if(!b) return;
     if(!items.length){ b.innerHTML = '<div class="empty">لا توجد إعلانات إيجار حاليًا في Immolibero' + (city?' لمدينة '+esc(city):'') + '. جرّب المواقع بالأسفل.</div>'; return; }
-    b.innerHTML = '<div class="card"><strong>إعلانات إيجار حية في ألمانيا (المصدر: Immolibero)</strong><p class="muted small">يظهر ' + items.length + ' من ' + total + '. الصور وبقية التفاصيل في صفحة الإعلان.</p>' +
+    b.innerHTML = '<div class="section-header"><h3>إعلانات إيجار حية في ألمانيا</h3></div><p class="muted small">المصدر: Immolibero (واجهة عامة مفتوحة). يظهر ' + items.length + ' من ' + total + '. الصور وبقية التفاصيل في صفحة الإعلان عندهم.</p>' +
       items.map(function(l){
-        var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? (l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR') + (l.price.unit==='month'?' / شهر':'') + ' (' + esc(l.price.label||'') + ')' : 'السعر عند الطلب';
+        var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? (l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR') + (l.price.unit==='month'?' / شهر':'') : 'السعر عند الطلب';
         var a = l.address||{}; var meta = [a.city,a.district].filter(Boolean).join(' - ');
-        var extra = [l.rooms?l.rooms+' غرف':'', l.living_area_sqm?l.living_area_sqm+' م²':''].filter(Boolean).join(' | ');
-        return '<div style="border-top:1px solid #0001;padding:8px 0"><div><a href="'+esc(l.expose_url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.title)+' ↗</a></div><div class="muted small">'+esc(meta)+(extra?' | '+esc(extra):'')+'</div><div><strong>'+pr+'</strong></div></div>';
-      }).join('') + '</div>';
+        var u = String(l.expose_url||''); if(!/^https:\/\//.test(u)) return '';
+        return '<div class="card job-card"><div class="job-title">'+esc(l.title)+' <span class="badge badge-remote">Immolibero</span></div>'+
+          '<div class="job-meta">'+(meta?'<span>'+esc(meta)+'</span>':'')+'<span>'+esc(pr)+'</span></div>'+
+          ((l.rooms||l.living_area_sqm)?'<div class="job-meta">'+(l.rooms?'<span>'+esc(l.rooms)+' غرف</span>':'')+(l.living_area_sqm?'<span>'+esc(l.living_area_sqm)+' م²</span>':'')+'</div>':'')+
+          '<div class="job-actions"><a class="btn btn-primary btn-sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">فتح الإعلان ↗</a></div></div>';
+      }).join('');
   }
   if(hit){ show(hit.items,hit.total); return; }
   fetch(url,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
