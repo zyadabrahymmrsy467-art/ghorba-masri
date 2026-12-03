@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=59"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=61"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -2129,7 +2129,7 @@ function advResults(){
   data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
   if(q) SEARCH_PAGES.forEach(p => items.push({type:'page', id:p[0], title:p[1], text:p[2], country:'', city:'', it:{}}));
   const qg = q ? qGroups(f.q) : [];
-  return items.filter(x => {
+  const out = items.filter(x => {
     if(f.scope !== 'all' && x.type !== f.scope) return false;
     if(x.type === 'page' && (f.country || city || f.savedOnly)) return false;
     if(f.country && x.country !== f.country) return false;
@@ -2138,6 +2138,31 @@ function advResults(){
     if(qg.length){ const hay = normAr([x.title, x.text, x.country, x.city].join(' ')); if(!qMatch(hay, qg)) return false; }
     return true;
   });
+  const tsOf = x => { const v = x.it && (x.it.createdAt || x.it.created_at || x.it.ts); const n = typeof v === 'number' ? v : Date.parse(v || ''); return isNaN(n) ? 0 : n; };
+  if(state.advSort === 'new') out.sort((a, b) => tsOf(b) - tsOf(a));
+  return out;
+}
+/* ---- سجل البحث والمحفوظات (على هذا الجهاز فقط) ---- */
+function advLS(k){ try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function advLSset(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function advRemember(q){
+  q = (q || '').trim(); if(q.length < 2) return;
+  const h = advLS('gm_sh').filter(x => x !== q); h.unshift(q); advLSset('gm_sh', h.slice(0, 10));
+}
+function advSaveCurrent(){
+  const f = state.adv; if(!(f.q || '').trim() && !f.country && !f.city && f.scope === 'all'){ toast('اكتب كلمة بحث أو اختر فلتر أولًا', 'warn'); return; }
+  const cur = {q:(f.q || '').trim(), scope:f.scope, country:f.country, city:f.city};
+  const list = advLS('gm_ss');
+  if(list.some(x => JSON.stringify(x) === JSON.stringify(cur))){ toast('هذا البحث محفوظ بالفعل', 'warn'); return; }
+  if(list.length >= 15){ toast('وصلت للحد الأقصى (15 بحثًا محفوظًا). احذف بحثًا أولًا', 'warn'); return; }
+  list.unshift(cur); advLSset('gm_ss', list); render(); toast('تم حفظ البحث', 'success');
+}
+function advChipsHtml(){
+  const ss = advLS('gm_ss'), hs = advLS('gm_sh'); let h = '';
+  const lbl = x => [x.q, x.scope && x.scope !== 'all' ? ({job:'وظائف',housing:'سكن',post:'المجتمع',news:'أخبار',world:'من العالم',page:'أقسام التطبيق'}[x.scope] || '') : '', x.country, x.city].filter(Boolean).join(' · ');
+  if(ss.length) h += '<div class="section-header"><h2>عمليات بحث محفوظة</h2></div><div class="chips">' + ss.map((x, i) => '<span style="display:inline-flex;gap:2px;align-items:center"><button type="button" data-action="advApplySaved" data-i="' + i + '">' + escapeHtml(lbl(x)) + '</button><button type="button" aria-label="حذف" data-action="advDelSaved" data-i="' + i + '">×</button></span>').join('') + '</div>';
+  if(hs.length) h += '<div class="section-header"><h2>آخر عمليات البحث</h2><button type="button" class="btn btn-ghost btn-sm" data-action="advClearHist">مسح</button></div><div class="chips">' + hs.map((x, i) => '<button type="button" data-action="advApplyHist" data-i="' + i + '">' + escapeHtml(x) + '</button>').join('') + '</div><div class="muted small">يُحفظ السجل والمحفوظات على هذا الجهاز فقط.</div>';
+  return h;
 }
 function advRow(x){
   if(x.type === 'page') return `<div class="card"><span class="badge type-badge">قسم</span><p style="margin:6px 0 2px"><strong>${escapeHtml(x.title)}</strong></p><div class="row" style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" data-view="${escapeHtml(x.id)}">فتح</button></div></div>`;
@@ -2163,10 +2188,16 @@ function advResHtml(res){
     clearTimeout(tm); tm = setTimeout(function(){
       const fd = new FormData(f); const g = k => (fd.get(k) || '').toString().trim();
       state.adv = {q:g('q'), scope:g('scope') || 'all', country:g('country'), city:g('city'), savedOnly:fd.get('savedOnly') === 'on'};
+      state.advSort = g('sort') === 'new' ? 'new' : 'rel';
+      try { const dl = document.getElementById('advSug'); const qq = normAr(g('q')); if(dl && qq.length >= 2){ const seen = {}; const sug = []; advResults().forEach(x => { const t = String(x.title || '').trim().slice(0, 60); if(t && x.type !== 'page' && !seen[t] && sug.length < 6){ seen[t] = 1; sug.push(t); } }); dl.innerHTML = advLS('gm_sh').concat(sug).map(x => '<option value="' + escapeHtml(x) + '">').join(''); } } catch(e){}
       const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults());
     }, 250);
   });
 })();
+document.addEventListener('change', function(e){
+  const t = e.target; if(!t || !t.form || t.form.dataset.form !== 'advSearch') return;
+  if(t.name === 'sort'){ state.advSort = t.value === 'new' ? 'new' : 'rel'; const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults()); }
+});
 function advLoadShared(){
   const sbx = window.EXT && EXT.sb ? EXT.sb : null; if(!sbx) return false;
   sbx.slEnsure('jobs'); sbx.slEnsure('housing');
@@ -2189,15 +2220,17 @@ function renderAdvSearch(){
   <div class="container">
     <h1>بحث شامل</h1>
     <form class="field-box" data-form="advSearch">
-      <label class="field"><span>كلمة البحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="مثال: شقة، مهندس، برلين" autocomplete="off"></label>
+      <label class="field"><span>كلمة البحث</span><input name="q" value="${escapeHtml(f.q)}" list="advSug" placeholder="مثال: شقة، مهندس، برلين" autocomplete="off"><datalist id="advSug">${advLS('gm_sh').map(x => '<option value="' + escapeHtml(x) + '">').join('')}</datalist></label>
       <div class="row">
         <label class="field" style="flex:1;min-width:130px"><span>النوع</span><select name="scope">${scopes.map(s => '<option value="' + s[0] + '"' + (f.scope === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join('')}</select></label>
         <label class="field" style="flex:1;min-width:130px"><span>الدولة</span><input name="country" list="advCountries" value="${escapeHtml(f.country)}" placeholder="أي دولة" autocomplete="off"><datalist id="advCountries">${COUNTRIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('')}</datalist></label>
         <label class="field" style="flex:1;min-width:130px"><span>المدينة</span><input name="city" value="${escapeHtml(f.city)}" placeholder="أي مدينة" autocomplete="off"></label>
       </div>
+      <label class="field"><span>الترتيب</span><select name="sort"><option value="rel"${state.advSort !== 'new' ? ' selected' : ''}>الأنسب</option><option value="new"${state.advSort === 'new' ? ' selected' : ''}>الأحدث</option></select></label>
       <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>المحفوظات فقط</span></label>
-      <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button></div>
+      <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button><button type="button" class="btn btn-ghost" data-action="advSaveSearch">حفظ هذا البحث</button></div>
     </form>
+    ${advChipsHtml()}
     ${advPending ? '<div class="muted small" style="margin-top:8px">جاري تحميل الوظائف والسكن المشتركة... ستظهر نتائجها تلقائيًا.</div>' : ''}<div id="advRes">${advResHtml(res)}</div>
   </div>`;
 }
@@ -2241,6 +2274,7 @@ async function handleNewForm(form, formType){
     closeModal(); state.worldCountry = ''; render(); toast('تم النشر', 'success');
   } else if(formType === 'advSearch'){
     state.adv = {q:s('q'), scope:s('scope') || 'all', country:s('country'), city:s('city'), savedOnly:fd.get('savedOnly') === 'on'};
+    state.advSort = s('sort') === 'new' ? 'new' : 'rel'; advRemember(s('q'));
     render();
   } else if(formType === 'support'){
     if(!s('body')) return;
@@ -2270,6 +2304,11 @@ async function handleNewAction(action, el){
     case 'guideHousing': state.housingFilter = {q:'',country:el.c,city:'',kind:'',maxPrice:'',currency:''}; navigate('housing'); return true;
     case 'guideWorld': state.worldCountry = el.c; navigate('world'); return true;
     case 'setSavedTab': state.savedTab = el.tab; render(); return true;
+    case 'advSaveSearch': advSaveCurrent(); return true;
+    case 'advApplySaved': { const x = advLS('gm_ss')[+el.i]; if(x){ state.adv = {q:x.q || '', scope:x.scope || 'all', country:x.country || '', city:x.city || '', savedOnly:false}; render(); } return true; }
+    case 'advDelSaved': { const l = advLS('gm_ss'); l.splice(+el.i, 1); advLSset('gm_ss', l); render(); return true; }
+    case 'advApplyHist': { const x = advLS('gm_sh')[+el.i]; if(x){ state.adv = {q:x, scope:'all', country:'', city:'', savedOnly:false}; render(); } return true; }
+    case 'advClearHist': advLSset('gm_sh', []); render(); return true;
     case 'resetAdv': state.adv = {q:'', scope:'all', country:'', city:'', savedOnly:false}; render(); return true;
     case 'deleteFeedback': await storeDelete('feedback', el.id); data.feedback = await storeGetAll('feedback'); render(); toast('تم الحذف', 'success'); return true;
   }
@@ -4190,6 +4229,7 @@ async function admLoad(tab){
     else if(tab === 'reports') ADM.data.reports = await admRpc('admin_reports');
     else if(tab === 'feedback') ADM.data.feedback = await admRpc('admin_feedback');
     else if(tab === 'users') ADM.data.users = await admRpc('admin_users');
+    else if(tab === 'log') ADM.data.log = await admRpc('admin_audit_log');
   } catch(e){ ADM.err = e.message === 'forbidden' ? 'forbidden' : 'fail'; }
   ADM.loading = false; if(state.view === 'admin') render();
 }
@@ -4199,7 +4239,7 @@ EXT.views.admin = function(){
   admCheck();
   if(ADM.uid !== SH.session.user_id) return h + '<div class="empty">جاري التحقق من الصلاحية...</div></div>';
   if(!ADM.is) return h + '<div class="info-box">هذه الصفحة للإدارة فقط. حسابك ليس له صلاحية إدارة.</div></div>';
-  const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء']];
+  const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء'],['log','سجل العمليات']];
   h += '<div class="chips">' + tabs.map(t => '<button type="button" class="' + (ADM.tab === t[0] ? 'active' : '') + '" data-action="x_admTab" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   const d = ADM.data[ADM.tab];
   if(ADM.err === 'forbidden') return h + '<div class="empty">لا تملك صلاحية.</div></div>';
@@ -4213,6 +4253,9 @@ EXT.views.admin = function(){
     h += d.length ? d.map(r => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(ADM_T[r.target_type] || r.target_type) + ' · ' + esc(r.author_name) + '</b><span class="badge">' + esc(String(r.report_count)) + ' بلاغ' + (r.hidden ? ' · مخفي' : '') + '</span></div><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(r.snippet) + '</div><div class="muted small">' + esc(dt(r.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDismiss" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">تجاهل البلاغات</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelete" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">' + ic('trash') + ' حذف المحتوى</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(r.author_id) + '">حظر الكاتب</button></div></div>').join('') : '<div class="empty">لا توجد بلاغات.</div>';
   } else if(ADM.tab === 'feedback'){
     h += d.length ? d.map(f => '<div class="card"><b>' + esc(f.kind) + '</b><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(f.body) + '</div><div class="muted small">' + (f.contact ? esc(f.contact) + ' · ' : '') + esc(dt(f.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelFb" data-id="' + esc(f.id) + '">' + ic('trash') + ' حذف</button></div></div>').join('') : '<div class="empty">لا توجد ملاحظات.</div>';
+  } else if(ADM.tab === 'log'){
+    const AL = {ban:'حظر عضو', unban:'إلغاء حظر', delete_feedback:'حذف ملاحظة', delete_post:'حذف منشور', delete_answer:'حذف رد', delete_job:'حذف وظيفة', delete_housing:'حذف إعلان سكن', dismiss_post:'تجاهل بلاغات منشور', dismiss_answer:'تجاهل بلاغات رد', dismiss_job:'تجاهل بلاغات وظيفة', dismiss_housing:'تجاهل بلاغات سكن'};
+    h += d.length ? d.map(a => '<div class="card"><b>' + esc(AL[a.action] || a.action) + '</b><div class="muted small">' + esc(a.admin_name) + ' · ' + esc(dt(a.at)) + '</div><div class="muted small" style="direction:ltr;text-align:right;word-break:break-all">' + esc(a.target || '') + '</div></div>').join('') : '<div class="empty">لا توجد عمليات إدارية مسجلة بعد.</div>';
   } else {
     h += d.map(u => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(u.display_name) + '</b>' + (u.is_admin ? '<span class="badge">إدارة</span>' : (u.banned ? '<span class="badge">محظور</span>' : '')) + '</div><div class="small" style="direction:ltr;text-align:right">' + esc(u.email || '') + '</div><div class="muted small">' + esc(dt(u.created_at)) + '</div>' + (u.is_admin ? '' : '<div class="job-actions">' + (u.banned ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admUnban" data-id="' + esc(u.id) + '">إلغاء الحظر</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(u.id) + '">حظر</button>') + '</div>') + '</div>').join('');
   }
@@ -4269,14 +4312,16 @@ EXT.views.account = function(){
   if(!SH.session){
     return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1><div class="card"><p>سجّل الدخول لترى اسمك ومحتواك وتتحكم فيه.</p><div class="row"><button class="btn btn-primary" type="button" data-action="x_sAuth" data-mode="login">دخول</button> <button class="btn btn-ghost" type="button" data-action="x_sAuth" data-mode="signup">حساب جديد</button></div></div></div>';
   }
-  if(AC.uid !== SH.session.user_id){ AC.data = null; AC.failed = false; AC.at = 0; }
+  if(AC.uid !== SH.session.user_id){ AC.data = null; AC.failed = false; AC.at = 0; AC.avatar = ''; AC.avTried = false; }
+  if(!AC.avTried){ AC.avTried = true; acAvatarLoad(); }
   if(!AC.loading && (!AC.data || Date.now() - AC.at > 60000) && !(AC.failed && Date.now() - AC.at < 20000)) acLoad();
   const d = AC.data;
   const online = d ? '' : (AC.failed ? '<div class="demo-banner">تعذّر تحميل محتواك الآن. تأكد من الاتصال ثم افتح الصفحة مرة أخرى.</div>' : '<div class="empty">جارٍ تحميل محتواك...</div>');
   const sec = (h, body) => '<div class="card"><h3 style="margin-top:0">' + h + '</h3>' + body + '</div>';
   return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
    '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
-   '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button></p>' +
+   '<div class="card"><h3 style="margin-top:0">الصورة الشخصية</h3><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + (AC.avatar ? '<img src="' + esc(AC.avatar) + '" alt="" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border)">' : '<div style="width:64px;height:64px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px">' + esc((SH.session.name || '؟').charAt(0)) + '</div>') + '<div class="row" style="gap:8px"><label class="btn btn-primary btn-sm" style="cursor:pointer">' + (AC.avatar ? 'تغيير الصورة' : 'رفع صورة') + '<input id="acAvatarIn" type="file" accept="image/*" hidden></label>' + (AC.avatar ? '<button type="button" class="btn btn-ghost btn-sm" data-action="x_acAvatarDel">إزالة</button>' : '') + '</div></div><p class="muted small" style="margin-bottom:0">تُصغَّر الصورة على جهازك قبل الرفع. تظهر في حسابك فقط.</p></div>' +
+   '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogoutAll">الخروج من كل الأجهزة</button></p>' +
    (EMAILS_ON ? '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p>' : '') + '</div>' +
    online +
    (d ? sec('منشوراتي في المدن (' + d.posts.length + ')', acItems('', d.posts, 'posts', x => x.city + ': ' + x.body)) +
@@ -4284,6 +4329,60 @@ EXT.views.account = function(){
         sec('إعلانات الوظائف (' + d.jobs.length + ')', acItems('', d.jobs, 'jobs', x => x.title + ' - ' + x.city)) +
         sec('إعلانات السكن (' + d.housing.length + ')', acItems('', d.housing, 'housing', x => x.title + ' - ' + x.city)) : '') +
    '<div class="card ac-danger"><h3 style="margin-top:0">حذف الحساب</h3><p class="small">يحذف حسابك وبريدك واسمك وكل ما نشرته من منشورات وإجابات وإعلانات، نهائيًا ولا يمكن التراجع. بياناتك المحفوظة على جهازك فقط (المستندات والمهام وغيرها) لا تتأثر.</p><button class="btn btn-danger" type="button" data-action="x_acDelAcc">' + ic('trash') + ' حذف حسابي وكل محتواي</button></div></div>';
+};
+async function acAvatarLoad(){
+  try { const t = await sbToken(); if(!t) return; const r = await sbFetch('/auth/v1/user', {}, t); if(r.ok && r.json){ const u = (r.json.user_metadata || {}).avatar_url || ''; if(u !== (AC.avatar || '')){ AC.avatar = u; if(state.view === 'account') render(); } } } catch(e){}
+}
+function acResize(file){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { try {
+      const n = 256, c = document.createElement('canvas'); c.width = n; c.height = n; const g = c.getContext('2d');
+      const m = Math.min(im.width, im.height), sx = (im.width - m)/2, sy = (im.height - m)/2;
+      g.drawImage(im, sx, sy, m, m, 0, 0, n, n); URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', 0.85);
+    } catch(e){ no(e); } };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('img')); };
+    im.src = url;
+  });
+}
+async function acAvatarSet(url){
+  const t = await sbToken(); if(!t) return false;
+  const r = await sbFetch('/auth/v1/user', {method:'PUT', body:{data:{avatar_url:url}}}, t);
+  return r.ok;
+}
+document.addEventListener('change', async function(e){
+  const t = e.target; if(!t || t.id !== 'acAvatarIn' || !t.files || !t.files[0]) return;
+  const f = t.files[0]; t.value = '';
+  if(!/^image\//.test(f.type)){ toast('اختر ملف صورة', 'warn'); return; }
+  if(f.size > 15*1024*1024){ toast('الصورة كبيرة جدًا', 'warn'); return; }
+  const s = SH.session; if(!s){ shAuthModal('login'); return; }
+  toast('جارٍ رفع الصورة...');
+  try {
+    const blob = await acResize(f); const tk = await sbToken(); if(!tk) throw new Error('auth');
+    const path = s.user_id + '/avatar.jpg';
+    const up = await fetch(SB.url + '/storage/v1/object/avatars/' + path, {method:'POST', headers:{apikey:SB.key, Authorization:'Bearer ' + tk, 'Content-Type':'image/jpeg', 'x-upsert':'true', 'cache-control':'3600'}, body:blob});
+    if(!up.ok) throw new Error('up');
+    const pub = SB.url + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
+    if(!(await acAvatarSet(pub))) throw new Error('meta');
+    AC.avatar = pub; render(); toast('تم تغيير الصورة', 'success');
+  } catch(err){ toast('تعذّر رفع الصورة. تأكد من الاتصال وحاول مرة أخرى', 'warn'); }
+});
+EXT.actions.x_acAvatarDel = async function(){
+  if(!confirm('إزالة صورتك الشخصية؟')) return;
+  const s = SH.session; const tk = await sbToken(); if(!s || !tk) return;
+  try {
+    await fetch(SB.url + '/storage/v1/object/avatars/' + s.user_id + '/avatar.jpg', {method:'DELETE', headers:{apikey:SB.key, Authorization:'Bearer ' + tk}});
+    if(!(await acAvatarSet(''))) throw new Error('meta');
+    AC.avatar = ''; render(); toast('تمت إزالة الصورة', 'success');
+  } catch(e){ toast('تعذّرت الإزالة. حاول مرة أخرى', 'warn'); }
+};
+EXT.actions.x_sLogoutAll = async function(){
+  if(!confirm('تسجيل الخروج من كل الأجهزة، بما فيها هذا الجهاز؟')) return;
+  const t = SH.session && SH.session.access_token; const tk = await sbToken() || t;
+  sbSaveSession(null); render();
+  if(tk){ try { await sbFetch('/auth/v1/logout?scope=global', {method:'POST'}, tk); } catch(e){} }
+  toast('تم الخروج من كل الأجهزة', 'success');
 };
 EXT.forms.x_acName = async function(form){
   const name = (new FormData(form).get('name') || '').toString().trim();
@@ -4324,6 +4423,7 @@ EXT.forms.x_acDelConfirm = async function(form){
   if((new FormData(form).get('w') || '').toString().trim() !== 'حذف'){ toast('اكتب كلمة حذف للتأكيد', 'warn'); return; }
   const t = await sbToken(); if(!t){ closeModal(); shAuthModal('login'); return; }
   try {
+    try { if(AC.avatar && SH.session) await fetch(SB.url + '/storage/v1/object/avatars/' + SH.session.user_id + '/avatar.jpg', {method:'DELETE', headers:{apikey:SB.key, Authorization:'Bearer ' + t}}); } catch(e){}
     const r = await sbFetch('/rest/v1/rpc/delete_my_account', {method:'POST', body:{}}, t);
     if(!r.ok){ toast(sbErr(r), 'warn'); return; }
     sbSaveSession(null); acInvalidate(); AC.data = null; AC.uid = null;
