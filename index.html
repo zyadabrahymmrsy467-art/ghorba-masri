@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=55"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=56"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4892,8 +4892,140 @@ window.addEventListener('submit', function(e){
 })();
 </script>
 <script>
+
+/* ===== Web Push (real notifications while the app is closed) + home sign-in banner + update bar ===== */
+(function(){
+  var VAPID = 'BO1eAxkxfMK59dVDlNbkgM9iks4X_yxGc9-mEMYlCzrroQcLT6e2cPkudSnJzetf7wF4anj25HXTPbmnKnBFSmg';
+  var GB = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+  function L(){ try { return localStorage.getItem('gm_lang') === 'en' ? 'en' : 'ar'; } catch(e){ return 'ar'; } }
+  function prefs(){ try { return Object.assign({on:false, jobs:true, interviews:true, docs:false}, JSON.parse(localStorage.getItem('gm_push') || '{}')); } catch(e){ return {on:false, jobs:true, interviews:true, docs:false}; } }
+  function savePrefs(p){ try { localStorage.setItem('gm_push', JSON.stringify(p)); } catch(e){} }
+  function supported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && (location.protocol === 'https:'); }
+  function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function standalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+  function b64u(s){ var p = '='.repeat((4 - s.length % 4) % 4); var b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); var a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function ab2b64u(buf){ var a = new Uint8Array(buf), s = ''; for(var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  async function getSub(){ if(!supported()) return null; try { var reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch(e){ return null; } }
+  async function sync(){
+    var pr = prefs(); if(!pr.on) return false;
+    var sub = await getSub(); if(!sub) return false;
+    var j = sub.toJSON(); var k = j.keys || {};
+    var docs = pr.docs ? (EXT.X.docs || []).filter(function(d){ return d.expiry; }).map(function(d){ return {t: d.type || '', d: d.expiry}; }) : [];
+    var token = null; try { token = await EXT.sb.sbToken(); } catch(e){}
+    var r = await EXT.sb.sbFetch('/rest/v1/rpc/push_upsert', {method:'POST', body:{p_endpoint:sub.endpoint, p_p256dh:k.p256dh, p_auth:k.auth, p_country:(data.profile && data.profile.country) || null, p_lang:L(), p_tz:(Intl.DateTimeFormat().resolvedOptions().timeZone || null), p_jobs:!!pr.jobs, p_interviews:!!pr.interviews, p_docs:!!pr.docs, p_doc_items:docs}}, token);
+    return !!(r.ok && r.json === true);
+  }
+  EXT.push = {sync: sync, supported: supported, prefs: prefs};
+  EXT.actions.x_pushToggle = async function(){
+    var pr = prefs();
+    if(pr.on){
+      var sub = await getSub();
+      if(sub){ var k = (sub.toJSON().keys || {}); try { await EXT.sb.sbFetch('/rest/v1/rpc/push_remove', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth}}); } catch(e){} try { await sub.unsubscribe(); } catch(e){} }
+      pr.on = false; savePrefs(pr); render(); toast(L() === 'en' ? 'Push notifications turned off' : 'تم إيقاف إشعارات الجهاز', 'success'); return;
+    }
+    if(!supported()){ toast(L() === 'en' ? 'This browser does not support push' : 'المتصفح ده مش بيدعم إشعارات الدفع', 'warn'); return; }
+    if(isIOS() && !standalone()){ toast(L() === 'en' ? 'On iPhone: add the app to the Home Screen first' : 'على الآيفون: ضيف التطبيق للشاشة الرئيسية الأول', 'warn'); return; }
+    var perm = Notification.permission;
+    if(perm !== 'granted'){ try { perm = await Notification.requestPermission(); } catch(e){ perm = 'denied'; } }
+    if(perm !== 'granted'){ render(); toast(L() === 'en' ? 'Notifications were not allowed' : 'لم يتم السماح بالتنبيهات', 'warn'); return; }
+    try {
+      var reg = await navigator.serviceWorker.ready;
+      var sub2 = await reg.pushManager.getSubscription();
+      if(!sub2) sub2 = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID)});
+      pr.on = true; savePrefs(pr);
+      var ok = await sync();
+      if(!ok){ pr.on = false; savePrefs(pr); try { await sub2.unsubscribe(); } catch(e){} render(); toast(L() === 'en' ? 'Could not register this device. Try again.' : 'مقدرتش أسجّل الجهاز ده. جرّب تاني.', 'error'); return; }
+      render(); toast(L() === 'en' ? 'Push notifications are on' : 'تم تفعيل إشعارات الجهاز', 'success');
+    } catch(e){ render(); toast(L() === 'en' ? 'Could not turn on push: ' + (e && e.name || '') : 'تعذّر تفعيل الإشعارات', 'error'); }
+  };
+  EXT.actions.x_pushOpt = async function(el){
+    var pr = prefs(); var k = el.k; if(['jobs','interviews','docs'].indexOf(k) === -1) return;
+    pr[k] = !pr[k]; savePrefs(pr); try { await sync(); } catch(e){} render();
+  };
+  EXT.actions.x_pushTest = async function(){
+    var sub = await getSub(); if(!sub){ toast(L() === 'en' ? 'Turn push on first' : 'فعّل الإشعارات الأول', 'warn'); return; }
+    var k = sub.toJSON().keys || {};
+    try {
+      var r = await fetch(EXT.sb.SB.url + '/functions/v1/push-send', {method:'POST', headers:{'Content-Type':'application/json', apikey:EXT.sb.SB.key}, body:JSON.stringify({action:'test', endpoint:sub.endpoint, auth:k.auth})});
+      toast(r.ok ? (L() === 'en' ? 'Test sent. It should arrive in a few seconds.' : 'بعتنا إشعار تجريبي. المفروض يوصل خلال ثواني.') : (L() === 'en' ? 'Test failed. Turn push off and on again.' : 'التجربة فشلت. أوقف الإشعارات وفعّلها تاني.'), r.ok ? 'success' : 'error');
+    } catch(e){ toast(L() === 'en' ? 'No connection' : 'مفيش اتصال', 'error'); }
+  };
+  function card(){
+    var pr = prefs(), en = L() === 'en';
+    var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+    var h = '<div class="card"><b>' + (en ? 'Push notifications (even when the app is closed)' : 'إشعارات الدفع (حتى والتطبيق مقفول)') + '</b>';
+    if(!supported()){
+      h += '<p class="small muted">' + (isIOS() && !standalone()
+        ? (en ? 'On iPhone, push only works after you add the app to the Home Screen (Share, then Add to Home Screen) and open it from there.' : 'على الآيفون الإشعارات بتشتغل بس بعد ما تضيف التطبيق للشاشة الرئيسية (مشاركة ثم إضافة إلى الشاشة الرئيسية) وتفتحه من هناك.')
+        : (en ? 'This browser does not support push notifications.' : 'المتصفح ده مش بيدعم إشعارات الدفع.')) + '</p></div>';
+      return h;
+    }
+    h += '<p class="small muted">' + (en ? 'New jobs in your country, interview reminders, and document expiry, delivered to this device.' : 'وظائف جديدة في دولتك، وتذكير بالمقابلات، وانتهاء المستندات، توصلك على الجهاز ده.') + '</p>';
+    if(isIOS() && !standalone()) h += '<p class="small muted">' + (en ? 'On iPhone this only works from the installed app (Share, then Add to Home Screen).' : 'على الآيفون بتشتغل بس من التطبيق المثبّت على الشاشة الرئيسية.') + '</p>';
+    if(perm === 'denied') h += '<p class="small" style="color:var(--danger,#c0392b)">' + (en ? 'Notifications are blocked for this site in the browser settings. Allow them there first.' : 'التنبيهات محظورة لهذا الموقع من إعدادات المتصفح. اسمح بيها من هناك الأول.') + '</p>';
+    h += '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ' + (pr.on ? 'btn-ghost' : 'btn-primary') + ' btn-sm" type="button" data-action="x_pushToggle">' + (pr.on ? (en ? 'Turn off' : 'إيقاف') : (en ? 'Turn on' : 'تفعيل')) + '</button>' + (pr.on ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_pushTest">' + (en ? 'Send a test' : 'إشعار تجريبي') + '</button>' : '') + '</div>';
+    if(pr.on){
+      var opt = function(k, a, b){ return '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" data-action="x_pushOpt" data-k="' + k + '"' + (pr[k] ? ' checked' : '') + '><span>' + (en ? b : a) + '</span></label>'; };
+      h += opt('jobs', 'وظائف جديدة في ' + ((data.profile && data.profile.country) || 'دولتي'), 'New jobs in ' + ((data.profile && data.profile.country) || 'my country'));
+      h += opt('interviews', 'تذكير بمقابلاتي (يلزم تسجيل الدخول)', 'Interview reminders (needs sign-in)');
+      h += opt('docs', 'انتهاء مستنداتي', 'Document expiry');
+      if(pr.docs) h += '<p class="small muted">' + (en ? 'To do this, only the document type and its expiry date are sent to the server. Names and notes stay on your device.' : 'عشان ده يشتغل بيتبعت للسيرفر نوع المستند وتاريخ انتهائه بس. الأسماء والملاحظات بتفضل على جهازك.') + '</p>';
+    }
+    return h + '</div>';
+  }
+  function wrapInbox(){
+    if(!(EXT.views && EXT.views.inbox) || EXT.views.inbox.__p) return;
+    var r = EXT.views.inbox;
+    EXT.views.inbox = function(){ var h = r.apply(this, arguments); var i = h.lastIndexOf('</div>'); return i > -1 ? h.slice(0, i) + card() + h.slice(i) : h + card(); };
+    EXT.views.inbox.__p = 1;
+  }
+  wrapInbox();
+  document.addEventListener('change', function(e){ var t = e.target; if(t && t.getAttribute && t.getAttribute('data-action') === 'x_pushOpt'){ EXT.actions.x_pushOpt({k:t.getAttribute('data-k')}); } });
+  // re-sync on open so a changed country, language, session or document list reaches the server
+  setTimeout(function(){ sync().catch(function(){}); }, 5000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync().catch(function(){}); });
+  var cd = EXT.checkDocNotifs; EXT.checkDocNotifs = function(){ try { sync().catch(function(){}); } catch(e){} return cd.apply(this, arguments); };
+  // open the right screen when a notification is tapped
+  var GO = {jobs:'jobs', apps:'apps', docs:'docs'};
+  function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
+  if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
+  try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
+
+  // sign-in banner on the home screen for signed-out visitors who already have a profile
+  var rh0 = window.renderHome;
+  window.renderHome = renderHome = function(){
+    var h = rh0.apply(this, arguments);
+    try {
+      if(!(window.EXT && EXT.sb && EXT.sb.SH) || EXT.sb.SH.session) return h;
+      var d = parseInt(localStorage.getItem('gm_authbanner') || '0', 10); if(d && Date.now() - d < 7 * 864e5) return h;
+      var en = L() === 'en';
+      var b = '<div class="card" id="authBanner" style="margin:0 0 14px"><b>' + (en ? 'Sign in to keep your data and get alerts' : 'سجّل دخولك عشان بياناتك ومقابلاتك تتحفظ وتوصلك تنبيهات') + '</b>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-ghost" data-action="x_sGoogle" style="display:inline-flex;align-items:center;gap:8px">' + GB + '<span>' + (en ? 'Continue with Google' : 'المتابعة بحساب جوجل') + '</span></button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="x_sAuth" data-mode="login">' + (en ? 'Email' : 'بالبريد') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-action="x_authBannerHide">' + (en ? 'Later' : 'لاحقًا') + '</button></div></div>';
+      var i = h.indexOf('<div class="container">');
+      return i > -1 ? h.slice(0, i + 23) + b + h.slice(i + 23) : b + h;
+    } catch(e){ return h; }
+  };
+  EXT.actions.x_authBannerHide = function(){ try { localStorage.setItem('gm_authbanner', String(Date.now())); } catch(e){} render(); };
+})();
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  var hadCtl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if(!hadCtl){ hadCtl = true; return; }
+    if(document.getElementById('gmUpd')) return;
+    var en = localStorage.getItem('gm_lang') === 'en';
+    var b = document.createElement('div'); b.id = 'gmUpd'; b.setAttribute('data-no-i18n', '1');
+    b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:76px;z-index:100000;background:#0f766e;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px #0005;font:inherit';
+    b.innerHTML = '<span>' + (en ? 'A new version is ready' : 'فيه نسخة جديدة من التطبيق') + '</span><button type="button" style="background:#fff;color:#0f766e;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700" onclick="location.reload()">' + (en ? 'Update' : 'تحديث') + '</button>';
+    document.body.appendChild(b);
+  });
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      try { reg.update(); } catch(e){}
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden){ try { reg.update(); } catch(e){} } });
+    }).catch(function(){});
+  });
 }
 </script>
 </body>
