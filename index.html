@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=58"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=59"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -5007,9 +5007,19 @@ window.addEventListener('submit', function(e){
     }
     if(!supported()){ toast(L() === 'en' ? 'This browser does not support push' : 'المتصفح ده مش بيدعم إشعارات الدفع', 'warn'); return; }
     if(isIOS() && !standalone()){ toast(L() === 'en' ? 'On iPhone: add the app to the Home Screen first' : 'على الآيفون: ضيف التطبيق للشاشة الرئيسية الأول', 'warn'); return; }
-    var perm = Notification.permission;
-    if(perm !== 'granted'){ try { perm = await Notification.requestPermission(); } catch(e){ perm = 'denied'; } }
-    if(perm !== 'granted'){ render(); toast(L() === 'en' ? 'Notifications were not allowed' : 'لم يتم السماح بالتنبيهات', 'warn'); return; }
+    var before = Notification.permission, perm = before;
+    if(perm === 'denied'){ render(); toast(L() === 'en' ? 'Notifications are blocked for this site. Tap the lock icon next to the address, open Site settings and set Notifications to Allow.' : 'التنبيهات محظورة للموقع ده. اضغط على القفل جنب العنوان، افتح إعدادات الموقع وخلّي الإشعارات «سماح».', 'warn'); return; }
+    if(perm !== 'granted'){
+      // called straight from the tap, before any await, so Chrome counts it as a user gesture
+      var rp; try { rp = Notification.requestPermission(function(r){ perm = r; }); } catch(e){ rp = null; }
+      try { if(rp && rp.then) perm = await rp; } catch(e){}
+    }
+    if(perm !== 'granted'){
+      render();
+      if(perm === 'denied') toast(L() === 'en' ? 'Chrome did not allow notifications for this site. Tap the lock icon next to the address, open Site settings, set Notifications to Allow, then try again.' : 'كروم منع الإشعارات للموقع ده. اضغط على القفل جنب العنوان، افتح إعدادات الموقع، خلّي الإشعارات «سماح»، وجرّب تاني.', 'warn');
+      else toast(L() === 'en' ? 'No permission popup appeared. Make sure Chrome notifications are on in the phone settings (Settings, Apps, Chrome, Notifications), then try again.' : 'تأكد إن إشعارات كروم مفتوحة من إعدادات التليفون (الإعدادات ثم التطبيقات ثم كروم ثم الإشعارات) وجرّب تاني.', 'warn');
+      return;
+    }
     try {
       var reg = await navigator.serviceWorker.ready;
       var sub2 = await reg.pushManager.getSubscription();
