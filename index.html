@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=68"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=69"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -246,6 +246,25 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .ac-item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border)}.ac-item:first-of-type{border-top:0}.ac-txt{min-width:0;flex:1}.ac-main{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ac-danger{border:1px solid #d33}
 .modal-content{max-height:90vh;overflow-y:auto}
+
+/* ---- v69: home, nav (6 tabs), map ---- */
+.bottomnav button{min-width:0;padding:6px 2px;font-size:10.5px}
+.bottomnav button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.shortcuts.home6 button span:first-child .ic,.shortcuts.home6 button span:first-child .ic-art{width:34px;height:34px}
+@media(min-width:760px){.container{max-width:1040px}.shortcuts.home6{grid-template-columns:repeat(6,1fr)}.shortcuts{grid-template-columns:repeat(6,1fr)}}
+.gm-wrap{max-width:1100px}
+.gm-search{display:flex;gap:8px;margin-bottom:8px}.gm-search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
+.gm-results{display:flex;flex-direction:column;gap:4px;margin:6px 0}.gm-results button{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px}
+.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.gm-slot{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--soft)}
+#gmMapHost{position:relative;width:100%}.gm-canvas{width:100%;height:min(62vh,520px);min-height:320px;z-index:0}
+.gm-inv .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
+.gm-mapmsg{position:absolute;z-index:500;top:8px;left:8px;right:8px;background:var(--warn-bg,#fef3c7);color:var(--warn-fg,#92400e);padding:8px 10px;border-radius:10px;font-size:13px;text-align:center}
+.gm-mk-wrap{background:transparent;border:0}.gm-mk{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:800}
+.gm-mk-app{width:30px;height:30px;font-size:13px}
+.gm-card{position:relative;padding-inline-end:34px}.gm-x{position:absolute;top:6px;inset-inline-end:8px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted)}
+.gm-ask{border:1px solid var(--primary)}
+.leaflet-container{font-family:inherit}
 </style>
 </head>
 <body>
@@ -266,6 +285,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
   <button data-view="home" type="button"><span data-ic="a-home"></span><span>الرئيسية</span></button>
   <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span><span class="nav-badge" id="jobsNavBadge" hidden></span></button>
   <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>سكن</span></button>
+  <button data-view="map" type="button"><span data-ic="map"></span><span>الخريطة</span></button>
   <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
   <button data-view="more" type="button"><span data-ic="more"></span><span>المزيد</span></button>
 </nav>
@@ -290,6 +310,7 @@ function defaultCurrency(){ return (data.profile && COUNTRY_CURRENCY[data.profil
 
 /* inline SVG icon set (offline, currentColor) */
 const ICONS = {
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
 home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
 briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
 building:'<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M2 21h20M8 8h2M8 12h2M8 16h2"/>',
@@ -733,6 +754,7 @@ function render(){
     default: html = (window.EXT && EXT.views[state.view]) ? EXT.views[state.view]() : renderHome();
   }
   app.innerHTML = html;
+  if(state.view === 'map' && window.GMMAP && GMMAP.afterRender){ try { GMMAP.afterRender(); } catch(e){ console.error(e); } }
   updateNav();
   updateApiDot();
   if(state.view === 'assistant'){
@@ -864,21 +886,17 @@ function renderHome(){
     </div>
     ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
-      <input name="q" placeholder="بتدور على إيه؟ (وظيفة، سكن، …)" autocomplete="off">
+      <input name="q" placeholder="ابحث في الوظائف والسكن والأخبار والمجتمع…" autocomplete="off" enterkeyhint="search" aria-label="بحث شامل">
       <button type="submit">بحث</button>
     </form>
-    <div style="margin:-6px 0 14px"><button class="btn btn-ghost btn-sm" type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button></div>
-    <div class="shortcuts">
+    <div class="shortcuts home6">
+      <button data-view="map" type="button"><span data-ic="map"></span><span>الخريطة</span></button>
       <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
       <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
-      <button data-view="assistant" type="button"><span data-ic="a-assistant"></span><span>المساعد</span></button>
-      <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
-      <button data-view="country" type="button"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
-      <button data-view="first30" type="button"><span data-ic="a-checklist"></span><span>أول 30 يوم</span></button>
-      <button data-view="saved" type="button"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
+      <button data-view="services" type="button"><span data-ic="a-tools"></span><span>الخدمات</span></button>
+      <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
     </div>
-    ${window.EXT ? EXT.homeShortcuts() : ''}
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
     ${regionNews.length ? regionNews.map(n => (n.url || n.link) && typeof newsItemCard === 'function' ? newsItemCard(n) : newsCard(n)).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
@@ -2698,10 +2716,9 @@ async function handleForm(form, formType){
     case 'homeSearch': {
       const fd = new FormData(form);
       const q = (fd.get('q')||'').toString().trim();
-      state.jobFilter = {q:q,country:'',city:'',field:'',type:''};
-      state.housingFilter = {q:q,country:'',city:'',kind:'',maxPrice:'',currency:''};
-      toast(q ? 'بحث: ' + q : 'عرض الكل', 'success');
-      navigate('jobs');
+      state.adv = {q:q, scope:'all', country:'', city:'', savedOnly:false};
+      try { if(q.length >= 2 && typeof advRemember === 'function') advRemember(q); } catch(e){}
+      navigate('search');
       break;
     }
     case 'jobFilter': {
@@ -3117,7 +3134,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -4263,6 +4280,7 @@ async function admLoad(tab){
     else if(tab === 'reports') ADM.data.reports = await admRpc('admin_reports');
     else if(tab === 'feedback') ADM.data.feedback = await admRpc('admin_feedback');
     else if(tab === 'users') ADM.data.users = await admRpc('admin_users');
+    else if(tab === 'places') ADM.data.places = await admRpc('admin_places', {p_status:'pending'});
     else if(tab === 'log') ADM.data.log = await admRpc('admin_audit_log');
   } catch(e){ ADM.err = e.message === 'forbidden' ? 'forbidden' : 'fail'; }
   ADM.loading = false; if(state.view === 'admin') render();
@@ -4273,7 +4291,7 @@ EXT.views.admin = function(){
   admCheck();
   if(ADM.uid !== SH.session.user_id) return h + '<div class="empty">جاري التحقق من الصلاحية...</div></div>';
   if(!ADM.is) return h + '<div class="info-box">هذه الصفحة للإدارة فقط. حسابك ليس له صلاحية إدارة.</div></div>';
-  const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء'],['log','سجل العمليات']];
+  const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء'],['places','الأماكن'],['log','سجل العمليات']];
   h += '<div class="chips">' + tabs.map(t => '<button type="button" class="' + (ADM.tab === t[0] ? 'active' : '') + '" data-action="x_admTab" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   const d = ADM.data[ADM.tab];
   if(ADM.err === 'forbidden') return h + '<div class="empty">لا تملك صلاحية.</div></div>';
@@ -4287,8 +4305,11 @@ EXT.views.admin = function(){
     h += d.length ? d.map(r => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(ADM_T[r.target_type] || r.target_type) + ' · ' + esc(r.author_name) + '</b><span class="badge">' + esc(String(r.report_count)) + ' بلاغ' + (r.hidden ? ' · مخفي' : '') + '</span></div><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(r.snippet) + '</div><div class="muted small">' + esc(dt(r.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDismiss" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">تجاهل البلاغات</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelete" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">' + ic('trash') + ' حذف المحتوى</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(r.author_id) + '">حظر الكاتب</button></div></div>').join('') : '<div class="empty">لا توجد بلاغات.</div>';
   } else if(ADM.tab === 'feedback'){
     h += d.length ? d.map(f => '<div class="card"><b>' + esc(f.kind) + '</b><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(f.body) + '</div><div class="muted small">' + (f.contact ? esc(f.contact) + ' · ' : '') + esc(dt(f.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelFb" data-id="' + esc(f.id) + '">' + ic('trash') + ' حذف</button></div></div>').join('') : '<div class="empty">لا توجد ملاحظات.</div>';
+  } else if(ADM.tab === 'places'){
+    h += '<p class="muted small">أماكن مقترحة من الأعضاء بانتظار موافقتك. الموافقة تظهرها للجميع على الخريطة.</p>';
+    h += d.length ? d.map(p => '<div class="card"><b>' + esc(p.name) + '</b><div class="muted small">' + esc(p.category) + ' · ' + esc([p.area, p.city, p.country].filter(Boolean).join(' - ')) + ' · ' + esc(p.author) + '</div>' + (p.description ? '<div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(p.description) + '</div>' : '') + (p.contact ? '<div class="small">' + esc(p.contact) + '</div>' : '') + (p.website ? '<div class="small" style="direction:ltr;text-align:right;word-break:break-all">' + esc(p.website) + '</div>' : '') + '<div class="small"><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat=' + esc(String(p.lat)) + '&mlon=' + esc(String(p.lon)) + '#map=16/' + esc(String(p.lat)) + '/' + esc(String(p.lon)) + '">شوف مكانه على الخريطة</a></div><div class="row" style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" data-action="x_admPlace" data-id="' + esc(p.id) + '" data-s="approved">موافقة</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admPlace" data-id="' + esc(p.id) + '" data-s="rejected">رفض</button></div></div>').join('') : '<div class="empty">لا توجد أماكن بانتظار المراجعة.</div>';
   } else if(ADM.tab === 'log'){
-    const AL = {ban:'حظر عضو', unban:'إلغاء حظر', delete_feedback:'حذف ملاحظة', delete_post:'حذف منشور', delete_answer:'حذف رد', delete_job:'حذف وظيفة', delete_housing:'حذف إعلان سكن', dismiss_post:'تجاهل بلاغات منشور', dismiss_answer:'تجاهل بلاغات رد', dismiss_job:'تجاهل بلاغات وظيفة', dismiss_housing:'تجاهل بلاغات سكن'};
+    const AL = {place_approved:'موافقة على مكان', place_rejected:'رفض مكان', ban:'حظر عضو', unban:'إلغاء حظر', delete_feedback:'حذف ملاحظة', delete_post:'حذف منشور', delete_answer:'حذف رد', delete_job:'حذف وظيفة', delete_housing:'حذف إعلان سكن', dismiss_post:'تجاهل بلاغات منشور', dismiss_answer:'تجاهل بلاغات رد', dismiss_job:'تجاهل بلاغات وظيفة', dismiss_housing:'تجاهل بلاغات سكن'};
     h += d.length ? d.map(a => '<div class="card"><b>' + esc(AL[a.action] || a.action) + '</b><div class="muted small">' + esc(a.admin_name) + ' · ' + esc(dt(a.at)) + '</div><div class="muted small" style="direction:ltr;text-align:right;word-break:break-all">' + esc(a.target || '') + '</div></div>').join('') : '<div class="empty">لا توجد عمليات إدارية مسجلة بعد.</div>';
   } else {
     h += d.map(u => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(u.display_name) + '</b>' + (u.is_admin ? '<span class="badge">إدارة</span>' : (u.banned ? '<span class="badge">محظور</span>' : '')) + '</div><div class="small" style="direction:ltr;text-align:right">' + esc(u.email || '') + '</div><div class="muted small">' + esc(dt(u.created_at)) + '</div>' + (u.is_admin ? '' : '<div class="job-actions">' + (u.banned ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admUnban" data-id="' + esc(u.id) + '">إلغاء الحظر</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(u.id) + '">حظر</button>') + '</div>') + '</div>').join('');
@@ -4299,12 +4320,33 @@ async function admDo(fn, args, msg, reload){
   try { await admRpc(fn, args); toast(msg, 'success'); ADM.data = {}; admLoad(reload || ADM.tab); }
   catch(e){ toast(e.message === 'forbidden' ? 'لا تملك صلاحية لهذا الإجراء' : 'فشل التنفيذ. حاول مجددًا.', 'warn'); }
 }
+EXT.actions.x_admPlace = function(el){ admDo('admin_place_set', {p_id:el.id, p_status:el.s}, el.s === 'approved' ? 'اتوافق على المكان' : 'اترفض المكان'); };
 EXT.actions.x_admTab = function(el){ ADM.tab = el.t || 'reports'; ADM.err = null; delete ADM.data[ADM.tab]; render(); };
 EXT.actions.x_admDismiss = function(el){ if(!confirm('تجاهل كل البلاغات على هذا المحتوى وإظهاره؟')) return; admDo('admin_dismiss_reports', {t:el.t, cid:el.id}, 'اتم تجاهل البلاغات'); };
 EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتوى نهائيًا؟')) return; admDo('admin_delete_content', {t:el.t, cid:el.id}, 'اتحذف المحتوى'); };
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
+window.GM_BUILD = '69';
+EXT.views.services = function(){
+  const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
+  return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
+   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','alert','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
+   '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','briefcase','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
+};
+/* الخريطة: الكود يتحمّل عند فتح القسم فقط */
+EXT.views.map = function(){
+  if(window.GMMAP && GMMAP.view) return GMMAP.view();
+  if(!window.__gmMapLoading){
+    window.__gmMapLoading = true;
+    const sc = document.createElement('script'); sc.src = 'map.js?v=' + window.GM_BUILD;
+    sc.onload = function(){ window.__gmMapLoading = false; if(state.view === 'map') render(); };
+    sc.onerror = function(){ window.__gmMapLoading = false; window.__gmMapFail = true; if(state.view === 'map') render(); };
+    document.head.appendChild(sc);
+  }
+  return '<div class="container"><h1>الخريطة</h1>' + (window.__gmMapFail ? '<div class="empty">تعذّر تحميل الخريطة. تأكد من الإنترنت ثم أعد المحاولة.<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-primary" type="button" data-action="x_mapLoadRetry">إعادة المحاولة</button></div></div>' : '<div class="empty">جاري تحميل الخريطة...</div>') + '</div>';
+};
+EXT.actions.x_mapLoadRetry = function(){ window.__gmMapFail = false; render(); };
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
