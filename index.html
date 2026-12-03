@@ -226,6 +226,7 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
   <div class="brand">غربة مصري</div>
   <div class="topbar-actions">
     <span class="api-dot" id="apiDot" title="حالة الخادم"></span>
+    <button class="icon-btn" data-view="search" aria-label="بحث" type="button"><span data-ic="a-advsearch"></span></button>
     <button class="icon-btn" data-action="toggleTheme" id="themeBtn" aria-label="تبديل الوضع الليلي" type="button"><span data-ic="moon"></span></button>
     <button class="icon-btn" data-view="settings" aria-label="الإعدادات" type="button"><span data-ic="a-settings"></span></button>
   </div>
@@ -1870,6 +1871,14 @@ const FAQS = [
   ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. رسالتك تصل فعلًا إلى فريق التطبيق.']
 ];
 const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
+const SEARCH_PAGES = [
+ ['jobs','الوظائف','وظائف شغل عمل توظيف'],['housing','السكن','سكن ايجار شقة اوضة'],['cities','المجتمع','مجتمع مدينة منشورات اسئلة'],
+ ['news','أخبار بلدي','اخبار'],['assistant','اسأل غربة مصري','مساعد سؤال شات'],['country','دليل الدولة','دولة ارقام طوارئ سفارة قنصلية'],
+ ['first30','أول 30 يوم','اول شهر وصول وصلت'],['saved','المحفوظات','محفوظ مفضلة'],['tools','الأدوات والحاسبة والمهام','حاسبة مصروفات مهام ميزانية'],
+ ['prayer','أوقات الصلاة والقبلة','صلاة اذان قبلة'],['apps','متابعة طلباتي','طلبات تقديم مقابلة'],['docs','مستنداتي وتذكير الانتهاء','مستندات جواز اقامة تاشيرة انتهاء'],
+ ['checklists','قوائم الإجراءات','قوائم اجراءات'],['scams','احذر النصب','نصب احتيال تحذير بلاغ'],['account','حسابي','حساب حذف اسم'],
+ ['profile','الملف الشخصي','ملف بيانات'],['support','الدعم والمساعدة','دعم مساعدة مشكلة تواصل'],['settings','الإعدادات والخصوصية','اعدادات خصوصية مظهر ليلي']
+];
 Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
 
 function normAr(s){
@@ -2028,21 +2037,25 @@ function renderSaved(){
 function advResults(){
   const f = state.adv, q = normAr(f.q.trim()), city = normAr(f.city.trim());
   const items = [];
-  data.jobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type].join(' '), country:j.country, city:j.city, it:j}));
+  data.jobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type, j.company].join(' '), country:j.country, city:j.city, it:j}));
   data.housing.forEach(h => items.push({type:'housing', id:h.id, title:h.title, text:[h.description, h.kind, h.area, h.price].join(' '), country:h.country, city:h.city, it:h}));
   data.posts.forEach(p => items.push({type:'post', id:p.id, title:p.body, text:p.author, country:'', city:'', it:p}));
   data.news.forEach(n => items.push({type:'news', id:n.id, title:n.title, text:n.content, country:'', city:'', it:n}));
   data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
+  if(q) SEARCH_PAGES.forEach(p => items.push({type:'page', id:p[0], title:p[1], text:p[2], country:'', city:'', it:{}}));
+  const toks = q ? q.split(/\s+/).filter(Boolean) : [];
   return items.filter(x => {
     if(f.scope !== 'all' && x.type !== f.scope) return false;
+    if(x.type === 'page' && (f.country || city || f.savedOnly)) return false;
     if(f.country && x.country !== f.country) return false;
     if(city && normAr(x.city).indexOf(city) === -1) return false;
     if(f.savedOnly && !isSavedItem(x.type, x.id)) return false;
-    if(q && normAr([x.title, x.text, x.country, x.city].join(' ')).indexOf(q) === -1) return false;
+    if(toks.length){ const hay = normAr([x.title, x.text, x.country, x.city].join(' ')); if(!toks.every(t => hay.indexOf(t) !== -1)) return false; }
     return true;
   });
 }
 function advRow(x){
+  if(x.type === 'page') return `<div class="card"><span class="badge type-badge">قسم</span><p style="margin:6px 0 2px"><strong>${escapeHtml(x.title)}</strong></p><div class="row" style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" data-view="${escapeHtml(x.id)}">فتح</button></div></div>`;
   const act = {job:'saveJob', housing:'saveHousing', news:'saveNews', post:'savePost', world:'saveWorld'}[x.type];
   const open = x.type === 'job' ? 'openJobDetail' : x.type === 'housing' ? 'openHousingDetail' : '';
   return `
@@ -2056,13 +2069,26 @@ function advRow(x){
     </div>
   </div>`;
 }
+function advResHtml(res){
+  return '<div class="section-header"><h2>النتائج (' + res.length + ')</h2></div>' + (res.length ? res.slice(0, 100).map(advRow).join('') + (res.length > 100 ? '<div class="muted small" style="text-align:center">أول 100 نتيجة. ضيّق البحث لنتائج أدق.</div>' : '') : '<div class="empty">لا توجد نتائج مطابقة.</div>');
+}
+(function(){ let tm = null;
+  document.addEventListener('input', function(e){
+    const f = e.target && e.target.form; if(!f || f.dataset.form !== 'advSearch' || e.target.name !== 'q') return;
+    clearTimeout(tm); tm = setTimeout(function(){
+      const fd = new FormData(f); const g = k => (fd.get(k) || '').toString().trim();
+      state.adv = {q:g('q'), scope:g('scope') || 'all', country:g('country'), city:g('city'), savedOnly:fd.get('savedOnly') === 'on'};
+      const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults());
+    }, 250);
+  });
+})();
 function renderAdvSearch(){
   const f = state.adv;
   const res = advResults();
-  const scopes = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم']];
+  const scopes = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم'],['page','أقسام التطبيق']];
   return `
   <div class="container">
-    <h1>بحث متقدم</h1>
+    <h1>بحث شامل</h1>
     <form class="field-box" data-form="advSearch">
       <label class="field"><span>كلمة البحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="مثال: شقة، مهندس، برلين" autocomplete="off"></label>
       <div class="row">
@@ -2073,8 +2099,7 @@ function renderAdvSearch(){
       <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>المحفوظات فقط</span></label>
       <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button></div>
     </form>
-    <div class="section-header"><h2>النتائج (${res.length})</h2></div>
-    ${res.length ? res.map(advRow).join('') : '<div class="empty">لا توجد نتائج مطابقة.</div>'}
+    <div id="advRes">${advResHtml(res)}</div>
   </div>`;
 }
 
