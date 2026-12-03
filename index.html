@@ -4560,7 +4560,8 @@ var rh = window.renderHousing;
 function collapseForm(h, name, label){
   var a = h.indexOf('<form class="card" data-form="' + name + '">'); if(a < 0) return h;
   var b = h.indexOf('</form>', a); if(b < 0) return h; b += 7;
-  return h.slice(0,a) + '<details class="x-fold"><summary>' + label + '</summary>' + h.slice(a,b) + '</details>' + h.slice(b);
+  var op = (typeof state!=='undefined' && state._foldOpen && state._foldOpen[name]) ? ' open' : '';
+  return h.slice(0,a) + '<details class="x-fold"' + op + '><summary>' + label + '</summary>' + h.slice(a,b) + '</details>' + h.slice(b);
 }
 function housingAll(){
   var f = (typeof state!=='undefined' && state.housingFilter) || {}, pc = cur().country || '';
@@ -4580,6 +4581,69 @@ function housingAll(){
   if(C['ألمانيا'] && C['ألمانيا'].de) setTimeout(loadDE, 0);
   return h;
 }
+var CUR_CITIES = {
+ 'السعودية':[['الرياض','Riyadh'],['جدة','Jeddah'],['مكة المكرمة','Mecca'],['المدينة المنورة','Medina'],['الدمام','Dammam'],['الخبر','Khobar']],
+ 'الإمارات':[['دبي','Dubai'],['أبوظبي','Abu Dhabi'],['الشارقة','Sharjah'],['عجمان','Ajman']],
+ 'الكويت':[['مدينة الكويت','Kuwait City'],['حولي','Hawalli'],['السالمية','Salmiya']],
+ 'قطر':[['الدوحة','Doha'],['الوكرة','Al Wakrah'],['الريان','Al Rayyan']],
+ 'ألمانيا':[['برلين','Berlin'],['ميونخ','Munich'],['هامبورغ','Hamburg'],['فرانكفورت','Frankfurt'],['كولونيا','Cologne'],['دوسلدورف','Düsseldorf'],['شتوتغارت','Stuttgart']],
+ 'فرنسا':[['باريس','Paris'],['ليون','Lyon'],['مرسيليا','Marseille'],['تولوز','Toulouse']],
+ 'إيطاليا':[['روما','Rome'],['ميلانو','Milan'],['نابولي','Naples'],['تورينو','Turin']],
+ 'إسبانيا':[['مدريد','Madrid'],['برشلونة','Barcelona'],['فالنسيا','Valencia'],['إشبيلية','Seville']],
+ 'هولندا':[['أمستردام','Amsterdam'],['روتردام','Rotterdam'],['لاهاي','The Hague'],['أوتريخت','Utrecht']],
+ 'النمسا':[['فيينا','Vienna'],['غراتس','Graz'],['سالزبورغ','Salzburg']],
+ 'السويد':[['ستوكهولم','Stockholm'],['غوتنبرغ','Gothenburg'],['مالمو','Malmö']],
+ 'المملكة المتحدة':[['لندن','London'],['مانشستر','Manchester'],['برمنغهام','Birmingham'],['إدنبرة','Edinburgh']],
+ 'الولايات المتحدة':[['نيويورك','New York'],['لوس أنجلوس','Los Angeles'],['شيكاغو','Chicago'],['هيوستن','Houston'],['واشنطن','Washington']],
+ 'كندا':[['تورونتو','Toronto'],['مونتريال','Montreal'],['فانكوفر','Vancouver'],['كالجاري','Calgary'],['أوتاوا','Ottawa']],
+ 'أستراليا':[['سيدني','Sydney'],['ملبورن','Melbourne'],['بريزبان','Brisbane'],['بيرث','Perth']],
+ 'تركيا':[['إسطنبول','Istanbul'],['أنقرة','Ankara'],['إزمير','Izmir']]
+};
+var PK = null;
+function pkCleanCity(c){ c = String(c||'').replace(/^\d+\s*/, '').split(',')[0].trim(); return c.length > 1 && c.length < 40 ? c : ''; }
+function pkCities(fk, country){
+  var housing = fk === 'housingFilter', out = [], seen = {};
+  (CUR_CITIES[country] || []).forEach(function(p){ var v = housing ? p[0] : p[1]; seen[p[1].toLowerCase()] = 1; seen[p[0]] = 1; out.push({l:p[0] + ' (' + p[1] + ')', v:v}); });
+  var cnt = {};
+  function add(list){ (list||[]).forEach(function(x){ if(x.country !== country) return; var c = pkCleanCity(x.city); if(!c || seen[c.toLowerCase()] || seen[c]) return; cnt[c] = (cnt[c]||0) + 1; }); }
+  var sb = window.EXT && EXT.sb;
+  if(fk !== 'housingFilter') add((sb && sb.slList('jobs') || []).concat(data.jobs || []));
+  if(fk !== 'jobFilter') add((sb && sb.slList('housing') || []).concat(data.housing || []));
+  Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a] || a.localeCompare(b); }).slice(0, 40).forEach(function(c){ out.push({l:c, v:c}); });
+  return out;
+}
+function pickify(h, fk){
+  var f = state[fk] || {}, c = f.country || '', city = f.city || '';
+  var lab = function(name, key, val, ph, dis){ return '<label class="field" style="flex:1;min-width:130px"><span>' + name + '</span><input type="hidden" name="' + key + '" value="' + esc(val) + '"><button type="button" class="pk-btn' + (dis ? ' pk-dis' : '') + '" data-action="x_pk" data-k="' + key + '" data-fk="' + fk + '"' + (dis ? ' disabled' : '') + '>' + esc(val || ph) + ' ▾</button></label>'; };
+  var reC = /<label class="field"[^>]*><span>الدولة<\/span>[\s\S]*?<\/label>/, reCity = /<label class="field"[^>]*><span>المدينة<\/span>[\s\S]*?<\/label>/;
+  if(!reC.test(h) || !reCity.test(h)) return h;
+  return h.replace(reC, lab('الدولة', 'country', c, 'أي دولة', false)).replace(reCity, lab('المدينة', 'city', city, c ? 'كل المدن' : 'اختر الدولة أولًا', !c));
+}
+EXT.actions.x_pk = function(el){
+  var fk = el.fk, k = el.k, f = state[fk] || {};
+  var opts = k === 'country' ? COUNTRIES.map(function(n){ return {l:n, v:n}; }) : pkCities(fk, f.country);
+  PK = {fk:fk, k:k, opts:opts};
+  showModal('<h3 style="margin-top:0">' + (k === 'country' ? 'اختر الدولة' : 'اختر المدينة') + '</h3><input id="pkQ" type="search" placeholder="بحث..." autocomplete="off" style="width:100%;margin-bottom:8px"><div id="pkList" style="max-height:55vh;overflow:auto">' + pkListHtml('') + '</div><div class="row" style="margin-top:10px"><button type="button" class="btn btn-ghost" data-action="x_pkClose">إغلاق</button></div>');
+};
+function pkListHtml(q){
+  q = normAr(q.trim()); var o = PK.opts.filter(function(x){ return !q || normAr(x.l).indexOf(q) !== -1; });
+  var any = '<button type="button" class="pk-opt" data-action="x_pkSel" data-i="-1">' + (PK.k === 'country' ? 'أي دولة' : 'كل المدن') + '</button>';
+  var other = PK.k === 'city' ? '<button type="button" class="pk-opt" data-action="x_pkSel" data-i="-2">مدينة أخرى (اكتب الاسم)</button>' : '';
+  return any + o.map(function(x){ return '<button type="button" class="pk-opt" data-action="x_pkSel" data-i="' + PK.opts.indexOf(x) + '">' + esc(x.l) + '</button>'; }).join('') + other + (o.length ? '' : '<p class="muted small">لا توجد نتائج. ' + (PK.k === 'city' ? 'اختر «مدينة أخرى» لكتابة الاسم.' : '') + '</p>');
+}
+document.addEventListener('input', function(e){ if(e.target && e.target.id === 'pkQ' && PK){ var b = document.getElementById('pkList'); if(b) b.innerHTML = pkListHtml(e.target.value); } });
+EXT.actions.x_pkClose = function(){ closeModal(); };
+EXT.actions.x_pkSel = function(el){
+  if(!PK) return; var i = parseInt(el.i, 10), v = '';
+  if(i === -2){ v = (prompt('اكتب اسم المدينة') || '').trim(); if(!v) return; }
+  else if(i >= 0 && PK.opts[i]) v = PK.opts[i].v;
+  var f = state[PK.fk]; if(!f) return;
+  if(PK.k === 'country'){ f.country = v; f.city = ''; } else { f.city = v; }
+  state._foldOpen = state._foldOpen || {}; state._foldOpen[PK.fk] = true;
+  if(PK.fk === 'jobFilter') state.jobLimit = 40;
+  closeModal(); render();
+};
+(function(){ var st = document.createElement('style'); st.textContent = '.pk-btn{width:100%;text-align:right;padding:12px;border-radius:10px;border:1px solid var(--border,#0002);background:var(--card);color:inherit;font:inherit;min-height:44px}.pk-dis{opacity:.55}.pk-opt{display:block;width:100%;text-align:right;padding:12px;border:0;border-bottom:1px solid #0001;background:transparent;color:inherit;font:inherit;min-height:44px}'; document.head.appendChild(st); })();
 window.renderHousing = renderHousing = function(){
   var h = rh(); if(h.indexOf('<h1>') < 0 || h.indexOf('data-form="housingFilter"') < 0) return h;
   var f = (typeof state!=='undefined' && state.housingFilter) || {};
@@ -4587,7 +4651,7 @@ window.renderHousing = renderHousing = function(){
   if(r < 0) return h;
   var head = h.slice(0, j), mid = h.slice(j, r), res = h.slice(r, end);
   var fi = mid.indexOf('<form class="card" data-form="housingFilter">'), pre = fi > 0 ? mid.slice(0, fi) : '';
-  mid = collapseForm(fi > 0 ? mid.slice(fi) : mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
+  mid = collapseForm(fi > 0 ? pickify(mid.slice(fi), 'housingFilter') : mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
   var hasAds = res.indexOf('class="empty"') < 0;
   res = hasAds ? res.replace('<h2>النتائج (', '<h2>إعلانات الأعضاء (') : '<p class="muted small" style="margin:4px 0 12px">لا توجد إعلانات من أعضاء بعد' + ((f.country||f.city||f.q||f.kind||f.maxPrice) ? ' بهذه التصفية' : '') + '. المصادر الحقيقية بالأسفل، وتقدر تضيف إعلانك من «تصفية وبحث».</p>';
   var blk = f.country ? housingBlock() : housingAll();
@@ -4595,7 +4659,9 @@ window.renderHousing = renderHousing = function(){
   return head + mid + res + add + blk + pre + h.slice(end);
 };
 var rj = window.renderJobs;
-window.renderJobs = renderJobs = function(){ var h = rj(); return collapseForm(h, 'jobFilter', 'تصفية وبحث في الوظائف'); };
+window.renderJobs = renderJobs = function(){ var h = rj(); return collapseForm(pickify(h, 'jobFilter'), 'jobFilter', 'تصفية وبحث في الوظائف'); };
+var ras = window.renderAdvSearch;
+window.renderAdvSearch = renderAdvSearch = function(){ return pickify(ras(), 'adv'); };
 (function(){ var st = document.createElement('style'); st.textContent = '.x-fold{background:var(--card);border-radius:12px;box-shadow:var(--shadow);margin:0 0 14px;padding:0}.x-fold>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}.x-fold>summary::-webkit-details-marker{display:none}.x-fold>summary::after{content:" ▾";color:var(--text2)}.x-fold[open]>summary::after{content:" ▴"}.x-fold>form.card{box-shadow:none;margin:0}'; document.head.appendChild(st); })();
 function wrapCities(){
   if(!(window.EXT && EXT.views && EXT.views.cities) || EXT.views.cities.__w) return;
