@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=67"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=68"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -2060,7 +2060,7 @@ function renderFirst30(){
   <div class="container">
     <h1>أول 30 يوم</h1>
     <div class="demo-banner">خطوات أساسية لأول شهر في الدولة، كل خطوة بلينك الموقع الرسمي. الروابط اتفحصت وشغالة بتاريخ ${F30_DATE}. الشرح عام للاسترشاد وليس نصيحة قانونية، والشروط والرسوم تتغير، فاعتمد دائمًا على الموقع الرسمي.</div>
-    <div class="chips">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setF30Country" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
+    <div class="chips wrap">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setF30Country" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
     ${steps}
     <p class="muted small">الدليل يغطي ${names.length} دولة حاليًا، والباقي بيتضاف تدريجيًا.</p>
   </div>`;
