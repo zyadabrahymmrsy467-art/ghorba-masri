@@ -4470,7 +4470,7 @@ function cache(k,ttl){ try{ var o=JSON.parse(sessionStorage.getItem(k)); if(o &&
 function put(k,v){ try{ sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v})); }catch(e){} }
 var EXTRA = {};
 function housingCountry(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; return f.country || cur().country || ''; }
-function housingCity(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; return f.city || (f.country?'':cur().city) || ''; }
+function housingCity(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; if(f.city) return f.city; if(f.country) return ''; return ''; }
 
 function housingBlock(){
   var c = housingCountry(), city = housingCity(), info = C[c];
@@ -4540,7 +4540,44 @@ function loadSE(){
 document.addEventListener('change',function(e){ if(e.target && e.target.id==='seCountry'){ seCountry=e.target.value; var b=document.getElementById('seList'); if(b) b.innerHTML='<div class="empty">جارٍ جلب الأسئلة...</div>'; loadSE(); } });
 
 var rh = window.renderHousing;
-window.renderHousing = renderHousing = function(){ var h = rh(); var i = h.lastIndexOf('</div>'); return i>-1 ? h.slice(0,i) + housingBlock() + h.slice(i) : h + housingBlock(); };
+function collapseForm(h, name, label){
+  var a = h.indexOf('<form class="card" data-form="' + name + '">'); if(a < 0) return h;
+  var b = h.indexOf('</form>', a); if(b < 0) return h; b += 7;
+  return h.slice(0,a) + '<details class="x-fold"><summary>' + label + '</summary>' + h.slice(a,b) + '</details>' + h.slice(b);
+}
+function housingAll(){
+  var f = (typeof state!=='undefined' && state.housingFilter) || {}, pc = cur().country || '';
+  var names = Object.keys(C); if(pc && C[pc]){ names = [pc].concat(names.filter(function(k){ return k !== pc; })); }
+  var city = f.city || '';
+  var h = '<div class="section-header"><h2>مصادر سكن حقيقية لكل الدول (' + names.length + ')</h2></div>';
+  h += '<div class="demo-banner">هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها. اختر دولة من «تصفية وبحث» لتضييق القائمة.</div>';
+  names.forEach(function(c){
+    var info = C[c], links = info.p || [];
+    var q = encodeURIComponent('شقق للإيجار ' + (city ? city + ' ' : '') + c);
+    h += '<div class="card"><strong>' + esc(c) + (c === pc ? ' <span class="badge">بلدك الحالي</span>' : '') + '</strong>';
+    if(info.de){ h += '<div id="deLive"><div class="empty">جارٍ جلب إعلانات الإيجار الحية من Immolibero...</div></div>'; }
+    h += links.map(function(l){ return '<p style="margin:6px 0"><a href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">'+esc(l.n)+' ↗</a></p>'; }).join('');
+    if(!links.length) h += '<p class="muted small">لا يوجد موقع مؤكد عندي لهذه الدولة، فأضع بحثًا عامًا بدل اختراع مصدر.</p>';
+    h += '<p style="margin:6px 0"><a href="https://www.google.com/search?q='+q+'" target="_blank" rel="noopener noreferrer">بحث عام عن سكن في '+esc(c)+' ↗</a></p></div>';
+  });
+  if(C['ألمانيا'] && C['ألمانيا'].de) setTimeout(loadDE, 0);
+  return h;
+}
+window.renderHousing = renderHousing = function(){
+  var h = rh(); if(h.indexOf('<h1>') < 0 || h.indexOf('data-form="housingFilter"') < 0) return h;
+  var f = (typeof state!=='undefined' && state.housingFilter) || {};
+  var j = h.indexOf('</h1>') + 5, r = h.indexOf('<div class="section-header"><h2>النتائج ('), end = h.lastIndexOf('</div>');
+  if(r < 0) return h;
+  var head = h.slice(0, j), mid = h.slice(j, r), res = h.slice(r, end);
+  mid = collapseForm(mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
+  var hasAds = res.indexOf('class="empty"') < 0;
+  res = hasAds ? res.replace('<h2>النتائج (', '<h2>إعلانات الأعضاء (') : '<p class="muted small" style="margin:4px 0 12px">لا توجد إعلانات من أعضاء بعد' + ((f.country||f.city||f.q||f.kind||f.maxPrice) ? ' بهذه التصفية' : '') + '. المصادر الحقيقية بالأسفل، وتقدر تضيف إعلانك من «تصفية وبحث».</p>';
+  var blk = f.country ? housingBlock() : housingAll();
+  return head + mid + res + blk + h.slice(end);
+};
+var rj = window.renderJobs;
+window.renderJobs = renderJobs = function(){ var h = rj(); return collapseForm(h, 'jobFilter', 'تصفية وبحث في الوظائف'); };
+(function(){ var st = document.createElement('style'); st.textContent = '.x-fold{background:var(--card);border-radius:12px;box-shadow:var(--shadow);margin:0 0 14px;padding:0}.x-fold>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}.x-fold>summary::-webkit-details-marker{display:none}.x-fold>summary::after{content:" ▾";color:var(--text2)}.x-fold[open]>summary::after{content:" ▴"}.x-fold>form.card{box-shadow:none;margin:0}'; document.head.appendChild(st); })();
 function wrapCities(){
   if(!(window.EXT && EXT.views && EXT.views.cities) || EXT.views.cities.__w) return;
   var rc = EXT.views.cities;
