@@ -2923,7 +2923,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps','scams'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -4034,6 +4034,69 @@ EXT.views.scams = function(){
    + '</div>';
 };
 EXT.actions.x_scamCountry = function(el){ state.scamCountry = el.c; render(); };
+/* ---- لوحة الإدارة: الصلاحية يتحقق منها الخادم (is_admin على الإيميل المؤكد)، وكل العمليات عبر دوال RPC محمية ---- */
+const ADM = {uid:null, is:false, checking:false, tab:'reports', data:{}, loading:false, err:null};
+const ADM_T = {post:'منشور', answer:'رد', job:'وظيفة', housing:'سكن'};
+async function admRpc(name, body){
+  const t = await sbToken(); if(!t) throw new Error('auth');
+  const r = await sbFetch('/rest/v1/rpc/' + name, {method:'POST', body:body || {}}, t);
+  if(!r.ok) throw new Error(r.status === 403 || (r.json && r.json.code === '42501') ? 'forbidden' : 'fail');
+  return r.json;
+}
+async function admCheck(){
+  const s = SH.session;
+  if(!s){ ADM.uid = null; ADM.is = false; return; }
+  if(ADM.uid === s.user_id || ADM.checking) return;
+  ADM.checking = true;
+  try { const v = await admRpc('is_admin'); ADM.is = v === true; ADM.uid = s.user_id; } catch(e){ ADM.is = false; ADM.uid = s.user_id; }
+  ADM.checking = false;
+  if(state.view === 'more' || state.view === 'admin') render();
+}
+async function admLoad(tab){
+  ADM.loading = true; ADM.err = null;
+  try {
+    if(tab === 'stats') ADM.data.stats = await admRpc('admin_stats');
+    else if(tab === 'reports') ADM.data.reports = await admRpc('admin_reports');
+    else if(tab === 'feedback') ADM.data.feedback = await admRpc('admin_feedback');
+    else if(tab === 'users') ADM.data.users = await admRpc('admin_users');
+  } catch(e){ ADM.err = e.message === 'forbidden' ? 'forbidden' : 'fail'; }
+  ADM.loading = false; if(state.view === 'admin') render();
+}
+EXT.views.admin = function(){
+  let h = '<div class="container"><h1>' + ic('a-settings','ic-h') + 'لوحة الإدارة</h1>';
+  if(!SH.session) return h + '<div class="info-box">سجّل الدخول بحساب الإدارة.</div></div>';
+  admCheck();
+  if(ADM.uid !== SH.session.user_id) return h + '<div class="empty">جاري التحقق من الصلاحية...</div></div>';
+  if(!ADM.is) return h + '<div class="info-box">هذه الصفحة للإدارة فقط. حسابك ليس له صلاحية إدارة.</div></div>';
+  const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء']];
+  h += '<div class="chips">' + tabs.map(t => '<button type="button" class="' + (ADM.tab === t[0] ? 'active' : '') + '" data-action="x_admTab" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+  const d = ADM.data[ADM.tab];
+  if(ADM.err === 'forbidden') return h + '<div class="empty">لا تملك صلاحية.</div></div>';
+  if(ADM.err) return h + '<div class="empty">تعذّر التحميل.</div><div class="row"><button class="btn btn-primary" type="button" data-action="x_admTab" data-t="' + ADM.tab + '">إعادة المحاولة</button></div></div>';
+  if(!d){ if(!ADM.loading) admLoad(ADM.tab); return h + '<div class="empty">جاري التحميل...</div></div>'; }
+  const dt = x => { try { return new Date(x).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short'}); } catch(e){ return x; } };
+  if(ADM.tab === 'stats'){
+    const L = [['users','الأعضاء'],['users_7d','أعضاء جدد (7 أيام)'],['posts','منشورات'],['answers','ردود'],['jobs','وظائف الأعضاء'],['housing','إعلانات سكن'],['reports','بلاغات'],['hidden','محتوى مخفي (3 بلاغات فأكثر)'],['feedback','ملاحظات'],['applications','طلبات توظيف مسجّلة'],['alert_subs','اشتراكات تنبيه الوظائف'],['imported_jobs','وظائف مستوردة'],['banned','أعضاء محظورون']];
+    h += '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">' + L.map(x => '<div class="card"><div class="muted small">' + x[1] + '</div><strong style="font-size:22px">' + esc(String(d[x[0]] == null ? 0 : d[x[0]])) + '</strong></div>').join('') + '</div>';
+  } else if(ADM.tab === 'reports'){
+    h += d.length ? d.map(r => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(ADM_T[r.target_type] || r.target_type) + ' · ' + esc(r.author_name) + '</b><span class="badge">' + esc(String(r.report_count)) + ' بلاغ' + (r.hidden ? ' · مخفي' : '') + '</span></div><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(r.snippet) + '</div><div class="muted small">' + esc(dt(r.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDismiss" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">تجاهل البلاغات</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelete" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">' + ic('trash') + ' حذف المحتوى</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(r.author_id) + '">حظر الكاتب</button></div></div>').join('') : '<div class="empty">لا توجد بلاغات.</div>';
+  } else if(ADM.tab === 'feedback'){
+    h += d.length ? d.map(f => '<div class="card"><b>' + esc(f.kind) + '</b><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(f.body) + '</div><div class="muted small">' + (f.contact ? esc(f.contact) + ' · ' : '') + esc(dt(f.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelFb" data-id="' + esc(f.id) + '">' + ic('trash') + ' حذف</button></div></div>').join('') : '<div class="empty">لا توجد ملاحظات.</div>';
+  } else {
+    h += d.map(u => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(u.display_name) + '</b>' + (u.is_admin ? '<span class="badge">إدارة</span>' : (u.banned ? '<span class="badge">محظور</span>' : '')) + '</div><div class="small" style="direction:ltr;text-align:right">' + esc(u.email || '') + '</div><div class="muted small">' + esc(dt(u.created_at)) + '</div>' + (u.is_admin ? '' : '<div class="job-actions">' + (u.banned ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admUnban" data-id="' + esc(u.id) + '">إلغاء الحظر</button>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(u.id) + '">حظر</button>') + '</div>') + '</div>').join('');
+  }
+  return h + '</div>';
+};
+async function admDo(fn, args, msg, reload){
+  try { await admRpc(fn, args); toast(msg, 'success'); ADM.data = {}; admLoad(reload || ADM.tab); }
+  catch(e){ toast(e.message === 'forbidden' ? 'لا تملك صلاحية لهذا الإجراء' : 'فشل التنفيذ. حاول مجددًا.', 'warn'); }
+}
+EXT.actions.x_admTab = function(el){ ADM.tab = el.t || 'reports'; ADM.err = null; delete ADM.data[ADM.tab]; render(); };
+EXT.actions.x_admDismiss = function(el){ if(!confirm('تجاهل كل البلاغات على هذا المحتوى وإظهاره؟')) return; admDo('admin_dismiss_reports', {t:el.t, cid:el.id}, 'اتم تجاهل البلاغات'); };
+EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتوى نهائيًا؟')) return; admDo('admin_delete_content', {t:el.t, cid:el.id}, 'اتحذف المحتوى'); };
+EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
+EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
+EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
@@ -4283,7 +4346,8 @@ EXT.moreLinks = function(){
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="scams"><span data-ic="alert"></span><span>احذر النصب</span></button>' +
    '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
-   '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
+   '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>' +
+   (function(){ admCheck(); return (SH.session && ADM.uid === SH.session.user_id && ADM.is) ? '<button type="button" data-view="admin"><span data-ic="a-settings"></span><span>لوحة الإدارة</span></button>' : ''; })();
 };
 
 /* ---------- wiring ---------- */
