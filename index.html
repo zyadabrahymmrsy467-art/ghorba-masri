@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=64"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=65"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -2579,7 +2579,7 @@ async function handleAction(action, el){
       if(state.assistantBusy) return true;
       const input = document.getElementById('assistantInput');
       const f = document.querySelector('form[data-form="assistantAsk"]');
-      if(input && f){ input.value = el.dataset.q || ''; if(f.requestSubmit) f.requestSubmit(); }
+      if(input && f){ input.value = el.q || ''; if(f.requestSubmit) f.requestSubmit(); }
       return true;
     }
     case 'setToolsTab': state.toolsTab = el.tab; render(); break;
