@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=86"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=87"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -255,7 +255,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .gm-wrap{max-width:1100px}
 .gm-search{display:flex;gap:8px;margin-bottom:8px}.gm-search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
 .gm-results{display:flex;flex-direction:column;gap:4px;margin:6px 0}.gm-results button{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px}
-.gm-ctc{align-items:center;gap:8px}.gm-ctc a{text-decoration:none}.gm-phblk{margin:8px 0}.gm-phthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.gm-phth{position:relative;width:84px;height:84px}.gm-phth img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}.gm-phth button{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;cursor:pointer}.gm-phcard{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--card-2,#8882)}.gm-phgal{display:flex;flex-direction:column;gap:8px;margin-top:8px}.gm-phgal img{width:100%;max-height:300px;object-fit:cover;border-radius:10px;background:#8882}.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.gm-off{background:var(--warn-bg);color:var(--warn-fg);border-bottom:1px solid var(--warn-bd);padding:8px 14px;font-size:13px;text-align:center}.gm-off[hidden]{display:none}.gm-off.ok{background:#0f766e;color:#fff;border-color:#0f766e}.gm-off button{margin-inline-start:8px;font-size:12px;padding:2px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}.gm-ctc{align-items:center;gap:8px}.gm-ctc a{text-decoration:none}.gm-phblk{margin:8px 0}.gm-phthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.gm-phth{position:relative;width:84px;height:84px}.gm-phth img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}.gm-phth button{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;cursor:pointer}.gm-phcard{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--card-2,#8882)}.gm-phgal{display:flex;flex-direction:column;gap:8px;margin-top:8px}.gm-phgal img{width:100%;max-height:300px;object-fit:cover;border-radius:10px;background:#8882}.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .gm-slot{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--soft)}
 #gmMapHost{position:relative;width:100%}.gm-canvas{width:100%;height:min(62vh,520px);min-height:320px;z-index:0}
 .gm-inv .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
@@ -279,6 +279,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
   </div>
 </header>
 
+<div id="gmOff" class="gm-off" role="status" aria-live="polite" hidden></div>
 <main id="app"></main>
 
 <nav class="bottomnav">
@@ -364,7 +365,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=86" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=87" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -3738,8 +3739,9 @@ async function sbFetch(path, opts, token){
     h.Authorization = 'Bearer ' + (token || SB.key);
     const r = await fetch(SB.url + path, {method:opts.method || 'GET', headers:h, body:opts.body ? JSON.stringify(opts.body) : undefined, signal:ctl.signal});
     let j = null; const t = await r.text(); if(t){ try { j = JSON.parse(t); } catch(e){} }
+    if(window.gmNet) gmNet(true);
     return {ok:r.ok, status:r.status, json:j};
-  } finally { clearTimeout(to); }
+  } catch(e){ if(window.gmNet) gmNet(false); throw e; } finally { clearTimeout(to); }
 }
 async function sbToken(){
   const s = SH.session; if(!s) return null;
@@ -4450,7 +4452,22 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '86';
+window.GM_BUILD = '87';
+(function(){
+  var down = false, t0 = 0;
+  function el(){ return document.getElementById('gmOff'); }
+  function show(){ var b = el(); if(!b) return; b.className = 'gm-off'; b.innerHTML = '<span data-no-i18n>' + T2('الاتصال ضعيف أو مقطوع. بتشوف آخر نسخة محفوظة على جهازك.', 'No connection or a very slow one. You are seeing the last saved copy on your device.') + '</span><button type="button" data-action="x_netRetry" data-no-i18n>' + T2('جرّب تاني', 'Retry') + '</button>'; b.hidden = false; }
+  function back(){ var b = el(); if(!b) return; b.className = 'gm-off ok'; b.innerHTML = '<span data-no-i18n>' + T2('رجع الاتصال.', 'Back online.') + '</span>'; b.hidden = false; setTimeout(function(){ if(!down && el()) el().hidden = true; }, 2500); try { var S = EXT.sb; if(S.SL.jobsFailed) S.slRefresh('jobs'); if(S.SL.housingFailed) S.slRefresh('housing'); } catch(e){} }
+  window.gmNet = function(ok){
+    if(ok){ if(down){ down = false; back(); } return; }
+    if(!down){ if(Date.now() - t0 < 1500) return; down = true; show(); }
+  };
+  t0 = Date.now();
+  window.addEventListener('offline', function(){ down = true; show(); });
+  window.addEventListener('online', function(){ if(down){ down = false; back(); } });
+  document.addEventListener('DOMContentLoaded', function(){ if(navigator.onLine === false){ down = true; show(); } });
+  window.gmNetRetry = function(){ var b = el(); if(b) b.hidden = true; down = false; try { EXT.sb.slRefresh('jobs'); EXT.sb.slRefresh('housing'); } catch(e){} fetch('manifest.json', {cache:'no-store'}).then(function(){ gmNet(true); }).catch(function(){ down = false; gmNet(false); }); };
+})();
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
@@ -4469,6 +4486,7 @@ EXT.views.map = function(){
   }
   return '<div class="container"><h1>الخريطة</h1>' + (window.__gmMapFail ? '<div class="empty">تعذّر تحميل الخريطة. تأكد من الإنترنت ثم أعد المحاولة.<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-primary" type="button" data-action="x_mapLoadRetry">إعادة المحاولة</button></div></div>' : '<div class="empty">جاري تحميل الخريطة...</div>') + '</div>';
 };
+EXT.actions.x_netRetry = function(){ window.gmNetRetry(); };
 EXT.actions.x_mapLoadRetry = function(){ window.__gmMapFail = false; render(); };
 EXT.actions.x_phDel = function(el){ const i = +el.i; if(GM_PH[i]){ try { URL.revokeObjectURL(GM_PH[i].url); } catch(e){} GM_PH.splice(i, 1); gmPhotoRender(); } };
 async function gmRemovePhotos(paths, token){
