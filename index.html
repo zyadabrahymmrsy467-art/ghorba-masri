@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=63"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=64"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -1207,8 +1207,9 @@ function renderPost(p){
   </div>`;
 }
 
+function asstEn(){ try { if(localStorage.getItem('gm_lang') === 'en') return true; } catch(e){} return !!(data.profile && data.profile.assistantLang === 'en'); }
 function renderAssistant(){
-  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const en = asstEn();
   const chips = en
     ? ['Residency steps in my country','How do I find housing?','Find a job in the app','Emergency numbers']
     : ['إجراءات الإقامة في بلدي','ألاقي سكن إزاي؟','أدور على شغل في التطبيق','أرقام الطوارئ'];
@@ -1237,19 +1238,19 @@ function assistantLinkify(t){
 function renderAssistantChat(){
   const el = document.getElementById('assistantChat');
   if(!el) return;
-  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const en = asstEn();
   if(state.assistantChat.length === 0){
     el.innerHTML = '<div class="msg bot">' + (en
       ? 'Hi. Ask me about residency, work, housing or emergency numbers in your country, or about any section of the app.'
       : 'أهلاً. اسألني عن الإقامة أو الشغل أو السكن أو أرقام الطوارئ في بلدك، أو عن أي قسم في التطبيق.') + '</div>';
     return;
   }
-  el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + '</div>').join('')
+  el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>').join('')
     + (state.assistantBusy ? '<div class="msg bot muted">...</div>' : '');
   el.scrollTop = el.scrollHeight;
 }
 function assistantErrorText(r){
-  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const en = asstEn();
   const code = (r && r.code) || '';
   const scope = (r && r.scope) || '';
   if(code === 'rate_limited' && scope === 'ip') return en ? 'You reached the daily question limit. Try again tomorrow.' : 'وصلت للحد اليومي من الأسئلة. جرّب تاني بكرة.';
@@ -1260,10 +1261,10 @@ function assistantErrorText(r){
   return en ? 'Could not reach the assistant right now. Try again.' : 'تعذّر الوصول للمساعد دلوقتي. جرّب تاني.';
 }
 async function assistantAskServer(q){
-  const en = (data.profile && data.profile.assistantLang) === 'en';
+  const en = asstEn();
   const sbx = window.EXT && EXT.sb ? EXT.sb : null;
   if(!sbx || !sbx.SB) return {ok:false, code:'offline'};
-  const history = state.assistantChat.slice(0, -1).slice(-6).map(m => ({role: m.role === 'user' ? 'user' : 'bot', text: m.text}));
+  const history = state.assistantChat.slice(0, -1).slice(-6).filter(m => !m.err).map(m => ({role: m.role === 'user' ? 'user' : 'bot', text: m.text}));
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 30000);
   try {
     const res = await fetch(sbx.SB.url + '/functions/v1/assistant', {
@@ -2565,7 +2566,17 @@ async function handleAction(action, el){
     case 'setNewsTab': state.newsTab = el.tab; render(); break;
     case 'changeRegion': showChangeRegionForm(); break;
     case 'clearAssistantChat': state.assistantChat = []; renderAssistantChat(); toast('تم مسح المحادثة', 'success'); break;
+    case 'assistantRetry': {
+      if(state.assistantBusy) return true;
+      const ch = state.assistantChat; if(ch.length && ch[ch.length - 1].err) ch.pop();
+      const last = ch.length ? ch[ch.length - 1] : null; if(!last || last.role !== 'user') return true;
+      const q = last.text; ch.pop();
+      const input = document.getElementById('assistantInput'), f = document.querySelector('form[data-form="assistantAsk"]');
+      if(input && f){ input.value = q; if(f.requestSubmit) f.requestSubmit(); }
+      return true;
+    }
     case 'assistantChip': {
+      if(state.assistantBusy) return true;
       const input = document.getElementById('assistantInput');
       const f = document.querySelector('form[data-form="assistantAsk"]');
       if(input && f){ input.value = el.dataset.q || ''; if(f.requestSubmit) f.requestSubmit(); }
@@ -3000,7 +3011,7 @@ async function handleForm(form, formType){
       renderAssistantChat();
       const r = await assistantAskServer(q);
       state.assistantBusy = false;
-      state.assistantChat.push({role:'bot', text: r.ok ? r.answer : assistantErrorText(r)});
+      state.assistantChat.push(r.ok ? {role:'bot', text:r.answer} : {role:'bot', text:assistantErrorText(r), err:1});
       renderAssistantChat();
       const input = document.getElementById('assistantInput');
       if(input) input.focus();
