@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=84"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=85"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=84" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=85" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -1670,7 +1670,7 @@ function gmPhoneNorm(v){ v = String(v || '').replace(/[\s\-().\u200e\u200f]/g, '
 function gmContactBtns(h){
   if(!h || !h.shared) return '';
   const sess = window.EXT && EXT.sb && EXT.sb.SH.session;
-  if(!h.phone){ return sess ? '' : '<p class="muted small" data-no-i18n-x>' + T2('سجّل الدخول لتشوف رقم التواصل لو الناشر ضافه.', 'Sign in to see the contact number if the poster added one.') + '</p>'; }
+  if(!h.phone || !sess){ return sess ? '' : '<p class="muted small" data-no-i18n-x>' + T2('سجّل الدخول لتشوف رقم التواصل لو الناشر ضافه.', 'Sign in to see the contact number if the poster added one.') + '</p>'; }
   const p = escapeHtml(h.phone), d = escapeHtml(h.phone.replace(/^\+/, ''));
   return '<div class="row gm-ctc" style="margin:8px 0"><a class="btn btn-primary btn-sm" href="tel:' + p + '">' + T2('اتصال', 'Call') + '</a><a class="btn btn-ghost btn-sm" href="https://wa.me/' + d + '" target="_blank" rel="noopener noreferrer">WhatsApp</a><span dir="ltr" data-no-i18n class="muted small">' + p + '</span></div>';
 }
@@ -3729,7 +3729,7 @@ const SB_SITE = location.origin + location.pathname;
 const SH = {data:{}, loading:{}, failed:{}, session:null};
 try { SH.session = JSON.parse(localStorage.getItem(SB_SESS) || 'null'); } catch(e){ SH.session = null; }
 try { SH.cache = JSON.parse(localStorage.getItem(SB_CACHE) || '{}') || {}; } catch(e){ SH.cache = {}; }
-function sbSaveSession(s){ SH.session = s; try { if(s) localStorage.setItem(SB_SESS, JSON.stringify(s)); else localStorage.removeItem(SB_SESS); } catch(e){} }
+function sbSaveSession(s){ const prevU = SH.session && SH.session.user_id, nextU = s && s.user_id; SH.session = s; if(prevU !== nextU){ setTimeout(function(){ try { if(SL.housing){ SL.housingAt = 0; SL.housingLoading = false; slLoad('housing'); } } catch(e){} }, 300); } try { if(s) localStorage.setItem(SB_SESS, JSON.stringify(s)); else localStorage.removeItem(SB_SESS); } catch(e){} }
 async function sbFetch(path, opts, token){
   opts = opts || {};
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
@@ -3969,7 +3969,8 @@ async function slLoad(kind){
   if(SL[kind + 'Loading']) return;
   SL[kind + 'Loading'] = true;
   try {
-    const r = await sbFetch('/rest/v1/' + kind + '?select=' + (SH.session ? SL_COLS[kind] : SL_COLS[kind].replace(',phone', '')) + '&order=created_at.desc&limit=100');
+    const tk = SH.session ? await sbToken() : null;
+    const r = await sbFetch('/rest/v1/' + kind + '?select=' + (tk ? SL_COLS[kind] : SL_COLS[kind].replace(',phone', '')) + '&order=created_at.desc&limit=100', {}, tk);
     if(!r.ok || !Array.isArray(r.json)) throw new Error(kind + ' ' + r.status);
     let imp = [];
     if(kind === 'jobs'){
@@ -4449,7 +4450,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '84';
+window.GM_BUILD = '85';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
