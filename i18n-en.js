@@ -16,7 +16,7 @@ function tr(s){
   s = s.replace(/يظهر\s*([\d.,]+)\s*من\s*([\d.,]+)/g, 'Showing $1 of $2').replace(/([\d.,]+)\s+من\s+([\d.,]+)(?![\d])/g, '$1 of $2');
   s = s.replace(/([\d.,]+)\s*عضو(?![\u0600-\u06FF])/g, '$1 members').replace(/([\d.,]+)\s*دولة(?![\u0600-\u06FF]|\s*حاليًا)/g, '$1 countries').replace(/([\d.,]+)\s*بلاغ(?![\u0600-\u06FF])/g, '$1 reports').replace(/([\d.,]+)\s*إجابات/g, '$1 answers').replace(/([\d.,]+)\s*تقييم/g, 'Score $1');
   s = s.replace(/عندك\s*(\d+)\s*وظيفة جديدة في/g, 'You have $1 new jobs in');
-  return s.replace(RE, look).replace(/،/g, ',');
+  return s.replace(RE, look).replace(/،/g, ',').replace(/[«»]/g, '"');
 }
 window.GM_tr = tr;
 var SKIP = {SCRIPT:1, STYLE:1, TEXTAREA:1};
