@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=50"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=51"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -3668,7 +3668,7 @@ EXT.actions.x_sPrivacy = function(){
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
    '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
    '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
-   '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
+   '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p><p><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية الكاملة</a> · <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a></p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
 async function shAuthDone(r, fallbackName){
   if(!(r.ok && r.json && r.json.access_token)){ toast(sbErr(r), 'warn'); return; }
