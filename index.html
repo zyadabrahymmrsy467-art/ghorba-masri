@@ -3822,7 +3822,17 @@ window.jaMarkSeen = jaMarkSeen;
 window.jaUpdateBadge = jaUpdateBadge;
 window.renderJobAlertsCard = renderJobAlertsCard;
 window.jaHandleUnsubLink = jaHandleUnsubLink;
-window.addEventListener('load', function(){ jaHandleUnsubLink(); });
+window.addEventListener('load', function(){ jaHandleUnsubLink(); jaHandleUnsubInt(); });
+async function jaHandleUnsubInt(){
+  const m = (location.search + location.hash).match(/unsubint=([0-9a-fA-F-]{36})/);
+  if(!m) return;
+  try {
+    const r = await sbFetch('/rest/v1/rpc/unsub_interview_reminders', {method:'POST', body:{tok:m[1]}});
+    if(r.ok && r.json === true) toast('اتوقفت تذكيرات المقابلات على بريدك', 'success');
+    else toast('لينك الإيقاف ده غير صالح أو التذكيرات متوقفة بالفعل', 'warn');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
+  try { history.replaceState(null, '', location.pathname); } catch(e){}
+}
 
 EXT.sb = {SB:SB, SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
 EXT.views.cities = function(){
@@ -4083,10 +4093,10 @@ EXT.forms.x_acDelConfirm = async function(form){
   } catch(e){ toast('لا يوجد اتصال بالإنترنت. لم يُحذف شيء.', 'warn'); }
 };
 /* ---- متابعة طلباتي: الوظائف التي قدّم عليها المستخدم (Supabase، محمية بصلاحيات الصف RLS) ---- */
-const AP = {data:null, loading:false, failed:false, uid:null, filter:'all'};
+const AP = {data:null, loading:false, failed:false, uid:null, filter:'all', remind:null};
 const AP_ST = {applied:'قدّمت', interview:'مقابلة', offer:'عرض', rejected:'رفض'};
 const AP_COLS = 'id,title,company,country,city,job_url,source_job_id,status,applied_on,interview_at,notes,created_at';
-function apReset(){ AP.data = null; AP.failed = false; AP.uid = null; }
+function apReset(){ AP.remind = null; AP.data = null; AP.failed = false; AP.uid = null; }
 async function apLoad(){
   const s = SH.session; if(!s || AP.loading) return;
   if(AP.uid && AP.uid !== s.user_id) apReset();
@@ -4096,6 +4106,7 @@ async function apLoad(){
     const r = await sbFetch('/rest/v1/job_applications?select=' + AP_COLS + '&order=applied_on.desc,created_at.desc&limit=500', {}, t);
     if(!r.ok || !Array.isArray(r.json)) throw new Error('load');
     AP.data = r.json; AP.failed = false;
+    try { const pr = await sbFetch('/rest/v1/interview_reminder_prefs?select=enabled', {}, t); AP.remind = (pr.ok && Array.isArray(pr.json) && pr.json[0]) ? pr.json[0].enabled !== false : true; } catch(e){ AP.remind = true; }
   } catch(e){ AP.failed = true; }
   AP.loading = false;
   if(state.view === 'apps') render();
@@ -4138,11 +4149,23 @@ EXT.views.apps = function(){
   const up = all.filter(a => a.status === 'interview' && a.interview_at && Date.parse(a.interview_at) > Date.now()).sort((a,b) => Date.parse(a.interview_at) - Date.parse(b.interview_at))[0];
   h += `<div class="info-box">طلباتك محفوظة على حسابك ولا يراها غيرك. سجّل كل وظيفة قدّمت عليها وحدّث حالتها بنفسك.</div>
   ${up ? `<div class="card" style="border-color:var(--primary)"><b>أقرب مقابلة:</b> ${esc(up.title)}${up.company ? ' - ' + esc(up.company) : ''}<div class="small">${esc(apFmtDT(up.interview_at))}</div></div>` : ''}
+  <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" data-action="x_apRemind" ${AP.remind === false ? '' : 'checked'}> ابعتلي إيميل تذكير قبل كل مقابلة بيوم</label>
   <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="x_apAdd">${ic('plus')} تسجيل طلب جديد</button></div>
   <div class="chips">${[['all','الكل (' + all.length + ')']].concat(Object.keys(AP_ST).map(k => [k, AP_ST[k] + ' (' + cnt(k) + ')'])).map(c => `<button type="button" class="${f === c[0] ? 'active' : ''}" data-action="x_apFilter" data-f="${c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
   h += list.length ? list.map(apCard).join('') : `<div class="empty">${all.length ? 'لا توجد طلبات بهذه الحالة.' : 'لم تسجّل أي طلب بعد. اضغط "تسجيل طلب جديد"، أو افتح أي وظيفة في قسم الوظائف واضغط "سجّلت تقديمي".'}</div>`;
   return h + '</div>';
 };
+document.addEventListener('change', async e => {
+  const el = e.target; if(!el || !el.dataset || el.dataset.action !== 'x_apRemind') return;
+  const on = !!el.checked;
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/interview_reminder_prefs?on_conflict=user_id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:{user_id:SH.session.user_id, enabled:on, updated_at:new Date().toISOString()}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); el.checked = !on; return; }
+    AP.remind = on; toast(on ? 'تذكيرات المقابلات شغالة' : 'اتوقفت تذكيرات المقابلات', 'success');
+  } catch(err){ toast('لا يوجد اتصال بالإنترنت', 'warn'); el.checked = !on; }
+});
+EXT.actions.x_apRemind = function(){};
 EXT.actions.x_apRetry = function(){ AP.failed = false; apLoad(); render(); };
 EXT.actions.x_apFilter = function(el){ AP.filter = el.f || 'all'; render(); };
 EXT.actions.x_apAdd = function(){ if(!SH.session){ shAuthModal('login'); return; } apForm({}); };
@@ -4164,7 +4187,7 @@ EXT.forms.x_apSave = async function(form){
   const t = await sbToken(); if(!t){ closeModal(); shAuthModal('login'); return; }
   const fd = new FormData(form), g = k => (fd.get(k) || '').toString().trim();
   const iv = g('interview_at');
-  const body = {title:g('title'), company:g('company') || null, country:g('country') || null, city:g('city') || null, status:g('status'), applied_on:g('applied_on'), interview_at:iv ? new Date(iv).toISOString() : null, notes:g('notes') || null};
+  const body = {title:g('title'), company:g('company') || null, country:g('country') || null, city:g('city') || null, status:g('status'), applied_on:g('applied_on'), interview_at:iv ? new Date(iv).toISOString() : null, interview_tz:iv ? ((Intl.DateTimeFormat().resolvedOptions().timeZone) || null) : null, notes:g('notes') || null};
   if(!body.title){ toast('اكتب المسمى الوظيفي', 'warn'); return; }
   const id = form.dataset.id;
   try {
