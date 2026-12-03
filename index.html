@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=49"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=50"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -3552,9 +3552,11 @@ async function handleAuthRedirect(){
   try {
     const r = await sbFetch('/auth/v1/user', {}, t.access_token);
     if(r.ok && r.json && r.json.id){
-      const name = (r.json.user_metadata && r.json.user_metadata.display_name) || 'عضو';
+      const um = r.json.user_metadata || {};
+      let name = um.display_name || um.full_name || um.name || 'عضو';
+      try { const pr = await sbFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(r.json.id) + '&select=display_name', {}, t.access_token); if(pr.ok && pr.json && pr.json[0] && pr.json[0].display_name) name = pr.json[0].display_name; } catch(e){}
       sbSaveSession({access_token:t.access_token, refresh_token:t.refresh_token, expires_at:exp, user_id:r.json.id, name:name});
-      render(); toast('تم تأكيد بريدك الإلكتروني وتم تسجيل دخولك', 'success');
+      render(); toast(t.provider_token ? 'تم تسجيل الدخول' : 'تم تأكيد بريدك الإلكتروني وتم تسجيل دخولك', 'success');
     }
   } catch(e){}
 }
@@ -3630,10 +3632,15 @@ function shAuthModal(mode){
     '<label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>' +
     '<label class="field"><span>كلمة المرور (8 أحرف على الأقل)</span><input name="password" type="password" minlength="8" required autocomplete="' + (su ? 'new-password' : 'current-password') + '" dir="ltr"></label>' +
     '<p class="muted small">' + (su && EMAILS_ON ? 'سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. ' : '') + 'الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></p>' +
+    '<div class="row"><button class="btn btn-ghost btn-block" type="button" data-action="x_sGoogle" style="gap:10px"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>المتابعة بحساب جوجل</button></div><p class="muted small" style="margin:6px 0">أو بالبريد الإلكتروني:</p>' +
     '<div class="row"><button class="btn btn-primary" type="submit">' + (su ? 'إنشاء الحساب' : 'دخول') + '</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div>' +
     '<p class="small" style="margin-top:8px">' + (su || !EMAILS_ON ? '' : '<a href="#" data-action="x_sForgot">نسيت كلمة المرور؟</a> · ') + '<a href="#" data-action="x_sAuth" data-mode="' + (su ? 'login' : 'signup') + '">' + (su ? 'لدي حساب بالفعل' : 'إنشاء حساب جديد') + '</a></p></form>');
 }
 EXT.actions.x_sAuth = function(el){ shAuthModal(el.mode); };
+EXT.actions.x_sGoogle = function(){
+  const back = location.origin + location.pathname;
+  location.href = SB.url + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
+};
 function shCheckEmailModal(email, kind){
   showModal('<h2>راجع بريدك الإلكتروني</h2><div style="line-height:1.9;font-size:14px"><p>' + (kind === 'unconfirmed' ? 'حسابك موجود لكن بريدك لم يُؤكد بعد. ' : '') + 'أرسلنا رسالة تأكيد إلى <b dir="ltr">' + esc(email) + '</b>. افتحها واضغط لينك التأكيد، وبعدها سجّل الدخول.</p><p class="muted small">لو لم تجد الرسالة، راجع مجلد الرسائل غير المرغوبة (Spam).</p></div><div class="row"><button class="btn btn-ghost btn-sm" type="button" data-action="x_sResend" data-email="' + esc(email) + '">إعادة إرسال رسالة التأكيد</button><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 }
