@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=61"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=62"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4321,6 +4321,7 @@ EXT.views.account = function(){
   return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
    '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
    '<div class="card"><h3 style="margin-top:0">الصورة الشخصية</h3><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + (AC.avatar ? '<img src="' + esc(AC.avatar) + '" alt="" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border)">' : '<div style="width:64px;height:64px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px">' + esc((SH.session.name || '؟').charAt(0)) + '</div>') + '<div class="row" style="gap:8px"><label class="btn btn-primary btn-sm" style="cursor:pointer">' + (AC.avatar ? 'تغيير الصورة' : 'رفع صورة') + '<input id="acAvatarIn" type="file" accept="image/*" hidden></label>' + (AC.avatar ? '<button type="button" class="btn btn-ghost btn-sm" data-action="x_acAvatarDel">إزالة</button>' : '') + '</div></div><p class="muted small" style="margin-bottom:0">تُصغَّر الصورة على جهازك قبل الرفع. تظهر في حسابك فقط.</p></div>' +
+   '<div class="card"><h3 style="margin-top:0">الخصوصية</h3><p class="small" style="margin:0 0 8px">المستندات والمهام والمحفوظات وسجل البحث على جهازك فقط. اسمك ومنشوراتك وإعلاناتك فقط هي اللي بتظهر للآخرين. تقدر تحذف كل حاجة من آخر الصفحة.</p><a class="btn btn-ghost btn-sm" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></div>' +
    '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogoutAll">الخروج من كل الأجهزة</button></p>' +
    (EMAILS_ON ? '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p>' : '') + '</div>' +
    online +
@@ -4594,7 +4595,10 @@ document.addEventListener('keydown', function(e){
 const IBX = {key:'gm_inbox_read'};
 function ibxRead(){ try { return JSON.parse(localStorage.getItem(IBX.key) || '{}') || {}; } catch(e){ return {}; } }
 function ibxSave(m){ try { localStorage.setItem(IBX.key, JSON.stringify(m)); } catch(e){} }
-function ibxItems(){
+const IBX_KINDS = [['doc','تنبيهات المستندات اللي قربت تنتهي'],['jobs','وظائف جديدة في دولتك'],['iv','مواعيد المقابلات']];
+function ibxOff(){ try { return JSON.parse(localStorage.getItem('gm_inbox_off') || '{}') || {}; } catch(e){ return {}; } }
+function ibxItems(){ const off = ibxOff(); return ibxItemsAll().filter(x => !off[x.kind]); }
+function ibxItemsAll(){
   const out = [];
   try { (X.docs ? urgentDocs() : []).forEach(d => { const i = docInfo(d); out.push({id:'doc-' + d.id + '-' + (d.expiry || ''), kind:'doc', icon:'⚠️', title:(d.name || d.type || 'مستند') + ' - ' + i.label, text:i.text + (d.type ? ' (' + d.type + ')' : ''), view:'docs', sort:i.n}); }); } catch(e){}
   try {
@@ -4623,9 +4627,12 @@ EXT.views.inbox = function(){
     h += items.map(x => '<button type="button" class="card" data-action="x_ibxOpen" data-id="' + escapeHtml(x.id) + '" data-v="' + x.view + '" style="width:100%;text-align:right;display:block;font:inherit;color:inherit;' + (r[x.id] ? 'opacity:.65' : 'border-inline-start:4px solid var(--primary)') + '"><b>' + x.icon + ' ' + escapeHtml(x.title) + '</b><div class="small muted" style="margin-top:4px">' + escapeHtml(x.text) + '</div></button>').join('');
   }
   if(!SH.session) h += '<div class="info-box">سجّل دخولك عشان تظهر هنا مواعيد مقابلاتك.</div>';
+  const off = ibxOff();
+  h += '<div class="card"><b>أنواع الإشعارات اللي عايز تشوفها</b><p class="small muted">ألغِ النوع اللي مش عايزه وهيختفي من هنا ومن العدّاد.</p>' + IBX_KINDS.map(k => '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" style="width:auto" data-xchange="ibxKind" data-k="' + k[0] + '"' + (off[k[0]] ? '' : ' checked') + '> <span>' + k[1] + '</span></label>').join('') + '<p class="small muted" style="margin-bottom:0">إشعارات الجهاز (حتى والتطبيق مقفول) ليها اختياراتها الخاصة في الكارت اللي تحت.</p></div>';
   if(perm !== 'unsupported') h += '<div class="card"><b>إشعارات الجهاز</b><p class="small muted">' + (on ? 'مفعّلة: بيجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. الإيميلات للوظائف والمقابلات بتتفعّل من أقسامها.' : 'فعّلها عشان يجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. على الآيفون بتشتغل بس لو ضفت التطبيق للشاشة الرئيسية.') + '</p><button class="btn btn-ghost btn-sm" type="button" data-action="x_docNotif">' + ic('bell') + ' ' + (on ? 'إيقاف' : 'تفعيل') + '</button></div>';
   return h + '</div>';
 };
+EXT.changes.ibxKind = function(el){ const o = ibxOff(); if(el.checked) delete o[el.k]; else o[el.k] = 1; try { localStorage.setItem('gm_inbox_off', JSON.stringify(o)); } catch(e){} render(); try { ibxBadge(); } catch(e){} };
 EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.id] = Date.now(); ibxSave(m); navigate(el.v); };
 EXT.actions.x_ibxAll = function(){ const m = ibxRead(); ibxItems().forEach(x => { m[x.id] = Date.now(); }); ibxSave(m); render(); };
 if(EXT.moreViews.indexOf('inbox') === -1) EXT.moreViews.push('inbox');
