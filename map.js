@@ -201,17 +201,18 @@ G.goCity = function(){
 };
 
 /* ---------- أماكن مسجلة في التطبيق ---------- */
+function SHs(){ return (window.EXT && EXT.sb && EXT.sb.SH) || null; }
 function loadApp(force){
   if(S.appBusy || (S.app && !force)) return; S.appBusy = true; S.appFailed = false;
   var tk = null;
-  Promise.resolve((typeof SH !== 'undefined' && SH.session) ? sbToken() : null).then(function(t){
-    tk = t; return sbFetch('/rest/v1/places?select=id,user_id,name,category,country,city,area,lat,lon,description,contact,website,status,created_at&order=created_at.desc&limit=500', {}, tk);
+  Promise.resolve((SHs() && SHs().session) ? EXT.sb.sbToken() : null).then(function(t){
+    tk = t; return EXT.sb.sbFetch('/rest/v1/places?select=id,user_id,name,category,country,city,area,lat,lon,description,contact,website,status,created_at&order=created_at.desc&limit=500', {}, tk);
   }).then(function(r){
     S.appBusy = false;
-    if(!r.ok || !Array.isArray(r.json)){ S.appFailed = true; S.app = []; }
-    else S.app = r.json.filter(function(p){ return p.status === 'approved' || (SH.session && p.user_id === SH.session.user_id); });
+    if(!r.ok || !Array.isArray(r.json)){ S.appFailed = true; S.app = null; }
+    else S.app = r.json.filter(function(p){ return p.status === 'approved' || (SHs().session && p.user_id === SHs().session.user_id); });
     drawAll(); refreshPanel();
-  }).catch(function(){ S.appBusy = false; S.appFailed = true; S.app = []; refreshPanel(); });
+  }).catch(function(){ S.appBusy = false; S.appFailed = true; S.app = null; refreshPanel(); });
 }
 function drawApp(){
   var g = S.layers.app; if(!g) return; g.clearLayers();
@@ -387,7 +388,7 @@ G.view = function(){
 
 /* ---------- إضافة مكان ---------- */
 G.openAddForm = function(keep){
-  if(typeof SH === 'undefined' || !SH.session){ toast(L('سجّل الدخول عشان تضيف مكان.', 'Sign in to add a place.'), 'warn'); if(window.EXT && EXT.sb && EXT.sb.shAuthModal) EXT.sb.shAuthModal('login'); return; }
+  if(!SHs() || !SHs().session){ toast(L('سجّل الدخول عشان تضيف مكان.', 'Sign in to add a place.'), 'warn'); if(window.EXT && EXT.sb && EXT.sb.shAuthModal) EXT.sb.shAuthModal('login'); return; }
   var p = (typeof data !== 'undefined' && data.profile) || {};
   var f = G._form || (G._form = {});
   var cats = Object.keys(APP_CATS);
@@ -413,9 +414,9 @@ G.save = async function(form){
   var v = {}; ['name','category','country','city','area','description','contact','website'].forEach(function(k){ v[k] = (form.elements[k].value || '').trim(); });
   if(!S.pick){ toast(L('حدد النقطة على الخريطة الأول.', 'Set the pin on the map first.'), 'warn'); return; }
   if(v.website && !/^https:\/\//i.test(v.website)){ toast(L('الموقع لازم يبدأ بـ https://', 'Website must start with https://'), 'warn'); return; }
-  var t = await sbToken(); if(!t){ toast(L('سجّل الدخول من جديد.', 'Sign in again.'), 'warn'); return; }
-  var body = {user_id:SH.session.user_id, name:v.name, category:v.category, country:v.country, city:v.city, area:v.area || null, lat:S.pick.lat, lon:S.pick.lon, description:v.description || null, contact:v.contact || null, website:v.website || null};
-  var r = await sbFetch('/rest/v1/places', {method:'POST', body:body, headers:{Prefer:'return=minimal'}}, t);
+  var t = await EXT.sb.sbToken(); if(!t){ toast(L('سجّل الدخول من جديد.', 'Sign in again.'), 'warn'); return; }
+  var body = {user_id:SHs().session.user_id, name:v.name, category:v.category, country:v.country, city:v.city, area:v.area || null, lat:S.pick.lat, lon:S.pick.lon, description:v.description || null, contact:v.contact || null, website:v.website || null};
+  var r = await EXT.sb.sbFetch('/rest/v1/places', {method:'POST', body:body, headers:{Prefer:'return=minimal'}}, t);
   if(!r.ok){
     var msg = r.json && /rate_limit/.test(JSON.stringify(r.json)) ? L('وصلت للحد اليومي لإضافة الأماكن. جرّب بكرة.', 'Daily limit reached. Try tomorrow.') : (r.status === 403 || r.status === 401 ? L('الحساب غير مسموح له بالنشر.', 'This account cannot post.') : L('تعذّر الإرسال. حاول مجددًا.', 'Could not send. Try again.'));
     toast(msg, 'warn'); return;
