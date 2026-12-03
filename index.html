@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=62"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=63"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4632,7 +4632,7 @@ EXT.views.inbox = function(){
   if(perm !== 'unsupported') h += '<div class="card"><b>إشعارات الجهاز</b><p class="small muted">' + (on ? 'مفعّلة: بيجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. الإيميلات للوظائف والمقابلات بتتفعّل من أقسامها.' : 'فعّلها عشان يجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. على الآيفون بتشتغل بس لو ضفت التطبيق للشاشة الرئيسية.') + '</p><button class="btn btn-ghost btn-sm" type="button" data-action="x_docNotif">' + ic('bell') + ' ' + (on ? 'إيقاف' : 'تفعيل') + '</button></div>';
   return h + '</div>';
 };
-EXT.changes.ibxKind = function(el){ const o = ibxOff(); if(el.checked) delete o[el.k]; else o[el.k] = 1; try { localStorage.setItem('gm_inbox_off', JSON.stringify(o)); } catch(e){} render(); try { ibxBadge(); } catch(e){} };
+EXT.changes.ibxKind = function(el){ const o = ibxOff(); const k = el.dataset.k; if(el.checked) delete o[k]; else o[k] = 1; try { localStorage.setItem('gm_inbox_off', JSON.stringify(o)); } catch(e){} render(); try { ibxBadge(); } catch(e){} };
 EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.id] = Date.now(); ibxSave(m); navigate(el.v); };
 EXT.actions.x_ibxAll = function(){ const m = ibxRead(); ibxItems().forEach(x => { m[x.id] = Date.now(); }); ibxSave(m); render(); };
 if(EXT.moreViews.indexOf('inbox') === -1) EXT.moreViews.push('inbox');
