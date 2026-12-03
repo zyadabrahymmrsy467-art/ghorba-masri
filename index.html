@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=57"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=58"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4812,7 +4812,7 @@ var CUR_CITIES = {
    'قطر':'أم صلال|Umm Salal,الخور|Al Khor,الشمال|Al Shamal,الشحانية|Al Shahaniya'};
   window.CUR_CITIES_EXTRA = {};
   function parse(s){ return s.split(',').map(function(x){ var p = x.split('|'); return [p[0].trim(), (p[1] || p[0]).trim()]; }); }
-  Object.keys(RAW).forEach(function(k){ if(!CUR_CITIES[k]) CUR_CITIES[k] = parse(RAW[k]); });
+  Object.keys(RAW).forEach(function(k){ var have = {}; (CUR_CITIES[k] || (CUR_CITIES[k] = [])).forEach(function(p){ have[p[0]] = 1; have[p[1].toLowerCase()] = 1; }); parse(RAW[k]).forEach(function(p){ if(!have[p[0]] && !have[p[1].toLowerCase()]) CUR_CITIES[k].push(p); }); });
   Object.keys(ADD).forEach(function(k){ var have = {}; (CUR_CITIES[k] || (CUR_CITIES[k] = [])).forEach(function(p){ have[p[0]] = 1; }); parse(ADD[k]).forEach(function(p){ if(!have[p[0]]) CUR_CITIES[k].push(p); }); });
 })();
 var PK = null;
