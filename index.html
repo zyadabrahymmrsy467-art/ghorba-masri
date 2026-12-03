@@ -898,6 +898,12 @@ function newsCard(n){
   </div>`;
 }
 
+const CITY_ALIAS = {'munich':['münchen'],'cologne':['köln'],'vienna':['wien'],'rome':['roma'],'milan':['milano'],'naples':['napoli'],'turin':['torino'],'prague':['praha'],'copenhagen':['københavn'],'gothenburg':['göteborg'],'seville':['sevilla'],'the hague':['den haag'],'florence':['firenze']};
+function cityMatch(cityVal, want){
+  const c = String(cityVal||'').toLowerCase(), w = String(want||'').toLowerCase();
+  if(c.indexOf(w) !== -1) return true;
+  return (CITY_ALIAS[w] || []).some(a => c.indexOf(a) !== -1);
+}
 function filteredJobs(src){
   const f = state.jobFilter;
   return (src || data.jobs).filter(j => {
@@ -907,7 +913,7 @@ function filteredJobs(src){
       if(hay.indexOf(q) === -1) return false;
     }
     if(f.country && j.country !== f.country) return false;
-    if(f.city && (j.city||'').indexOf(f.city) === -1) return false;
+    if(f.city && !cityMatch(j.city, f.city)) return false;
     if(f.field && j.field !== f.field) return false;
     if(f.type && j.type !== f.type) return false;
     if(f.origin === 'user' && j.imported) return false;
@@ -4605,7 +4611,7 @@ function pkCities(fk, country){
   var housing = fk === 'housingFilter', out = [], seen = {};
   (CUR_CITIES[country] || []).forEach(function(p){ var v = housing ? p[0] : p[1]; seen[p[1].toLowerCase()] = 1; seen[p[0]] = 1; out.push({l:p[0] + ' (' + p[1] + ')', v:v}); });
   var cnt = {};
-  function add(list){ (list||[]).forEach(function(x){ if(x.country !== country) return; var c = pkCleanCity(x.city); if(!c || seen[c.toLowerCase()] || seen[c]) return; cnt[c] = (cnt[c]||0) + 1; }); }
+  function add(list){ (list||[]).forEach(function(x){ if(x.country !== country) return; var c = pkCleanCity(x.city); if(!c || seen[c.toLowerCase()] || seen[c] || /remote|home ?office|^(germany|deutschland)$/i.test(c) || c.toLowerCase() === String((C[country]||{}).en||'').toLowerCase() || /^(m[uü]nchen|k[oö]ln|frankfurt am main)$/i.test(c)) return; cnt[c] = (cnt[c]||0) + 1; }); }
   var sb = window.EXT && EXT.sb;
   if(fk !== 'housingFilter') add((sb && sb.slList('jobs') || []).concat(data.jobs || []));
   if(fk !== 'jobFilter') add((sb && sb.slList('housing') || []).concat(data.housing || []));
