@@ -166,6 +166,9 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .ic-art{width:1.15em;height:1.15em;border-radius:22%;flex:none;vertical-align:-.2em;object-fit:cover}
 .bottomnav .ic-art{width:30px;height:30px;opacity:.6;transition:opacity .15s,transform .15s}.bottomnav button.active .ic-art{opacity:1;transform:scale(1.08)}
 .shortcuts .ic-art{width:44px;height:44px}.nav-links .ic-art{width:38px;height:38px}.icon-btn .ic-art{width:26px;height:26px;vertical-align:middle}.ic-h.ic-art{width:1.3em;height:1.3em;margin-inline-end:6px;vertical-align:-.3em}
+.ap-pill{flex:none;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e0e7ff;color:#3730a3}
+.ap-pill.ap-interview{background:#fef3c7;color:#92400e}.ap-pill.ap-offer{background:#dcfce7;color:#166534}.ap-pill.ap-rejected{background:#fee2e2;color:#991b1b}
+.ap-sel{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:13px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;-webkit-overflow-scrolling:touch}
 .chips button{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
 .chips button.active{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
@@ -859,6 +862,7 @@ function jobCardBrief(job){
       <button class="btn btn-primary btn-sm" type="button" data-action="openJobDetail" data-id="${escapeHtml(job.id)}">التفاصيل</button>
       ${job.imported ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer nofollow">الإعلان الأصلي</a>` : `<button class="btn btn-ghost btn-sm" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>`}
       <button class="btn btn-ghost btn-sm" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">حفظ</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="x_apFromJob" data-id="${escapeHtml(job.id)}">سجّلت تقديمي</button>
     </div>
   </div>`;
 }
@@ -1484,6 +1488,7 @@ function showJobDetail(id){
     <div class="row" style="margin-top:12px">
       ${job.imported ? `<a class="btn btn-primary" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer nofollow">فتح الإعلان الأصلي</a>` : `<button class="btn btn-primary" type="button" data-action="interestJob" data-id="${escapeHtml(job.id)}">أنا مهتم</button>`}
       <button class="btn btn-ghost" type="button" data-action="saveJob" data-id="${escapeHtml(job.id)}">${isSaved ? 'إلغاء الحفظ' : 'حفظ'}</button>
+      <button class="btn btn-ghost" type="button" data-action="x_apFromJob" data-id="${escapeHtml(job.id)}">سجّلت تقديمي</button>
       ${job.shared && job.mine
         ? `<button class="btn btn-ghost" type="button" data-action="x_lDel" data-kind="jobs" data-id="${escapeHtml(job.id)}">حذف إعلاني</button>`
         : (job.imported ? '' : `<button class="btn btn-ghost" type="button" data-action="reportJob" data-id="${escapeHtml(job.id)}">إبلاغ</button>`)}
@@ -2918,7 +2923,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -3979,6 +3984,7 @@ EXT.homeTop = function(){
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
+   '<button data-view="apps" type="button"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
    '<button data-view="docs" type="button"><span data-ic="a-docs"></span><span>مستنداتي</span></button>' +
    '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button></div>';
 };
@@ -4076,8 +4082,137 @@ EXT.forms.x_acDelConfirm = async function(form){
     closeModal(); state.view = 'home'; render(); toast('تم حذف حسابك وكل محتواك', 'success');
   } catch(e){ toast('لا يوجد اتصال بالإنترنت. لم يُحذف شيء.', 'warn'); }
 };
+/* ---- متابعة طلباتي: الوظائف التي قدّم عليها المستخدم (Supabase، محمية بصلاحيات الصف RLS) ---- */
+const AP = {data:null, loading:false, failed:false, uid:null, filter:'all'};
+const AP_ST = {applied:'قدّمت', interview:'مقابلة', offer:'عرض', rejected:'رفض'};
+const AP_COLS = 'id,title,company,country,city,job_url,source_job_id,status,applied_on,interview_at,notes,created_at';
+function apReset(){ AP.data = null; AP.failed = false; AP.uid = null; }
+async function apLoad(){
+  const s = SH.session; if(!s || AP.loading) return;
+  if(AP.uid && AP.uid !== s.user_id) apReset();
+  AP.loading = true; AP.uid = s.user_id;
+  try {
+    const t = await sbToken(); if(!t) throw new Error('no token');
+    const r = await sbFetch('/rest/v1/job_applications?select=' + AP_COLS + '&order=applied_on.desc,created_at.desc&limit=500', {}, t);
+    if(!r.ok || !Array.isArray(r.json)) throw new Error('load');
+    AP.data = r.json; AP.failed = false;
+  } catch(e){ AP.failed = true; }
+  AP.loading = false;
+  if(state.view === 'apps') render();
+}
+function apLocalVal(iso){
+  if(!iso) return '';
+  const d = new Date(iso); if(isNaN(d.getTime())) return '';
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function apFmtDT(iso){
+  try { return new Date(iso).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short'}); } catch(e){ return iso; }
+}
+function apCard(a){
+  const soon = a.interview_at && a.status === 'interview' && (Date.parse(a.interview_at) - Date.now()) > 0 && (Date.parse(a.interview_at) - Date.now()) < 7*864e5;
+  return `<div class="card ap-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+    <div style="min-width:0"><strong>${esc(a.title)}</strong><div class="muted small">${a.company ? esc(a.company) : ''}${a.company && (a.country || a.city) ? ' · ' : ''}${esc([a.country, a.city].filter(Boolean).join(' - '))}</div></div>
+    <span class="ap-pill ap-${esc(a.status)}">${esc(AP_ST[a.status] || a.status)}</span></div>
+    <div class="small" style="margin-top:6px">تاريخ التقديم: ${esc(fmtDate(a.applied_on))}</div>
+    ${a.interview_at ? `<div class="small" style="margin-top:2px">${ic('clock')} موعد المقابلة: <b>${esc(apFmtDT(a.interview_at))}</b>${soon ? ' <span class="badge badge-new">قريبًا</span>' : ''}</div>` : ''}
+    ${a.notes ? `<div class="small" style="margin-top:6px;white-space:pre-wrap;word-break:break-word">${esc(a.notes)}</div>` : ''}
+    <div class="job-actions">
+      <select class="ap-sel" data-apsel="${esc(a.id)}" aria-label="تغيير الحالة">${Object.keys(AP_ST).map(k => `<option value="${k}"${k === a.status ? ' selected' : ''}>${AP_ST[k]}</option>`).join('')}</select>
+      <button class="btn btn-ghost btn-sm" type="button" data-action="x_apEdit" data-id="${esc(a.id)}">${ic('edit')} تعديل</button>
+      ${a.job_url && /^https?:\/\//i.test(a.job_url) ? `<a class="btn btn-ghost btn-sm" href="${esc(a.job_url)}" target="_blank" rel="noopener noreferrer nofollow">الإعلان</a>` : ''}
+      <button class="btn btn-ghost btn-sm" type="button" data-action="x_apDel" data-id="${esc(a.id)}">${ic('trash')} حذف</button>
+    </div></div>`;
+}
+EXT.views.apps = function(){
+  let h = `<div class="container"><h1>${ic('briefcase','ic-h')}متابعة طلباتي</h1>`;
+  if(!SH.session || (AP.uid && AP.uid !== SH.session.user_id)) apReset();
+  if(!SH.session){
+    return h + '<div class="info-box">سجّل دخولك عشان تسجّل الوظائف اللي قدّمت عليها وتتابع حالتها. طلباتك محفوظة على حسابك ولا يراها غيرك.</div><div class="row"><button class="btn btn-primary" type="button" data-action="x_sAuth" data-mode="login">تسجيل الدخول</button><button class="btn btn-ghost" type="button" data-action="x_sAuth" data-mode="signup">حساب جديد</button></div></div>';
+  }
+  if(!AP.data && !AP.failed){ apLoad(); return h + '<div class="empty">جاري تحميل طلباتك...</div></div>'; }
+  if(AP.failed) return h + '<div class="empty">تعذّر تحميل طلباتك. تأكد من الإنترنت.</div><div class="row"><button class="btn btn-primary" type="button" data-action="x_apRetry">إعادة المحاولة</button></div></div>';
+  const all = AP.data, f = AP.filter;
+  const cnt = k => all.filter(a => a.status === k).length;
+  const list = f === 'all' ? all : all.filter(a => a.status === f);
+  const up = all.filter(a => a.status === 'interview' && a.interview_at && Date.parse(a.interview_at) > Date.now()).sort((a,b) => Date.parse(a.interview_at) - Date.parse(b.interview_at))[0];
+  h += `<div class="info-box">طلباتك محفوظة على حسابك ولا يراها غيرك. سجّل كل وظيفة قدّمت عليها وحدّث حالتها بنفسك.</div>
+  ${up ? `<div class="card" style="border-color:var(--primary)"><b>أقرب مقابلة:</b> ${esc(up.title)}${up.company ? ' - ' + esc(up.company) : ''}<div class="small">${esc(apFmtDT(up.interview_at))}</div></div>` : ''}
+  <div class="row" style="margin-bottom:10px"><button class="btn btn-primary" type="button" data-action="x_apAdd">${ic('plus')} تسجيل طلب جديد</button></div>
+  <div class="chips">${[['all','الكل (' + all.length + ')']].concat(Object.keys(AP_ST).map(k => [k, AP_ST[k] + ' (' + cnt(k) + ')'])).map(c => `<button type="button" class="${f === c[0] ? 'active' : ''}" data-action="x_apFilter" data-f="${c[0]}">${esc(c[1])}</button>`).join('')}</div>`;
+  h += list.length ? list.map(apCard).join('') : `<div class="empty">${all.length ? 'لا توجد طلبات بهذه الحالة.' : 'لم تسجّل أي طلب بعد. اضغط "تسجيل طلب جديد"، أو افتح أي وظيفة في قسم الوظائف واضغط "سجّلت تقديمي".'}</div>`;
+  return h + '</div>';
+};
+EXT.actions.x_apRetry = function(){ AP.failed = false; apLoad(); render(); };
+EXT.actions.x_apFilter = function(el){ AP.filter = el.f || 'all'; render(); };
+EXT.actions.x_apAdd = function(){ if(!SH.session){ shAuthModal('login'); return; } apForm({}); };
+EXT.actions.x_apEdit = function(el){ const a = (AP.data || []).find(x => x.id === el.id); if(a) apForm(a); };
+function apForm(a){
+  showModal(`<h2>${a.id ? 'تعديل الطلب' : 'تسجيل طلب جديد'}</h2>
+  <form data-form="x_apSave" data-id="${esc(a.id || '')}" data-src="${esc(a.source_job_id || '')}" data-url="${esc(a.job_url || '')}">
+    <label class="field"><span>المسمى الوظيفي</span><input name="title" required maxlength="160" value="${esc(a.title || '')}"></label>
+    <label class="field"><span>الشركة (اختياري)</span><input name="company" maxlength="160" value="${esc(a.company || '')}"></label>
+    <label class="field"><span>الدولة (اختياري)</span><input name="country" maxlength="80" value="${esc(a.country || '')}"></label>
+    <label class="field"><span>المدينة (اختياري)</span><input name="city" maxlength="80" value="${esc(a.city || '')}"></label>
+    <label class="field"><span>الحالة</span><select name="status">${Object.keys(AP_ST).map(k => `<option value="${k}"${k === (a.status || 'applied') ? ' selected' : ''}>${AP_ST[k]}</option>`).join('')}</select></label>
+    <label class="field"><span>تاريخ التقديم</span><input type="date" name="applied_on" required value="${esc(a.applied_on || apLocalVal(new Date().toISOString()).slice(0,10))}"></label>
+    <label class="field"><span>موعد المقابلة (اختياري)</span><input type="datetime-local" name="interview_at" value="${esc(apLocalVal(a.interview_at))}"></label>
+    <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" rows="3" maxlength="2000">${esc(a.notes || '')}</textarea></label>
+    <div class="row"><button class="btn btn-primary" type="submit">حفظ</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
+}
+EXT.forms.x_apSave = async function(form){
+  const t = await sbToken(); if(!t){ closeModal(); shAuthModal('login'); return; }
+  const fd = new FormData(form), g = k => (fd.get(k) || '').toString().trim();
+  const iv = g('interview_at');
+  const body = {title:g('title'), company:g('company') || null, country:g('country') || null, city:g('city') || null, status:g('status'), applied_on:g('applied_on'), interview_at:iv ? new Date(iv).toISOString() : null, notes:g('notes') || null};
+  if(!body.title){ toast('اكتب المسمى الوظيفي', 'warn'); return; }
+  const id = form.dataset.id;
+  try {
+    let r;
+    if(id) r = await sbFetch('/rest/v1/job_applications?id=eq.' + encodeURIComponent(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:body}, t);
+    else {
+      if(form.dataset.src) body.source_job_id = form.dataset.src;
+      if(form.dataset.url) body.job_url = form.dataset.url;
+      r = await sbFetch('/rest/v1/job_applications', {method:'POST', headers:{Prefer:'return=minimal'}, body:body}, t);
+    }
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    closeModal(); AP.data = null; AP.failed = false; AP.uid = null;
+    toast(id ? 'تم تحديث الطلب' : 'تم تسجيل الطلب', 'success');
+    state.view = 'apps'; render(); window.scrollTo(0,0);
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت. لم يُحفظ شيء.', 'warn'); }
+};
+EXT.actions.x_apDel = async function(el){
+  if(!confirm('حذف هذا الطلب نهائيًا؟')) return;
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/job_applications?id=eq.' + encodeURIComponent(el.id), {method:'DELETE', headers:{Prefer:'return=minimal'}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    AP.data = (AP.data || []).filter(a => a.id !== el.id); render(); toast('تم حذف الطلب', 'success');
+  } catch(e){ toast('لا يوجد اتصال بالإنترنت. لم يُحذف شيء.', 'warn'); }
+};
+document.addEventListener('change', async e => {
+  const el = e.target; if(!el || !el.dataset || !el.dataset.apsel) return;
+  const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  try {
+    const r = await sbFetch('/rest/v1/job_applications?id=eq.' + encodeURIComponent(el.dataset.apsel), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{status:el.value}}, t);
+    if(!r.ok){ toast(sbErr(r), 'warn'); render(); return; }
+    const a = (AP.data || []).find(x => x.id === el.dataset.apsel); if(a) a.status = el.value;
+    render(); toast('تم تحديث الحالة', 'success');
+  } catch(err){ toast('لا يوجد اتصال بالإنترنت', 'warn'); render(); }
+});
+/* من كارت وظيفة: سجّلت تقديمي */
+EXT.actions.x_apFromJob = async function(el){
+  if(!SH.session){ closeModal(); shAuthModal('login'); toast('سجّل دخولك الأول عشان تسجّل طلباتك', 'warn'); return; }
+  const job = (EXT.sb.slList('jobs') || []).find(j => j.id === el.id) || data.jobs.find(j => j.id === el.id);
+  if(!job) return;
+  if(!AP.data){ await apLoad(); }
+  const ex = (AP.data || []).find(a => a.source_job_id === job.id);
+  if(ex){ closeModal(); toast('سجّلت هذه الوظيفة قبل كده، افتحتها للتعديل', 'warn'); apForm(ex); return; }
+  apForm({title:job.title, company:job.company || '', country:job.country || '', city:job.city || '', source_job_id:String(job.id).slice(0,80), job_url:(job.imported && /^https?:\/\//i.test(job.url || '')) ? job.url : ''});
+};
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
+   '<button type="button" data-view="apps"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
    '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>';
