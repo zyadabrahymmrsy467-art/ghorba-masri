@@ -5,7 +5,7 @@ const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SB_SERVICE_KEY')!;
 const GMAIL_USER = Deno.env.get('GMAIL_USER')!;
 const GMAIL_PASS = Deno.env.get('GMAIL_APP_PASSWORD')!;
-const APP_URL = 'https://zyadabrahymmrsy467-art.github.io/ghorba-masri/';
+const APP_URL = 'https://ghorba-masri.netlify.app/';
 const MAX_JOBS = 12;
 const WELCOME_DAYS = 14;
 

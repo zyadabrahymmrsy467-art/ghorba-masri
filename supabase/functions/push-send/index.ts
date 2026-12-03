@@ -4,7 +4,7 @@ import webpush from 'npm:web-push@3.6.7';
 
 const SB_URL = Deno.env.get('SUPABASE_URL')!;
 const SRK = Deno.env.get('SB_SERVICE_KEY')!;
-const APP_URL = 'https://zyadabrahymmrsy467-art.github.io/ghorba-masri/';
+const APP_URL = 'https://ghorba-masri.netlify.app/';
 webpush.setVapidDetails(Deno.env.get('VAPID_SUBJECT') || APP_URL, Deno.env.get('VAPID_PUBLIC_KEY')!, Deno.env.get('VAPID_PRIVATE_KEY')!);
 
 async function sb(method: string, path: string, body?: unknown) {
