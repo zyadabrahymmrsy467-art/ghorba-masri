@@ -54,3 +54,9 @@ begin perform public._need_admin();
   insert into public.admin_actions(admin_id, action, target) values (auth.uid(), 'place_' || p_status, p_id::text);
 end $$;
 revoke all on function public.admin_place_set(uuid, text) from public, anon; grant execute on function public.admin_place_set(uuid, text) to authenticated;
+
+-- grants
+grant select on public.places to anon; grant select, insert, delete on public.places to authenticated; grant execute on function public.admin_places(text) to authenticated; grant execute on function public.admin_place_set(uuid,text) to authenticated;
+
+-- anon cannot call is_admin(): separate policies
+drop policy if exists places_read on public.places; create policy places_read_anon on public.places for select to anon using (status = 'approved'); create policy places_read on public.places for select to authenticated using (status = 'approved' or user_id = auth.uid() or is_admin());
