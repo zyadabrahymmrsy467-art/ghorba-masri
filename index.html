@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=71"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=72"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -285,9 +285,9 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
   <button data-view="home" type="button"><span data-ic="a-home"></span><span>الرئيسية</span></button>
   <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>وظائف</span><span class="nav-badge" id="jobsNavBadge" hidden></span></button>
   <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>سكن</span></button>
-  <button data-view="map" type="button"><span data-ic="map"></span><span>الخريطة</span></button>
+  <button data-view="map" type="button"><span data-ic="a-map"></span><span>الخريطة</span></button>
   <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
-  <button data-view="more" type="button"><span data-ic="more"></span><span>المزيد</span></button>
+  <button data-view="more" type="button"><span data-ic="a-more"></span><span>المزيد</span></button>
 </nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
@@ -362,7 +362,7 @@ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
 chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
-const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1};
+const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
   if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
@@ -890,7 +890,7 @@ function renderHome(){
       <button type="submit">بحث</button>
     </form>
     <div class="shortcuts home6">
-      <button data-view="map" type="button"><span data-ic="map"></span><span>الخريطة</span></button>
+      <button data-view="map" type="button"><span data-ic="a-map"></span><span>الخريطة</span></button>
       <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
       <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
@@ -1469,7 +1469,7 @@ function renderMore(){
       <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري</span></button>
       <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
       ${window.EXT ? EXT.moreLinks() : ''}
-      <button type="button" data-view="profile"><span data-ic="user"></span><span>الملف الشخصي</span></button>
+      <button type="button" data-view="profile"><span data-ic="a-user"></span><span>الملف الشخصي</span></button>
       <button type="button" data-view="support"><span data-ic="a-support"></span><span>الدعم والمساعدة</span></button>
       <button type="button" data-view="settings"><span data-ic="a-settings"></span><span>الإعدادات والخصوصية</span></button>
     </div>
@@ -4327,12 +4327,12 @@ EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتو�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '71';
+window.GM_BUILD = '72';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
-   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','alert','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
-   '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','briefcase','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
+   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
+   '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','a-apps','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
 EXT.views.map = function(){
@@ -4350,10 +4350,10 @@ EXT.actions.x_mapLoadRetry = function(){ window.__gmMapFail = false; render(); }
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
-   '<button data-view="apps" type="button"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
+   '<button data-view="apps" type="button"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
    '<button data-view="docs" type="button"><span data-ic="a-docs"></span><span>مستنداتي</span></button>' +
    '<button data-view="checklists" type="button"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>' +
-   '<button data-view="scams" type="button"><span data-ic="alert"></span><span>احذر النصب</span></button></div>';
+   '<button data-view="scams" type="button"><span data-ic="a-scams"></span><span>احذر النصب</span></button></div>';
 };
 /* ---- حسابي: الاسم، محتواي، حذف الحساب (Supabase) ---- */
 const AC = {data:null, loading:false, failed:false, at:0, uid:null};
@@ -4650,10 +4650,10 @@ EXT.actions.x_apFromJob = async function(el){
 };
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
-   '<button type="button" data-view="apps"><span data-ic="briefcase"></span><span>متابعة طلباتي</span></button>' +
+   '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
-   '<button type="button" data-view="scams"><span data-ic="alert"></span><span>احذر النصب</span></button>' +
-   '<button type="button" data-view="account"><span data-ic="user"></span><span>حسابي</span></button>' +
+   '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>احذر النصب</span></button>' +
+   '<button type="button" data-view="account"><span data-ic="a-user"></span><span>حسابي</span></button>' +
    '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>' +
    (function(){ admCheck(); return (SH.session && ADM.uid === SH.session.user_id && ADM.is) ? '<button type="button" data-view="admin"><span data-ic="a-settings"></span><span>لوحة الإدارة</span></button>' : ''; })();
 };

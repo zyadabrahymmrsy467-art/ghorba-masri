@@ -72,8 +72,8 @@ function nominatim(q, limit){
 function tileProviders(){
   var dark = document.documentElement.getAttribute('data-theme') === 'dark';
   var osm = {name:'OpenStreetMap', url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap', inv:dark};
-  var cl = {name:'CARTO', url:'https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap &copy; CARTO', sub:'abcd', inv:false};
-  return dark ? [cl, osm] : [osm, cl];
+  var fr = {name:'OSM France', url:'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap &copy; HOT', sub:'abc', inv:dark};
+  return [osm, fr];
 }
 function setTiles(){
   if(!S.map) return;
