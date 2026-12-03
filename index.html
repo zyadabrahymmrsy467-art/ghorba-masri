@@ -4480,7 +4480,7 @@ EXT.views.inbox = function(){
   if(perm !== 'unsupported') h += '<div class="card"><b>إشعارات الجهاز</b><p class="small muted">' + (on ? 'مفعّلة: بيجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. الإيميلات للوظائف والمقابلات بتتفعّل من أقسامها.' : 'فعّلها عشان يجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. على الآيفون بتشتغل بس لو ضفت التطبيق للشاشة الرئيسية.') + '</p><button class="btn btn-ghost btn-sm" type="button" data-action="x_docNotif">' + ic('bell') + ' ' + (on ? 'إيقاف' : 'تفعيل') + '</button></div>';
   return h + '</div>';
 };
-EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.dataset.id] = Date.now(); ibxSave(m); navigate(el.dataset.v); };
+EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.id] = Date.now(); ibxSave(m); navigate(el.v); };
 EXT.actions.x_ibxAll = function(){ const m = ibxRead(); ibxItems().forEach(x => { m[x.id] = Date.now(); }); ibxSave(m); render(); };
 if(EXT.moreViews.indexOf('inbox') === -1) EXT.moreViews.push('inbox');
 (function(){
