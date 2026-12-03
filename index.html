@@ -2037,8 +2037,11 @@ function renderSaved(){
 function advResults(){
   const f = state.adv, q = normAr(f.q.trim()), city = normAr(f.city.trim());
   const items = [];
-  data.jobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type, j.company].join(' '), country:j.country, city:j.city, it:j}));
-  data.housing.forEach(h => items.push({type:'housing', id:h.id, title:h.title, text:[h.description, h.kind, h.area, h.price].join(' '), country:h.country, city:h.city, it:h}));
+  const sbx = window.EXT && EXT.sb ? EXT.sb : null;
+  const mergeL = (shared, local) => { const seen = {}; const out = []; (shared || []).concat(local || []).forEach(x => { if(!seen[x.id]){ seen[x.id] = 1; out.push(x); } }); return out; };
+  const allJobs = mergeL(sbx ? sbx.slList('jobs') : null, data.jobs), allHousing = mergeL(sbx ? sbx.slList('housing') : null, data.housing);
+  allJobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type, j.company].join(' '), country:j.country, city:j.city, it:j}));
+  allHousing.forEach(h => items.push({type:'housing', id:h.id, title:h.title, text:[h.description, h.kind, h.area, h.price].join(' '), country:h.country, city:h.city, it:h}));
   data.posts.forEach(p => items.push({type:'post', id:p.id, title:p.body, text:p.author, country:'', city:'', it:p}));
   data.news.forEach(n => items.push({type:'news', id:n.id, title:n.title, text:n.content, country:'', city:'', it:n}));
   data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
@@ -2082,8 +2085,22 @@ function advResHtml(res){
     }, 250);
   });
 })();
+function advLoadShared(){
+  const sbx = window.EXT && EXT.sb ? EXT.sb : null; if(!sbx) return false;
+  sbx.slEnsure('jobs'); sbx.slEnsure('housing');
+  const pending = !sbx.slList('jobs') || !sbx.slList('housing');
+  if(pending && !state._advPoll){
+    let n = 0; state._advPoll = setInterval(function(){
+      n++; const done = sbx.slList('jobs') && sbx.slList('housing');
+      if(state.view !== 'search'){ clearInterval(state._advPoll); state._advPoll = null; return; }
+      if(done || n > 40){ clearInterval(state._advPoll); state._advPoll = null; const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults()); }
+    }, 500);
+  }
+  return pending;
+}
 function renderAdvSearch(){
   const f = state.adv;
+  const advPending = advLoadShared();
   const res = advResults();
   const scopes = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم'],['page','أقسام التطبيق']];
   return `
@@ -2099,7 +2116,7 @@ function renderAdvSearch(){
       <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>المحفوظات فقط</span></label>
       <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button></div>
     </form>
-    <div id="advRes">${advResHtml(res)}</div>
+    ${advPending ? '<div class="muted small" style="margin-top:8px">جاري تحميل الوظائف والسكن المشتركة... ستظهر نتائجها تلقائيًا.</div>' : ''}<div id="advRes">${advResHtml(res)}</div>
   </div>`;
 }
 
