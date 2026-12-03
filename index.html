@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=83"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=84"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=83" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=84" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -937,7 +937,8 @@ function housingCardBrief(h){
       <span>${ic('coins')} ${escapeHtml(h.price || 'غير محدد')}</span>
     </div>
     <div class="job-meta"><span>${ic('home')} ${escapeHtml(h.kind)}</span>${houseFacts(h).map(f => '<span>' + escapeHtml(f) + '</span>').join('')}${h.availableFrom ? '<span>' + escapeHtml(T2('متاح من ','Available ') + h.availableFrom) + '</span>' : ''}${(h.lat != null && h.lon != null) ? '<span>' + escapeHtml(T2('موقع دقيق على الخريطة','Exact map pin')) + '</span>' : ''}</div>
-    ${h.shared ? `<div class="job-meta"><span>${ic('user')} ${escapeHtml(h.author)}</span><span>${escapeHtml(timeAgo(h.createdAt))}</span></div>` : ''}
+    ${h.shared ? `<div class="job-meta"><span>${ic('user')} ${h.byTeam ? '<span data-no-i18n>' + T2('فريق التطبيق','App team') + '</span>' : escapeHtml(h.author)}</span><span>${escapeHtml(timeAgo(h.createdAt))}</span></div>` : ''}
+    ${h.shared && h.phone ? gmContactBtns(h) : ''}
     <div class="job-actions">
       <button class="btn btn-primary btn-sm" type="button" data-action="openHousingDetail" data-id="${escapeHtml(h.id)}">التفاصيل</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
@@ -1579,9 +1580,10 @@ function showHousingDetail(id){
       ${h.availableFrom ? '<p><strong>' + T2('متاح من', 'Available from') + ':</strong> ' + escapeHtml(h.availableFrom) + '</p>' : ''}
       ${(h.lat != null && h.lon != null) ? '<p><a href="https://www.openstreetmap.org/?mlat=' + h.lat + '&mlon=' + h.lon + '#map=17/' + h.lat + '/' + h.lon + '" target="_blank" rel="noopener noreferrer">' + T2('عرض الموقع على الخريطة', 'View location on the map') + ' ↗</a></p><div class="row" style="margin:6px 0">' + gmMapLinks(h.lat, h.lon, h.title) + '</div>' : ''}
       <p><strong>الوصف:</strong> <span data-no-i18n>${escapeHtml(h.description || '')}</span></p>
-      <p><strong>التواصل:</strong> ${escapeHtml(h.contact || '')}</p>
-      ${h.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(h.author)} — ${escapeHtml(timeAgo(h.createdAt))}</p>` : ''}
-      <p><strong>المصدر:</strong> ${escapeHtml(h.source || 'غير معروف')}</p>
+      <p><strong>التواصل:</strong> <span data-no-i18n>${escapeHtml(h.contact || '')}</span></p>
+      ${gmContactBtns(h)}
+      ${h.shared ? `<p><strong>الناشر:</strong> ${h.byTeam ? '<span data-no-i18n>' + T2('فريق التطبيق','App team') + '</span>' : escapeHtml(h.author)} — ${escapeHtml(timeAgo(h.createdAt))}</p>` : ''}
+      <p><strong>المصدر:</strong> ${h.byTeam ? T2('فريق التطبيق (إعلان مضاف من الإدارة)','App team (listing added by the admin)') : escapeHtml(h.source || 'غير معروف')}</p>
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn btn-primary" type="button" data-action="interestHousing" data-id="${escapeHtml(h.id)}">أنا مهتم</button>
@@ -1664,6 +1666,14 @@ function showCreateGroupForm(){
 function gmEn(){ try { return localStorage.getItem('gm_lang') === 'en'; } catch(e){ return false; } }
 var GM_PH = [];
 function gmPhotoUrl(p){ return 'https://lxcrfmfakwkyropfpgut.supabase.co/storage/v1/object/public/housing-photos/' + String(p).split('/').map(encodeURIComponent).join('/'); }
+function gmPhoneNorm(v){ v = String(v || '').replace(/[\s\-().\u200e\u200f]/g, '').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 1632)); if(v.slice(0, 2) === '00') v = '+' + v.slice(2); return v; }
+function gmContactBtns(h){
+  if(!h || !h.shared) return '';
+  const sess = window.EXT && EXT.sb && EXT.sb.SH.session;
+  if(!h.phone){ return sess ? '' : '<p class="muted small" data-no-i18n-x>' + T2('سجّل الدخول لتشوف رقم التواصل لو الناشر ضافه.', 'Sign in to see the contact number if the poster added one.') + '</p>'; }
+  const p = escapeHtml(h.phone), d = escapeHtml(h.phone.replace(/^\+/, ''));
+  return '<div class="row gm-ctc" style="margin:8px 0"><a class="btn btn-primary btn-sm" href="tel:' + p + '">' + T2('اتصال', 'Call') + '</a><a class="btn btn-ghost btn-sm" href="https://wa.me/' + d + '" target="_blank" rel="noopener noreferrer">WhatsApp</a><span dir="ltr" data-no-i18n class="muted small">' + p + '</span></div>';
+}
 function gmMapLinks(lat, lon, name){
   if(lat == null || lon == null) return '';
   const q = lat + ',' + lon;
@@ -1708,6 +1718,7 @@ document.addEventListener('change', async function(e){
   }
 });
 function T2(ar,en){ return gmEn() ? en : ar; }
+window.T2 = T2; window.showAddHousingForm = showAddHousingForm;
 function houseFacts(h){
   var a = [];
   if(h.rooms != null) a.push(h.rooms === 0 ? T2('استوديو','Studio') : h.rooms + ' ' + T2('غرف','rooms'));
@@ -1798,6 +1809,9 @@ function showAddHousingForm(){
       </div>
       <label class="field"><span>الوصف</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
       <label class="field"><span>التواصل *</span><input name="contact" required maxlength="120"></label>
+      <label class="field"><span>${T2('رقم موبايل / واتساب (اختياري)', 'Mobile / WhatsApp number (optional)')}</span><input name="phone" type="tel" dir="ltr" inputmode="tel" maxlength="20" placeholder="+39 333 1234567" autocomplete="off"></label>
+      <p class="muted small">${T2('لو كتبت رقم، هيظهر لأي عضو مسجّل دخول في التطبيق مع أزرار اتصال وواتساب، وتقدر تمسح الإعلان في أي وقت. اكتبه بالصيغة الدولية (+ ثم كود الدولة). متكتبش رقم حد غيرك من غير إذنه.', 'If you add a number, it is shown to every signed-in member with Call and WhatsApp buttons, and you can delete the ad any time. Use the international format (+ and country code). Never add someone else\'s number without their permission.')}</p>
+      ${(window.GM_ISADM && GM_ISADM()) ? '<label class="field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="by_team" value="1" style="width:auto"' + (window.GM_TEAM_NEXT ? ' checked' : '') + '><span>' + T2('نشر كإعلان من فريق التطبيق (إعلان حقيقي وصلني من صاحبه)', 'Publish as an app team listing (a real listing from a real person)') + '</span></label>' : ''}
       ${photoBlockHtml()}
       ${pinBlockHtml('housing')}
       <div class="row">
@@ -2680,7 +2694,7 @@ async function handleAction(action, el){
     case 'saveHousing': await toggleSave('housing', el.id); break;
     case 'reportHousing': showReportForm('housing', el.id); break;
     case 'resetHousingFilter': state.housingFilter = {q:'',country:'',city:'',kind:'',maxPrice:'',currency:''}; render(); toast('تمت إعادة التعيين', 'success'); break;
-    case 'openAddHousing': showAddHousingForm(); break;
+    case 'openAddHousing': window.GM_TEAM_NEXT = false; showAddHousingForm(); break;
     case 'likePost': await toggleLikePost(el.id); break;
     case 'toggleComments': toggleComments(el.id); break;
     case 'openCreatePost': showCreatePostForm(); break;
@@ -3082,12 +3096,14 @@ async function handleForm(form, formType){
       };
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
+      const phoneRaw = (fd.get('phone') || '').toString().trim(); let phone = null;
+      if(phoneRaw){ phone = gmPhoneNorm(phoneRaw); if(!/^\+[0-9]{7,15}$/.test(phone)){ toast(T2('اكتب الرقم بالصيغة الدولية، مثال +393331234567', 'Write the number in international format, for example +393331234567'), 'error'); return; } }
       if(EXT.sb.slList('housing')){
         const up = await gmUploadPhotos();
         if(up.err){ toast(T2('تعذّر رفع الصور. جرّب تاني أو انشر بدون صور.', 'Could not upload the photos. Try again or post without photos.'), 'warn'); return; }
-        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {photos:(up.paths.length ? up.paths : null), title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact, rooms:(fd.get('rooms') !== '' && fd.get('rooms') != null && isFinite(+fd.get('rooms')) ? Math.max(0, Math.min(20, Math.round(+fd.get('rooms')))) : null), size_m2:(+fd.get('size_m2') >= 5 && +fd.get('size_m2') <= 3000 ? Math.round(+fd.get('size_m2')) : null), available_from:((fd.get('available_from') || '').toString() || null), furnished:((fd.get('furnished') || '').toString() || null)}));
+        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {phone:phone, by_team:!!(fd.get('by_team') && window.GM_ISADM && GM_ISADM()), photos:(up.paths.length ? up.paths : null), title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact, rooms:(fd.get('rooms') !== '' && fd.get('rooms') != null && isFinite(+fd.get('rooms')) ? Math.max(0, Math.min(20, Math.round(+fd.get('rooms')))) : null), size_m2:(+fd.get('size_m2') >= 5 && +fd.get('size_m2') <= 3000 ? Math.round(+fd.get('size_m2')) : null), available_from:((fd.get('available_from') || '').toString() || null), furnished:((fd.get('furnished') || '').toString() || null)}));
         if(!sr || !sr.ok){ if(up.paths.length) await gmRemovePhotos(up.paths, up.token); if(sr) toast(EXT.sb.sbErr(sr), 'warn'); return; }
-        GM_PH = [];
+        GM_PH = []; window.GM_TEAM_NEXT = false;
         closeModal();
         toast('تم نشر إعلانك للجميع', 'success');
         EXT.sb.slRefresh('housing');
@@ -3934,15 +3950,15 @@ EXT.actions.x_sReport = async function(el){
 const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
 const SL_COLS = {
   jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,lat,lon,created_at,user_id,profiles(display_name)',
-  housing:'id,title,country,city,area,kind,price,description,contact,photos,rooms,size_m2,available_from,furnished,lat,lon,created_at,user_id,profiles(display_name)'
+  housing:'id,title,country,city,area,kind,price,description,contact,photos,rooms,size_m2,available_from,furnished,phone,by_team,lat,lon,created_at,user_id,profiles(display_name)'
 };
 function slMap(x){
   return {id:x.id, title:x.title, country:x.country, city:x.city, area:x.area || '',
     field:x.field || '', type:x.job_type || '', salary:x.salary || '', hours:x.hours || '',
-    kind:x.kind || '', price:x.price || '', photos:(Array.isArray(x.photos) ? x.photos.filter(p => typeof p === 'string') : []), rooms:(typeof x.rooms === 'number' ? x.rooms : null), sizeM2:(typeof x.size_m2 === 'number' ? x.size_m2 : null), availableFrom:x.available_from || '', furnished:x.furnished || '', description:x.description || '', contact:x.contact || '',
+    kind:x.kind || '', price:x.price || '', photos:(Array.isArray(x.photos) ? x.photos.filter(p => typeof p === 'string') : []), rooms:(typeof x.rooms === 'number' ? x.rooms : null), sizeM2:(typeof x.size_m2 === 'number' ? x.size_m2 : null), availableFrom:x.available_from || '', furnished:x.furnished || '', phone:x.phone || '', byTeam:!!x.by_team, description:x.description || '', contact:x.contact || '',
     createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
     lat:(typeof x.lat === 'number' ? x.lat : null), lon:(typeof x.lon === 'number' ? x.lon : null),
-    author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
+    author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:(x.by_team ? 'فريق التطبيق' : 'مستخدم')};
 }
 function slMapImp(x){
   return {id:'imp-' + x.id, title:x.title, country:x.country, city:x.city || '', area:'', field:'', type:x.job_type || '', salary:x.salary || '', hours:'',
@@ -3953,7 +3969,7 @@ async function slLoad(kind){
   if(SL[kind + 'Loading']) return;
   SL[kind + 'Loading'] = true;
   try {
-    const r = await sbFetch('/rest/v1/' + kind + '?select=' + SL_COLS[kind] + '&order=created_at.desc&limit=100');
+    const r = await sbFetch('/rest/v1/' + kind + '?select=' + (SH.session ? SL_COLS[kind] : SL_COLS[kind].replace(',phone', '')) + '&order=created_at.desc&limit=100');
     if(!r.ok || !Array.isArray(r.json)) throw new Error(kind + ' ' + r.status);
     let imp = [];
     if(kind === 'jobs'){
@@ -4358,6 +4374,8 @@ EXT.views.scams = function(){
 EXT.actions.x_scamCountry = function(el){ state.scamCountry = el.c; render(); };
 /* ---- لوحة الإدارة: الصلاحية يتحقق منها الخادم (is_admin على الإيميل المؤكد)، وكل العمليات عبر دوال RPC محمية ---- */
 const ADM = {uid:null, is:false, checking:false, tab:'reports', data:{}, loading:false, err:null};
+window.GM_ISADM = function(){ return !!(ADM.is && SH.session && ADM.uid === SH.session.user_id); };
+EXT.actions.x_admAddHousing = function(){ window.GM_TEAM_NEXT = true; showAddHousingForm(); };
 const ADM_T = {post:'منشور', answer:'رد', job:'وظيفة', housing:'سكن'};
 async function admRpc(name, body){
   const t = await sbToken(); if(!t) throw new Error('auth');
@@ -4393,6 +4411,7 @@ EXT.views.admin = function(){
   if(ADM.uid !== SH.session.user_id) return h + '<div class="empty">جاري التحقق من الصلاحية...</div></div>';
   if(!ADM.is) return h + '<div class="info-box">هذه الصفحة للإدارة فقط. حسابك ليس له صلاحية إدارة.</div></div>';
   const tabs = [['stats','الإحصائيات'],['reports','البلاغات'],['feedback','الملاحظات'],['users','الأعضاء'],['places','الأماكن'],['log','سجل العمليات']];
+  h += '<div class="row" style="margin:8px 0"><button class="btn btn-primary btn-sm" type="button" data-action="x_admAddHousing">+ ' + T2('إضافة إعلان سكن (من الفريق)', 'Add a housing listing (app team)') + '</button></div>';
   h += '<div class="chips">' + tabs.map(t => '<button type="button" class="' + (ADM.tab === t[0] ? 'active' : '') + '" data-action="x_admTab" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
   const d = ADM.data[ADM.tab];
   if(ADM.err === 'forbidden') return h + '<div class="empty">لا تملك صلاحية.</div></div>';
@@ -4430,7 +4449,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '83';
+window.GM_BUILD = '84';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
