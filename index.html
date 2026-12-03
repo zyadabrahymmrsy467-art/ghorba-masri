@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=81"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=82"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -255,7 +255,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .gm-wrap{max-width:1100px}
 .gm-search{display:flex;gap:8px;margin-bottom:8px}.gm-search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
 .gm-results{display:flex;flex-direction:column;gap:4px;margin:6px 0}.gm-results button{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px}
-.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.gm-phblk{margin:8px 0}.gm-phthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.gm-phth{position:relative;width:84px;height:84px}.gm-phth img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}.gm-phth button{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;cursor:pointer}.gm-phcard{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--card-2,#8882)}.gm-phgal{display:flex;flex-direction:column;gap:8px;margin-top:8px}.gm-phgal img{width:100%;max-height:300px;object-fit:cover;border-radius:10px;background:#8882}.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .gm-slot{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--soft)}
 #gmMapHost{position:relative;width:100%}.gm-canvas{width:100%;height:min(62vh,520px);min-height:320px;z-index:0}
 .gm-inv .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=81" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=82" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -930,6 +930,7 @@ function housingCardBrief(h){
   const isRemote = !h.isDemo && !!apiConfig.connected;
   return `
   <div class="card job-card">
+    ${h.photos && h.photos.length ? '<img class="gm-phcard" loading="lazy" decoding="async" alt="" src="' + escapeHtml(gmPhotoUrl(h.photos[0])) + '">' : ''}
     <div class="job-title"><span data-no-i18n>${escapeHtml(h.title)}</span> ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
     <div class="job-meta">
       <span>${ic('pin')} ${escapeHtml(h.country)} - ${escapeHtml(h.city)}</span>
@@ -1545,6 +1546,7 @@ function showJobDetail(id){
       ${job.imported ? '' : `<p><strong>الساعات:</strong> ${escapeHtml(job.hours || 'غير محدد')}</p>`}
       ${job.imported && !job.type ? '' : `<p><strong>النوع:</strong> ${escapeHtml(job.type || 'غير محدد')}</p>`}
       ${job.imported ? '' : `<p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>`}
+      ${(job.lat != null && job.lon != null) ? '<div class="row" style="margin:6px 0">' + gmMapLinks(job.lat, job.lon, job.title) + '</div>' : ''}
       <p><strong>الوصف:</strong> ${escapeHtml(job.description || '')}</p>
       ${job.imported ? `<p><strong>الشركة:</strong> ${escapeHtml(job.company || 'غير مذكورة')}</p><p><strong>تاريخ النشر:</strong> ${escapeHtml(fmtDate(job.createdAt))}</p>` : `<p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>`}
       ${job.shared && !job.imported ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
@@ -1568,13 +1570,14 @@ function showHousingDetail(id){
   const isSaved = data.saved.some(s => s.type === 'housing' && s.itemId === id);
   showModal(`
     <h2 data-no-i18n>${escapeHtml(h.title)}</h2>
+    ${h.photos && h.photos.length ? '<div class="gm-phgal">' + h.photos.map(p => '<img loading="lazy" decoding="async" alt="" src="' + escapeHtml(gmPhotoUrl(p)) + '">').join('') + '</div>' : ''}
     <div style="margin-top:12px">
       <p><strong>المكان:</strong> ${escapeHtml(h.country)} — ${escapeHtml(h.city)}${h.area ? ' — ' + escapeHtml(h.area) : ''}</p>
       <p><strong>النوع:</strong> ${escapeHtml(h.kind)}</p>
       <p><strong>السعر:</strong> ${escapeHtml(h.price || 'غير محدد')}</p>
       ${houseFacts(h).length ? '<p><strong>' + T2('التفاصيل', 'Details') + ':</strong> ' + escapeHtml(houseFacts(h).join(' | ')) + '</p>' : ''}
       ${h.availableFrom ? '<p><strong>' + T2('متاح من', 'Available from') + ':</strong> ' + escapeHtml(h.availableFrom) + '</p>' : ''}
-      ${(h.lat != null && h.lon != null) ? '<p><a href="https://www.openstreetmap.org/?mlat=' + h.lat + '&mlon=' + h.lon + '#map=17/' + h.lat + '/' + h.lon + '" target="_blank" rel="noopener noreferrer">' + T2('عرض الموقع على الخريطة', 'View location on the map') + ' ↗</a></p>' : ''}
+      ${(h.lat != null && h.lon != null) ? '<p><a href="https://www.openstreetmap.org/?mlat=' + h.lat + '&mlon=' + h.lon + '#map=17/' + h.lat + '/' + h.lon + '" target="_blank" rel="noopener noreferrer">' + T2('عرض الموقع على الخريطة', 'View location on the map') + ' ↗</a></p><div class="row" style="margin:6px 0">' + gmMapLinks(h.lat, h.lon, h.title) + '</div>' : ''}
       <p><strong>الوصف:</strong> <span data-no-i18n>${escapeHtml(h.description || '')}</span></p>
       <p><strong>التواصل:</strong> ${escapeHtml(h.contact || '')}</p>
       ${h.shared ? `<p><strong>الناشر:</strong> ${escapeHtml(h.author)} — ${escapeHtml(timeAgo(h.createdAt))}</p>` : ''}
@@ -1659,6 +1662,51 @@ function showCreateGroupForm(){
   `);
 }
 function gmEn(){ try { return localStorage.getItem('gm_lang') === 'en'; } catch(e){ return false; } }
+var GM_PH = [];
+function gmPhotoUrl(p){ return 'https://lxcrfmfakwkyropfpgut.supabase.co/storage/v1/object/public/housing-photos/' + String(p).split('/').map(encodeURIComponent).join('/'); }
+function gmMapLinks(lat, lon, name){
+  if(lat == null || lon == null) return '';
+  const q = lat + ',' + lon;
+  return '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Google Maps</a> <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?ll=' + q + '&q=' + encodeURIComponent(name || '') + '">Apple Maps</a>';
+}
+function photoBlockHtml(){
+  GM_PH = [];
+  return '<div class="gm-phblk"><b class="small">' + T2('صور (اختياري، حتى 3)', 'Photos (optional, up to 3)') + '</b>' +
+    '<p class="small muted" style="margin:4px 0">' + T2('الصور بتظهر لكل مستخدمي التطبيق. ماتصوّرش وشوش ولا لوحات سيارات ولا رقم الشقة أو عنوانك بالتفصيل. الصورة بتتصغّر وبتتحفظ بدون بيانات الموقع.', 'Photos are visible to all app users. Do not show faces, car plates, door numbers or your exact address. Photos are shrunk and saved without location data.') + '</p>' +
+    '<input type="file" accept="image/*" multiple data-gmphoto="1" style="max-width:100%"><div class="gm-phthumbs"></div><div class="gm-phmsg small muted"></div></div>';
+}
+async function gmResize(file){
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch(e){ return null; }
+  const maxSide = 1024; const k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  if(bmp.close) bmp.close();
+  for(const q of [0.72, 0.6, 0.5, 0.4]){
+    for(const type of ['image/webp', 'image/jpeg']){
+      const b = await new Promise(r => cv.toBlob(r, type, q));
+      if(b && b.type === type && b.size <= 240 * 1024) return b;
+    }
+  }
+  return null;
+}
+function gmPhotoRender(){
+  const box = document.querySelector('#modal .gm-phthumbs'); if(!box) return;
+  box.innerHTML = GM_PH.map((p, i) => '<span class="gm-phth"><img alt="" src="' + p.url + '"><button type="button" data-action="x_phDel" data-i="' + i + '" aria-label="remove">&times;</button></span>').join('');
+}
+document.addEventListener('change', async function(e){
+  const t = e.target; if(!t || !t.matches || !t.matches('input[data-gmphoto]')) return;
+  const msg = document.querySelector('#modal .gm-phmsg'); const files = Array.from(t.files || []); t.value = '';
+  for(const f of files){
+    if(GM_PH.length >= 3){ if(msg) msg.textContent = T2('الحد الأقصى 3 صور.', 'Maximum 3 photos.'); break; }
+    if(!/^image\//.test(f.type)){ if(msg) msg.textContent = T2('الملف ده مش صورة.', 'That file is not an image.'); continue; }
+    if(msg) msg.textContent = T2('جاري تصغير الصورة...', 'Shrinking the photo...');
+    const b = await gmResize(f);
+    if(!b){ if(msg) msg.textContent = T2('تعذّر تجهيز الصورة. جرّب صورة أخرى.', 'Could not prepare the photo. Try another one.'); continue; }
+    GM_PH.push({blob:b, url:URL.createObjectURL(b)}); gmPhotoRender();
+    if(msg) msg.textContent = '';
+  }
+});
 function T2(ar,en){ return gmEn() ? en : ar; }
 function houseFacts(h){
   var a = [];
@@ -1750,6 +1798,7 @@ function showAddHousingForm(){
       </div>
       <label class="field"><span>الوصف</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
       <label class="field"><span>التواصل *</span><input name="contact" required maxlength="120"></label>
+      ${photoBlockHtml()}
       ${pinBlockHtml('housing')}
       <div class="row">
         <button type="submit" class="btn btn-primary">نشر</button>
@@ -3034,9 +3083,11 @@ async function handleForm(form, formType){
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
       if(EXT.sb.slList('housing')){
-        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact, rooms:(fd.get('rooms') !== '' && fd.get('rooms') != null && isFinite(+fd.get('rooms')) ? Math.max(0, Math.min(20, Math.round(+fd.get('rooms')))) : null), size_m2:(+fd.get('size_m2') >= 5 && +fd.get('size_m2') <= 3000 ? Math.round(+fd.get('size_m2')) : null), available_from:((fd.get('available_from') || '').toString() || null), furnished:((fd.get('furnished') || '').toString() || null)}));
-        if(!sr) return;
-        if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
+        const up = await gmUploadPhotos();
+        if(up.err){ toast(T2('تعذّر رفع الصور. جرّب تاني أو انشر بدون صور.', 'Could not upload the photos. Try again or post without photos.'), 'warn'); return; }
+        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {photos:(up.paths.length ? up.paths : null), title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact, rooms:(fd.get('rooms') !== '' && fd.get('rooms') != null && isFinite(+fd.get('rooms')) ? Math.max(0, Math.min(20, Math.round(+fd.get('rooms')))) : null), size_m2:(+fd.get('size_m2') >= 5 && +fd.get('size_m2') <= 3000 ? Math.round(+fd.get('size_m2')) : null), available_from:((fd.get('available_from') || '').toString() || null), furnished:((fd.get('furnished') || '').toString() || null)}));
+        if(!sr || !sr.ok){ if(up.paths.length) await gmRemovePhotos(up.paths, up.token); if(sr) toast(EXT.sb.sbErr(sr), 'warn'); return; }
+        GM_PH = [];
         closeModal();
         toast('تم نشر إعلانك للجميع', 'success');
         EXT.sb.slRefresh('housing');
@@ -3883,12 +3934,12 @@ EXT.actions.x_sReport = async function(el){
 const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
 const SL_COLS = {
   jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,lat,lon,created_at,user_id,profiles(display_name)',
-  housing:'id,title,country,city,area,kind,price,description,contact,rooms,size_m2,available_from,furnished,lat,lon,created_at,user_id,profiles(display_name)'
+  housing:'id,title,country,city,area,kind,price,description,contact,photos,rooms,size_m2,available_from,furnished,lat,lon,created_at,user_id,profiles(display_name)'
 };
 function slMap(x){
   return {id:x.id, title:x.title, country:x.country, city:x.city, area:x.area || '',
     field:x.field || '', type:x.job_type || '', salary:x.salary || '', hours:x.hours || '',
-    kind:x.kind || '', price:x.price || '', rooms:(typeof x.rooms === 'number' ? x.rooms : null), sizeM2:(typeof x.size_m2 === 'number' ? x.size_m2 : null), availableFrom:x.available_from || '', furnished:x.furnished || '', description:x.description || '', contact:x.contact || '',
+    kind:x.kind || '', price:x.price || '', photos:(Array.isArray(x.photos) ? x.photos.filter(p => typeof p === 'string') : []), rooms:(typeof x.rooms === 'number' ? x.rooms : null), sizeM2:(typeof x.size_m2 === 'number' ? x.size_m2 : null), availableFrom:x.available_from || '', furnished:x.furnished || '', description:x.description || '', contact:x.contact || '',
     createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
     lat:(typeof x.lat === 'number' ? x.lat : null), lon:(typeof x.lon === 'number' ? x.lon : null),
     author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
@@ -3951,9 +4002,12 @@ function slSharedItem(type, id){
 EXT.actions.x_lDel = async function(el){
   if(!confirm('حذف هذا الإعلان للجميع؟')) return;
   const t = await sbToken(); if(!t){ shAuthModal('login'); return; }
+  let oldPhotos = [];
+  if(el.kind === 'housing'){ const it = (slList('housing') || []).find(x => x.id === el.id); oldPhotos = (it && it.photos) || []; }
   try {
     const r = await sbFetch('/rest/v1/' + el.kind + '?id=eq.' + encodeURIComponent(el.id), {method:'DELETE', headers:{Prefer:'return=minimal'}}, t);
     if(!r.ok){ toast(sbErr(r), 'warn'); return; }
+    if(oldPhotos.length) await gmRemovePhotos(oldPhotos, t);
     closeModal(); toast('تم حذف إعلانك', 'success');
     await slRefresh(el.kind); render();
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
@@ -4370,11 +4424,13 @@ async function admDo(fn, args, msg, reload){
 EXT.actions.x_admPlace = function(el){ admDo('admin_place_set', {p_id:el.id, p_status:el.s}, el.s === 'approved' ? 'اتوافق على المكان' : 'اترفض المكان'); };
 EXT.actions.x_admTab = function(el){ ADM.tab = el.t || 'reports'; ADM.err = null; delete ADM.data[ADM.tab]; render(); };
 EXT.actions.x_admDismiss = function(el){ if(!confirm('تجاهل كل البلاغات على هذا المحتوى وإظهاره؟')) return; admDo('admin_dismiss_reports', {t:el.t, cid:el.id}, 'اتم تجاهل البلاغات'); };
-EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتوى نهائيًا؟')) return; admDo('admin_delete_content', {t:el.t, cid:el.id}, 'اتحذف المحتوى'); };
+EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا المحتوى نهائيًا؟')) return;
+  if(el.t === 'housing'){ try { const t = await sbToken(); const r = await sbFetch('/rest/v1/housing?id=eq.' + encodeURIComponent(el.id) + '&select=photos', {}, t); const ph = r.ok && r.json && r.json[0] && r.json[0].photos; if(ph && ph.length) await gmRemovePhotos(ph, t); } catch(e){} }
+  admDo('admin_delete_content', {t:el.t, cid:el.id}, 'اتحذف المحتوى'); };
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '81';
+window.GM_BUILD = '82';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
@@ -4394,6 +4450,27 @@ EXT.views.map = function(){
   return '<div class="container"><h1>الخريطة</h1>' + (window.__gmMapFail ? '<div class="empty">تعذّر تحميل الخريطة. تأكد من الإنترنت ثم أعد المحاولة.<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-primary" type="button" data-action="x_mapLoadRetry">إعادة المحاولة</button></div></div>' : '<div class="empty">جاري تحميل الخريطة...</div>') + '</div>';
 };
 EXT.actions.x_mapLoadRetry = function(){ window.__gmMapFail = false; render(); };
+EXT.actions.x_phDel = function(el){ const i = +el.i; if(GM_PH[i]){ try { URL.revokeObjectURL(GM_PH[i].url); } catch(e){} GM_PH.splice(i, 1); gmPhotoRender(); } };
+async function gmRemovePhotos(paths, token){
+  if(!paths || !paths.length) return;
+  try { await fetch(EXT.sb.SB.url + '/storage/v1/object/housing-photos', {method:'DELETE', headers:{apikey:EXT.sb.SB.key, Authorization:'Bearer ' + token, 'Content-Type':'application/json'}, body:JSON.stringify({prefixes:paths})}); } catch(e){}
+}
+async function gmUploadPhotos(){
+  if(!GM_PH.length) return {paths:[]};
+  const t = await EXT.sb.sbToken(); const uid = EXT.sb.SH.session && EXT.sb.SH.session.user_id;
+  if(!t || !uid) return {paths:[], err:'auth'};
+  const paths = [];
+  for(const p of GM_PH){
+    const ext = p.blob.type === 'image/webp' ? 'webp' : 'jpg';
+    const name = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    try {
+      const r = await fetch(EXT.sb.SB.url + '/storage/v1/object/housing-photos/' + name, {method:'POST', headers:{apikey:EXT.sb.SB.key, Authorization:'Bearer ' + t, 'Content-Type':p.blob.type, 'x-upsert':'false', 'cache-control':'max-age=31536000'}, body:p.blob});
+      if(!r.ok) throw new Error('up');
+      paths.push(name);
+    } catch(e){ await gmRemovePhotos(paths, t); return {paths:[], err:'upload'}; }
+  }
+  return {paths:paths, token:t};
+}
 EXT.actions.x_pinOpen = function(){
   const blk = document.querySelector('#modal .gm-pinblk'); if(!blk) return;
   const msg = blk.querySelector('.gm-pinmsg'); msg.hidden = false; msg.textContent = gmEn() ? 'Loading the map...' : 'جاري تحميل الخريطة...';

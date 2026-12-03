@@ -384,6 +384,11 @@ function cardHtml(){
     var isJ = c.kind === 'jobs';
     h += '<strong>' + esc(c.c.city) + ' - ' + esc(c.c.country) + '</strong><p class="small" style="margin:6px 0">' + esc(L((isJ ? 'وظائف' : 'إعلانات سكن') + ' في التطبيق لهذه المدينة بدون موقع محدد: ' + c.c.n + '. (الموقع على الخريطة هو مركز المدينة، مش عنوان الإعلان).', (isJ ? 'Jobs' : 'Housing listings') + ' in the app for this city without an exact pin: ' + c.c.n + '. (The pin is the city center, not the listing address.)')) + '</p><div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="x_mpCityGo" data-k="' + c.kind + '" data-c="' + esc(c.c.country) + '" data-ci="' + esc(c.c.city) + '">' + esc(L(isJ ? 'عرض الوظائف' : 'عرض السكن', isJ ? 'View jobs' : 'View housing')) + '</button></div>';
   }
+  var pt = c.t === 'app' ? c.p : c.t === 'osm' ? c.p : c.t === 'item' ? c.it : null;
+  if(pt && typeof pt.lat === 'number' && typeof pt.lon === 'number'){
+    var nm = c.t === 'item' ? pt.title : pt.name || '', q = pt.lat + ',' + pt.lon;
+    h += '<div class="row" style="margin-top:6px"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=' + q + '">' + esc(L('فتح في خرائط جوجل', 'Open in Google Maps')) + '</a><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?ll=' + q + '&q=' + encodeURIComponent(nm) + '">' + esc(L('فتح في خرائط أبل', 'Open in Apple Maps')) + '</a></div>';
+  }
   return h + '</div>';
 }
 function refreshCard(){ var el = document.getElementById('gmMapCard'); if(el) el.innerHTML = cardHtml(); }
