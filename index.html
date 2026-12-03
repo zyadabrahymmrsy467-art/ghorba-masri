@@ -908,9 +908,8 @@ function filteredJobs(src){
   const f = state.jobFilter;
   return (src || data.jobs).filter(j => {
     if(f.q){
-      const q = f.q.toLowerCase();
-      const hay = ((j.title||'')+' '+(j.country||'')+' '+(j.city||'')+' '+(j.field||'')+' '+(j.description||'')).toLowerCase();
-      if(hay.indexOf(q) === -1) return false;
+      const hay = normAr((j.title||'')+' '+(j.company||'')+' '+(j.country||'')+' '+(j.city||'')+' '+(j.field||'')+' '+(j.description||''));
+      if(!qMatch(hay, qGroups(f.q))) return false;
     }
     if(f.country && j.country !== f.country) return false;
     if(f.city && !cityMatch(j.city, f.city)) return false;
@@ -1890,6 +1889,43 @@ Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:
 function normAr(s){
   return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 }
+/* ---- ترجمة كلمات البحث (عربي -> إنجليزي/ألماني) لأن إعلانات الوظائف المستوردة بلغة بلدها ---- */
+const QT_RAW = {
+ 'مهندس':['engineer','ingenieur','engineering'],'مهندسه':['engineer','ingenieurin'],'طبيب':['doctor','arzt','physician'],'دكتور':['doctor','arzt','physician'],
+ 'ممرض':['nurse','pflege','krankenpfleger'],'ممرضه':['nurse','pflege','krankenschwester'],'محاسب':['accountant','buchhalter','accounting','buchhaltung'],
+ 'سائق':['driver','fahrer'],'طباخ':['cook','chef','koch'],'شيف':['chef','koch','cook'],'نجار':['carpenter','tischler','schreiner'],
+ 'كهربائي':['electrician','elektriker','elektroniker'],'سباك':['plumber','installateur','sanit'],'ميكانيكي':['mechanic','mechaniker','mechatroniker'],
+ 'مبرمج':['developer','programmer','software','entwickler'],'مطور':['developer','entwickler','software'],'مصمم':['designer','design'],
+ 'محلل':['analyst','analytics','analyst'],'مدير':['manager','director','leiter','head of'],'مبيعات':['sales','vertrieb'],'بائع':['sales','verk','seller','cashier','kassier'],
+ 'تسويق':['marketing'],'موارد بشريه':['hr ','human resources','personal','recruit'],'مدرس':['teacher','lehrer','tutor'],'معلم':['teacher','lehrer'],
+ 'عامل':['worker','helfer','operator','mitarbeiter'],'مستودع':['warehouse','lager','logistik'],'مخزن':['warehouse','lager'],'توصيل':['delivery','kurier','zusteller','courier'],
+ 'امن':['security','sicherheit','wachschutz'],'حارس':['security','wachschutz'],'نظافه':['cleaning','reinigung','cleaner'],'فندق':['hotel'],'مطعم':['restaurant','gastro','service'],
+ 'صيدلي':['pharmacist','apotheker','pharma'],'اسنان':['dentist','dental','zahnarzt','zahn'],'محامي':['lawyer','attorney','rechtsanwalt','jurist'],
+ 'عن بعد':['remote','home office','homeoffice'],'دوام جزئي':['part-time','part time','teilzeit'],'دوام كامل':['full-time','full time','vollzeit'],
+ 'تدريب':['intern','internship','praktikum','ausbildung','trainee'],'بناء':['construction','bau','builder'],'لحام':['welder','schwei'],'حداد':['blacksmith','schlosser','metal'],
+ 'خياط':['tailor','schneider'],'مزارع':['farm','agricultur','landwirt'],'مترجم':['translator','dolmetscher','translation','übersetz'],'استشاري':['consultant','berater','consulting'],
+ 'محاسبه':['accounting','buchhaltung','accountant'],'ماليه':['finance','financial','finanz'],'بنك':['bank'],'طيران':['aviation','airline','flight','flug'],
+ 'تمريض':['nursing','pflege','nurse'],'رعايه':['care','pflege'],'عمل':['job','arbeit','work'],'وظيفه':['job','stelle'],'شغل':['job','work']
+};
+const QT_CITIES = {'برلين':['berlin'],'ميونخ':['munich','münchen'],'هامبورغ':['hamburg'],'فرانكفورت':['frankfurt'],'كولونيا':['cologne','köln'],'دوسلدورف':['düsseldorf','dusseldorf'],'شتوتغارت':['stuttgart'],
+ 'باريس':['paris'],'ليون':['lyon'],'مرسيليا':['marseille'],'روما':['rome','roma'],'ميلانو':['milan','milano'],'نابولي':['naples','napoli'],'تورينو':['turin','torino'],'مدريد':['madrid'],'برشلونه':['barcelona'],
+ 'امستردام':['amsterdam'],'روتردام':['rotterdam'],'لاهاي':['the hague','den haag'],'فيينا':['vienna','wien'],'ستوكهولم':['stockholm'],'غوتنبرغ':['gothenburg','göteborg'],'لندن':['london'],'مانشستر':['manchester'],
+ 'نيويورك':['new york'],'لوس انجلوس':['los angeles'],'شيكاغو':['chicago'],'تورونتو':['toronto'],'مونتريال':['montreal'],'فانكوفر':['vancouver'],'سيدني':['sydney'],'ملبورن':['melbourne'],
+ 'دبي':['dubai'],'ابوظبي':['abu dhabi'],'الشارقه':['sharjah'],'الرياض':['riyadh'],'جده':['jeddah'],'الدوحه':['doha'],'اسطنبول':['istanbul'],'انقره':['ankara'],'بروكسل':['brussels','bruxelles'],'زيورخ':['zurich','zürich'],'جنيف':['geneva','genève'],'كوبنهاغن':['copenhagen','københavn'],'دبلن':['dublin'],'اوسلو':['oslo'],'هلسنكي':['helsinki'],'وارسو':['warsaw'],'براغ':['prague','praha'],'لشبونه':['lisbon','lisboa'],'اثينا':['athens']};
+const QT = {}; [QT_RAW, QT_CITIES].forEach(m => Object.keys(m).forEach(k => { QT[normAr(k)] = m[k].map(v => normAr(v)); }));
+const QT_PHRASES = Object.keys(QT).filter(k => k.indexOf(' ') !== -1).sort((a,b) => b.length - a.length);
+function qGroups(raw){
+  let q = normAr(String(raw||'')).replace(/\s+/g,' ').trim(); if(!q) return [];
+  const groups = [];
+  QT_PHRASES.forEach(p => { if(q.indexOf(p) !== -1){ groups.push([p].concat(QT[p])); q = q.replace(p, ' '); } });
+  q.split(/\s+/).filter(Boolean).forEach(t => {
+    const alts = [t]; const bare = t.length > 3 && t.indexOf('ال') === 0 ? t.slice(2) : t;
+    Object.keys(QT).forEach(k => { if(k.indexOf(' ') === -1 && k.length >= 3 && (bare === k || (bare.length > k.length && bare.indexOf(k) === 0 && bare.length - k.length <= 3))) QT[k].forEach(v => alts.push(v)); });
+    groups.push(alts);
+  });
+  return groups;
+}
+function qMatch(hay, groups){ return groups.every(g => g.some(a => hay.indexOf(a) !== -1)); }
 function isSavedItem(type, id){ return data.saved.some(s => s.type === type && s.itemId === id); }
 function savedRec(type, id){ return data.saved.find(s => s.type === type && s.itemId === id); }
 function saveBtn(action, id, type){
@@ -2052,14 +2088,14 @@ function advResults(){
   data.news.forEach(n => items.push({type:'news', id:n.id, title:n.title, text:n.content, country:'', city:'', it:n}));
   data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
   if(q) SEARCH_PAGES.forEach(p => items.push({type:'page', id:p[0], title:p[1], text:p[2], country:'', city:'', it:{}}));
-  const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+  const qg = q ? qGroups(f.q) : [];
   return items.filter(x => {
     if(f.scope !== 'all' && x.type !== f.scope) return false;
     if(x.type === 'page' && (f.country || city || f.savedOnly)) return false;
     if(f.country && x.country !== f.country) return false;
     if(city && normAr(x.city).indexOf(city) === -1) return false;
     if(f.savedOnly && !isSavedItem(x.type, x.id)) return false;
-    if(toks.length){ const hay = normAr([x.title, x.text, x.country, x.city].join(' ')); if(!toks.every(t => hay.indexOf(t) !== -1)) return false; }
+    if(qg.length){ const hay = normAr([x.title, x.text, x.country, x.city].join(' ')); if(!qMatch(hay, qg)) return false; }
     return true;
   });
 }
