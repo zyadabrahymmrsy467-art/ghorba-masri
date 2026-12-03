@@ -283,10 +283,11 @@ function drawOsm(){
 }
 
 /* ---------- وظائف وسكن على مستوى المدينة (من بيانات التطبيق الحقيقية) ---------- */
+function pinned(x){ return typeof x.lat === 'number' && typeof x.lon === 'number' && isFinite(x.lat) && isFinite(x.lon); }
 function cityCounts(kind){
   var l = (window.EXT && EXT.sb && EXT.sb.slList) ? EXT.sb.slList(kind) : null; if(!l) return null;
   var m = {};
-  l.forEach(function(x){ if(!x.city || !x.country) return; var k = x.country + '|' + x.city; m[k] = (m[k] || 0) + 1; });
+  l.forEach(function(x){ if(!x.city || !x.country || pinned(x)) return; var k = x.country + '|' + x.city; m[k] = (m[k] || 0) + 1; });
   return Object.keys(m).map(function(k){ var p = k.split('|'); return {country:p[0], city:p[1], n:m[k], key:k}; }).sort(function(a,b){ return b.n - a.n; }).slice(0, 10);
 }
 G.toggleLayer = function(which){
@@ -299,6 +300,12 @@ function drawCityLayers(){
   [['jobsOn','jobs','وظيفة','job(s)','#2563eb','jobs'], ['housingOn','housing','إعلان سكن','housing listing(s)','#d97706','housing']].forEach(function(cfg){
     if(!S[cfg[0]]) return;
     if(window.EXT && EXT.sb && EXT.sb.slEnsure) { try { EXT.sb.slEnsure(cfg[1]); } catch(e){} }
+    var all = (EXT.sb.slList && EXT.sb.slList(cfg[1])) || [];
+    all.filter(pinned).slice(0, 300).forEach(function(it){
+      var mk = window.L.marker([it.lat, it.lon], {icon:mkIcon(cfg[4], false, ''), keyboard:true, title:it.title});
+      mk.on('click', function(){ S.card = {t:'item', kind:cfg[5], it:it}; refreshCard(); });
+      mk.addTo(g);
+    });
     var list = cityCounts(cfg[1]); if(!list){ return; }
     var ge = geoCache(), todo = [];
     list.forEach(function(c){
@@ -366,9 +373,16 @@ function cardHtml(){
     var ph = t.phone || t['contact:phone']; if(ph) h += '<div class="small" dir="ltr" style="text-align:start">' + esc(ph) + '</div>';
     var web = t.website || t['contact:website']; var safeWeb = web && /^https?:\/\//i.test(web) ? web : '';
     h += '<div class="row" style="margin-top:8px">' + (safeWeb ? '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer nofollow" href="' + esc(safeWeb) + '">' + esc(L('الموقع', 'Website')) + '</a>' : '') + '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/' + esc(o.id) + '">' + esc(L('التفاصيل على OSM', 'Details on OSM')) + '</a></div>';
+  } else if(c.t === 'item'){
+    var it = c.it, isJb = c.kind === 'jobs';
+    h += '<strong>' + esc(it.title) + '</strong><div class="row" style="margin:6px 0"><span class="badge">' + esc(isJb ? L('وظيفة', 'Job') : L('سكن', 'Housing')) + '</span>' + ((isJb ? it.field : it.kind) ? '<span class="badge badge-remote">' + esc(isJb ? it.field : it.kind) + '</span>' : '') + '<span class="badge badge-verified">' + esc(L('موقع دقيق حدده صاحب الإعلان', 'Exact pin set by the poster')) + '</span></div>';
+    h += '<div class="small">' + esc([it.city, it.country].filter(Boolean).join(' - ')) + '</div>';
+    var dd = distText(it); if(dd) h += '<div class="small muted">' + esc(dd) + '</div>';
+    var extra = isJb ? [it.type, it.salary, it.hours].filter(Boolean).join(' | ') : it.price; if(extra) h += '<div class="small">' + esc(extra) + '</div>';
+    h += '<div class="row" style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" data-action="x_mpOpenItem" data-k="' + c.kind + '" data-id="' + esc(it.id) + '">' + esc(L('فتح الإعلان', 'Open the listing')) + '</button></div>';
   } else if(c.t === 'city'){
     var isJ = c.kind === 'jobs';
-    h += '<strong>' + esc(c.c.city) + ' - ' + esc(c.c.country) + '</strong><p class="small" style="margin:6px 0">' + esc(L((isJ ? 'وظائف' : 'إعلانات سكن') + ' في التطبيق لهذه المدينة: ' + c.c.n + '. (الموقع على الخريطة هو مركز المدينة، مش عنوان الإعلان).', (isJ ? 'Jobs' : 'Housing listings') + ' in the app for this city: ' + c.c.n + '. (The pin is the city center, not the listing address.)')) + '</p><div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="x_mpCityGo" data-k="' + c.kind + '" data-c="' + esc(c.c.country) + '" data-ci="' + esc(c.c.city) + '">' + esc(L(isJ ? 'عرض الوظائف' : 'عرض السكن', isJ ? 'View jobs' : 'View housing')) + '</button></div>';
+    h += '<strong>' + esc(c.c.city) + ' - ' + esc(c.c.country) + '</strong><p class="small" style="margin:6px 0">' + esc(L((isJ ? 'وظائف' : 'إعلانات سكن') + ' في التطبيق لهذه المدينة بدون موقع محدد: ' + c.c.n + '. (الموقع على الخريطة هو مركز المدينة، مش عنوان الإعلان).', (isJ ? 'Jobs' : 'Housing listings') + ' in the app for this city without an exact pin: ' + c.c.n + '. (The pin is the city center, not the listing address.)')) + '</p><div class="row"><button type="button" class="btn btn-primary btn-sm" data-action="x_mpCityGo" data-k="' + c.kind + '" data-c="' + esc(c.c.country) + '" data-ci="' + esc(c.c.city) + '">' + esc(L(isJ ? 'عرض الوظائف' : 'عرض السكن', isJ ? 'View jobs' : 'View housing')) + '</button></div>';
   }
   return h + '</div>';
 }
@@ -457,11 +471,49 @@ function reg(){
   A.x_mpAdd = function(){ G.openAddForm(); };
   A.x_mpPickMode = function(){ G.pickOnMap(); };
   A.x_mpService = function(el){ G.serviceGo(el.id); };
+  A.x_mpOpenItem = function(el){
+    var b = document.createElement('button'); b.type = 'button'; b.hidden = true;
+    b.setAttribute('data-action', el.k === 'jobs' ? 'openJobDetail' : 'openHousingDetail'); b.setAttribute('data-id', el.id);
+    var app = document.getElementById('app'); if(!app) return; app.appendChild(b); b.click(); b.remove();
+  };
   A.x_mpCityGo = function(el){ G.cityGo(el); };
   EXT.forms.x_mpSearch = function(form){ G.search(form.elements.q.value); };
   EXT.forms.x_mpSave = function(form){ return G.save(form); };
   return true;
 }
+/* ---------- خريطة صغيرة لتحديد موقع إعلان (اختياري) داخل نموذج النشر ---------- */
+G.pinInit = function(blk){
+  var host = blk.querySelector('.gm-pinmap'), msg = blk.querySelector('.gm-pinmsg'), btn = blk.querySelector('button[data-action=x_pinOpen]');
+  var form = blk.closest('form'); if(!host || !form) return;
+  var la = blk.querySelector('input[name=lat]'), lo = blk.querySelector('input[name=lon]');
+  function say(t){ msg.hidden = !t; msg.textContent = t || ''; }
+  G.ensure().then(function(){
+    if(blk._pm){ return; }
+    host.hidden = false; btn.hidden = true; host.setAttribute('dir', 'ltr');
+    var ge = geoCache(), city = (form.elements.city.value || '').trim(), country = (form.elements.country.value || '').trim();
+    var key = country + '|' + city, c0 = [30, 20], z0 = 2;
+    if(ge[key]){ c0 = ge[key]; z0 = 12; }
+    var m = blk._pm = window.L.map(host, {center:c0, zoom:z0, minZoom:2, zoomControl:true, attributionControl:true});
+    m.attributionControl.setPrefix(false);
+    var p = tileProviders()[0];
+    window.L.tileLayer(p.url, {maxZoom:19, attribution:p.attr, crossOrigin:true}).addTo(m);
+    host.classList.toggle('gm-inv', !!p.inv);
+    var mk = null;
+    function put(ll){
+      if(mk) mk.setLatLng(ll); else mk = window.L.marker(ll, {icon:mkIcon('#dc2626', true, '&#9733;')}).addTo(m);
+      la.value = ll.lat.toFixed(4); lo.value = ll.lng.toFixed(4);
+      say(L('تم تحديد الموقع. بيظهر لكل المستخدمين على الخريطة. ما تحدّدش عنوان بيتك لو مش عايز. اضغط مكان تاني لتغييره.', 'Pin set. It is visible to all users on the map. Do not pin your home address unless you want to. Tap elsewhere to move it.'));
+    }
+    m.on('click', function(e){ put(e.latlng); });
+    say(L('اضغط على الخريطة لتحديد المكان. (اختياري، ممكن تنشر بدونه)', 'Tap the map to set the place. (Optional, you can post without it)'));
+    setTimeout(function(){ m.invalidateSize(); }, 150);
+    if(!ge[key] && city && country){
+      nominatim(city + ', ' + country, 1).then(function(r){
+        if(r && r[0]){ var cc = geoCache(); cc[key] = [+r[0].lat, +r[0].lon]; geoSave(cc); if(!mk) m.setView(cc[key], 12); }
+      }).catch(function(){});
+    }
+  }).catch(function(){ say(L('تعذّر تحميل الخريطة. تقدر تنشر بدون تحديد موقع.', 'Could not load the map. You can post without a pin.')); });
+};
 G.afterRender = function(){ G.mount(); if(S.appAt && Date.now() - S.appAt > 60000 && !S.appBusy) loadApp(true); };
 G.reg = reg;
 G.askAnd = function(){ G.askLocation(); };

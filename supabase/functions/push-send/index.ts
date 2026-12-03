@@ -19,7 +19,7 @@ async function sb(method: string, path: string, body?: unknown) {
 }
 
 type Sub = { id: string; user_id: string | null; endpoint: string; p256dh: string; auth: string; country: string | null; lang: string; tz: string | null;
-  jobs: boolean; interviews: boolean; docs: boolean; doc_items: { t: string; d: string }[]; doc_sent: Record<string, string>; last_job_at: string };
+  jobs: boolean; interviews: boolean; docs: boolean; city: string | null; city_alerts: boolean; last_city_at: string; last_city_push_at: string | null; doc_items: { t: string; d: string }[]; doc_sent: Record<string, string>; last_job_at: string };
 
 // returns false when the endpoint is dead and the row was removed
 async function push(sub: Sub, payload: Record<string, unknown>): Promise<boolean> {
@@ -59,7 +59,7 @@ const T = {
 
 async function runAll() {
   const subs: Sub[] = (await sb('GET', '/rest/v1/push_subs?select=*')) || [];
-  const stat = { subs: subs.length, jobs: 0, interviews: 0, docs: 0 };
+  const stat = { subs: subs.length, jobs: 0, interviews: 0, docs: 0, city: 0 };
   const nowIso = new Date().toISOString();
 
   // 1. new jobs in the subscriber's country
@@ -74,6 +74,26 @@ async function runAll() {
     const first = jobs[0];
     const ok = await push(s, { title: L.jobsTitle(jobs.length, s.country), body: [first.title, first.company].filter(Boolean).join(' - '), url: APP_URL + '?go=jobs', tag: 'jobs', lang: s.lang });
     if (ok) { stat.jobs++; await sb('PATCH', '/rest/v1/push_subs?id=eq.' + s.id, { last_job_at: nowIso }); }
+  }
+
+  // 4. new places (approved) and new member-posted jobs in the subscriber's city: one grouped push, at most one per 6 hours, none in quiet hours, never for own posts
+  for (const s of subs) {
+    if (!s.city_alerts || !s.city) continue;
+    const h = localHour(s.tz); if (h >= 22 || h < 8) continue;
+    if (s.last_city_push_at && Date.now() - Date.parse(s.last_city_push_at) < 6 * 3600e3) continue;
+    const q = '&city=eq.' + encodeURIComponent(s.city);
+    const places = (await sb('GET', '/rest/v1/places?select=id,name,user_id&status=eq.approved' + q + '&approved_at=gt.' + encodeURIComponent(s.last_city_at) + '&limit=50')) || [];
+    const jobs = (await sb('GET', '/rest/v1/jobs?select=id,title,user_id' + q + '&created_at=gt.' + encodeURIComponent(s.last_city_at) + '&limit=50')) || [];
+    const np = places.filter((x: { user_id: string | null }) => !s.user_id || x.user_id !== s.user_id);
+    const nj = jobs.filter((x: { user_id: string | null }) => !s.user_id || x.user_id !== s.user_id);
+    if (!np.length && !nj.length) { continue; }
+    const en = s.lang === 'en';
+    const parts: string[] = [];
+    if (np.length) parts.push(en ? np.length + (np.length === 1 ? ' new place' : ' new places') : np.length === 1 ? 'مكان جديد' : np.length + ' أماكن جديدة');
+    if (nj.length) parts.push(en ? nj.length + (nj.length === 1 ? ' new job' : ' new jobs') : nj.length === 1 ? 'وظيفة جديدة' : nj.length + ' وظائف جديدة');
+    const first = np.length ? np[0].name : nj[0].title;
+    const ok = await push(s, { title: (en ? 'New in ' : 'جديد في ') + s.city, body: parts.join(en ? ' and ' : ' و') + ': ' + String(first).slice(0, 60), url: APP_URL + (np.length ? '?go=map' : '?go=jobs'), tag: 'city', lang: s.lang });
+    if (ok) { stat.city++; await sb('PATCH', '/rest/v1/push_subs?id=eq.' + s.id, { last_city_at: nowIso, last_city_push_at: nowIso }); }
   }
 
   // 2. interview reminders (about 24h and about 2h ahead), only for signed-in subscribers

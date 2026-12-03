@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=75"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=76"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -255,7 +255,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .gm-wrap{max-width:1100px}
 .gm-search{display:flex;gap:8px;margin-bottom:8px}.gm-search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
 .gm-results{display:flex;flex-direction:column;gap:4px;margin:6px 0}.gm-results button{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px}
-.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .gm-slot{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--soft)}
 #gmMapHost{position:relative;width:100%}.gm-canvas{width:100%;height:min(62vh,520px);min-height:320px;z-index:0}
 .gm-inv .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=75" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=76" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -1655,6 +1655,26 @@ function showCreateGroupForm(){
     </form>
   `);
 }
+function gmEn(){ try { return localStorage.getItem('gm_lang') === 'en'; } catch(e){ return false; } }
+function pinOf(fd){
+  const la = parseFloat(fd.get('lat')), lo = parseFloat(fd.get('lon'));
+  return (isFinite(la) && isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) ? {lat:Math.round(la * 1e4) / 1e4, lon:Math.round(lo * 1e4) / 1e4} : {};
+}
+function pinBlockHtml(kind){
+  const en = gmEn();
+  return '<div class="gm-pinblk" data-pinkind="' + kind + '"><input type="hidden" name="lat"><input type="hidden" name="lon">' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-action="x_pinOpen">' + (en ? '+ Pin the exact location on the map (optional)' : '+ حدد الموقع بدقة على الخريطة (اختياري)') + '</button>' +
+    '<div class="gm-pinmap" hidden></div><div class="small muted gm-pinmsg" hidden></div></div>';
+}
+function gmLoadMap(cb){
+  if(window.GMMAP && GMMAP.pinInit){ cb(true); return; }
+  if(window.__gmMapLoading){ setTimeout(function(){ gmLoadMap(cb); }, 300); return; }
+  window.__gmMapLoading = true;
+  const sc = document.createElement('script'); sc.src = 'map.js?v=' + window.GM_BUILD;
+  sc.onload = function(){ window.__gmMapLoading = false; cb(!!(window.GMMAP && GMMAP.pinInit)); };
+  sc.onerror = function(){ window.__gmMapLoading = false; cb(false); };
+  document.head.appendChild(sc);
+}
 function showAddJobForm(){
   showModal(`
     <h2>إضافة إعلان وظيفة</h2>
@@ -1682,6 +1702,7 @@ function showAddJobForm(){
       </div>
       <label class="field"><span>الوصف</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
       <label class="field"><span>التواصل *</span><input name="contact" required maxlength="120"></label>
+      ${pinBlockHtml('job')}
       <div class="row">
         <button type="submit" class="btn btn-primary">نشر</button>
         <button type="button" class="btn btn-ghost" data-action="closeModal">إلغاء</button>
@@ -1710,6 +1731,7 @@ function showAddHousingForm(){
       </div>
       <label class="field"><span>الوصف</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
       <label class="field"><span>التواصل *</span><input name="contact" required maxlength="120"></label>
+      ${pinBlockHtml('housing')}
       <div class="row">
         <button type="submit" class="btn btn-primary">نشر</button>
         <button type="button" class="btn btn-ghost" data-action="closeModal">إلغاء</button>
@@ -2955,7 +2977,7 @@ async function handleForm(form, formType){
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
       if(EXT.sb.slList('jobs')){
-        const sr = await EXT.sb.shWrite('/rest/v1/jobs', {title:payload.title, country:payload.country, city:payload.city, area:'', field:payload.field, job_type:payload.type, salary:payload.salary, hours:payload.hours, description:payload.description, contact:payload.contact});
+        const sr = await EXT.sb.shWrite('/rest/v1/jobs', Object.assign(pinOf(fd), {title:payload.title, country:payload.country, city:payload.city, area:'', field:payload.field, job_type:payload.type, salary:payload.salary, hours:payload.hours, description:payload.description, contact:payload.contact}));
         if(!sr) return;
         if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
         closeModal();
@@ -2993,7 +3015,7 @@ async function handleForm(form, formType){
       if(!payload.title || !payload.country || !payload.city || !payload.contact){ toast('أكمل الحقول المطلوبة','error'); return; }
       if(payload.title.length < 2 || payload.contact.length < 2){ toast('العنوان أو بيانات التواصل قصيرة جدًا','error'); return; }
       if(EXT.sb.slList('housing')){
-        const sr = await EXT.sb.shWrite('/rest/v1/housing', {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact});
+        const sr = await EXT.sb.shWrite('/rest/v1/housing', Object.assign(pinOf(fd), {title:payload.title, country:payload.country, city:payload.city, area:'', kind:payload.kind, price:payload.price, description:payload.description, contact:payload.contact}));
         if(!sr) return;
         if(!sr.ok){ toast(EXT.sb.sbErr(sr), 'warn'); return; }
         closeModal();
@@ -3836,14 +3858,15 @@ EXT.actions.x_sReport = async function(el){
 /* ---- إعلانات الوظائف والسكن المشتركة (Supabase) ---- */
 const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
 const SL_COLS = {
-  jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,created_at,user_id,profiles(display_name)',
-  housing:'id,title,country,city,area,kind,price,description,contact,created_at,user_id,profiles(display_name)'
+  jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,lat,lon,created_at,user_id,profiles(display_name)',
+  housing:'id,title,country,city,area,kind,price,description,contact,lat,lon,created_at,user_id,profiles(display_name)'
 };
 function slMap(x){
   return {id:x.id, title:x.title, country:x.country, city:x.city, area:x.area || '',
     field:x.field || '', type:x.job_type || '', salary:x.salary || '', hours:x.hours || '',
     kind:x.kind || '', price:x.price || '', description:x.description || '', contact:x.contact || '',
     createdAt:Date.parse(x.created_at) || Date.now(), user_id:x.user_id,
+    lat:(typeof x.lat === 'number' ? x.lat : null), lon:(typeof x.lon === 'number' ? x.lon : null),
     author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:'مستخدم'};
 }
 function slMapImp(x){
@@ -4327,7 +4350,7 @@ EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتو�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '75';
+window.GM_BUILD = '76';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
@@ -4347,6 +4370,14 @@ EXT.views.map = function(){
   return '<div class="container"><h1>الخريطة</h1>' + (window.__gmMapFail ? '<div class="empty">تعذّر تحميل الخريطة. تأكد من الإنترنت ثم أعد المحاولة.<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-primary" type="button" data-action="x_mapLoadRetry">إعادة المحاولة</button></div></div>' : '<div class="empty">جاري تحميل الخريطة...</div>') + '</div>';
 };
 EXT.actions.x_mapLoadRetry = function(){ window.__gmMapFail = false; render(); };
+EXT.actions.x_pinOpen = function(){
+  const blk = document.querySelector('#modal .gm-pinblk'); if(!blk) return;
+  const msg = blk.querySelector('.gm-pinmsg'); msg.hidden = false; msg.textContent = gmEn() ? 'Loading the map...' : 'جاري تحميل الخريطة...';
+  gmLoadMap(function(ok){
+    if(!ok){ msg.textContent = gmEn() ? 'Could not load the map. You can post without a pin.' : 'تعذّر تحميل الخريطة. تقدر تنشر بدون تحديد موقع.'; return; }
+    GMMAP.pinInit(blk);
+  });
+};
 EXT.homeShortcuts = function(){
   return '<div class="section-header"><h2>خدمات الغربة</h2></div><div class="shortcuts" style="grid-template-columns:repeat(2,1fr)">' +
    '<button data-view="prayer" type="button"><span data-ic="a-prayer"></span><span>الصلاة والقبلة</span></button>' +
@@ -5163,7 +5194,7 @@ window.addEventListener('submit', function(e){
   var VAPID = 'BO1eAxkxfMK59dVDlNbkgM9iks4X_yxGc9-mEMYlCzrroQcLT6e2cPkudSnJzetf7wF4anj25HXTPbmnKnBFSmg';
   var GB = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
   function L(){ try { return localStorage.getItem('gm_lang') === 'en' ? 'en' : 'ar'; } catch(e){ return 'ar'; } }
-  function prefs(){ try { return Object.assign({on:false, jobs:true, interviews:true, docs:false}, JSON.parse(localStorage.getItem('gm_push') || '{}')); } catch(e){ return {on:false, jobs:true, interviews:true, docs:false}; } }
+  function prefs(){ try { return Object.assign({on:false, jobs:true, interviews:true, docs:false, city:false}, JSON.parse(localStorage.getItem('gm_push') || '{}')); } catch(e){ return {on:false, jobs:true, interviews:true, docs:false, city:false}; } }
   function savePrefs(p){ try { localStorage.setItem('gm_push', JSON.stringify(p)); } catch(e){} }
   function supported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && (location.protocol === 'https:'); }
   function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
@@ -5178,7 +5209,9 @@ window.addEventListener('submit', function(e){
     var docs = pr.docs ? (EXT.X.docs || []).filter(function(d){ return d.expiry; }).map(function(d){ return {t: d.type || '', d: d.expiry}; }) : [];
     var token = null; try { token = await EXT.sb.sbToken(); } catch(e){}
     var r = await EXT.sb.sbFetch('/rest/v1/rpc/push_upsert', {method:'POST', body:{p_endpoint:sub.endpoint, p_p256dh:k.p256dh, p_auth:k.auth, p_country:(data.profile && data.profile.country) || null, p_lang:L(), p_tz:(Intl.DateTimeFormat().resolvedOptions().timeZone || null), p_jobs:!!pr.jobs, p_interviews:!!pr.interviews, p_docs:!!pr.docs, p_doc_items:docs}}, token);
-    return !!(r.ok && r.json === true);
+    var okSub = !!(r.ok && r.json === true);
+    if(okSub){ try { await EXT.sb.sbFetch('/rest/v1/rpc/push_set_city', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth, p_city:((data.profile && data.profile.city) || null), p_on:!!pr.city}}, token); } catch(e){} }
+    return okSub;
   }
   EXT.push = {sync: sync, supported: supported, prefs: prefs};
   EXT.actions.x_pushToggle = async function(){
@@ -5214,7 +5247,7 @@ window.addEventListener('submit', function(e){
     } catch(e){ render(); toast(L() === 'en' ? 'Could not turn on push: ' + (e && e.name || '') : 'تعذّر تفعيل الإشعارات', 'error'); }
   };
   EXT.actions.x_pushOpt = async function(el){
-    var pr = prefs(); var k = el.k; if(['jobs','interviews','docs'].indexOf(k) === -1) return;
+    var pr = prefs(); var k = el.k; if(['jobs','interviews','docs','city'].indexOf(k) === -1) return;
     pr[k] = !pr[k]; savePrefs(pr); try { await sync(); } catch(e){} render();
   };
   EXT.actions.x_pushTest = async function(){
@@ -5244,6 +5277,11 @@ window.addEventListener('submit', function(e){
       h += opt('jobs', 'وظائف جديدة في ' + ((data.profile && data.profile.country) || 'دولتي'), 'New jobs in ' + ((data.profile && data.profile.country) || 'my country'));
       h += opt('interviews', 'تذكير بمقابلاتي (يلزم تسجيل الدخول)', 'Interview reminders (needs sign-in)');
       h += opt('docs', 'انتهاء مستنداتي', 'Document expiry');
+      var pcity = data.profile && data.profile.city;
+      if(pcity){
+        h += opt('city', 'وظائف وأماكن جديدة في مدينتي (' + pcity + ')', 'New jobs and places in my city (' + pcity + ')');
+        if(pr.city) h += '<p class="small muted">' + (en ? 'At most one notification every 6 hours, grouped, never between 10 PM and 8 AM, and never for your own posts. It follows the city in your profile.' : 'إشعار واحد كحد أقصى كل 6 ساعات، مجمّع، ومفيش إشعارات من 10 مساءً لـ 8 صباحًا، ولا لمنشوراتك أنت. بيتبع المدينة اللي في ملفك.') + '</p>';
+      }
       if(pr.docs) h += '<p class="small muted">' + (en ? 'To do this, only the document type and its expiry date are sent to the server. Names and notes stay on your device.' : 'عشان ده يشتغل بيتبعت للسيرفر نوع المستند وتاريخ انتهائه بس. الأسماء والملاحظات بتفضل على جهازك.') + '</p>';
     }
     return h + '</div>';
@@ -5261,7 +5299,7 @@ window.addEventListener('submit', function(e){
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync().catch(function(){}); });
   var cd = EXT.checkDocNotifs; EXT.checkDocNotifs = function(){ try { sync().catch(function(){}); } catch(e){} return cd.apply(this, arguments); };
   // open the right screen when a notification is tapped
-  var GO = {jobs:'jobs', apps:'apps', docs:'docs'};
+  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map'};
   function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
   if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
   try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
