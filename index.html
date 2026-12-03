@@ -14,6 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -69,6 +70,31 @@ h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .badge-new{background:#dcfce7;color:#166534}
 .bottomnav button{position:relative}
 .nav-badge{position:absolute;top:2px;inset-inline-start:calc(50% - 24px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#dc2626;color:#fff;font-size:10px;line-height:16px;text-align:center;font-weight:700;pointer-events:none}
+
+/* ---- Design refresh (v45) ---- */
+:root{--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 2px 8px rgba(16,24,40,.06);--shadow-lg:0 12px 28px rgba(15,118,110,.18)}
+body{font-size:15.5px;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+.topbar{background:linear-gradient(135deg,#0f766e,#0e8f84);box-shadow:0 2px 10px rgba(15,118,110,.25)}
+:root[data-theme="dark"] .topbar{background:linear-gradient(135deg,#0d3d3a,#0f4f4a)}
+.brand{font-size:21px;letter-spacing:.2px}
+.icon-btn{transition:background .15s,transform .1s}.icon-btn:active{transform:scale(.94)}
+.card{border:1px solid rgba(15,23,42,.05);transition:box-shadow .15s}
+:root[data-theme="dark"] .card{border-color:rgba(255,255,255,.06)}
+.btn{border-radius:12px;padding:11px 18px;min-height:42px}.btn-sm{min-height:36px}
+.btn-primary{box-shadow:0 2px 6px rgba(15,118,110,.28)}
+.field input,.field select,.field textarea{border-radius:12px;min-height:44px}
+.chips button{border-radius:999px}
+.badge{padding:3px 9px}
+h1{font-size:23px;font-weight:800}h2{font-weight:700}
+.shortcuts button{border-radius:14px;transition:transform .1s,background .15s}.shortcuts button:active{transform:scale(.97)}
+.bottomnav{border-top:0;box-shadow:0 -4px 18px rgba(16,24,40,.08);border-radius:18px 18px 0 0}
+.bottomnav button.active{color:var(--primary);font-weight:800}
+.bottomnav button.active>span:first-child{transform:translateY(-1px)}
+.empty{border-radius:var(--radius)}
+html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[dir="ltr"] [style*="text-align:right"]{text-align:left!important}
+html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
+.lang-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .job-card{display:flex;flex-direction:column;gap:6px}
 .job-title{font-weight:700;font-size:16px}
 .job-meta{color:var(--muted);font-size:13px}
@@ -4759,6 +4785,26 @@ function wrapCities(){
 }
 wrapCities();
 if(!(EXT.views.cities && EXT.views.cities.__w)) window.addEventListener('load',function(){ wrapCities(); });
+})();
+</script>
+<script>
+/* Language switch (Arabic / English): saved on the device, applied on reload. */
+(function(){
+  var cur = 'ar'; try { cur = localStorage.getItem('gm_lang') === 'en' ? 'en' : 'ar'; } catch(e){}
+  window.setLang = function(l){ try { localStorage.setItem('gm_lang', l); } catch(e){} location.reload(); };
+  var r0 = window.render;
+  window.render = function(){
+    r0.apply(this, arguments);
+    try {
+      var app = document.getElementById('app'); if(!app) return;
+      var v = state.view; var on = (!data.profile) || v === 'settings' || v === 'more';
+      if(!on || app.querySelector('.lang-card')) return;
+      var d = document.createElement('div'); d.className = 'card lang-card'; d.setAttribute('data-no-i18n', '1');
+      d.innerHTML = '<span><b>' + (cur === 'en' ? 'Language' : 'اللغة') + '</b><div class="small muted">' + (cur === 'en' ? 'English / العربية' : 'العربية / English') + '</div></span><button type="button" class="btn btn-primary btn-sm" id="langBtn">' + (cur === 'en' ? 'العربية' : 'English') + '</button>';
+      var host = app.querySelector('.container') || app; host.insertBefore(d, host.firstChild);
+      d.querySelector('#langBtn').addEventListener('click', function(){ window.setLang(cur === 'en' ? 'ar' : 'en'); });
+    } catch(e){ console.warn('lang', e); }
+  };
 })();
 </script>
 <script>
