@@ -11,10 +11,9 @@ function tr(s){
   if(!s || !AR.test(s)) return s;
   s = s.replace(/منذ\s*(\d+)\s*دقيقة/g, '$1 min ago').replace(/منذ\s*(\d+)\s*ساعة/g, '$1 h ago').replace(/منذ\s*(\d+)\s*يوم/g, '$1 d ago');
   s = s.replace(/انتهى\s+منذ\s*(\d+)\s*يوم/g, 'Expired $1 d ago').replace(/متبقي\s*(\d+)\s*يوم/g, '$1 days left');
-  s = s.replace(/،/g, ',');
   s = s.replace(/(\d)\s*م(?![\u0600-\u06FF])/g, '$1 PM').replace(/(\d)\s*ص(?![\u0600-\u06FF])/g, '$1 AM');
   s = s.replace(/عندك\s*(\d+)\s*وظيفة جديدة في/g, 'You have $1 new jobs in');
-  return s.replace(RE, look);
+  return s.replace(RE, look).replace(/،/g, ',');
 }
 window.GM_tr = tr;
 var SKIP = {SCRIPT:1, STYLE:1, TEXTAREA:1};
