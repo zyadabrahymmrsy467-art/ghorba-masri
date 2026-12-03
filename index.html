@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=79"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=80"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -364,7 +364,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=79" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=80" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -4369,7 +4369,7 @@ EXT.actions.x_admDelete = function(el){ if(!confirm('حذف هذا المحتو�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '79';
+window.GM_BUILD = '80';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
@@ -4886,12 +4886,12 @@ function loadDE(){
     if(!items.length){ b.innerHTML = '<div class="empty">لا توجد إعلانات إيجار حاليًا في Immolibero' + (city?' لمدينة '+esc(city):'') + '. جرّب المواقع بالأسفل.</div>'; return; }
     b.innerHTML = '<div class="section-header"><h3>' + T3('إعلانات إيجار حية في ألمانيا', 'Live rental listings in Germany') + '</h3></div><p class="muted small">' + T3('المصدر: Immolibero (واجهة مفتوحة). أحدث ' + items.length + ' إعلان سكني من ' + total + ' إعلان إيجار عندهم (يشمل المحلات والمكاتب). الصور وبقية التفاصيل في صفحة الإعلان عندهم.', 'Source: Immolibero (open API). Latest ' + items.length + ' residential listings, out of ' + total + ' rentals there (which include shops and offices). Photos and full details are on their listing page.') + '</p>' +
       items.map(function(l){
-        var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? (l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR') + (l.price.unit==='month'?T3(' / شهر',' / month'):'') : T3('السعر عند الطلب','Price on request');
+        var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? '<bdi>' + esc((l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR')) + '</bdi>' + (l.price.unit==='month'?esc(T3(' / شهر',' / month')):'') : esc(T3('السعر عند الطلب','Price on request'));
         var a = l.address||{}; var meta = [a.city,a.district].filter(Boolean).join(' - ');
         var u = String(l.expose_url||''); if(!/^https:\/\//.test(u)) return '';
         return '<div class="card job-card"><div class="job-title"><span data-no-i18n>'+esc(l.title)+'</span> <span class="badge badge-remote">Immolibero</span></div>'+
-          '<div class="job-meta">'+(meta?'<span>'+esc(meta)+'</span>':'')+'<span>'+esc(pr)+'</span></div>'+
-          ((l.rooms||l.living_area_sqm)?'<div class="job-meta">'+(l.rooms?'<span>'+esc(l.rooms)+' '+T3('غرف','rooms')+'</span>':'')+(l.living_area_sqm?'<span>'+esc(l.living_area_sqm)+' '+T3('م²','m²')+'</span>':'')+'</div>':'')+
+          '<div class="job-meta">'+(meta?'<span style="margin-inline-end:12px"><bdi>'+esc(meta)+'</bdi></span>':'')+'<span>'+pr+'</span></div>'+
+          ((l.rooms||l.living_area_sqm)?'<div class="job-meta">'+(l.rooms?'<span style="margin-inline-end:12px">'+esc(l.rooms)+' '+T3('غرف','rooms')+'</span>':'')+(l.living_area_sqm?'<span>'+esc(l.living_area_sqm)+' '+T3('م²','m²')+'</span>':'')+'</div>':'')+
           '<div class="job-actions"><a class="btn btn-primary btn-sm" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+T3('فتح الإعلان','Open the listing')+' ↗</a></div></div>';
       }).join('');
   }
