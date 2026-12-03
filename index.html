@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
+<meta name="description" content="غربة مصري: وظائف وسكن وخريطة وأوقات صلاة وقوائم إجراءات للمصريين في الخارج. Jobs, housing, map and prayer times for Egyptians abroad.">
 <script>
 (function(){var t=null;try{t=localStorage.getItem('ghorba-theme');}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
@@ -14,7 +15,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=87"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=88"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -255,6 +256,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .gm-wrap{max-width:1100px}
 .gm-search{display:flex;gap:8px;margin-bottom:8px}.gm-search input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);outline:none}
 .gm-results{display:flex;flex-direction:column;gap:4px;margin:6px 0}.gm-results button{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:13px}
+html[dir=ltr] .brand{font-size:17px;white-space:nowrap;letter-spacing:0}
 .gm-off{background:var(--warn-bg);color:var(--warn-fg);border-bottom:1px solid var(--warn-bd);padding:8px 14px;font-size:13px;text-align:center}.gm-off[hidden]{display:none}.gm-off.ok{background:#0f766e;color:#fff;border-color:#0f766e}.gm-off button{margin-inline-start:8px;font-size:12px;padding:2px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit}.gm-ctc{align-items:center;gap:8px}.gm-ctc a{text-decoration:none}.gm-phblk{margin:8px 0}.gm-phthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.gm-phth{position:relative;width:84px;height:84px}.gm-phth img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}.gm-phth button{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:16px;line-height:1;cursor:pointer}.gm-phcard{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px;background:var(--card-2,#8882)}.gm-phgal{display:flex;flex-direction:column;gap:8px;margin-top:8px}.gm-phgal img{width:100%;max-height:300px;object-fit:cover;border-radius:10px;background:#8882}.gm-pinblk{margin:8px 0}.gm-pinmap{height:240px;border-radius:12px;overflow:hidden;margin:8px 0;border:1px solid var(--border,#d1d5db)}.gm-pinblk .gm-pinmsg{margin:4px 2px}.gm-actions{margin:6px 0}.gm-chips{margin:6px 0}.gm-chips.wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.gm-chips .chip,.gm-chips button{flex:none;white-space:nowrap}.gm-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
 .gm-slot{position:relative;margin:8px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--soft)}
 #gmMapHost{position:relative;width:100%}.gm-canvas{width:100%;height:min(62vh,520px);min-height:320px;z-index:0}
@@ -365,7 +367,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=87" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=88" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -1549,7 +1551,7 @@ function showJobDetail(id){
       ${job.imported && !job.type ? '' : `<p><strong>النوع:</strong> ${escapeHtml(job.type || 'غير محدد')}</p>`}
       ${job.imported ? '' : `<p><strong>المجال:</strong> ${escapeHtml(job.field || 'غير محدد')}</p>`}
       ${(job.lat != null && job.lon != null) ? '<div class="row" style="margin:6px 0">' + gmMapLinks(job.lat, job.lon, job.title) + '</div>' : ''}
-      <p><strong>الوصف:</strong> ${escapeHtml(job.description || '')}</p>
+      <p><strong>الوصف:</strong> <span data-no-i18n data-impdesc="${job.imported ? escapeHtml(String(job.id).replace(/^imp-/, '')) : ''}">${escapeHtml(job.description || '')}</span></p>
       ${job.imported ? `<p><strong>الشركة:</strong> ${escapeHtml(job.company || 'غير مذكورة')}</p><p><strong>تاريخ النشر:</strong> ${escapeHtml(fmtDate(job.createdAt))}</p>` : `<p><strong>التواصل:</strong> ${escapeHtml(job.contact || '')}</p>`}
       ${job.shared && !job.imported ? `<p><strong>الناشر:</strong> ${escapeHtml(job.author)} — ${escapeHtml(timeAgo(job.createdAt))}</p>` : ''}
       <p><strong>المصدر:</strong> ${job.imported ? 'مستورد من ' + escapeHtml(job.source) : 'نشره مستخدم في التطبيق'}</p>
@@ -1565,6 +1567,7 @@ function showJobDetail(id){
       <button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button>
     </div>
   `);
+  if(job.imported){ const sp = document.querySelector('#modal [data-impdesc]'); if(sp && sp.dataset.impdesc){ sp.textContent = T2('جاري تحميل الوصف...', 'Loading the description...'); EXT.sb.sbFetch('/rest/v1/imported_jobs?id=eq.' + encodeURIComponent(sp.dataset.impdesc) + '&select=description').then(function(r){ const d = r.ok && r.json && r.json[0] && r.json[0].description; job.description = d || ''; if(sp.isConnected) sp.textContent = d || T2('الوصف الكامل على الموقع الأصلي.', 'The full description is on the original site.'); }).catch(function(){ if(sp.isConnected) sp.textContent = T2('تعذّر تحميل الوصف. افتح الإعلان الأصلي.', 'Could not load the description. Open the original ad.'); }); } }
 }
 function showHousingDetail(id){
   const h = (EXT.sb.slList('housing') || []).find(x => x.id === id) || data.housing.find(x => x.id === id);
@@ -3979,11 +3982,24 @@ async function slLoad(kind){
       SL.impFailed = false;
       try {
         /* The server returns at most 1000 rows per request, so read every page (newest first) or whole countries go missing. */
-        const impCols = 'id,source_name,country,city,title,company,description,job_type,salary,remote,url,posted_at,fetched_at';
+        const impCols = 'id,source_name,country,city,title,company,job_type,salary,remote,url,posted_at,fetched_at'; /* the long description is fetched only when a job is opened: it was about 60% of the download */
         let ri = {ok:true, json:[]};
+        /* the user's own country first, so the list can show quickly on a slow connection; the rest follows */
+        const myC = (data.profile && data.profile.country) ? String(data.profile.country) : '';
+        const ordr = '&order=posted_at.desc.nullslast,id.asc&limit=1000';
+        let cf = '';
+        if(myC){
+          const p0 = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + '&country=eq.' + encodeURIComponent(myC) + ordr);
+          if(p0.ok && Array.isArray(p0.json) && p0.json.length < 1000){
+            ri.json = p0.json; cf = '&country=neq.' + encodeURIComponent(myC);
+            SL.jobs = r.json.map(slMap).concat(ri.json.map(slMapImp)).sort((a, b) => b.createdAt - a.createdAt);
+            SL.jobsAt = Date.now(); SL.jobsFailed = false;
+            if(state.view === 'jobs') render();
+          }
+        }
         for(let off = 0; off < 8000; off += 1000){
-          const pg = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + '&order=posted_at.desc.nullslast,id.asc&limit=1000&offset=' + off);
-          if(!pg.ok || !Array.isArray(pg.json)){ if(off === 0) ri = pg; break; }
+          const pg = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + cf + ordr + '&offset=' + off);
+          if(!pg.ok || !Array.isArray(pg.json)){ if(off === 0 && !ri.json.length) ri = pg; break; }
           ri.json = ri.json.concat(pg.json);
           if(pg.json.length < 1000) break;
         }
@@ -4452,7 +4468,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '87';
+window.GM_BUILD = '88';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
