@@ -14,7 +14,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=53"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=54"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -4843,7 +4843,7 @@ EXT.actions.x_gpk = function(el){
   }
   GPK = {gid:el.gid, k:k, opts:opts, req:hid.getAttribute('data-req') === '1'};
   var ov = document.createElement('div'); ov.className = 'gpk-ov'; ov.id = 'gpkOv'; ov.setAttribute('data-action', 'x_gpkBack');
-  ov.innerHTML = '<div class="gpk-sheet" onclick="event.stopPropagation()"><h3>' + (k === 'country' ? 'اختر الدولة' : 'اختر المدينة') + '</h3><input id="gpkQ" type="search" placeholder="بحث..." autocomplete="off"><div class="gpk-list" id="gpkList">' + gpkList('') + '</div><div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-action="x_gpkClose">إلغاء</button></div></div>';
+  ov.innerHTML = '<div class="gpk-sheet"><h3>' + (k === 'country' ? 'اختر الدولة' : 'اختر المدينة') + '</h3><input id="gpkQ" type="search" placeholder="بحث..." autocomplete="off"><div class="gpk-list" id="gpkList">' + gpkList('') + '</div><div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-action="x_gpkClose">إلغاء</button></div></div>';
   document.body.appendChild(ov);
 };
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'gpkQ' && GPK){ var b = document.getElementById('gpkList'); if(b) b.innerHTML = gpkList(e.target.value); } });
