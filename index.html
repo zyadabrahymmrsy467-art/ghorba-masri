@@ -5611,7 +5611,7 @@ window.addEventListener('submit', function(e){
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync().catch(function(){}); });
   var cd = EXT.checkDocNotifs; EXT.checkDocNotifs = function(){ try { sync().catch(function(){}); } catch(e){} return cd.apply(this, arguments); };
   // open the right screen when a notification is tapped
-  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc'};
+  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc', assistant:'assistant'};
   function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
   if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
   try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
