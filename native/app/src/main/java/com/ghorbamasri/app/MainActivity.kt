@@ -89,6 +89,7 @@ fun Root() {
                     Box(Modifier.weight(1f)) {
                         when (view) {
                             "home" -> HomeScreen(profile, { view = it }, soon)
+                            "account" -> AccountScreen({ view = it })
                             "jobs" -> JobsScreen({ view = it })
                             "housing" -> HousingScreen({ view = it })
                             "services" -> ServicesScreen { view = it }
