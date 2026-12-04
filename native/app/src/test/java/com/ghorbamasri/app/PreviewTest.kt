@@ -206,5 +206,29 @@ class PreviewTest {
         InboxScreen({}, 0)
     }
     @Test fun inboxEnDark() = shot("inbox_en_dark", "en", true) { seedDocs(); InboxScreen({}, 260) }
+    @Test fun toolsGuideAr() = shot("tools_guide_ar", "ar", false) { ToolsStore.loaded = true; ToolsStore.expenses = emptyList(); ToolsStore.tasks = emptyList(); ToolsScreen(0, "guide") }
+    @Test fun toolsExpensesAr() = shot("tools_expenses_ar", "ar", false) {
+        ToolsStore.loaded = true
+        ToolsStore.expenses = listOf(
+            org.json.JSONObject().put("id", "e1").put("desc", "إيجار الشهر").put("amount", 450.0),
+            org.json.JSONObject().put("id", "e2").put("desc", "مواصلات").put("amount", 49.5))
+        ToolsStore.tasks = emptyList()
+        ToolsScreen(0, "expenses")
+    }
+    @Test fun toolsTasksEnDark() = shot("tools_tasks_en_dark", "en", true) {
+        ToolsStore.loaded = true
+        ToolsStore.tasks = listOf(
+            org.json.JSONObject().put("id", "t1").put("title", "حجز موعد البلدية").put("done", true),
+            org.json.JSONObject().put("id", "t2").put("title", "فتح حساب بنكي").put("done", false))
+        ToolsScreen(0, "tasks")
+    }
+    @Test fun toolsSavedAr() = shot("tools_saved_ar", "ar", false) {
+        Store.saved.clear()
+        Store.saved.add(SavedItem("s1", "job", "1", System.currentTimeMillis()))
+        Store.saved.add(SavedItem("s2", "housing", "h1", System.currentTimeMillis()))
+        JobsRepo.jobs.clear(); Feed.jobs?.let { JobsRepo.jobs.addAll(it) }
+        HousingRepo.items.clear(); Feed.housing?.let { HousingRepo.items.addAll(it) }
+        ToolsScreen(0, "saved")
+    }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }
