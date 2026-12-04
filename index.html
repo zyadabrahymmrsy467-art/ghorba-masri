@@ -327,6 +327,45 @@ html[dir=ltr] .brand{font-size:17px;white-space:nowrap;letter-spacing:0}
 .svc-extra li{margin:0 0 6px}
 .svc-extra a{color:var(--primary);font-size:12.5px;word-break:break-word}
 .svc-extra-lbl{font-size:12px;color:var(--muted);margin:10px 0 0}
+/* ---- تعلّم اللغة ---- */
+.lng-prog{background:var(--card)}
+.lng-prog-h{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.lng-bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0 6px}
+.lng-bar span{display:block;height:100%;background:var(--primary);border-radius:999px}
+.lng-prog-n{margin:0;font-size:12px;color:var(--muted)}
+.lng-level{margin:14px 0 4px}
+.lng-level-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.lng-level-h strong{font-size:14px}
+.lng-unit{display:flex;align-items:center;gap:8px;width:100%;text-align:start;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.lng-unit:active{background:var(--primary-soft)}
+.lng-unit-t{flex:1 1 auto;font-weight:700;font-size:14.5px;line-height:1.4}
+.lng-unit-m{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.lng-unit-badge{font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.lng-unit.done .lng-unit-badge{background:var(--primary);color:#fff}
+.lng-meta{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.lng-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lng-card{position:relative;display:flex}
+.lng-card-b{flex:1;min-height:78px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:10px 8px;border:1px solid var(--border);border-radius:14px;background:var(--soft);color:var(--text);font-family:inherit}
+.lng-card-w{font-weight:700;font-size:14.5px;line-height:1.3;text-align:center;word-break:break-word}
+.lng-card-r{font-size:11.5px;color:var(--muted)}
+.lng-spk{position:absolute;inset-inline-end:4px;bottom:4px;width:28px;height:28px;border:0;border-radius:50%;background:var(--card);color:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.lng-spk .ic{width:16px;height:16px}
+.lng-sent,.lng-phr{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 0;padding-inline-end:40px;border-bottom:1px solid var(--border)}
+.lng-sent:last-child,.lng-phr:last-child{border-bottom:0}
+.lng-sent-t,.lng-phr-t{font-weight:700;font-size:14.5px;line-height:1.45}
+.lng-sent-a,.lng-phr-a{font-size:13px;color:var(--muted);line-height:1.5}
+.lng-sent .lng-spk,.lng-phr .lng-spk{top:8px;bottom:auto}
+.lng-opt{display:block;width:100%;text-align:start;font-family:inherit;font-size:14px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+.lng-opt.right{border-color:#16a34a;background:rgba(22,163,74,.14)}
+.lng-opt.wrong{border-color:#dc2626;background:rgba(220,38,38,.14)}
+.lng-opt:disabled{opacity:1}
+.lng-quiz-h{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lng-q{font-weight:700;font-size:14.5px;margin:0 0 10px;line-height:1.5}
+.lng-ex{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.lng-score-n{font-size:30px;font-weight:800;color:var(--primary);margin:6px 0}
+.lng-hint{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.lng-phr-btn{margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -423,7 +462,8 @@ warnc:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
 circle:'<circle cx="12" cy="12" r="9"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
 logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
-chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
+chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+speaker:'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
@@ -3366,7 +3406,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc','lang'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -4609,7 +4649,7 @@ window.GM_BUILD = '90';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
-   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-checklist','أدلة الخدمات خطوة بخطوة') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
+   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-checklist','أدلة الخدمات خطوة بخطوة') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
    '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','a-apps','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
@@ -4961,6 +5001,7 @@ EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
    '<button type="button" data-view="svc"><span data-ic="a-checklist"></span><span>أدلة الخدمات</span></button>' +
+   '<button type="button" data-view="lang"><span data-ic="a-docs"></span><span>تعلّم اللغة</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>احذر النصب</span></button>' +
    '<button type="button" data-view="account"><span data-ic="a-user"></span><span>حسابي</span></button>' +
@@ -5611,7 +5652,7 @@ window.addEventListener('submit', function(e){
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync().catch(function(){}); });
   var cd = EXT.checkDocNotifs; EXT.checkDocNotifs = function(){ try { sync().catch(function(){}); } catch(e){} return cd.apply(this, arguments); };
   // open the right screen when a notification is tapped
-  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc', assistant:'assistant'};
+  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc', assistant:'assistant', lang:'lang'};
   function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
   if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
   try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
@@ -5801,6 +5842,299 @@ EXT.actions.x_svcCountry = function(el){ SVC.country = el.c || ''; SVC.open = ''
 EXT.actions.x_svcOpen = function(el){ SVC.open = el.id || ''; render(); window.scrollTo(0,0); };
 EXT.actions.x_svcBack = function(){ SVC.open = ''; render(); window.scrollTo(0,0); };
 EXT.actions.x_svcRetry = function(){ SVC.data = null; SVC.failed = false; render(); };
+/* ===================== تعلّم اللغة ===================== */
+/* المحتوى كله في language-content.json: إضافة لغة أو وحدة = إضافة بيانات، بدون تعديل الكود.
+   الحقول: courses[].code/name_ar/speech/levels[].code,title_ar,units[].id,title_ar,goal_ar,
+   vocab[].target,ar,roman | sentences[].target,ar | exercises[].q,options[],answer,explain_ar
+   + phrasebook[].target,ar,category_ar */
+const LNG = {data:null, loading:false, failed:false, course:'', unit:'', screen:'list', quiz:null, flip:{}};
+const LNG_KEY = 'gm_lang_progress_v1';
+const LNG_COUNTRY = {'إيطاليا':'IT','ايطاليا':'IT','ITALY':'IT','ألمانيا':'DE','المانيا':'DE','GERMANY':'DE'};
+function lngTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+function lngArr(v){ return Array.isArray(v) ? v : []; }
+function lngProgress(){ try { return JSON.parse(localStorage.getItem(LNG_KEY) || '{}') || {}; } catch(e){ return {}; } }
+function lngSetProgress(id, rec){ const p = lngProgress(); p[id] = rec; try { localStorage.setItem(LNG_KEY, JSON.stringify(p)); } catch(e){} }
+function lngCourses(){ return lngArr(LNG.data && LNG.data.courses).filter(function(c){ return c && (lngTxt(c.code) || lngTxt(c.name_ar)); }); }
+function lngCode(c){ return lngTxt(c && (c.code || c.name_ar)).toUpperCase(); }
+function lngName(c){ return lngTxt(c && (c.name_ar || c.code)); }
+function lngSpeech(c){ return lngTxt(c && c.speech) || (lngCode(c) === 'DE' ? 'de-DE' : 'it-IT'); }
+function lngCurrentCourse(){
+  const cs = lngCourses();
+  if(!cs.length) return null;
+  let c = cs.filter(function(x){ return lngCode(x) === lngCode({code: LNG.course}); })[0];
+  if(!c){
+    const home = lngTxt(data.profile && data.profile.country);
+    const want = LNG_COUNTRY[home.toUpperCase()] || LNG_COUNTRY[home] || '';
+    c = cs.filter(function(x){ return want && lngCode(x) === want; })[0]
+      || cs.filter(function(x){ return home && lngTxt(x.country_ar) === home; })[0]
+      || cs[0];
+  }
+  LNG.course = lngTxt(c.code || c.name_ar);
+  return c;
+}
+function lngLevels(c){ return lngArr(c && c.levels).filter(function(l){ return l && lngArr(l.units).length; }); }
+function lngAllUnits(c){
+  const out = [];
+  lngLevels(c).forEach(function(l){ lngArr(l.units).forEach(function(u){ if(u) out.push({level:l, unit:u}); }); });
+  return out;
+}
+function lngUnitId(u){ return lngTxt(u && (u.id || u.code || u.title_ar)); }
+function lngFindUnit(c, id){
+  const all = lngAllUnits(c);
+  for(let i = 0; i < all.length; i++){ if(lngUnitId(all[i].unit) === id) return all[i]; }
+  return null;
+}
+function lngVocab(u){
+  return lngArr(u && u.vocab).map(function(v){
+    return {target: lngTxt(v.target || v.word || v.it || v.de), ar: lngTxt(v.ar || v.meaning_ar || v.translation_ar), roman: lngTxt(v.roman || v.pron_ar)};
+  }).filter(function(v){ return v.target; });
+}
+function lngSentences(u){
+  return lngArr(u && u.sentences).map(function(s){
+    return {target: lngTxt(s.target || s.text || s.sentence), ar: lngTxt(s.ar || s.translation_ar)};
+  }).filter(function(s){ return s.target; });
+}
+function lngExercises(u){
+  return lngArr(u && u.exercises).map(function(ex){
+    const opts = lngArr(ex.options || ex.choices).map(lngTxt).filter(Boolean);
+    let ans = ex.answer;
+    if(typeof ans === 'string'){ const k = opts.indexOf(lngTxt(ans)); ans = k >= 0 ? k : 0; }
+    ans = Number(ans);
+    if(!isFinite(ans) || ans < 0 || ans >= opts.length) ans = 0;
+    return {q: lngTxt(ex.q || ex.prompt || ex.question_ar || ex.q_ar), options: opts, answer: ans, explain: lngTxt(ex.explain_ar || ex.explanation_ar)};
+  }).filter(function(ex){ return ex.q && ex.options.length >= 2; });
+}
+function lngSay(text, lang){
+  try {
+    const t = lngTxt(text);
+    if(!t || !('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return false;
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = lang || 'it-IT';
+    u.rate = 0.9;
+    const vs = synth.getVoices() || [];
+    const base = u.lang.split('-')[0].toLowerCase();
+    const v = vs.filter(function(x){ return (x.lang || '').toLowerCase() === u.lang.toLowerCase(); })[0]
+      || vs.filter(function(x){ return (x.lang || '').toLowerCase().indexOf(base) === 0; })[0];
+    if(v) u.voice = v;
+    synth.speak(u);
+    return true;
+  } catch(e){ return false; }
+}
+function lngPct(){
+  const c = lngCurrentCourse(); if(!c) return {done:0, total:0, pct:0};
+  const p = lngProgress();
+  const all = lngAllUnits(c);
+  const done = all.filter(function(x){ return p[lngUnitId(x.unit)] && p[lngUnitId(x.unit)].done; }).length;
+  return {done: done, total: all.length, pct: all.length ? Math.round(done * 100 / all.length) : 0};
+}
+function lngWordCount(n){
+  if(!n) return '';
+  const ar = n === 1 ? 'كلمة واحدة' : n === 2 ? 'كلمتان' : (n >= 3 && n <= 10) ? n + ' كلمات' : n + ' كلمة';
+  return T2(ar, n === 1 ? '1 word' : n + ' words');
+}
+function lngSpkBtn(text, lang, cls){
+  return '<button type="button" class="lng-spk' + (cls ? ' ' + cls : '') + '" data-action="x_lngSay" data-t="' + escapeHtml(text) + '" data-l="' + escapeHtml(lang) + '" aria-label="' + T2('اسمع','Listen') + '">' + ic('speaker') + '</button>';
+}
+async function lngLoad(){
+  if(LNG.loading) return;
+  LNG.loading = true;
+  try {
+    const r = await fetch('language-content.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
+    if(!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json();
+    if(!j || typeof j !== 'object' || !Array.isArray(j.courses)) throw new Error('bad shape');
+    LNG.data = j; LNG.failed = false;
+  } catch(e){
+    LNG.failed = true;
+  } finally {
+    LNG.loading = false;
+    if(state.view === 'lang') render();
+  }
+}
+function lngQuizStart(u){
+  const exs = lngExercises(u);
+  LNG.quiz = exs.length ? {i:0, picked:null, score:0, total:exs.length, done:false} : null;
+  render();
+  window.scrollTo(0,0);
+}
+function lngList(){
+  const cs = lngCourses();
+  const cur = lngCurrentCourse();
+  if(!cur){
+    return '<div class="container"><h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
+      + '<p class="muted">' + T2('كلمات وجمل وتمارين قصيرة كل يوم، بالإيطالي والألماني.','Short words, sentences and exercises every day, in Italian and German.') + '</p>'
+      + '<div class="empty">' + T2('المحتوى لسه بيتجهز، وهتلاقيه هنا قريب.','The content is still being prepared and will be here soon.') + '</div></div>';
+  }
+  const p = lngPct();
+  const prog = lngProgress();
+  const speech = lngSpeech(cur);
+  const levels = lngLevels(cur).map(function(l){
+    const rows = lngArr(l.units).map(function(u){
+      const id = lngUnitId(u), rec = prog[id] || {};
+      const exs = lngExercises(u).length;
+      return '<button type="button" class="lng-unit' + (rec.done ? ' done' : '') + '" data-action="x_lngUnit" data-id="' + escapeHtml(id) + '">'
+        + '<span class="lng-unit-t">' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</span>'
+        + '<span class="lng-unit-m">' + escapeHtml(lngWordCount(lngVocab(u).length)) + '</span>'
+        + '<span class="lng-unit-badge">' + (rec.done ? (rec.score + '/' + (rec.total || exs)) : (exs ? exs + ' ' + T2('سؤال','Q') : '')) + '</span>'
+        + '</button>';
+    }).join('');
+    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml(lngTxt(l.code) || '') + '</span><strong>' + escapeHtml(lngTxt(l.title_ar) || lngTxt(l.code) || '') + '</strong></div>' + rows + '</div>';
+  }).join('');
+  return '<div class="container">'
+    + '<h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
+    + '<p class="muted">' + T2('كلمات وجمل وتمارين قصيرة، وكل كلمة بتتسمع بصوت البلد.','Short words, sentences and exercises, and every word can be heard out loud.') + '</p>'
+    + (cs.length > 1 ? '<div class="chips wrap">' + cs.map(function(c){
+        return '<button type="button" class="' + (lngCode(c) === lngCode(cur) ? 'active' : '') + '" data-action="x_lngCourse" data-c="' + escapeHtml(lngTxt(c.code || c.name_ar)) + '">' + escapeHtml(lngName(c)) + '</button>';
+      }).join('') + '</div>' : '')
+    + '<div class="card lng-prog"><div class="lng-prog-h"><strong>' + T2('تقدمك','Your progress') + '</strong><span>' + p.pct + '%</span></div>'
+    + '<div class="lng-bar"><span style="width:' + p.pct + '%"></span></div>'
+    + '<p class="lng-prog-n">' + escapeHtml(p.done + ' / ' + p.total + ' ' + T2('وحدة خلصتها','units done')) + '</p></div>'
+    + (LNG.data && LNG.data.sample ? '<p class="lng-hint">' + T2('المحتوى ده عيّنة تجريبية لحد ما المحتوى الكامل يتنشر.','This is sample content until the full course is published.') + '</p>' : '')
+    + (levels || '<div class="empty">' + T2('مفيش وحدات منشورة للغة دي لسه.','No units published for this language yet.') + '</div>')
+    + '<button type="button" class="btn btn-ghost btn-block lng-phr-btn" data-action="x_lngPhrase">' + T2('عبارات النجاة اليومية','Everyday survival phrases') + ' ›</button>'
+    + '</div>';
+}
+function lngUnitScreen(c, found){
+  const u = found.unit, lvl = found.level;
+  const speech = lngSpeech(c);
+  const vocab = lngVocab(u), sents = lngSentences(u), exs = lngExercises(u);
+  const uid = lngUnitId(u);
+  const rec = lngProgress()[uid] || {};
+  const flipKey = uid;
+  const cards = vocab.map(function(v, i){
+    const on = LNG.flip[flipKey + ':' + i];
+    return '<div class="lng-card">'
+      + '<button type="button" class="lng-card-b" data-action="x_lngFlip" data-k="' + escapeHtml(flipKey + ':' + i) + '">'
+      + '<span class="lng-card-w" dir="ltr">' + escapeHtml(on ? (v.ar || v.target) : v.target) + '</span>'
+      + (on && v.roman ? '<span class="lng-card-r" dir="ltr">' + escapeHtml(v.roman) + '</span>' : '')
+      + '</button>'
+      + lngSpkBtn(v.target, speech)
+      + '</div>';
+  }).join('');
+  const sentRows = sents.map(function(s){
+    return '<div class="lng-sent"><div class="lng-sent-t" dir="ltr">' + escapeHtml(s.target) + '</div>'
+      + (s.ar ? '<div class="lng-sent-a" dir="rtl" data-no-i18n>' + escapeHtml(s.ar) + '</div>' : '')
+      + lngSpkBtn(s.target, speech) + '</div>';
+  }).join('');
+  let quizHtml = '';
+  if(!exs.length){
+    quizHtml = '<div class="empty">' + T2('الوحدة دي مفيهاش تمارين لسه.','This unit has no exercises yet.') + '</div>';
+  } else if(!LNG.quiz){
+    quizHtml = '<button type="button" class="btn btn-primary btn-block" data-action="x_lngQuizStart">' + T2('ابدأ التمرين','Start the exercise') + ' (' + exs.length + ')</button>'
+      + (rec.done ? '<p class="lng-prog-n" style="text-align:center;margin-top:8px">' + T2('خلصت الوحدة دي قبل كده بنتيجة ','You finished this unit before with ') + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</p>' : '');
+  } else if(LNG.quiz.done){
+    const q = LNG.quiz;
+    const pct = q.total ? Math.round(q.score * 100 / q.total) : 0;
+    quizHtml = '<div class="card lng-score"><strong>' + T2('نتيجتك','Your score') + '</strong>'
+      + '<div class="lng-score-n">' + escapeHtml(q.score + ' / ' + q.total) + '</div>'
+      + '<p class="muted">' + escapeHtml(pct >= 80 ? T2('ممتاز! الوحدة دي اتحفظت.','Excellent, this unit is done.') : pct >= 50 ? T2('كويس، جرّب تسمع الكلمات تاني وتعيد التمرين.','Good. Listen to the words again and retry.') : T2('محتاج مراجعة، اسمع الكلمات وبعدين جرّب تاني.','Needs a review. Listen to the words then try again.')) + '</p>'
+      + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngQuizStart">' + T2('أعد التمرين','Retry') + '</button>'
+      + '<button type="button" class="btn btn-primary btn-sm" data-action="x_lngBack">' + T2('رجوع للوحدات','Back to units') + '</button></div></div>';
+  } else {
+    const q = LNG.quiz, ex = exs[q.i] || exs[0];
+    const opts = ex.options.map(function(o, i){
+      let cls = 'lng-opt';
+      if(q.picked !== null && q.picked !== undefined){
+        if(i === ex.answer) cls += ' right';
+        else if(i === q.picked) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-action="x_lngPick" data-i="' + i + '"' + ((q.picked !== null && q.picked !== undefined) ? ' disabled' : '') + '>' + escapeHtml(o) + '</button>';
+    }).join('');
+    quizHtml = '<div class="card lng-quiz">'
+      + '<div class="lng-quiz-h"><span>' + T2('سؤال','Question') + ' ' + (q.i + 1) + ' / ' + q.total + '</span><span>' + escapeHtml(String(q.score)) + ' ✓</span></div>'
+      + '<p class="lng-q">' + escapeHtml(ex.q) + '</p>'
+      + '<div class="lng-opts">' + opts + '</div>'
+      + ((q.picked !== null && q.picked !== undefined)
+        ? '<p class="lng-ex">' + escapeHtml(q.picked === ex.answer ? T2('صح','Correct') : T2('الإجابة الصح: ','Correct answer: ') + ex.options[ex.answer]) + (ex.explain ? ' — ' + escapeHtml(ex.explain) : '') + '</p>'
+          + '<button type="button" class="btn btn-primary btn-block" data-action="x_lngNext">' + (q.i + 1 < q.total ? T2('التالي','Next') : T2('شوف النتيجة','See your score')) + '</button>'
+        : '')
+      + '</div>';
+  }
+  return '<div class="container">'
+    + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('كل الوحدات','All units') + '</button>'
+    + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</h1>'
+    + '<div class="lng-meta"><span class="badge">' + escapeHtml(lngName(c)) + '</span><span class="badge">' + escapeHtml(lngTxt(lvl.code) || '') + '</span></div>'
+    + (lngTxt(u.goal_ar) ? '<p class="muted" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.goal_ar)) + '</p>' : '')
+    + '<div class="card"><h3>' + T2('الكلمات','Words') + '</h3><div class="lng-cards">' + (cards || '<p class="muted">—</p>') + '</div>'
+    + '<p class="lng-hint">' + T2('دوس على الكارت تشوف المعنى، ودوس على 🔊 تسمع النطق.','Tap a card for the meaning, tap the speaker to hear it.') + '</p></div>'
+    + (sents.length ? '<div class="card"><h3>' + T2('جمل من الحياة','Sentences') + '</h3>' + sentRows + '</div>' : '')
+    + '<div class="card"><h3>' + T2('تمرين','Exercise') + '</h3>' + quizHtml + '</div>'
+    + '</div>';
+}
+function lngPhraseScreen(c){
+  const speech = lngSpeech(c);
+  const ccode = lngCode(c);
+  const list = lngArr(LNG.data && LNG.data.phrasebook).map(function(p){
+    return {target: lngTxt(p.target || p.text), ar: lngTxt(p.ar || p.meaning_ar), cat: lngTxt(p.category_ar), lang: lngTxt(p.lang || p.code || p.course).toUpperCase()};
+  }).filter(function(p){ return p.target && (!p.lang || p.lang === ccode); });
+  if(!list.length){
+    return '<div class="container"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('رجوع','Back') + '</button>'
+      + '<h1 style="margin-top:12px">' + T2('عبارات النجاة','Survival phrases') + '</h1><div class="empty">' + T2('العبارات لسه بتتجهز.','The phrases are still being prepared.') + '</div></div>';
+  }
+  const cats = [];
+  list.forEach(function(p){ const k = p.cat || T2('عام','General'); if(cats.indexOf(k) === -1) cats.push(k); });
+  const body = cats.map(function(k){
+    const rows = list.filter(function(p){ return (p.cat || T2('عام','General')) === k; }).map(function(p){
+      return '<div class="lng-phr"><div class="lng-phr-t" dir="ltr">' + escapeHtml(p.target) + '</div>'
+        + (p.ar ? '<div class="lng-phr-a" dir="rtl" data-no-i18n>' + escapeHtml(p.ar) + '</div>' : '') + lngSpkBtn(p.target, speech) + '</div>';
+    }).join('');
+    return '<div class="card"><h3 dir="rtl" data-no-i18n>' + escapeHtml(k) + '</h3>' + rows + '</div>';
+  }).join('');
+  return '<div class="container"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('رجوع','Back') + '</button>'
+    + '<h1 style="margin-top:12px">' + T2('عبارات النجاة','Survival phrases') + '</h1>'
+    + '<p class="muted">' + T2('عبارات بتفكّك في أول أسبوع، ودوس 🔊 تسمعها.','Phrases that get you through the first week. Tap the speaker to hear them.') + '</p>'
+    + body + '</div>';
+}
+EXT.views.lang = function(){
+  if(!LNG.data && !LNG.failed){
+    if(!LNG.loading) lngLoad();
+    return '<div class="container"><h1>' + T2('تعلّم اللغة','Learn the language') + '</h1><div class="empty">' + T2('جارٍ التحميل…','Loading…') + '</div></div>';
+  }
+  if(LNG.failed){
+    return '<div class="container"><h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
+      + '<div class="empty">' + T2('تعذّر تحميل المحتوى. اتأكد من الاتصال وجرّب تاني.','Could not load the content. Check your connection and try again.')
+      + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" data-action="x_lngRetry">' + T2('إعادة المحاولة','Try again') + '</button></div></div></div>';
+  }
+  const c = lngCurrentCourse();
+  if(!c) return lngList();
+  if(LNG.screen === 'phrase') return lngPhraseScreen(c);
+  const found = LNG.unit ? lngFindUnit(c, LNG.unit) : null;
+  if(found) return lngUnitScreen(c, found);
+  return lngList();
+};
+EXT.actions.x_lngCourse = function(el){ LNG.course = el.c || ''; LNG.unit = ''; LNG.screen = 'list'; LNG.quiz = null; render(); window.scrollTo(0,0); };
+EXT.actions.x_lngUnit = function(el){ LNG.unit = el.id || ''; LNG.screen = 'unit'; LNG.quiz = null; render(); window.scrollTo(0,0); };
+EXT.actions.x_lngBack = function(){ LNG.unit = ''; LNG.screen = 'list'; LNG.quiz = null; render(); window.scrollTo(0,0); };
+EXT.actions.x_lngPhrase = function(){ LNG.screen = 'phrase'; render(); window.scrollTo(0,0); };
+EXT.actions.x_lngRetry = function(){ LNG.data = null; LNG.failed = false; render(); };
+EXT.actions.x_lngFlip = function(el){ const k = el.k || ''; LNG.flip[k] = !LNG.flip[k]; render(); };
+EXT.actions.x_lngSay = function(el){ lngSay(el.t || '', el.l || ''); };
+EXT.actions.x_lngQuizStart = function(){
+  const c = lngCurrentCourse(); const found = c && LNG.unit ? lngFindUnit(c, LNG.unit) : null;
+  if(!found) return;
+  lngQuizStart(found.unit);
+};
+EXT.actions.x_lngPick = function(el){
+  const q = LNG.quiz; if(!q || q.done || q.picked !== null) return;
+  const c = lngCurrentCourse(); const found = c && LNG.unit ? lngFindUnit(c, LNG.unit) : null;
+  if(!found) return;
+  const exs = lngExercises(found.unit); const ex = exs[q.i]; if(!ex) return;
+  const i = Number(el.i); q.picked = isFinite(i) ? i : 0;
+  if(q.picked === ex.answer) q.score++;
+  render();
+};
+EXT.actions.x_lngNext = function(){
+  const q = LNG.quiz; if(!q) return;
+  if(q.i + 1 < q.total){ q.i++; q.picked = null; render(); return; }
+  q.done = true;
+  const c = lngCurrentCourse(); const found = c && LNG.unit ? lngFindUnit(c, LNG.unit) : null;
+  if(found) lngSetProgress(lngUnitId(found.unit), {done: true, score: q.score, total: q.total, at: Date.now()});
+  render();
+  window.scrollTo(0,0);
+};
+
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   var hadCtl = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', function(){

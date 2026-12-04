@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "reviewed": "2026-12",
+ "sample": true,
+ "courses": [
+  {
+   "code": "IT",
+   "name_ar": "الإيطالي",
+   "country_ar": "إيطاليا",
+   "speech": "it-IT",
+   "levels": [
+    {
+     "code": "A1",
+     "title_ar": "المستوى الأول A1",
+     "units": [
+      {
+       "id": "it-a1-u1",
+       "title_ar": "التحيات والتعريف بنفسك",
+       "goal_ar": "تسلّم على الناس وتقول اسمك ومنين انت.",
+       "vocab": [
+        {
+         "target": "ciao",
+         "ar": "أهلاً / سلام",
+         "roman": "تشاو"
+        },
+        {
+         "target": "buongiorno",
+         "ar": "صباح الخير",
+         "roman": "بونجورنو"
+        },
+        {
+         "target": "buonasera",
+         "ar": "مساء الخير",
+         "roman": "بوناسيرا"
+        },
+        {
+         "target": "grazie",
+         "ar": "شكرًا",
+         "roman": "جراتسيه"
+        },
+        {
+         "target": "prego",
+         "ar": "العفو / اتفضل",
+         "roman": "بريجو"
+        },
+        {
+         "target": "per favore",
+         "ar": "لو سمحت",
+         "roman": "بير فافوريه"
+        },
+        {
+         "target": "scusi",
+         "ar": "آسف / لو سمحت",
+         "roman": "سكوزي"
+        },
+        {
+         "target": "sì",
+         "ar": "أيوه",
+         "roman": "سي"
+        },
+        {
+         "target": "no",
+         "ar": "لأ",
+         "roman": "نو"
+        },
+        {
+         "target": "mi chiamo",
+         "ar": "اسمي",
+         "roman": "مي كيامو"
+        },
+        {
+         "target": "come stai?",
+         "ar": "إزيك؟",
+         "roman": "كومي ستاي"
+        },
+        {
+         "target": "piacere",
+         "ar": "تشرّفت",
+         "roman": "بياتشيريه"
+        }
+       ],
+       "sentences": [
+        {
+         "target": "Ciao, mi chiamo Ahmed.",
+         "ar": "أهلاً، اسمي أحمد."
+        },
+        {
+         "target": "Buongiorno, come stai?",
+         "ar": "صباح الخير، إزيك؟"
+        },
+        {
+         "target": "Sono egiziano.",
+         "ar": "أنا مصري."
+        },
+        {
+         "target": "Grazie mille, arrivederci.",
+         "ar": "شكرًا جزيلًا، إلى اللقاء."
+        }
+       ],
+       "exercises": [
+        {
+         "type": "choice",
+         "q": "إزاي تقول «شكرًا»؟",
+         "options": [
+          "grazie",
+          "scusi",
+          "ciao"
+         ],
+         "answer": 0,
+         "explain_ar": "grazie = شكرًا."
+        },
+        {
+         "type": "choice",
+         "q": "«اسمي أحمد» بالإيطالي:",
+         "options": [
+          "Sono Ahmed",
+          "Mi chiamo Ahmed",
+          "Ho Ahmed"
+         ],
+         "answer": 1,
+         "explain_ar": "mi chiamo = اسمي."
+        },
+        {
+         "type": "choice",
+         "q": "«صباح الخير»:",
+         "options": [
+          "buonasera",
+          "buongiorno",
+          "buonanotte"
+         ],
+         "answer": 1,
+         "explain_ar": "buongiorno للصباح."
+        },
+        {
+         "type": "choice",
+         "q": "الرد على «come stai?»:",
+         "options": [
+          "bene, grazie",
+          "per favore",
+          "prego"
+         ],
+         "answer": 0,
+         "explain_ar": "bene, grazie = كويس، شكرًا."
+        },
+        {
+         "type": "choice",
+         "q": "«لو سمحت»:",
+         "options": [
+          "per favore",
+          "grazie",
+          "scusi"
+         ],
+         "answer": 0,
+         "explain_ar": "per favore = لو سمحت."
+        }
+       ]
+      },
+      {
+       "id": "it-a1-u2",
+       "title_ar": "الأرقام والسوق",
+       "goal_ar": "تشتري حاجة وتفهم السعر والأرقام من واحد لعشرة.",
+       "vocab": [
+        {
+         "target": "uno",
+         "ar": "واحد",
+         "roman": "أونو"
+        },
+        {
+         "target": "due",
+         "ar": "اتنين",
+         "roman": "دويه"
+        },
+        {
+         "target": "tre",
+         "ar": "تلاتة",
+         "roman": "تريه"
+        },
+        {
+         "target": "quattro",
+         "ar": "أربعة",
+         "roman": "كواترو"
+        },
+        {
+         "target": "cinque",
+         "ar": "خمسة",
+         "roman": "تشينكويه"
+        },
+        {
+         "target": "sei",
+         "ar": "ستة",
+         "roman": "سيي"
+        },
+        {
+         "target": "sette",
+         "ar": "سبعة",
+         "roman": "سيتّيه"
+        },
+        {
+         "target": "otto",
+         "ar": "تمانية",
+         "roman": "أوتو"
+        },
+        {
+         "target": "nove",
+         "ar": "تسعة",
+         "roman": "نوفيه"
+        },
+        {
+         "target": "dieci",
+         "ar": "عشرة",
+         "roman": "دييتشي"
+        },
+        {
+         "target": "quanto costa?",
+         "ar": "بكام؟",
+         "roman": "كوانتو كوستا"
+        },
+        {
+         "target": "acqua",
+         "ar": "ميه",
+         "roman": "أكوا"
+        }
+       ],
+       "sentences": [
+        {
+         "target": "Quanto costa questo?",
+         "ar": "ده بكام؟"
+        },
+        {
+         "target": "Vorrei due chili di pane.",
+         "ar": "عايز كيلوين عيش."
+        },
+        {
+         "target": "Un caffè, per favore.",
+         "ar": "قهوة، لو سمحت."
+        },
+        {
+         "target": "Sono cinque euro.",
+         "ar": "خمسة يورو."
+        }
+       ],
+       "exercises": [
+        {
+         "type": "choice",
+         "q": "«بكام؟»",
+         "options": [
+          "quanto costa?",
+          "come stai?",
+          "dove sono?"
+         ],
+         "answer": 0,
+         "explain_ar": "quanto costa = بكام."
+        },
+        {
+         "type": "choice",
+         "q": "رقم ٧:",
+         "options": [
+          "sei",
+          "sette",
+          "nove"
+         ],
+         "answer": 1,
+         "explain_ar": "sette = سبعة."
+        },
+        {
+         "type": "choice",
+         "q": "«ميه» بالإيطالي:",
+         "options": [
+          "pane",
+          "acqua",
+          "vino"
+         ],
+         "answer": 1,
+         "explain_ar": "acqua = ميه."
+        },
+        {
+         "type": "choice",
+         "q": "«عايز اتنين»:",
+         "options": [
+          "due",
+          "dieci",
+          "tre"
+         ],
+         "answer": 0,
+         "explain_ar": "due = اتنين."
+        },
+        {
+         "type": "choice",
+         "q": "«خمسة يورو»:",
+         "options": [
+          "cinque euro",
+          "dieci euro",
+          "due euro"
+         ],
+         "answer": 0,
+         "explain_ar": "cinque = خمسة."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "DE",
+   "name_ar": "الألماني",
+   "country_ar": "ألمانيا",
+   "speech": "de-DE",
+   "levels": [
+    {
+     "code": "A1",
+     "title_ar": "المستوى الأول A1",
+     "units": [
+      {
+       "id": "de-a1-u1",
+       "title_ar": "التحيات والتعريف بنفسك",
+       "goal_ar": "تسلّم وتقول اسمك وانت منين.",
+       "vocab": [
+        {
+         "target": "hallo",
+         "ar": "أهلاً",
+         "roman": "هالو"
+        },
+        {
+         "target": "guten Morgen",
+         "ar": "صباح الخير",
+         "roman": "جوتن مورجن"
+        },
+        {
+         "target": "guten Tag",
+         "ar": "نهارك سعيد",
+         "roman": "جوتن تاج"
+        },
+        {
+         "target": "guten Abend",
+         "ar": "مساء الخير",
+         "roman": "جوتن آبند"
+        },
+        {
+         "target": "danke",
+         "ar": "شكرًا",
+         "roman": "دانكه"
+        },
+        {
+         "target": "bitte",
+         "ar": "لو سمحت / العفو",
+         "roman": "بيتّه"
+        },
+        {
+         "target": "entschuldigung",
+         "ar": "آسف / لو سمحت",
+         "roman": "إنتشولديجونج"
+        },
+        {
+         "target": "ja",
+         "ar": "أيوه",
+         "roman": "يا"
+        },
+        {
+         "target": "nein",
+         "ar": "لأ",
+         "roman": "نَين"
+        },
+        {
+         "target": "ich heiße",
+         "ar": "اسمي",
+         "roman": "إش هايسه"
+        },
+        {
+         "target": "wie geht es dir?",
+         "ar": "إزيك؟",
+         "roman": "في جيت إس دير"
+        },
+        {
+         "target": "freut mich",
+         "ar": "تشرّفت",
+         "roman": "فرويت ميش"
+        }
+       ],
+       "sentences": [
+        {
+         "target": "Hallo, ich heiße Ahmed.",
+         "ar": "أهلاً، اسمي أحمد."
+        },
+        {
+         "target": "Guten Tag, wie geht es Ihnen?",
+         "ar": "نهارك سعيد، إزيك؟"
+        },
+        {
+         "target": "Ich komme aus Ägypten.",
+         "ar": "أنا من مصر."
+        },
+        {
+         "target": "Danke schön, auf Wiedersehen.",
+         "ar": "شكرًا جزيلًا، إلى اللقاء."
+        }
+       ],
+       "exercises": [
+        {
+         "type": "choice",
+         "q": "«شكرًا» بالألماني:",
+         "options": [
+          "danke",
+          "bitte",
+          "hallo"
+         ],
+         "answer": 0,
+         "explain_ar": "danke = شكرًا."
+        },
+        {
+         "type": "choice",
+         "q": "«اسمي أحمد»:",
+         "options": [
+          "Ich heiße Ahmed",
+          "Ich bin Ahmed du",
+          "Ahmed heiße"
+         ],
+         "answer": 0,
+         "explain_ar": "ich heiße = اسمي."
+        },
+        {
+         "type": "choice",
+         "q": "«لأ»:",
+         "options": [
+          "ja",
+          "nein",
+          "bitte"
+         ],
+         "answer": 1,
+         "explain_ar": "nein = لأ."
+        },
+        {
+         "type": "choice",
+         "q": "«صباح الخير»:",
+         "options": [
+          "guten Abend",
+          "guten Morgen",
+          "guten Tag"
+         ],
+         "answer": 1,
+         "explain_ar": "guten Morgen للصباح."
+        },
+        {
+         "type": "choice",
+         "q": "«العفو / لو سمحت»:",
+         "options": [
+          "bitte",
+          "danke",
+          "nein"
+         ],
+         "answer": 0,
+         "explain_ar": "bitte بتستخدم للاتنين."
+        }
+       ]
+      },
+      {
+       "id": "de-a1-u2",
+       "title_ar": "الأرقام والسوق",
+       "goal_ar": "تشتري حاجة وتفهم السعر والأرقام.",
+       "vocab": [
+        {
+         "target": "eins",
+         "ar": "واحد",
+         "roman": "آينس"
+        },
+        {
+         "target": "zwei",
+         "ar": "اتنين",
+         "roman": "تسفاي"
+        },
+        {
+         "target": "drei",
+         "ar": "تلاتة",
+         "roman": "دراي"
+        },
+        {
+         "target": "vier",
+         "ar": "أربعة",
+         "roman": "فير"
+        },
+        {
+         "target": "fünf",
+         "ar": "خمسة",
+         "roman": "فونف"
+        },
+        {
+         "target": "sechs",
+         "ar": "ستة",
+         "roman": "زيكس"
+        },
+        {
+         "target": "sieben",
+         "ar": "سبعة",
+         "roman": "زيبن"
+        },
+        {
+         "target": "acht",
+         "ar": "تمانية",
+         "roman": "أخت"
+        },
+        {
+         "target": "neun",
+         "ar": "تسعة",
+         "roman": "نوين"
+        },
+        {
+         "target": "zehn",
+         "ar": "عشرة",
+         "roman": "تسين"
+        },
+        {
+         "target": "was kostet das?",
+         "ar": "بكام ده؟",
+         "roman": "فاس كوستت داس"
+        },
+        {
+         "target": "Wasser",
+         "ar": "ميه",
+         "roman": "فاسر"
+        }
+       ],
+       "sentences": [
+        {
+         "target": "Was kostet das?",
+         "ar": "ده بكام؟"
+        },
+        {
+         "target": "Ich möchte zwei Kilo Brot.",
+         "ar": "عايز كيلوين عيش."
+        },
+        {
+         "target": "Einen Kaffee, bitte.",
+         "ar": "قهوة، لو سمحت."
+        },
+        {
+         "target": "Das sind fünf Euro.",
+         "ar": "ده خمسة يورو."
+        }
+       ],
+       "exercises": [
+        {
+         "type": "choice",
+         "q": "«بكام ده؟»",
+         "options": [
+          "was kostet das?",
+          "wie geht es dir?",
+          "wo ist das?"
+         ],
+         "answer": 0,
+         "explain_ar": "was kostet das = بكام."
+        },
+        {
+         "type": "choice",
+         "q": "رقم ٧:",
+         "options": [
+          "sechs",
+          "sieben",
+          "neun"
+         ],
+         "answer": 1,
+         "explain_ar": "sieben = سبعة."
+        },
+        {
+         "type": "choice",
+         "q": "«ميه»:",
+         "options": [
+          "Brot",
+          "Wasser",
+          "Kaffee"
+         ],
+         "answer": 1,
+         "explain_ar": "Wasser = ميه."
+        },
+        {
+         "type": "choice",
+         "q": "«اتنين»:",
+         "options": [
+          "zwei",
+          "zehn",
+          "drei"
+         ],
+         "answer": 0,
+         "explain_ar": "zwei = اتنين."
+        },
+        {
+         "type": "choice",
+         "q": "«خمسة يورو»:",
+         "options": [
+          "fünf Euro",
+          "zehn Euro",
+          "zwei Euro"
+         ],
+         "answer": 0,
+         "explain_ar": "fünf = خمسة."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "phrasebook": [
+  {
+   "target": "Aiuto!",
+   "ar": "مساعدة!",
+   "category_ar": "طوارئ",
+   "lang": "IT"
+  },
+  {
+   "target": "Non capisco.",
+   "ar": "مش فاهم.",
+   "category_ar": "عام",
+   "lang": "IT"
+  },
+  {
+   "target": "Parla inglese?",
+   "ar": "بتتكلم إنجليزي؟",
+   "category_ar": "عام",
+   "lang": "IT"
+  },
+  {
+   "target": "Dov'è la stazione?",
+   "ar": "فين المحطة؟",
+   "category_ar": "مواصلات",
+   "lang": "IT"
+  },
+  {
+   "target": "Quanto costa?",
+   "ar": "بكام؟",
+   "category_ar": "سوق",
+   "lang": "IT"
+  },
+  {
+   "target": "Un biglietto per Roma.",
+   "ar": "تذكرة لروما.",
+   "category_ar": "مواصلات",
+   "lang": "IT"
+  },
+  {
+   "target": "Hilfe!",
+   "ar": "مساعدة!",
+   "category_ar": "طوارئ",
+   "lang": "DE"
+  },
+  {
+   "target": "Ich verstehe nicht.",
+   "ar": "مش فاهم.",
+   "category_ar": "عام",
+   "lang": "DE"
+  },
+  {
+   "target": "Sprechen Sie Englisch?",
+   "ar": "بتتكلم إنجليزي؟",
+   "category_ar": "عام",
+   "lang": "DE"
+  },
+  {
+   "target": "Wo ist der Bahnhof?",
+   "ar": "فين المحطة؟",
+   "category_ar": "مواصلات",
+   "lang": "DE"
+  },
+  {
+   "target": "Was kostet das?",
+   "ar": "بكام ده؟",
+   "category_ar": "سوق",
+   "lang": "DE"
+  },
+  {
+   "target": "Eine Fahrkarte nach Berlin.",
+   "ar": "تذكرة لبرلين.",
+   "category_ar": "مواصلات",
+   "lang": "DE"
+  }
+ ]
+}
