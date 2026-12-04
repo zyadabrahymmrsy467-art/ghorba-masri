@@ -1468,6 +1468,19 @@ async function descSearch(q){
     if(state.view === 'jobs' && state.jobFilter && state.jobFilter.q === q) render();
   } catch(e){}
 }
+
+/* لغة الإعلان: تقدير من نص العنوان فقط (مش شرط اللغة المطلوبة). الوصف الكامل مش موجود في القائمة. */
+const JL_EN = /\b(engineer|manager|developer|assistant|driver|sales|worker|nurse|technician|specialist|cook|chef|cleaner|warehouse|operator|analyst|designer|consultant|officer|coordinator|supervisor|representative|administrator|accountant|mechanic|electrician|welder|teacher|agent|associate|executive|director|lead|senior|junior|support|service|customer|team|full[- ]?time|part[- ]?time|remote|driver|delivery|security|receptionist|barista|waiter|waitress|kitchen|production|logistics|maintenance|construction|labou?rer|helper|cashier|and|the|for|with|of|in|intern|internship|marketing|content|community|recovery|heavy|truck|required|data|platform|product|account|executive|art|software|cooks?|drivers?)\b/i;
+const JL_LOCAL = /[äöüßéèêàùçîôâœñ¿¡]|\b(und|für|mit|bei|als|oder|sie|wir|gesucht|mitarbeiter|fachkraft|helfer|stelle|vollzeit|teilzeit|monteur|kraft|m\/w\/d|w\/m\/d|w\/d\/m|m\/f\/d|f\/m\/x|h\/f|hf|di|della|del|per|con|presso|addetto|addetta|operaio|autista|magazziniere|cuoco|camerie?re|de|du|des|pour|chez|avec|ouvrier|cariste|chauffeur|vendeur|vendeuse|el|la|los|las|para|con|en|una|un)\b/i;
+function jobTitleLang(job){
+  const t = String((job && job.title) || '');
+  if(/[\u0600-\u06FF]/.test(t)) return 'ar';
+  const t2 = t.replace(/\(\s*[mwdx*]\s*[\/|*]\s*[mwdx*](?:\s*[\/|*]\s*[mwdx*])?\s*\)/ig, ' ').replace(/\b[mwd]\/[mwd](?:\/[mwd])?\b/ig, ' ');
+  const loc = JL_LOCAL.test(t2), en = JL_EN.test(t2);
+  if(en && !loc) return 'en';
+  if(loc && !en) return 'local';
+  return '';
+}
 function filteredJobs(src){
   const f = state.jobFilter;
   return (src || data.jobs).filter(j => {
@@ -1482,6 +1495,11 @@ function filteredJobs(src){
     if(f.city && !cityMatch(j.city, f.city)) return false;
     if(f.field && j.field !== f.field) return false;
     if(f.type && j.type !== f.type) return false;
+    if(f.lang){ const jl = jobTitleLang(j);
+      if(f.lang === 'en' && jl !== 'en') return false;
+      if(f.lang === 'ar' && jl !== 'ar') return false;
+      if(f.lang === 'enar' && jl !== 'en' && jl !== 'ar') return false;
+      if(f.lang === 'local' && jl !== 'local') return false; }
     if(f.origin === 'user' && j.imported) return false;
     if(f.origin === 'imported' && !j.imported) return false;
     return true;
@@ -1563,6 +1581,16 @@ function renderJobs(){
           <option value="user"${f.origin === 'user' ? ' selected' : ''}>نشرها مستخدمو التطبيق</option>
           <option value="imported"${f.origin === 'imported' ? ' selected' : ''}>مستوردة من مواقع وظائف</option>
         </select>
+      </label>
+      <label class="field"><span>${T2('لغة الإعلان','Listing language')}</span>
+        <select name="lang">
+          <option value="">${T2('الكل','All')}</option>
+          <option value="enar"${f.lang === 'enar' ? ' selected' : ''}>${T2('إنجليزي أو عربي (غالبًا مش محتاج لغة البلد)','English or Arabic (often no local language needed)')}</option>
+          <option value="en"${f.lang === 'en' ? ' selected' : ''}>${T2('إعلان بالإنجليزي','Written in English')}</option>
+          <option value="ar"${f.lang === 'ar' ? ' selected' : ''}>${T2('إعلان بالعربي','Written in Arabic')}</option>
+          <option value="local"${f.lang === 'local' ? ' selected' : ''}>${T2('بلغة البلد','Written in the local language')}</option>
+        </select>
+        <small class="muted">${T2('التقدير من عنوان الإعلان فقط. اقرأ الوصف الكامل وتأكد من اللغة المطلوبة قبل التقديم.','Estimated from the listing title only. Read the full description to confirm the language required before applying.')}</small>
       </label>
       <div class="row">
         <button type="submit" class="btn btn-primary">تطبيق</button>
@@ -3375,7 +3403,8 @@ async function handleForm(form, formType){
         city:(fd.get('city')||'').toString(),
         field:(fd.get('field')||'').toString(),
         type:(fd.get('type')||'').toString(),
-        origin:(fd.get('origin')||'').toString()
+        origin:(fd.get('origin')||'').toString(),
+        lang:(fd.get('lang')||'').toString()
       };
       state.jobLimit = 40;
       render();
