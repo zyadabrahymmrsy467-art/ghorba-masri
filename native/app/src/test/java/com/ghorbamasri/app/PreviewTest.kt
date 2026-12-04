@@ -53,6 +53,12 @@ class PreviewTest {
     @Test fun housingArLight() = shot("housing_ar_light", "ar", false, housingBody(0))
     @Test fun housingArResults() = shot("housing_ar_results", "ar", false, housingBody(1250))
     @Test fun housingEnDark() = shot("housing_en_dark", "en", true, housingBody(1250))
+    @Test fun servicesAr() = shot("services_ar", "ar", false) { ServicesScreen {} }
+    @Test fun first30Ar() = shot("first30_ar", "ar", false) { First30Screen() }
+    @Test fun countryEn() = shot("country_en_dark", "en", true) { CountryGuideScreen {} }
+    @Test fun scamsAr() = shot("scams_ar", "ar", false) { ScamsScreen() }
+    @Test fun checklistsAr() = shot("checklists_ar", "ar", false) { ChecklistsScreen() }
+    @Test fun checklistsEnDark() = shot("checklists_en_dark", "en", true) { ChecklistsScreen() }
     @Test fun homeArLight() = shot("home_ar_light", "ar", false) { HomeScreen(it, {}, {}) }
     @Test fun homeArLight2() = shot("home_ar_light_scrolled", "ar", false) { HomeScreen(it, {}, {}, 1300) }
     @Test fun homeEnDark2() = shot("home_en_dark_scrolled", "en", true) { HomeScreen(it, {}, {}, 1300) }

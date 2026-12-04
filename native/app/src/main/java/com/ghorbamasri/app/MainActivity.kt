@@ -91,6 +91,11 @@ fun Root() {
                             "home" -> HomeScreen(profile, { view = it }, soon)
                             "jobs" -> JobsScreen({ view = it })
                             "housing" -> HousingScreen({ view = it })
+                            "services" -> ServicesScreen { view = it }
+                            "first30" -> First30Screen()
+                            "country" -> CountryGuideScreen { view = it }
+                            "scams" -> ScamsScreen()
+                            "checklists" -> ChecklistsScreen()
                             "settings" -> SettingsScreen()
                             else -> Placeholder(view)
                         }
