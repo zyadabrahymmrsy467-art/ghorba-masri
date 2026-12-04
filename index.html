@@ -1373,11 +1373,11 @@ function renderAssistantChat(){
     return;
   }
   el.innerHTML = state.assistantChat.map(m => {
-    if(m.nokey) return '<div class="asst-fallback"><b>' + (en ? 'The assistant is not switched on yet' : 'المساعد الذكي لسه مش متفعّل') + '</b>'
+    if(m.nokey) return '<div class="asst-fallback" data-no-i18n dir="auto"><b>' + (en ? 'The assistant is not switched on yet' : 'المساعد الذكي لسه مش متفعّل') + '</b>'
       + (en ? 'The AI key is not set up, so I cannot answer questions here right now. The app guides work without it.' : 'مفتاح الذكاء الاصطناعي لسه ما اتحطش، فمش قادر أرد على الأسئلة هنا دلوقتي. أدلة الخدمات شغالة عادي من غير المفتاح.')
       + '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-view="svc">' + (en ? 'Open the service guides' : 'افتح أدلة الخدمات') + '</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" data-view="country">' + (en ? 'Country guide' : 'دليل الدولة') + '</button></div></div>';
-    return '<div class="msg ' + m.role + '">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>';
+    return '<div class="msg ' + m.role + '" data-no-i18n dir="auto">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>';
   }).join('')
     + (state.assistantBusy ? '<div class="msg bot muted">...</div>' : '');
   el.scrollTop = el.scrollHeight;
