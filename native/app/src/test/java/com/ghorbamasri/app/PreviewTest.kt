@@ -124,5 +124,13 @@ class PreviewTest {
         CitiesScreen()
     }
     @Test fun citiesEnDark() = shot("cities_en_dark", "en", true) { CityRepo.tab = "برلين"; CitiesScreen(900) }
+    @Test fun worldAr() = shot("world_ar_light", "ar", false) {
+        WorldRepo.country = ""
+        WorldRepo.seed = listOf(
+            WorldRepo.Post(org.json.JSONObject().put("id","w1").put("kind","post").put("author","QA Test (أنت)").put("country","ألمانيا").put("city","برلين").put("body","وصلت ألمانيا من شهر، نصيحتي لأي حد جديد: ابدأوا الأوراق بدري.").put("likes",3).put("likedByMe",true).put("createdAt",System.currentTimeMillis()-3600000)),
+            WorldRepo.Post(org.json.JSONObject().put("id","w2").put("kind","news").put("author","أحمد").put("country","السعودية").put("city","").put("body","تحديثات جديدة في نظام الإقامات.").put("likes",1).put("likedByMe",false).put("createdAt",System.currentTimeMillis()-7200000)))
+        WorldScreen()
+    }
+    @Test fun worldEnDark() = shot("world_en_dark", "en", true) { WorldScreen(600) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

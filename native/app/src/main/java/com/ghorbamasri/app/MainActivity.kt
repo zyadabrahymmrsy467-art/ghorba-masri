@@ -99,6 +99,7 @@ fun Root() {
                             "news" -> NewsScreen()
                             "cities" -> CitiesScreen()
                             "community" -> CitiesScreen()
+                            "world" -> WorldScreen()
                             "first30" -> First30Screen()
                             "country" -> CountryGuideScreen { view = it }
                             "scams" -> ScamsScreen()
