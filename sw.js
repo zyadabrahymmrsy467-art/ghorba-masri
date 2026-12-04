@@ -1,4 +1,4 @@
-const CACHE = 'ghorba-v112';
+const CACHE = 'ghorba-v113';
 const FILES = ['./','./index.html','./i18n-en.js?v=90','./manifest.json','./guides.json','./icons/icon-192.png','./icons/favicon.png'];
 /* map code is fetched in the background after install so the map also works offline; a failure here never blocks the update */
 const LATER = ['./map.js?v=90','./vendor/leaflet.js?v=90','./vendor/leaflet.css?v=90','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(req).then(hit => {
     const net = fetch(req, {cache:'no-cache'}).then(res => { if(res && res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
     if(hit){ net.catch(() => {}); return hit; }
-    return net.catch(() => caches.match('./index.html'));
+    return net.catch(() => /\/audio\//.test(req.url) ? Response.error() : caches.match('./index.html'));
   }));
 });
 

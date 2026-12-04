@@ -6323,10 +6323,18 @@ function lngExercises(u){
     return {q: lngTxt(ex.q || ex.prompt || ex.question_ar || ex.q_ar), options: opts, answer: ans, explain: lngTxt(ex.explain_ar || ex.explanation_ar)};
   }).filter(function(ex){ return ex.q && ex.options.length >= 2; });
 }
-function lngSay(text, lang){
+/* الصوت: ملفات صوتية جاهزة (audio/<لغة>/<hash>.mp3، أصوات Piper بترخيص CC0) هي الأساس لأنها بتشتغل على أي جهاز.
+   لو الملف مش موجود أو ما اتشغلش نرجع لصوت الجهاز (speechSynthesis)، ولو ده كمان فشل نظهر رسالة واضحة. */
+const LNG_AUDIO = {cur:null};
+function lngHash(str){
+  let x = 2166136261, bytes;
+  try { bytes = new TextEncoder().encode(str); } catch(e){ const b = unescape(encodeURIComponent(str)); bytes = []; for(let k = 0; k < b.length; k++) bytes.push(b.charCodeAt(k)); }
+  for(let k = 0; k < bytes.length; k++){ x ^= bytes[k]; x = Math.imul(x, 16777619) >>> 0; }
+  return ('00000000' + (x >>> 0).toString(16)).slice(-8);
+}
+function lngSayTts(t, lang, cb){
   try {
-    const t = lngTxt(text);
-    if(!t || !('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return false;
+    if(!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance){ cb(false); return; }
     const synth = window.speechSynthesis;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(t);
@@ -6337,9 +6345,42 @@ function lngSay(text, lang){
     const v = vs.filter(function(x){ return (x.lang || '').toLowerCase() === u.lang.toLowerCase(); })[0]
       || vs.filter(function(x){ return (x.lang || '').toLowerCase().indexOf(base) === 0; })[0];
     if(v) u.voice = v;
+    let started = false, ended = false;
+    u.onstart = function(){ started = true; };
+    u.onend = function(){ ended = true; };
+    u.onerror = function(){ if(!started && !ended){ ended = true; cb(false); } };
     synth.speak(u);
-    return true;
-  } catch(e){ return false; }
+    setTimeout(function(){ if(!started && !ended && !synth.speaking){ ended = true; cb(false); } }, 3500);
+    cb(true);
+  } catch(e){ cb(false); }
+}
+function lngSay(text, lang){
+  const t = lngTxt(text);
+  if(!t) return false;
+  const code = String(lang || 'it-IT').slice(0, 2).toLowerCase();
+  try { if(LNG_AUDIO.cur){ LNG_AUDIO.cur.pause(); LNG_AUDIO.cur = null; } } catch(e){}
+  try { if('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e){}
+  let tried = false;
+  function fallback(){
+    if(tried) return; tried = true;
+    let reported = false;
+    lngSayTts(t, lang, function(ok){
+      if(ok || reported) return; reported = true;
+      toast(T2('مفيش صوت متاح للنطق على جهازك. جرّب تثبّت محرك النطق (Text-to-speech) من إعدادات الموبايل، أو اتأكد إن الصوت مش مكتوم.', 'No voice available on this device. Install a text-to-speech engine in your phone settings, and check the volume is not muted.'), 'error');
+    });
+  }
+  if(code === 'it' || code === 'de'){
+    try {
+      const a = new Audio('audio/' + code + '/' + lngHash(t) + '.mp3');
+      LNG_AUDIO.cur = a;
+      a.addEventListener('error', fallback);
+      const p = a.play();
+      if(p && p.catch) p.catch(function(){ fallback(); });
+      return true;
+    } catch(e){}
+  }
+  fallback();
+  return true;
 }
 function lngPct(){
   const c = lngCurrentCourse(); if(!c) return {done:0, total:0, pct:0};
