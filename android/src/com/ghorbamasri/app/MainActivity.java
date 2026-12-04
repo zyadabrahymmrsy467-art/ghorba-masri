@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
 
         if (state != null) {
             web.restoreState(state);
-        } else {
+        } else if (!handleAuthReturn(getIntent())) {
             web.loadUrl(START_URL);
         }
 
@@ -176,8 +176,57 @@ public class MainActivity extends Activity {
         } catch (Throwable ignored) {}
     }
 
+    private static final String SB_HOST = "lxcrfmfakwkyropfpgut.supabase.co";
+    private static final String AUTH_REDIRECT = "ghorbamasri://auth";
+
+    private boolean isOAuthStart(String url) {
+        try {
+            Uri u = Uri.parse(url);
+            return "https".equals(u.getScheme()) && SB_HOST.equals(u.getHost())
+                    && "/auth/v1/authorize".equals(u.getPath());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private void openOAuthInBrowser(String url) {
+        Uri u = Uri.parse(url);
+        Uri.Builder b = u.buildUpon().clearQuery();
+        for (String name : u.getQueryParameterNames()) {
+            if ("redirect_to".equals(name)) continue;
+            for (String v : u.getQueryParameters(name)) b.appendQueryParameter(name, v);
+        }
+        b.appendQueryParameter("redirect_to", AUTH_REDIRECT);
+        openExternal(b.build().toString());
+    }
+
+    private boolean handleAuthReturn(Intent intent) {
+        try {
+            if (intent == null) return false;
+            Uri d = intent.getData();
+            if (d == null || !"ghorbamasri".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
+            String frag = d.getEncodedFragment();
+            if (frag == null || frag.length() == 0 || web == null) return true;
+            web.loadUrl(START_URL + "?authret=" + System.currentTimeMillis() + "#" + frag);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleAuthReturn(intent);
+    }
+
     private boolean handleUrl(String url) {
         if (url == null) return false;
+        if (isOAuthStart(url)) {
+            openOAuthInBrowser(url);
+            return true;
+        }
         if (url.startsWith("http://") || url.startsWith("https://")) {
             if (isSiteHost(url)) return false;
             openExternal(url);
