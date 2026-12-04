@@ -40,6 +40,7 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .icon-btn:active{background:rgba(255,255,255,.28)}
 .api-dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;display:none}
 .container{padding:16px;max-width:900px;margin:0 auto}
+input[type=checkbox],input[type=radio]{accent-color:var(--primary)}
 h1,h2,h3{margin:0 0 8px 0;line-height:1.35}
 h1{font-size:22px}h2{font-size:18px;margin-top:18px}h3{font-size:16px}
 .muted{color:var(--muted);font-size:13px}.small{font-size:12px}
@@ -135,7 +136,7 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .asst-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
 .asst-msgs .msg{max-width:88%}
 .asst-foot{background:var(--card);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-.asst-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.asst-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 8px;margin-inline:-16px;scrollbar-width:none}
 .asst-chips::-webkit-scrollbar{display:none}
 .asst-chips button{white-space:nowrap;font-size:12.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-weight:600}
 .asst-form{display:flex;gap:8px;align-items:center}
@@ -4825,7 +4826,7 @@ EXT.views.checklists = function(){
       const pg = progressOf(l);
       return `<div class="container"><button class="btn btn-ghost btn-sm" type="button" data-action="x_backLists">${ic('back')} القوائم</button>
       <h1 style="margin-top:10px">${ic('a-checklist','ic-h')}${esc(l.title)}</h1>
-      <div class="card"><div style="display:flex;justify-content:space-between;font-weight:700"><span>التقدم</span><span>${pg.d} / ${pg.t} (${pg.pct}%)</span></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;font-weight:700"><span>التقدم</span><span dir="ltr">${pg.d} / ${pg.t} (${pg.pct}%)</span></div>
       <div class="x-bar" role="progressbar" aria-valuenow="${pg.pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pg.pct}%"></div></div></div>
       <div class="card">${l.items.length ? l.items.map(it => `<div class="x-item ${it.done ? 'done' : ''}"><label><input type="checkbox" data-xchange="ckToggle" data-lid="${esc(l.id)}" data-iid="${esc(it.id)}"${it.done ? ' checked' : ''}><span>${esc(it.text)}</span></label><button class="btn btn-ghost btn-sm" type="button" aria-label="حذف البند" data-action="x_ckDelItem" data-lid="${esc(l.id)}" data-iid="${esc(it.id)}">${ic('x')}</button></div>`).join('') : '<div class="empty">القائمة فارغة. أضف بندًا.</div>'}
       <form data-form="x_ckAdd" data-lid="${esc(l.id)}" style="display:flex;gap:6px;margin-top:10px"><input name="text" placeholder="أضف بندًا..." required maxlength="120" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)"><button class="btn btn-primary btn-sm" type="submit">إضافة</button></form></div>
@@ -4838,7 +4839,7 @@ EXT.views.checklists = function(){
   return `<div class="container"><h1>${ic('a-checklist','ic-h')}قوائم الإجراءات</h1>
   <div class="demo-banner">${esc(CK_NOTE)}</div>
   <div class="row" style="margin-bottom:12px"><button class="btn btn-primary" type="button" data-action="x_ckNew">${ic('plus')} قائمة جديدة</button></div>
-  ${lists.map(l => { const pg = progressOf(l); return `<div class="card x-list" data-action="x_openList" data-lid="${esc(l.id)}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(l.title)}</strong><span class="muted small">${pg.d} / ${pg.t}</span></div>
+  ${lists.map(l => { const pg = progressOf(l); return `<div class="card x-list" data-action="x_openList" data-lid="${esc(l.id)}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${esc(l.title)}</strong><span class="muted small" dir="ltr">${pg.d} / ${pg.t}</span></div>
    <div class="x-bar"><div style="width:${pg.pct}%"></div></div><div class="muted small">${pg.pct}% مكتمل${l.tpl ? '' : ' · قائمتك'}</div></div>`; }).join('')}
   </div>`;
 };
@@ -5026,10 +5027,10 @@ window.GM_BUILD = '90';
   window.gmNetRetry = function(){ var b = el(); if(b) b.hidden = true; down = false; try { EXT.sb.slRefresh('jobs'); EXT.sb.slRefresh('housing'); } catch(e){} fetch('manifest.json', {cache:'no-store'}).then(function(){ gmNet(true); }).catch(function(){ down = false; gmNet(false); }); };
 })();
 EXT.views.services = function(){
-  const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
-  return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
-   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-guides','أدلة الخدمات خطوة بخطوة') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
-   '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','a-apps','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
+  const b = (v, ic_, ar, en) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + T2(ar, en) + '</span></button>';
+  return '<div class="container"><h1>' + T2('خدمات الغربة','Ghorba services') + '</h1><p class="muted">' + T2('كل أدوات التطبيق في مكان واحد.','All the app tools in one place.') + '</p>' +
+   '<div class="section-header"><h2>' + T2('معلومات وإرشاد','Information and guidance') + '</h2></div><div class="shortcuts">' + b('svc','a-guides','أدلة الخدمات خطوة بخطوة','Service guides step by step') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني','Learn Italian and German') + b('assistant','a-assistant','المساعد','Assistant') + b('country','a-country','دليل الدولة','Country guide') + b('first30','a-checklist','أول 30 يوم','First 30 days') + b('scams','a-scams','احذر النصب','Beware of scams') + b('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + b('world','a-world','من كل العالم','From around the world') + '</div>' +
+   '<div class="section-header"><h2>' + T2('أدواتي','My tools') + '</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة','Prayer and Qibla') + b('docs','a-docs','مستنداتي','My documents') + b('apps','a-apps','متابعة طلباتي','Track my applications') + b('saved','a-saved','المحفوظات','Saved') + b('tools','a-tools','الأدوات والمهام','Tools and tasks') + b('search','a-advsearch','بحث متقدم','Advanced search') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
 EXT.views.map = function(){
@@ -5377,15 +5378,15 @@ EXT.actions.x_apFromJob = async function(el){
   apForm({title:job.title, company:job.company || '', country:job.country || '', city:job.city || '', source_job_id:String(job.id).slice(0,80), job_url:(job.imported && /^https?:\/\//i.test(job.url || '')) ? job.url : ''});
 };
 EXT.moreLinks = function(){
-  return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
-   '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
-   '<button type="button" data-view="svc"><span data-ic="a-guides"></span><span>أدلة الخدمات</span></button>' +
-   '<button type="button" data-view="lang"><span data-ic="a-docs"></span><span>تعلّم اللغة</span></button>' +
-   '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
-   '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>احذر النصب</span></button>' +
-   '<button type="button" data-view="account"><span data-ic="a-user"></span><span>حسابي</span></button>' +
-   '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>قوائم الإجراءات</span></button>' +
-   (function(){ admCheck(); return (SH.session && ADM.uid === SH.session.user_id && ADM.is) ? '<button type="button" data-view="admin"><span data-ic="a-settings"></span><span>لوحة الإدارة</span></button>' : ''; })();
+  return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>' + T2('أوقات الصلاة والقبلة','Prayer times and Qibla') + '</span></button>' +
+   '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>' + T2('متابعة طلباتي','Track my applications') + '</span></button>' +
+   '<button type="button" data-view="svc"><span data-ic="a-guides"></span><span>' + T2('أدلة الخدمات','Service guides') + '</span></button>' +
+   '<button type="button" data-view="lang"><span data-ic="a-docs"></span><span>' + T2('تعلّم اللغة','Learn the language') + '</span></button>' +
+   '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>' + T2('مستنداتي وتذكير الانتهاء','My documents and expiry reminders') + '</span></button>' +
+   '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>' + T2('احذر النصب','Beware of scams') + '</span></button>' +
+   '<button type="button" data-view="account"><span data-ic="a-user"></span><span>' + T2('حسابي','My account') + '</span></button>' +
+   '<button type="button" data-view="checklists"><span data-ic="a-checklist"></span><span>' + T2('قوائم الإجراءات','Procedure checklists') + '</span></button>' +
+   (function(){ admCheck(); return (SH.session && ADM.uid === SH.session.user_id && ADM.is) ? '<button type="button" data-view="admin"><span data-ic="a-settings"></span><span>' + T2('لوحة الإدارة','Admin dashboard') + '</span></button>' : ''; })();
 };
 
 /* ---------- wiring ---------- */
