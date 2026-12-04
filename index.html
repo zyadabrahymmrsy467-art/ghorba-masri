@@ -5929,6 +5929,11 @@ function lngPct(){
   const done = all.filter(function(x){ return p[lngUnitId(x.unit)] && p[lngUnitId(x.unit)].done; }).length;
   return {done: done, total: all.length, pct: all.length ? Math.round(done * 100 / all.length) : 0};
 }
+function lngQCount(n){
+  if(!n) return '';
+  const ar = n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : (n >= 3 && n <= 10) ? n + ' أسئلة' : n + ' سؤالًا';
+  return T2(ar, n === 1 ? '1 question' : n + ' questions');
+}
 function lngWordCount(n){
   if(!n) return '';
   const ar = n === 1 ? 'كلمة واحدة' : n === 2 ? 'كلمتان' : (n >= 3 && n <= 10) ? n + ' كلمات' : n + ' كلمة';
@@ -5977,7 +5982,7 @@ function lngList(){
       return '<button type="button" class="lng-unit' + (rec.done ? ' done' : '') + '" data-action="x_lngUnit" data-id="' + escapeHtml(id) + '">'
         + '<span class="lng-unit-t">' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</span>'
         + '<span class="lng-unit-m">' + escapeHtml(lngWordCount(lngVocab(u).length)) + '</span>'
-        + '<span class="lng-unit-badge">' + (rec.done ? (rec.score + '/' + (rec.total || exs)) : (exs ? exs + ' ' + T2('سؤال','Q') : '')) + '</span>'
+        + '<span class="lng-unit-badge">' + (rec.done ? '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span>' : escapeHtml(lngQCount(exs))) + '</span>'
         + '</button>';
     }).join('');
     return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml(lngTxt(l.code) || '') + '</span><strong>' + escapeHtml(lngTxt(l.title_ar) || lngTxt(l.code) || '') + '</strong></div>' + rows + '</div>';
@@ -5990,7 +5995,7 @@ function lngList(){
       }).join('') + '</div>' : '')
     + '<div class="card lng-prog"><div class="lng-prog-h"><strong>' + T2('تقدمك','Your progress') + '</strong><span>' + p.pct + '%</span></div>'
     + '<div class="lng-bar"><span style="width:' + p.pct + '%"></span></div>'
-    + '<p class="lng-prog-n">' + escapeHtml(p.done + ' / ' + p.total + ' ' + T2('وحدة خلصتها','units done')) + '</p></div>'
+    + '<p class="lng-prog-n"><span dir="ltr">' + escapeHtml(p.done + ' / ' + p.total) + '</span> ' + T2('وحدة خلصتها','units done') + '</p></div>'
     + (LNG.data && LNG.data.sample ? '<p class="lng-hint">' + T2('المحتوى ده عيّنة تجريبية لحد ما المحتوى الكامل يتنشر.','This is sample content until the full course is published.') + '</p>' : '')
     + (levels || '<div class="empty">' + T2('مفيش وحدات منشورة للغة دي لسه.','No units published for this language yet.') + '</div>')
     + '<button type="button" class="btn btn-ghost btn-block lng-phr-btn" data-action="x_lngPhrase">' + T2('عبارات النجاة اليومية','Everyday survival phrases') + ' ›</button>'
@@ -6023,12 +6028,12 @@ function lngUnitScreen(c, found){
     quizHtml = '<div class="empty">' + T2('الوحدة دي مفيهاش تمارين لسه.','This unit has no exercises yet.') + '</div>';
   } else if(!LNG.quiz){
     quizHtml = '<button type="button" class="btn btn-primary btn-block" data-action="x_lngQuizStart">' + T2('ابدأ التمرين','Start the exercise') + ' (' + exs.length + ')</button>'
-      + (rec.done ? '<p class="lng-prog-n" style="text-align:center;margin-top:8px">' + T2('خلصت الوحدة دي قبل كده بنتيجة ','You finished this unit before with ') + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</p>' : '');
+      + (rec.done ? '<p class="lng-prog-n" style="text-align:center;margin-top:8px">' + T2('خلصت الوحدة دي قبل كده بنتيجة ','You finished this unit before with ') + '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span></p>' : '');
   } else if(LNG.quiz.done){
     const q = LNG.quiz;
     const pct = q.total ? Math.round(q.score * 100 / q.total) : 0;
     quizHtml = '<div class="card lng-score"><strong>' + T2('نتيجتك','Your score') + '</strong>'
-      + '<div class="lng-score-n">' + escapeHtml(q.score + ' / ' + q.total) + '</div>'
+      + '<div class="lng-score-n"><span dir="ltr">' + escapeHtml(q.score + ' / ' + q.total) + '</span></div>'
       + '<p class="muted">' + escapeHtml(pct >= 80 ? T2('ممتاز! الوحدة دي اتحفظت.','Excellent, this unit is done.') : pct >= 50 ? T2('كويس، جرّب تسمع الكلمات تاني وتعيد التمرين.','Good. Listen to the words again and retry.') : T2('محتاج مراجعة، اسمع الكلمات وبعدين جرّب تاني.','Needs a review. Listen to the words then try again.')) + '</p>'
       + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngQuizStart">' + T2('أعد التمرين','Retry') + '</button>'
       + '<button type="button" class="btn btn-primary btn-sm" data-action="x_lngBack">' + T2('رجوع للوحدات','Back to units') + '</button></div></div>';
@@ -6043,7 +6048,7 @@ function lngUnitScreen(c, found){
       return '<button type="button" class="' + cls + '" data-action="x_lngPick" data-i="' + i + '"' + ((q.picked !== null && q.picked !== undefined) ? ' disabled' : '') + '>' + escapeHtml(o) + '</button>';
     }).join('');
     quizHtml = '<div class="card lng-quiz">'
-      + '<div class="lng-quiz-h"><span>' + T2('سؤال','Question') + ' ' + (q.i + 1) + ' / ' + q.total + '</span><span>' + escapeHtml(String(q.score)) + ' ✓</span></div>'
+      + '<div class="lng-quiz-h"><span>' + T2('سؤال','Question') + ' <span dir="ltr">' + (q.i + 1) + ' / ' + q.total + '</span></span><span dir="ltr">' + escapeHtml(String(q.score)) + ' ✓</span></div>'
       + '<p class="lng-q">' + escapeHtml(ex.q) + '</p>'
       + '<div class="lng-opts">' + opts + '</div>'
       + ((q.picked !== null && q.picked !== undefined)
@@ -6115,6 +6120,7 @@ EXT.actions.x_lngQuizStart = function(){
   const c = lngCurrentCourse(); const found = c && LNG.unit ? lngFindUnit(c, LNG.unit) : null;
   if(!found) return;
   lngQuizStart(found.unit);
+  setTimeout(function(){ const el = document.querySelector('.lng-quiz'); if(el) el.scrollIntoView({block:'center', behavior:'smooth'}); }, 80);
 };
 EXT.actions.x_lngPick = function(el){
   const q = LNG.quiz; if(!q || q.done || q.picked !== null) return;
