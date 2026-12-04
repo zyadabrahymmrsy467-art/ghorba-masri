@@ -188,7 +188,9 @@ fun AccountScreen(go: (String) -> Unit, scroll: Int = 0) {
         }
         GCard {
             GText(t("الصورة الشخصية", "Profile photo"), p.text, 16f, FontWeight.Bold, Modifier.padding(bottom = 8.dp))
-            val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            val actx = androidx.compose.ui.platform.LocalContext.current
+            val hasReg = actx as? androidx.activity.result.ActivityResultRegistryOwner != null
+            val picker = if (hasReg) rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
                 if (uri != null) scope.launch {
                     val bytes = withContext(Dispatchers.IO) {
                         try {
@@ -203,10 +205,10 @@ fun AccountScreen(go: (String) -> Unit, scroll: Int = 0) {
                     }
                     if (bytes != null) AccountRepo.avatarSet(scope, bytes) else Ui.toast("تعذّر قراءة الصورة")
                 }
-            }
+            } else null
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (AccountRepo.avatar.isNotEmpty()) AvatarImg(AccountRepo.avatar, Modifier.size(56.dp).clip(RoundedCornerShape(99.dp)).border(1.dp, p.border, RoundedCornerShape(99.dp)))
-                Btn(t("تغيير الصورة", "Change photo"), false, { picker.launch("image/*") })
+                Btn(t("تغيير الصورة", "Change photo"), false, { picker?.launch("image/*") })
                 if (AccountRepo.avatar.isNotEmpty()) Btn(t("إزالة", "Remove"), false, { AccountRepo.avatarDel(scope) })
             }
         }

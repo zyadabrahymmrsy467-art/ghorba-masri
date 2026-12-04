@@ -63,6 +63,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Global navigation hook, for dialogs opened from any screen (e.g. the applications form from a job card). */
+object Nav { var go: ((String) -> Unit)? = null }
+
 private val tabs = listOf("home" to ("الرئيسية" to "home"), "jobs" to ("وظائف" to "jobs"), "housing" to ("سكن" to "housing"),
     "map" to ("الخريطة" to "map"), "cities" to ("المجتمع" to "community"), "more" to ("المزيد" to "more"))
 
@@ -74,6 +77,7 @@ fun Root() {
         val ctx = LocalContext.current
         var splash by remember { mutableStateOf(true) }
         var view by remember { mutableStateOf("home") }
+        Nav.go = { v -> view = v }
         val profile = App.profile
         val soon = { Toast.makeText(ctx, t("هذه الخاصية تُضاف في النسخة التجريبية القادمة", "This feature arrives in the next test build"), Toast.LENGTH_SHORT).show() }
         Box(Modifier.fillMaxSize().background(pal.bg)) {
@@ -90,6 +94,7 @@ fun Root() {
                         when (view) {
                             "home" -> HomeScreen(profile, { view = it }, soon)
                             "account" -> AccountScreen({ view = it })
+                            "apps" -> AppsScreen({ view = it })
                             "jobs" -> JobsScreen({ view = it })
                             "housing" -> HousingScreen({ view = it })
                             "services" -> ServicesScreen { view = it }

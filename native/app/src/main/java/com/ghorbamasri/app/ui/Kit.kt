@@ -110,7 +110,10 @@ fun TextBox(value: String, onChange: (String) -> Unit, keyboard: KeyboardType = 
         visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
         decorationBox = { inner ->
             Box(Modifier.fillMaxWidth()) {
-                if (value.isEmpty() && hint.isNotEmpty()) GText(hint, p.muted, 14f)
+                if (value.isEmpty() && hint.isNotEmpty()) {
+                    if (ltr) androidx.compose.runtime.CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { GText(hint, p.muted, 14f) }
+                    else GText(hint, p.muted, 14f)
+                }
                 inner()
             }
         })

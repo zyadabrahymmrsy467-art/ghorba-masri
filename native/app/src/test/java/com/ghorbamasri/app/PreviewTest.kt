@@ -7,6 +7,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.ghorbamasri.app.ui.*
@@ -132,5 +133,41 @@ class PreviewTest {
         WorldScreen()
     }
     @Test fun worldEnDark() = shot("world_en_dark", "en", true) { WorldScreen(600) }
+    private fun seedSession() {
+        Sb.session = Session("qa-token", "qa-refresh", System.currentTimeMillis() / 1000 + 3600, "u-qa", "QA Test")
+    }
+    private fun apJson(id: String, title: String, company: String, country: String, city: String, st: String, applied: String, iv: Long?, notes: String) = org.json.JSONObject()
+        .put("id", id).put("title", title).put("company", company).put("country", country).put("city", city)
+        .put("status", st).put("applied_on", applied)
+        .put("interview_at", if (iv == null) org.json.JSONObject.NULL else java.time.Instant.ofEpochMilli(iv).toString())
+        .put("notes", notes)
+    private fun seedApps(empty: Boolean) {
+        seedSession()
+        AppsRepo.uid = "u-qa"; AppsRepo.failed = false; AppsRepo.at = System.currentTimeMillis(); AppsRepo.remind = true; AppsRepo.filter = "all"
+        AppsRepo.data = if (empty) emptyList() else listOf(
+            AppsRepo.Ap(apJson("1", "Fachkraft Lager", "Beispiel GmbH", "ألمانيا", "برلين", "interview", "2026-11-28", System.currentTimeMillis() + 86400000L * 2, "المقابلة في الفرع الرئيسي، اطلب Herr Klein")),
+            AppsRepo.Ap(apJson("2", "عامل مطعم", "مطعم الشام", "ألمانيا", "هامبورغ", "applied", "2026-12-01", null, "")),
+            AppsRepo.Ap(apJson("3", "مساعد مستودع", "Logistik AG", "ألمانيا", "ميونخ", "rejected", "2026-11-20", null, "رفضوا بعد أسبوع من المقابلة")),
+            AppsRepo.Ap(apJson("4", "مترجم", "Studio X", "ألمانيا", "كولونيا", "offer", "2026-11-10", null, "")))
+    }
+    @Test fun appsArLight() = shot("apps_ar_light", "ar", false) { seedApps(false); AppsScreen({}, 0) }
+    @Test fun appsArScrolled() = shot("apps_ar_scrolled", "ar", false) { seedApps(false); AppsScreen({}, 620) }
+    @Test fun appsEnDark() = shot("apps_en_dark", "en", true) { seedApps(false); AppsScreen({}, 0) }
+    @Test fun appsEnFiltered() = shot("apps_en_filtered", "en", false) { seedApps(false); AppsRepo.filter = "interview"; AppsScreen({}, 0) }
+    @Test fun appsEmptyAr() = shot("apps_ar_empty", "ar", false) { seedApps(true); AppsScreen({}, 0) }
+    @Test fun apFormAr() = shot("apform_ar_light", "ar", false) {
+        seedSession(); Column(Modifier.padding(16.dp)) { ApForm("", ApSeed(title = "عامل مطعم", company = "مطعم الشام", country = "ألمانيا", city = "هامبورغ"), {}) }
+    }
+    @Test fun accountAr() = shot("account_ar_light", "ar", false) {
+        seedSession()
+        AccountRepo.uid = "u-qa"; AccountRepo.failed = false; AccountRepo.at = System.currentTimeMillis(); AccountRepo.avatar = ""
+        AccountRepo.data = mapOf(
+            "posts" to listOf(AccountRepo.Row(org.json.JSONObject().put("id", "p1").put("body", "حد يعرف أسرع طريقة لحجز موعد في البلدية؟").put("city", "برلين").put("created_at", "2026-12-04T15:00:00Z"))),
+            "answers" to listOf(AccountRepo.Row(org.json.JSONObject().put("id", "a1").put("body", "سجّل من الموقع الرسمي بدري").put("created_at", "2026-12-03T10:00:00Z"))),
+            "jobs" to listOf(AccountRepo.Row(org.json.JSONObject().put("id", "j1").put("title", "عامل مطعم").put("city", "برلين").put("country", "ألمانيا").put("created_at", "2026-12-02T09:00:00Z"))),
+            "housing" to emptyList())
+        AccountScreen({}, 0)
+    }
+    @Test fun accountEnDark() = shot("account_en_dark", "en", true) { seedSession(); AccountRepo.data = emptyMap(); AccountScreen({}, 0) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

@@ -242,7 +242,7 @@ fun JobCard(j: Job, isNew: Boolean) {
             Btn(if (Store.isSaved("job", j.id)) t("إلغاء الحفظ") else t("حفظ"), false, {
                 val now = Store.toggle("job", j.id); Ui.toast(if (now) "تم الحفظ" else "تم إلغاء الحفظ")
             })
-            Btn(t("سجّلت تقديمي"), false, { applyLog(j) })
+            Btn(t("سجّلت تقديمي"), false, { apFromJob(j) })
         }
     }
 }
@@ -288,7 +288,7 @@ fun JobDetail(j0: Job) {
         Btn(if (Store.isSaved("job", j.id)) t("إلغاء الحفظ") else t("حفظ"), false, {
             val now = Store.toggle("job", j.id); Ui.toast(if (now) "تم الحفظ" else "تم إلغاء الحفظ"); Ui.close()
         }, small = false)
-        Btn(t("سجّلت تقديمي"), false, { applyLog(j) }, small = false)
+        Btn(t("سجّلت تقديمي"), false, { apFromJob(j) }, small = false)
         if (j.shared && j.mine) Btn(t("حذف إعلاني"), false, { Ui.show { ConfirmDeleteJob(j) } }, small = false)
         else if (!j.imported) Btn(t("إبلاغ"), false, { Ui.show { ReportForm("job", j.id, true) } }, small = false)
         Btn(t("إغلاق"), false, { Ui.close() }, small = false)
@@ -371,16 +371,7 @@ fun ReportForm(type: String, itemId: String, shared: Boolean) {
     }
 }
 
-/** Records the application locally; the applications tracker view reads this log. */
-fun applyLog(j: Job) {
-    if (Sb.session == null) { Ui.close(); showAuth("login"); Ui.toast("سجّل دخولك الأول عشان تسجّل طلباتك"); return }
-    val dup = App.sp.getString("aplog", "[]") ?: "[]"
-    if (dup.contains(j.id.take(80))) { Ui.toast("سجّلت هذه الوظيفة قبل كده"); return }
-    Store.addLog("aplog", JSONObject().put("title", j.title).put("company", j.company).put("country", j.country).put("city", j.city)
-        .put("source_job_id", j.id.take(80)).put("job_url", if (j.imported && j.url.startsWith("http")) j.url else "")
-        .put("status", "تقدمت").put("at", System.currentTimeMillis()))
-    Ui.toast("سجّلنا تقديمك، تابعه من «متابعة طلباتي»")
-}
+/** «سجّلت تقديمي» يسجّل الطلب في حسابك عبر apFromJob (ui/Apps.kt). */
 
 @Composable
 fun AddJobForm() {
