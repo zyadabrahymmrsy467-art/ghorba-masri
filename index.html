@@ -5619,18 +5619,18 @@ function svcArr(v){
 function svcStripNum(t){ return String(t).replace(/^\s*\d+\s*[.)\-]\s*/, ''); }
 function svcHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
 function svcCard(title, body){ return body ? '<div class="card"><h3>' + escapeHtml(title) + '</h3>' + body + '</div>' : ''; }
-function svcPara(v){ const t = svcTxt(v); return t ? '<p style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
+function svcPara(v){ const t = svcTxt(v); return t ? '<p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
 function svcSteps(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ol class="svc-steps">' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ol>' : '';
+  return xs.length ? '<ol class="svc-steps" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ol>' : '';
 }
 function svcStages(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ul class="svc-stages">' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ul>' : '';
+  return xs.length ? '<ul class="svc-stages" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ul>' : '';
 }
 function svcDocs(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ul class="svc-docs">' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+  return xs.length ? '<ul class="svc-docs" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
 }
 /* عدّ عربي صحيح: 1 خطوة، 2 خطوتان، 3-10 خطوات، 11+ خطوة */
 function arCount(n, one, two, few, many){
@@ -5642,10 +5642,12 @@ function arCount(n, one, two, few, many){
 }
 function svcStepLabel(n){
   if(!n) return '';
-  if(n === 1) return 'خطوة واحدة';
-  if(n === 2) return 'خطوتان';
-  return n + ' ' + arCount(n, 'خطوة', 'خطوتان', 'خطوات', 'خطوة');
+  const ar = n === 1 ? 'خطوة واحدة' : n === 2 ? 'خطوتان' : n + ' ' + arCount(n, 'خطوة', 'خطوتان', 'خطوات', 'خطوة');
+  const en = n === 1 ? '1 step' : n + ' steps';
+  return T2(ar, en);
 }
+/* نص عربي من المحتوى: يتعرض زي ما هو، والترجمة الآلية بتتخطاه */
+function svcAr(html){ return '<span dir="rtl" data-no-i18n>' + html + '</span>'; }
 function svcStepCount(s){
   let n = svcArr(s.steps_ar).length;
   if(!n) n = svcArr(s.stages_ar).length;
@@ -5655,50 +5657,50 @@ function svcDetail(c, s){
   const rev = svcReviewedLabel(SVC.data && SVC.data.reviewed);
   const url = svcTxt(s.official_url);
   const official = /^https:\/\//i.test(url)
-    ? '<a class="btn btn-primary btn-block svc-off" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">افتح الصفحة الرسمية ↗</a>'
+    ? '<a class="btn btn-primary btn-block svc-off" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + T2('افتح الصفحة الرسمية','Open the official page') + ' ↗</a>'
     : '';
   const extras = svcArr(s.extra_urls).filter(function(u){ return /^https:\/\//i.test(u); });
   const extraHtml = extras.length
-    ? '<p class="svc-extra-lbl">مصادر إضافية:</p><ul class="svc-extra">' + extras.map(function(u){
+    ? '<p class="svc-extra-lbl">' + T2('مصادر إضافية:','More sources:') + '</p><ul class="svc-extra">' + extras.map(function(u){
         return '<li><a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer"><span dir="ltr" style="unicode-bidi:isolate">' + escapeHtml(svcHost(u) || u) + '</span> ↗</a></li>';
       }).join('') + '</ul>'
     : '';
   const unver = svcArr(s.unverified_ar);
   const fees = svcTxt(s.fees_ar), timing = svcTxt(s.timing_ar);
-  const feeBody = (fees ? '<p style="margin:0 0 10px"><strong>الرسوم:</strong> ' + escapeHtml(fees) + '</p>' : '')
-    + (timing ? '<p style="margin:0"><strong>المدة:</strong> ' + escapeHtml(timing) + '</p>' : '');
+  const feeBody = (fees ? '<p dir="rtl" data-no-i18n style="margin:0 0 10px"><strong>' + T2('الرسوم','Fees') + ':</strong> ' + escapeHtml(fees) + '</p>' : '')
+    + (timing ? '<p dir="rtl" data-no-i18n style="margin:0"><strong>' + T2('المدة','Timing') + ':</strong> ' + escapeHtml(timing) + '</p>' : '');
   return '<div class="container">'
-    + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_svcBack">‹ كل الخدمات</button>'
-    + '<h1 style="margin-top:12px">' + escapeHtml(svcTxt(s.title_ar)) + '</h1>'
-    + '<div class="svc-meta"><span class="badge">' + escapeHtml(svcTxt(c.name_ar)) + '</span>'
-    + (rev ? '<span class="svc-rev">آخر مراجعة: ' + escapeHtml(rev) + '</span>' : '') + '</div>'
-    + svcCard('ما هي الخدمة', svcPara(s.what_ar))
-    + svcCard('مين يحتاجها', svcPara(s.who_ar))
-    + svcCard('الجهة المسؤولة', svcPara(s.authority_ar))
-    + svcCard('المراحل', svcStages(s.stages_ar))
-    + svcCard('الخطوات', svcSteps(s.steps_ar))
-    + svcCard('المستندات المطلوبة', svcDocs(s.documents_ar))
-    + svcCard('الرسوم والمدة', feeBody)
-    + (svcTxt(s.varies_ar) ? '<div class="card svc-note"><h3>يختلف حسب المدينة</h3><p style="margin:0">' + escapeHtml(svcTxt(s.varies_ar)) + '</p></div>' : '')
-    + (unver.length ? '<div class="card svc-check"><h3>لازم تتأكد</h3><ul class="svc-stages">' + unver.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '')
+    + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_svcBack">‹ ' + T2('كل الخدمات','All services') + '</button>'
+    + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.title_ar)) + '</h1>'
+    + '<div class="svc-meta"><span class="badge" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(c.name_ar)) + '</span>'
+    + (rev ? '<span class="svc-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</span>' : '') + '</div>'
+    + svcCard(T2('ما هي الخدمة','What it is'), svcPara(s.what_ar))
+    + svcCard(T2('مين يحتاجها','Who needs it'), svcPara(s.who_ar))
+    + svcCard(T2('الجهة المسؤولة','Responsible authority'), svcPara(s.authority_ar))
+    + svcCard(T2('المراحل','Stages'), svcStages(s.stages_ar))
+    + svcCard(T2('الخطوات','Steps'), svcSteps(s.steps_ar))
+    + svcCard(T2('المستندات المطلوبة','Documents needed'), svcDocs(s.documents_ar))
+    + svcCard(T2('الرسوم والمدة','Fees and timing'), feeBody)
+    + (svcTxt(s.varies_ar) ? '<div class="card svc-note"><h3>' + T2('يختلف حسب المدينة','Varies by city') + '</h3><p style="margin:0">' + escapeHtml(svcTxt(s.varies_ar)) + '</p></div>' : '')
+    + (unver.length ? '<div class="card svc-check"><h3>' + T2('لازم تتأكد','Check this yourself') + '</h3><ul class="svc-stages">' + unver.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '')
     + official + extraHtml
     + '</div>';
 }
 EXT.views.svc = function(){
   if(!SVC.data && !SVC.failed){
     if(!SVC.loading) svcLoad();
-    return '<div class="container"><h1>أدلة الخدمات</h1><div class="empty">جارٍ تحميل الأدلة…</div></div>';
+    return '<div class="container"><h1>' + T2('أدلة الخدمات','Service guides') + '</h1><div class="empty">' + T2('جارٍ تحميل الأدلة…','Loading the guides…') + '</div></div>';
   }
   if(SVC.failed){
-    return '<div class="container"><h1>أدلة الخدمات</h1><div class="empty">تعذّر تحميل الأدلة. اتأكد من الاتصال وجرّب تاني.'
-      + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" data-action="x_svcRetry">إعادة المحاولة</button></div></div></div>';
+    return '<div class="container"><h1>' + T2('أدلة الخدمات','Service guides') + '</h1><div class="empty">' + T2('تعذّر تحميل الأدلة. اتأكد من الاتصال وجرّب تاني.','Could not load the guides. Check your connection and try again.')
+      + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" data-action="x_svcRetry">' + T2('إعادة المحاولة','Try again') + '</button></div></div></div>';
   }
   const cs = svcCountries();
   const cur = svcCurrent();
   if(!cur){
-    return '<div class="container"><h1>أدلة الخدمات</h1>'
-      + '<p class="muted">الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة.</p>'
-      + '<div class="empty">مفيش أدلة منشورة لسه. كل دليل بيتضاف بعد مراجعة المصادر الرسمية للدولة.</div></div>';
+    return '<div class="container"><h1>' + T2('أدلة الخدمات','Service guides') + '</h1>'
+      + '<p class="muted">' + T2('الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة.','Official paperwork and procedures for the country you are in, step by step.') + '</p>'
+      + '<div class="empty">' + T2('مفيش أدلة منشورة لسه. كل دليل بيتضاف بعد مراجعة المصادر الرسمية للدولة.','No guides published yet. Each one is added after its official sources are reviewed.') + '</div></div>';
   }
   const openId = SVC.open;
   const open = openId ? (cur.services || []).filter(function(s){ return s && svcTxt(s.id) === openId; })[0] : null;
@@ -5707,19 +5709,19 @@ EXT.views.svc = function(){
   const items = (cur.services || []).filter(function(s){ return s && svcTxt(s.title_ar); }).map(function(s){
     const n = svcStepCount(s);
     return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
-      + '<div class="svc-item-h"><strong>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
-      + (svcTxt(s.who_ar) ? '<p class="svc-item-who">' + escapeHtml(svcTxt(s.who_ar).slice(0, 130)) + '</p>' : '')
-      + (rev ? '<p class="svc-item-rev">آخر مراجعة: ' + escapeHtml(rev) + '</p>' : '')
+      + '<div class="svc-item-h"><strong dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
+      + (svcTxt(s.who_ar) ? '<p class="svc-item-who" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.who_ar).slice(0, 130)) + '</p>' : '')
+      + (rev ? '<p class="svc-item-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</p>' : '')
       + '</button>';
   }).join('');
   return '<div class="container">'
-    + '<h1>أدلة الخدمات</h1>'
-    + '<p class="muted">الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة، وكل دليل بلينك الجهة الرسمية.</p>'
+    + '<h1>' + T2('أدلة الخدمات','Service guides') + '</h1>'
+    + '<p class="muted">' + T2('الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة، وكل دليل بلينك الجهة الرسمية.','Official paperwork and procedures for your country, step by step, with the official link for each guide.') + '</p>'
     + (cs.length > 1 ? '<div class="chips wrap">' + cs.map(function(c){
-        return '<button type="button" class="' + (c.code === cur.code ? 'active' : '') + '" data-action="x_svcCountry" data-c="' + escapeHtml(svcTxt(c.code)) + '">' + escapeHtml(svcTxt(c.name_ar)) + '</button>';
+        return '<button type="button" class="' + (c.code === cur.code ? 'active' : '') + '" data-action="x_svcCountry" data-c="' + escapeHtml(svcTxt(c.code)) + '"><span dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(c.name_ar)) + '</span></button>';
       }).join('') + '</div>' : '')
-    + (rev ? '<p class="svc-rev" style="margin:0 0 10px">آخر مراجعة: ' + escapeHtml(rev) + '</p>' : '')
-    + (items || '<div class="empty">مفيش خدمات منشورة للدولة دي لسه.</div>')
+    + (rev ? '<p class="svc-rev" style="margin:0 0 10px">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</p>' : '')
+    + (items || '<div class="empty">' + T2('مفيش خدمات منشورة للدولة دي لسه.','No services published for this country yet.') + '</div>')
     + '</div>';
 };
 EXT.actions.x_svcCountry = function(el){ SVC.country = el.c || ''; SVC.open = ''; render(); window.scrollTo(0,0); };
