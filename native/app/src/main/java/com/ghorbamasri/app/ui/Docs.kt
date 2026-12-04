@@ -128,7 +128,21 @@ fun DocsScreen(scroll: Int = 0) {
         }
         GCard { GText(t("تُحفظ المستندات على جهازك فقط ولا تُرسل لأي خادم. يكفي كتابة الاسم وتاريخ الانتهاء، ولا تكتب أرقامًا حساسة.",
             "Documents stay on this device only and are never sent to a server. A name and an expiry date are enough, so do not write sensitive numbers."), p.text2, 12.5f, lineHeight = 20f) }
-        Btn(t("إضافة مستند", "Add a document"), true, { Ui.show { DocForm(null) } }, icon = "plus", small = false)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Btn(t("إضافة مستند", "Add a document"), true, { Ui.show { DocForm(null) } }, icon = "plus", small = false)
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val hasReg = ctx as? androidx.activity.result.ActivityResultRegistryOwner != null
+            var notifOn by remember { mutableStateOf(DocNotif.enabled() && DocNotif.granted(ctx)) }
+            val permLauncher = if (hasReg) androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+                DocNotif.setEnabled(ok); notifOn = ok
+                if (ok) DocNotif.check(ctx) else Ui.toast("لم يتم السماح بالتنبيهات", "Notifications were not allowed")
+            } else null
+            Btn(if (notifOn) t("إيقاف التنبيهات", "Turn reminders off") else t("تفعيل التنبيهات", "Turn reminders on"), false, {
+                if (notifOn) { DocNotif.setEnabled(false); notifOn = false; Ui.toast("تم إيقاف التنبيهات", "Reminders are off") }
+                else if (DocNotif.granted(ctx)) { DocNotif.setEnabled(true); notifOn = true; DocNotif.check(ctx); Ui.toast("تم تفعيل التنبيهات", "Reminders are on") }
+                else permLauncher?.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }, icon = "bell")
+        }
         Spacer(Modifier.height(12.dp))
         val list = DocsRepo.sorted()
         if (list.isEmpty()) Empty(t("لم تضف مستندات بعد. أضف الإقامة أو جواز السفر ليذكّرك التطبيق قبل الانتهاء.",

@@ -29,6 +29,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContent { Root() }
+        DocNotif.check(this)
         handleAuthIntent(intent)
     }
     override fun onNewIntent(intent: android.content.Intent) {
