@@ -5111,7 +5111,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '91';
+window.GM_BUILD = '92';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6730,6 +6730,7 @@ setTimeout(show,3500);
 
 <script>
 /* ===================== نصائح للمغتربين (tips.json) ===================== */
+function tipEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 const TIPS = { data:null, loading:false, failed:false, open:'' };
 async function tipsLoad(){
   if(TIPS.loading || TIPS.data) return;
@@ -6747,20 +6748,20 @@ EXT.views.tips = function(){
   let h = '<div class="container"><h1>' + T2('نصائح للمغتربين','Tips for expats') + '</h1>';
   if(!TIPS.data) return h + '<p class="muted">' + (TIPS.failed ? T2('تعذّر تحميل النصائح. افتح الصفحة تاني.','Could not load the tips. Reopen the page.') : T2('جاري التحميل...','Loading...')) + '</p></div>';
   const d = TIPS.data;
-  h += '<div class="demo-banner">' + esc(en ? d.intro_en : d.intro_ar) + '</div>';
+  h += '<div class="demo-banner">' + tipEsc(en ? d.intro_en : d.intro_ar) + '</div>';
   (d.sections || []).forEach(function(s){
     const open = TIPS.open === s.id;
-    h += '<div class="card" data-action="x_tipToggle" data-id="' + esc(s.id) + '" role="button" tabindex="0" style="cursor:pointer">'
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>' + esc(en ? s.title_en : s.title_ar) + '</strong><span class="muted">' + (open ? '▴' : '▾') + '</span></div>';
+    h += '<div class="card" data-action="x_tipToggle" data-id="' + tipEsc(s.id) + '" role="button" tabindex="0" style="cursor:pointer">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>' + tipEsc(en ? s.title_en : s.title_ar) + '</strong><span class="muted">' + (open ? '▴' : '▾') + '</span></div>';
     if(open) (s.items || []).forEach(function(it){
-      h += '<div style="margin-top:10px;line-height:1.9;font-size:14px">• ' + esc(en ? it.en : it.ar);
+      h += '<div style="margin-top:10px;line-height:1.9;font-size:14px">• ' + tipEsc(en ? it.en : it.ar);
       if(it.unverified) h += '<div class="small" style="color:#b45309">' + T2('غير متأكد - راجع المصدر الرسمي قبل ما تعتمد عليها','Unverified - check the official source before relying on it') + '</div>';
-      if(it.src) h += '<a class="small" href="' + esc(it.src) + '" target="_blank" rel="noopener" style="color:var(--primary);display:inline-block;margin-top:2px">' + esc(en ? (it.src_en || 'Source') : (it.src_ar || 'المصدر')) + ' ↗</a>';
+      if(it.src) h += '<a class="small" href="' + tipEsc(it.src) + '" target="_blank" rel="noopener" style="color:var(--primary);display:inline-block;margin-top:2px">' + tipEsc(en ? (it.src_en || 'Source') : (it.src_ar || 'المصدر')) + ' ↗</a>';
       h += '</div>';
     });
     h += '</div>';
   });
-  h += '<p class="small muted">' + T2('آخر مراجعة للمحتوى: ','Content last reviewed: ') + esc(d.updated || '') + '</p></div>';
+  h += '<p class="small muted">' + T2('آخر مراجعة للمحتوى: ','Content last reviewed: ') + tipEsc(d.updated || '') + '</p></div>';
   return h;
 };
 EXT.actions.x_tipToggle = function(el){ TIPS.open = (TIPS.open === el.id) ? '' : el.id; render(); };
