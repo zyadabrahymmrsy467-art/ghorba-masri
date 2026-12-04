@@ -3,10 +3,7 @@ package com.ghorbamasri.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -96,6 +93,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(getColor(R.color.appBg));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
+        web.addJavascriptInterface(new NativeBridge(), "GhorbaNative");
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new Chrome());
         web.setDownloadListener(new DownloadListener() {
@@ -116,6 +114,7 @@ public class MainActivity extends Activity {
 
         createChannel();
         askNotificationPermission();
+        Push.refreshToken(this);
     }
 
     @Override
@@ -204,7 +203,13 @@ public class MainActivity extends Activity {
         try {
             if (intent == null) return false;
             Uri d = intent.getData();
-            if (d == null || !"ghorbamasri".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
+            if (d == null) return false;
+            if ("https".equals(d.getScheme()) && SITE_HOST.equals(d.getHost()) && d.toString().startsWith(START_URL)) {
+                // notification tap: open the link on our own site
+                if (web != null) web.loadUrl(d.toString());
+                return true;
+            }
+            if (!"ghorbamasri".equals(d.getScheme()) || !"auth".equals(d.getHost())) return false;
             String frag = d.getEncodedFragment();
             if (frag == null || frag.length() == 0 || web == null) return true;
             web.loadUrl(START_URL + "?authret=" + System.currentTimeMillis() + "#" + frag);
@@ -393,15 +398,7 @@ public class MainActivity extends Activity {
     }
 
     private void createChannel() {
-        if (Build.VERSION.SDK_INT < 26) return;
-        try {
-            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            if (nm == null) return;
-            NotificationChannel ch = new NotificationChannel(CHANNEL_ID,
-                    getString(R.string.app_name), NotificationManager.IMPORTANCE_DEFAULT);
-            ch.setShowBadge(true);
-            nm.createNotificationChannel(ch);
-        } catch (Throwable ignored) {}
+        Notifier.ensureChannel(this);
     }
 
     private void askNotificationPermission() {
@@ -414,31 +411,44 @@ public class MainActivity extends Activity {
     }
 
     private void showNotification(String title, String body, String tag) {
-        try {
-            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-            if (nm == null) return;
-            Intent open = new Intent(this, MainActivity.class);
-            open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
-            PendingIntent pending = PendingIntent.getActivity(this, 0, open, flags);
+        Notifier.show(this, title, body, tag, START_URL);
+    }
 
-            Notification.Builder builder = (Build.VERSION.SDK_INT >= 26)
-                    ? new Notification.Builder(this, CHANNEL_ID)
-                    : new Notification.Builder(this);
-            String safeTitle = (title == null || title.length() == 0) ? getString(R.string.app_name) : title;
-            String safeBody = (body == null) ? "" : body;
-            builder.setContentTitle(safeTitle)
-                    .setContentText(safeBody)
-                    .setSmallIcon(R.drawable.ic_stat)
-                    .setAutoCancel(true)
-                    .setContentIntent(pending)
-                    .setStyle(new Notification.BigTextStyle().bigText(safeBody));
-            if (Build.VERSION.SDK_INT < 26) builder.setPriority(Notification.PRIORITY_DEFAULT);
-            int id = (tag == null || tag.length() == 0)
-                    ? (int) (System.currentTimeMillis() & 0x7fffffff)
-                    : tag.hashCode();
-            nm.notify(id, builder.build());
-        } catch (Throwable ignored) {}
+    /** Lets the web app read the FCM token. Only exists inside the app. */
+    public class NativeBridge {
+        @JavascriptInterface
+        public boolean isPlay() { return Push.playAvailable(MainActivity.this); }
+
+        @JavascriptInterface
+        public boolean isConfigured() { return Push.configured(MainActivity.this); }
+
+        @JavascriptInterface
+        public String token() { return Push.token(MainActivity.this); }
+
+        @JavascriptInterface
+        public String secret() { return Push.secret(MainActivity.this); }
+
+        @JavascriptInterface
+        public String permission() {
+            try {
+                if (Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    return "denied";
+                }
+                NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                return (nm != null && !nm.areNotificationsEnabled()) ? "denied" : "granted";
+            } catch (Throwable t) {
+                return "denied";
+            }
+        }
+
+        @JavascriptInterface
+        public void requestPermission() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() { askNotificationPermission(); Push.refreshToken(MainActivity.this); }
+            });
+        }
     }
 
     public class NotifyBridge {
