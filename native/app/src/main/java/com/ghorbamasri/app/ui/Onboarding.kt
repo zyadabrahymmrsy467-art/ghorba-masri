@@ -66,6 +66,7 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var country by remember { mutableStateOf(initial?.country ?: "") }
     var city by remember { mutableStateOf(initial?.city ?: "") }
+    var cityManual by remember { mutableStateOf(false) }
     var gov by remember { mutableStateOf(initial?.homeGovernorate ?: "") }
     var hcity by remember { mutableStateOf(initial?.homeCity ?: "") }
     var vill by remember { mutableStateOf(initial?.homeVillage ?: "") }
@@ -90,11 +91,19 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
             Spacer(Modifier.height(12.dp))
             Field(t("الاسم أو الاسم المستعار *")) { TextBox(name, { name = it.take(60) }) }
             Field(t("الدولة الحالية *")) {
-                TextBox(country, { country = it }, t("اكتب أو اختر الدولة"))
-                val sugg = if (country.isNotEmpty() && countries.none { it == country }) countries.filter { it.contains(country.trim()) }.take(5) else emptyList()
-                sugg.forEach { c -> Box(Modifier.fillMaxWidth().clickable { country = c }.padding(vertical = 8.dp, horizontal = 6.dp)) { GText(c, p.primary, 15f, FontWeight.SemiBold) } }
+                Select(country, listOf("" to t("— اختر الدولة —")) + countries.map { it to it }) { v -> country = v; if (!App.citiesFor(v).contains(city)) city = "" }
             }
-            Field(t("المدينة الحالية *")) { TextBox(city, { city = it.take(60) }) }
+            Field(t("المدينة الحالية *")) {
+                val list = App.citiesFor(country)
+                if (list.isEmpty() || cityManual) {
+                    TextBox(city, { city = it.take(60) }, t("اكتب اسم المدينة"))
+                    if (list.isNotEmpty()) GText(t("رجوع للقائمة"), p.primary, 12f, FontWeight.SemiBold, Modifier.clickable { cityManual = false; city = "" })
+                } else {
+                    Select(city, listOf("" to t("— اختر المدينة —")) + list.map { it to it } + listOf("__other" to t("مدينة أخرى (اكتبها)"))) { v ->
+                        if (v == "__other") { cityManual = true; city = "" } else city = v
+                    }
+                }
+            }
             Field(t("المحافظة المصرية (اختياري)")) { Select(gov, listOf("" to t("— بدون —")) + App.strings("EGYPT_GOVERNORATES").map { it to t(it) }) { gov = it } }
             Field(t("المدينة/المركز المصري (اختياري)")) { TextBox(hcity, { hcity = it.take(60) }) }
             Field(t("القرية/المنطقة (اختياري)")) { TextBox(vill, { vill = it.take(60) }) }

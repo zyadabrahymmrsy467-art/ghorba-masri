@@ -127,6 +127,15 @@ fun CheckEmail(email: String, kind: String) {
 fun googleSignIn() {
     val back = java.net.URLEncoder.encode("ghorbamasri://auth", "UTF-8")
     val url = Config.SB_URL + "/auth/v1/authorize?provider=google&redirect_to=" + back
-    try { App.appCtx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {}
+    val ctx = App.appCtx
+    // Chrome Custom Tab first (same as the 1.4 app): it keeps the browser cookies and hands
+    // the result back through the ghorbamasri://auth deep link. Plain browser is the fallback.
+    try {
+        val ct = androidx.browser.customtabs.CustomTabsIntent.Builder().setShowTitle(true).setUrlBarHidingEnabled(true).build()
+        ct.intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        ct.launchUrl(ctx, android.net.Uri.parse(url))
+    } catch (e: Throwable) {
+        try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e2: Exception) {}
+    }
 }
 

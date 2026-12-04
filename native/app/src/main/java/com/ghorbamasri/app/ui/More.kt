@@ -110,6 +110,7 @@ fun SettingsScreen(scroll: Int = 0) {
             MCheck(showCity, { showCity = it; App.sp.edit().putBoolean("gm_show_home_city", it).apply() }, t("إظهار المدينة المصرية في الأخبار", "Show my Egyptian city in the news"))
             MCheck(showVillage, { showVillage = it; App.sp.edit().putBoolean("gm_show_village", it).apply() }, t("إظهار القرية/المنطقة في الأخبار", "Show my village or area in the news"))
         }
+        PushCard()
         GCard {
             GText(t("البيانات", "Data"), p.text, 16f, FontWeight.Bold)
             GText(t("حذف الملف الشخصي يرجعك إلى شاشة البداية. المحفوظات والمستندات على جهازك تبقى كما هي.",
@@ -558,6 +559,56 @@ fun SupportScreen(scroll: Int = 0) {
                     })
                 }
             }
+        }
+    }
+}
+
+/** Push notification card, the native version of the web app's inbox push card. */
+@Composable
+fun PushCard() {
+    val p = LocalPal.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var tick by remember { mutableStateOf(0) }
+    val pr = remember(tick) { Push.prefsJson() }
+    val on = pr.optBoolean("on")
+    val usable = remember(tick) { Push.usable() }
+    val hasReg = ctx as? androidx.activity.result.ActivityResultRegistryOwner != null
+    val permLauncher = if (hasReg) androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) Ui.toast("لم يتم السماح بالتنبيهات", "Notifications were not allowed")
+        Push.refreshToken(); Push.sync(); tick++
+    } else null
+    GCard {
+        GText(t("إشعارات الدفع (حتى والتطبيق مقفول)", "Push notifications (even when the app is closed)"), p.text, 16f, FontWeight.Bold)
+        GText(t("وظائف جديدة في دولتك، وتذكير بالمقابلات، وانتهاء المستندات، توصلك على الجهاز ده.",
+            "New jobs in your country, interview reminders, and document expiry, delivered to this device."), p.text2, 12.5f, lineHeight = 19f, modifier = Modifier.padding(top = 6.dp))
+        if (!usable) {
+            GText(t("الجهاز ده مفيهوش خدمات جوجل، فإشعارات الدفع مش متاحة عليه. تنبيهات المستندات المحلية شغالة عادي من غير إنترنت وهنستخدمها بدالها.",
+                "Google services are missing on this device, so push cannot work here. Local document reminders still work offline and are used instead."),
+                p.warnFg, 12.5f, lineHeight = 19f, modifier = Modifier.padding(top = 6.dp))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
+            Btn(if (on) t("إيقاف", "Turn off") else t("تفعيل", "Turn on"), !on, {
+                if (on) { Push.disable(); tick++ } else {
+                    if (android.os.Build.VERSION.SDK_INT >= 33 && !DocNotif.granted(ctx)) permLauncher?.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    Push.setOn(true); Push.refreshToken(); Push.sync(); tick++
+                }
+            })
+            if (on) Btn(t("إشعار تجريبي", "Send a test"), false, {
+                Push.test { ok ->
+                    Ui.toast(if (ok) t("اتبعت. المفروض توصل خلال ثواني.", "Test sent. It should arrive in a few seconds.")
+                    else t("التجربة فشلت. أوقف الإشعارات وفعّلها تاني.", "Test failed. Turn push off and on again."))
+                }
+            })
+        }
+        if (on) {
+            MCheck(pr.optBoolean("jobs"), { Push.setOpt("jobs", it); Push.sync(); tick++ },
+                t("وظائف جديدة في " + (App.profile?.country ?: "دولتي"), "New jobs in " + (App.profile?.country ?: "my country")))
+            MCheck(pr.optBoolean("interviews"), { Push.setOpt("interviews", it); Push.sync(); tick++ },
+                t("تذكير بمقابلاتي (يلزم تسجيل الدخول)", "Interview reminders (needs sign-in)"))
+            MCheck(pr.optBoolean("docs"), { Push.setOpt("docs", it); Push.sync(); tick++ }, t("انتهاء مستنداتي", "Document expiry"))
+            val city = App.profile?.city
+            if (!city.isNullOrEmpty()) MCheck(pr.optBoolean("city"), { Push.setOpt("city", it); Push.sync(); tick++ },
+                t("وظائف وأماكن جديدة في مدينتي (" + city + ")", "New jobs and places in my city (" + city + ")"))
         }
     }
 }

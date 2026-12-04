@@ -145,6 +145,12 @@ fun AdminScreen(scroll: Int = 0) {
                 }
             }
         }
+        GCard {
+            GText(t("نشر إعلان سكن من فريق التطبيق", "Publish an app team housing listing"), p.text, 14f, FontWeight.Bold)
+            GText(t("يُنشر باسم فريق التطبيق بدل اسم عضو. استخدمه للإعلانات الحقيقية اللي وصلك من صاحبها.", "Published under the app team instead of a member name. Use it for real listings a person sent you."), p.text2, 12f, modifier = Modifier.padding(top = 4.dp))
+            Spacer(Modifier.height(8.dp))
+            Btn(t("إضافة إعلان سكن (فريق التطبيق)", "Add housing (app team)"), true, { Ui.show { AddHousingForm(byTeam = true) } })
+        }
         when {
             AdminRepo.err == "forbidden" -> Empty(t("لا تملك صلاحية.", "You do not have permission."))
             AdminRepo.err.isNotEmpty() -> {

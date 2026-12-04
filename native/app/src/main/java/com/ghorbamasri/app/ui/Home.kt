@@ -187,6 +187,7 @@ fun HomeScreen(profile: Profile, go: (String) -> Unit, onSoon: () -> Unit, scrol
                 GText(t("تغيير الموقع أو البيانات"), Color.White, 13f, FontWeight.Bold)
             }
         }
+        AuthBanner()
         PrayerMini(profile, go)
         // search
         var q by remember { mutableStateOf("") }
@@ -250,5 +251,24 @@ fun PrayerMini(profile: Profile, go: (String) -> Unit) {
             GText(Prayer.name(np.key) + " " + t(Prayer.fmt12(np.at, city.tz)), p.text, 15f, FontWeight.Bold)
         }
         GText(Prayer.countdown(np.at - now), p.text, 18f, FontWeight.ExtraBold, align = TextAlign.Start)
+    }
+}
+
+/** Sign-in banner for signed-out visitors, same as the web app's home banner (hidden for 7 days after "later"). */
+@Composable
+fun AuthBanner() {
+    val p = LocalPal.current
+    var hidden by remember { mutableStateOf(false) }
+    if (Sb.session != null || hidden) return
+    if (App.sp.getLong("gm_authbanner", 0L) > System.currentTimeMillis()) return
+    GCard {
+        GText(t("سجّل دخولك عشان بياناتك ومقابلاتك تتحفظ وتوصلك تنبيهات", "Sign in to keep your data and get alerts"), p.text, 14f, FontWeight.Bold)
+        FlowRow(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Btn(t("المتابعة بحساب جوجل", "Continue with Google"), true, { googleSignIn() })
+            Btn(t("بالبريد", "Email"), false, { showAuth("login") })
+            Btn(t("لاحقًا", "Later"), false, {
+                App.sp.edit().putLong("gm_authbanner", System.currentTimeMillis() + 7L * 86400000L).apply(); hidden = true
+            })
+        }
     }
 }

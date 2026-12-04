@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ghorbamasri.app.*
 import org.json.JSONArray
@@ -61,24 +62,48 @@ fun ServicesScreen(go: (String) -> Unit) {
         GText(t("خدمات الغربة", "Ghorba services"), p.text, 23f, FontWeight.ExtraBold, Modifier.padding(bottom = 4.dp))
         GText(t("كل أدوات التطبيق في مكان واحد.", "All the app tools in one place."), p.muted, 14f, modifier = Modifier.padding(bottom = 8.dp))
         SectionHeader(t("معلومات وإرشاد", "Information and guidance"), null)
-        GCard {
-            Shortcut("guides", t("أدلة الخدمات خطوة بخطوة", "Service guides step by step")) { go("svc") }
-            Shortcut("docs", t("تعلّم اللغة الإيطالي والألماني", "Learn Italian and German")) { go("lang") }
-            Shortcut("assistant", t("المساعد", "Assistant")) { go("assistant") }
-            Shortcut("country", t("دليل الدولة", "Country guide")) { go("country") }
-            Shortcut("checklist", t("أول 30 يوم", "First 30 days")) { go("first30") }
-            Shortcut("scams", t("احذر النصب", "Beware of scams")) { go("scams") }
-            Shortcut("checklist", t("قوائم الإجراءات", "Procedure checklists")) { go("checklists") }
-            Shortcut("world", t("من كل العالم", "From around the world")) { go("world") }
-        }
+        ShortcutGrid(listOf(
+            Triple("guides", t("أدلة الخدمات خطوة بخطوة", "Service guides step by step"), "svc"),
+            Triple("docs", t("تعلّم اللغة الإيطالي والألماني", "Learn Italian and German"), "lang"),
+            Triple("assistant", t("المساعد", "Assistant"), "assistant"),
+            Triple("country", t("دليل الدولة", "Country guide"), "country"),
+            Triple("checklist", t("أول 30 يوم", "First 30 days"), "first30"),
+            Triple("scams", t("احذر النصب", "Beware of scams"), "scams"),
+            Triple("checklist", t("قوائم الإجراءات", "Procedure checklists"), "checklists"),
+            Triple("world", t("من كل العالم", "From around the world"), "world")
+        ), go)
         SectionHeader(t("أدواتي", "My tools"), null)
-        GCard {
-            Shortcut("prayer", t("الصلاة والقبلة", "Prayer and Qibla")) { go("prayer") }
-            Shortcut("docs", t("مستنداتي", "My documents")) { go("docs") }
-            Shortcut("apps", t("متابعة طلباتي", "Track my applications")) { go("apps") }
-            Shortcut("saved", t("المحفوظات", "Saved")) { go("saved") }
-            Shortcut("tools", t("الأدوات والمهام", "Tools and tasks")) { go("tools") }
-            Shortcut("advsearch", t("بحث متقدم", "Advanced search")) { go("search") }
+        ShortcutGrid(listOf(
+            Triple("prayer", t("الصلاة والقبلة", "Prayer and Qibla"), "prayer"),
+            Triple("docs", t("مستنداتي", "My documents"), "docs"),
+            Triple("apps", t("متابعة طلباتي", "Track my applications"), "apps"),
+            Triple("saved", t("المحفوظات", "Saved"), "saved"),
+            Triple("tools", t("الأدوات والمهام", "Tools and tasks"), "tools"),
+            Triple("advsearch", t("بحث متقدم", "Advanced search"), "search")
+        ), go)
+    }
+}
+
+/** Three-column tile grid, the native version of the web app's .shortcuts grid. */
+@Composable
+fun ShortcutGrid(items: List<Triple<String, String, String>>, go: (String) -> Unit) {
+    val p = LocalPal.current
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        items.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                row.forEach { (icon, label, route) ->
+                    val shape = RoundedCornerShape(12.dp)
+                    Column(
+                        Modifier.weight(1f).clip(shape).background(p.card).border(1.dp, p.border, shape)
+                            .clickable { go(route) }.padding(vertical = 14.dp, horizontal = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        GIcon(icon, p.primary, 26.dp)
+                        GText(label, p.text, 12f, FontWeight.SemiBold, align = TextAlign.Center)
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
         }
     }
 }
@@ -271,7 +296,7 @@ fun ChecklistsScreen() {
             val (d, tot, pct) = Ck.progress(open)
             GCard {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    GText(t("التقدم"), p.text, 14f, FontWeight.Bold); GText("$d / $tot ($pct%)", p.text, 14f, FontWeight.Bold)
+                    GText("التقدم", p.text, 14f, FontWeight.Bold); GText("$d / $tot ($pct%)", p.text, 14f, FontWeight.Bold)
                 }
                 Spacer(Modifier.height(8.dp))
                 Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp)).background(p.soft)) {
@@ -328,7 +353,7 @@ fun ChecklistsScreen() {
                     Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp)).background(p.soft)) {
                         Box(Modifier.fillMaxWidth(pct / 100f).fillMaxHeight().clip(RoundedCornerShape(99.dp)).background(p.primary))
                     }
-                    GText(t("" + pct + "% مكتمل") + (if (l.tpl == null) " · " + t("قائمتك") else ""), p.muted, 12f, modifier = Modifier.padding(top = 6.dp))
+                    GText("" + pct + "% مكتمل" + (if (l.tpl == null) " · " + t("قائمتك") else ""), p.muted, 12f, modifier = Modifier.padding(top = 6.dp))
                 }
             }
         }

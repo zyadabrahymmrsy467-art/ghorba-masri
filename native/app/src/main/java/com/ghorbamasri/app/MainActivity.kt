@@ -30,11 +30,32 @@ class MainActivity : ComponentActivity() {
         App.init(applicationContext)
         setContent { Root() }
         DocNotif.check(this)
+        Push.refreshToken()
+        Push.sync()
         handleAuthIntent(intent)
+        handlePush(intent)
     }
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         handleAuthIntent(intent)
+        handlePush(intent)
+    }
+
+    /** Tapping a push opens the screen the message points at. */
+    private fun handlePush(i: android.content.Intent?) {
+        val u = i?.getStringExtra("push_url") ?: return
+        if (u.isEmpty()) return
+        val frag = u.substringAfter('#', "").substringBefore('?')
+        val route = when {
+            frag.startsWith("docs") -> "docs"
+            frag.startsWith("jobs") -> "jobs"
+            frag.startsWith("housing") -> "housing"
+            frag.startsWith("news") -> "news"
+            frag.startsWith("prayer") -> "prayer"
+            frag.startsWith("apps") -> "apps"
+            else -> "inbox"
+        }
+        Nav.pushRoute = route
     }
     /** Supabase Google sign-in returns on ghorbamasri://auth#access_token=... (same session shape as the web app). */
     private fun handleAuthIntent(i: android.content.Intent?) {
@@ -65,7 +86,10 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Global navigation hook, for dialogs opened from any screen (e.g. the applications form from a job card). */
-object Nav { var go: ((String) -> Unit)? = null }
+object Nav {
+    var go: ((String) -> Unit)? = null
+    var pushRoute: String? by mutableStateOf<String?>(null)
+}
 
 private val tabs = listOf("home" to ("الرئيسية" to "home"), "jobs" to ("وظائف" to "jobs"), "housing" to ("سكن" to "housing"),
     "map" to ("الخريطة" to "map"), "cities" to ("المجتمع" to "community"), "more" to ("المزيد" to "more"))
@@ -79,6 +103,7 @@ fun Root() {
         var splash by remember { mutableStateOf(true) }
         var view by remember { mutableStateOf("home") }
         Nav.go = { v -> view = v }
+        LaunchedEffect(Nav.pushRoute) { Nav.pushRoute?.let { view = it; Nav.pushRoute = null } }
         val profile = App.profile
         val soon = { Toast.makeText(ctx, t("هذه الخاصية تُضاف في النسخة التجريبية القادمة", "This feature arrives in the next test build"), Toast.LENGTH_SHORT).show() }
         Box(Modifier.fillMaxSize().background(pal.bg)) {

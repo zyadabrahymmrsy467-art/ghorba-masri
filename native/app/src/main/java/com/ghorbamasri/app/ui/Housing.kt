@@ -260,7 +260,7 @@ fun ConfirmDeleteHousing(h: Housing) {
 class PhotoPick(val bytes: ByteArray, val mime: String, val thumb: Bitmap)
 
 @Composable
-fun AddHousingForm() {
+fun AddHousingForm(byTeam: Boolean = false) {
     val p = LocalPal.current
     val s = Sb.session
     var title by remember { mutableStateOf("") }
@@ -286,7 +286,8 @@ fun AddHousingForm() {
             }
         }
     }
-    ModalTitle(t("إضافة إعلان سكن"))
+    ModalTitle(if (byTeam) t("إضافة إعلان سكن (فريق التطبيق)", "Add housing (app team)") else t("إضافة إعلان سكن"))
+    if (byTeam) Banner(t("سيُنشر الإعلان باسم فريق التطبيق. استخدمه فقط لإعلان حقيقي وصلك من صاحبه.", "This listing is published under the app team. Use it only for a real listing a person sent you."))
     Banner(
         if (HousingRepo.items.isNotEmpty() || HousingRepo.loadedAt > 0) {
             if (s != null) t("سيظهر إعلانك لكل مستخدمي التطبيق مع اسمك الظاهر (") + s.name + t("). لا تكتب بيانات حساسة، ويمكنك حذف إعلانك في أي وقت.")
@@ -366,7 +367,7 @@ fun AddHousingForm() {
                 }
                 val body = JSONObject().put("title", title.trim()).put("country", country.trim()).put("city", city.trim()).put("area", "")
                     .put("kind", kind).put("price", price.trim()).put("description", desc.trim()).put("contact", contact.trim())
-                    .put("phone", phoneV ?: JSONObject.NULL).put("by_team", false)
+                    .put("phone", phoneV ?: JSONObject.NULL).put("by_team", byTeam)
                     .put("photos", if (paths.isEmpty()) JSONObject.NULL else org.json.JSONArray(paths))
                     .put("rooms", rooms.toIntOrNull()?.coerceIn(0, 20) ?: JSONObject.NULL)
                     .put("size_m2", sizeM2.toIntOrNull()?.takeIf { it in 5..3000 } ?: JSONObject.NULL)

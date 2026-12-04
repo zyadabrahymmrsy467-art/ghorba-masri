@@ -55,6 +55,15 @@ object App {
     fun strings(key: String): List<String> {
         val a = data.getJSONArray(key); return (0 until a.length()).map { a.getString(it) }
     }
+
+    /** Cities bundled for a country (from PCITIES), empty when the country is not covered. */
+    fun citiesFor(country: String): List<String> {
+        return try {
+            val a = data.getJSONArray("PCITIES"); val out = LinkedHashSet<String>()
+            for (i in 0 until a.length()) { val r = a.getJSONArray(i); if (r.getString(2) == country) out.add(r.getString(1)) }
+            out.toList()
+        } catch (e: Exception) { emptyList() }
+    }
 }
 
 /** Same Arabic-to-English layer the web app uses (assets/i18n_en.json is copied from i18n-en.js). */

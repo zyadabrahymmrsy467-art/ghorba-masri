@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import com.ghorbamasri.app.ui.DocsRepo
@@ -55,5 +56,30 @@ object DocNotif {
         } else @Suppress("DEPRECATION") Notification.Builder(ctx)
         b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(title).setContentText(body).setAutoCancel(true)
         nm.notify((title + body).hashCode(), b.build())
+    }
+}
+
+/** Notifications delivered by Firebase (new jobs, interview reminders, document expiry). */
+object PushNotif {
+    private const val CH = "ghorba_push"
+
+    fun show(ctx: Context, title: String?, body: String?, tag: String?, url: String?) {
+        try {
+            if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+            val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val b = if (Build.VERSION.SDK_INT >= 26) {
+                nm.createNotificationChannel(NotificationChannel(CH, t("إشعارات غربة مصري", "Ghorba Masri notifications"), NotificationManager.IMPORTANCE_DEFAULT))
+                Notification.Builder(ctx, CH)
+            } else @Suppress("DEPRECATION") Notification.Builder(ctx)
+            val id = if (tag.isNullOrEmpty()) (System.currentTimeMillis() and 0x7fffffff).toInt() else tag.hashCode()
+            val open = android.content.Intent(ctx, MainActivity::class.java)
+            open.putExtra("push_url", url ?: "")
+            open.flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+            val pi = android.app.PendingIntent.getActivity(ctx, id, open, android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)
+            val ttl = if (title.isNullOrEmpty()) t("غربة مصري") else title
+            b.setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(ttl).setContentText(body ?: "")
+                .setStyle(Notification.BigTextStyle().bigText(body ?: "")).setAutoCancel(true).setContentIntent(pi)
+            nm.notify(id, b.build())
+        } catch (e: Exception) {}
     }
 }
