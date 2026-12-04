@@ -5674,8 +5674,8 @@ function svcDetail(c, s){
     : '';
   const unver = svcArr(s.unverified_ar);
   const fees = svcTxt(s.fees_ar), timing = svcTxt(s.timing_ar);
-  const feeBody = (fees ? '<p dir="rtl" data-no-i18n style="margin:0 0 10px"><strong>' + T2('الرسوم','Fees') + ':</strong> ' + escapeHtml(fees) + '</p>' : '')
-    + (timing ? '<p dir="rtl" data-no-i18n style="margin:0"><strong>' + T2('المدة','Timing') + ':</strong> ' + escapeHtml(timing) + '</p>' : '');
+  const feeBody = (fees ? '<p style="margin:0 0 4px"><strong>' + T2('الرسوم','Fees') + '</strong></p><p dir="rtl" data-no-i18n style="margin:0 0 12px">' + escapeHtml(fees) + '</p>' : '')
+    + (timing ? '<p style="margin:0 0 4px"><strong>' + T2('المدة','Timing') + '</strong></p><p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(timing) + '</p>' : '');
   return '<div class="container">'
     + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_svcBack">‹ ' + T2('كل الخدمات','All services') + '</button>'
     + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.title_ar)) + '</h1>'
