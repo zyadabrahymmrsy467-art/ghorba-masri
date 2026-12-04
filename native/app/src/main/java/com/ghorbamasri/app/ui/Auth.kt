@@ -73,7 +73,9 @@ fun AuthForm(mode0: String) {
     if (su) Field(t("الاسم الظاهر للجميع (2 إلى 30 حرفًا)")) { TextBox(name, { name = it.take(30) }) }
     Field(t("البريد الإلكتروني")) { TextBox(email, { email = it }, keyboard = KeyboardType.Email, ltr = true) }
     Field(t("كلمة المرور (8 أحرف على الأقل)")) { TextBox(pw, { pw = it }, keyboard = KeyboardType.Password, ltr = true, password = true) }
-    GText(t(if (su) "سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. " else "") + t("الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين."), p.muted, 12f, modifier = Modifier.padding(bottom = 8.dp))
+    GText(t(if (su) "سنرسل رسالة تأكيد إلى بريدك، والحساب لا يعمل قبل التأكيد. " else "") + t("الاسم الظاهر ومنشوراتك تظهر لكل المستخدمين."), p.muted, 12f)
+    PrivacyLink()
+    Spacer(Modifier.height(8.dp))
     Btn(t("المتابعة بحساب Google", "Continue with Google"), false, { googleSignIn() }, Modifier.fillMaxWidth(), small = false)
     FlowButtons {
         Btn(t(if (su) "إنشاء الحساب" else "دخول"), true, {
@@ -119,9 +121,25 @@ fun ForgotForm(back: () -> Unit) {
 @Composable
 fun CheckEmail(email: String, kind: String) {
     val p = LocalPal.current
+    val scope = rememberCoroutineScope()
     ModalTitle(t("راجع بريدك الإلكتروني"))
     GText((if (kind == "unconfirmed") t("حسابك موجود لكن بريدك لم يُؤكد بعد. ") else "") + t("أرسلنا رسالة تأكيد إلى ") + email + t(". افتحها واضغط لينك التأكيد، وبعدها سجّل الدخول."), p.text, 14f, lineHeight = 24f)
-    FlowButtons { Btn(t("حسناً"), true, { Ui.close() }, small = false) }
+    GText(t("لو لم تجد الرسالة، راجع مجلد الرسائل غير المرغوبة (Spam)."), p.muted, 12f, modifier = Modifier.padding(top = 6.dp))
+    FlowButtons {
+        Btn(t("إعادة إرسال رسالة التأكيد", "Resend the confirmation email"), false, {
+            scope.launch {
+                val r = withContext(Dispatchers.IO) { Sb.fetch("/auth/v1/resend", "POST", JSONObject().put("type", "signup").put("email", email.trim())) }
+                Ui.toast(if (r.ok) "أُرسلت رسالة تأكيد جديدة" else Sb.err(r))
+            }
+        }, small = false)
+        Btn(t("حسناً"), true, { Ui.close() }, small = false)
+    }
+}
+
+@Composable
+fun PrivacyLink() {
+    val p = LocalPal.current
+    GText(t("ملاحظة الخصوصية", "Privacy note"), p.primary, 12.5f, FontWeight.SemiBold, Modifier.padding(top = 6.dp).clickable { Ui.show { PrivacyNote() } })
 }
 
 fun googleSignIn() {

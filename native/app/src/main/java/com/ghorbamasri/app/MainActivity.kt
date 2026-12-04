@@ -115,6 +115,7 @@ fun Root() {
             } else {
                 BackHandler(enabled = view != "home") { view = "home" }
                 Column(Modifier.fillMaxSize()) {
+                    OfflineBar()
                     TopBar(pal, view, go = { view = it })
                     Box(Modifier.weight(1f)) {
                         when (view) {
@@ -224,3 +225,38 @@ fun Placeholder(view: String) {
 
 @Composable fun TopBarPreview(p: Pal) = TopBar(p, "home") {}
 @Composable fun BottomNavPreview(p: Pal) = BottomNav(p, "home") {}
+
+/** Thin banner while the phone has no connection, like the web app's gmNet bar. */
+fun isOnline(ctx: android.content.Context): Boolean {
+    try {
+        val cm = ctx.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        val n = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(n) ?: return false
+        return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    } catch (e: Exception) { return true }
+}
+
+@Composable
+fun OfflineBar() {
+    val ctx = LocalContext.current
+    var online by remember { mutableStateOf(isOnline(ctx)) }
+    DisposableEffect(Unit) {
+        val cm = ctx.getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        val cb = object : android.net.ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: android.net.Network) { online = true }
+            override fun onLost(network: android.net.Network) { online = isOnline(ctx) }
+            override fun onCapabilitiesChanged(network: android.net.Network, caps: android.net.NetworkCapabilities) {
+                online = caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            }
+        }
+        try { cm.registerDefaultNetworkCallback(cb) } catch (e: Exception) {}
+        onDispose { try { cm.unregisterNetworkCallback(cb) } catch (e: Exception) {} }
+    }
+    if (online) return
+    val p = LocalPal.current
+    Row(Modifier.fillMaxWidth().background(p.warnBg).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        GText(t("الاتصال ضعيف أو مقطوع. بتشوف آخر نسخة محفوظة على جهازك."), p.warnFg, 12f, modifier = Modifier.weight(1f))
+        Btn(t("جرّب تاني"), false, { online = isOnline(ctx) })
+    }
+}

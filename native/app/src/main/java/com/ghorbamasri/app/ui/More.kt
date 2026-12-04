@@ -109,6 +109,7 @@ fun SettingsScreen(scroll: Int = 0) {
             Spacer(Modifier.height(4.dp))
             MCheck(showCity, { showCity = it; App.sp.edit().putBoolean("gm_show_home_city", it).apply() }, t("إظهار المدينة المصرية في الأخبار", "Show my Egyptian city in the news"))
             MCheck(showVillage, { showVillage = it; App.sp.edit().putBoolean("gm_show_village", it).apply() }, t("إظهار القرية/المنطقة في الأخبار", "Show my village or area in the news"))
+            PrivacyLink()
         }
         PushCard()
         GCard {

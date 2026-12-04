@@ -115,6 +115,8 @@ fun PrivacyNote() {
     Spacer(Modifier.height(8.dp))
     GText(t("لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا."), p.text, 14f, lineHeight = 24f)
     Spacer(Modifier.height(8.dp))
+    GText(t("في قسم المساعد سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية."), p.text, 14f, lineHeight = 24f)
+    Spacer(Modifier.height(8.dp))
     GText(t("التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي»."), p.text, 14f, lineHeight = 24f)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
