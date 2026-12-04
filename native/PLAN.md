@@ -68,3 +68,5 @@ Done Dec 5 00:06: web tips esc-scope bug fixed live (build 92, sw v119); authBan
 Next: APKPure upload when 1.4 review clears; device checks for Google sign-in, FCM, map, camera.
 Done Dec 5 00:48: 2.2/vc8 - onboarding dark + Google/email buttons, housing real-sources block (73 countries from web data + live Immolibero DE feed), map location now requests a fresh fix (GPS+network, 25s, FINE permission).
 Next: design pass vs live web (home/housing/community/settings), housing preview harness fix, then report vc9.
+Done Dec 5 00:52: community screen now has the web "أسئلة وأجوبة المغتربين" block (Expatriates Stack Exchange, country picker, same tag map). vc8/2.2 rebuilt.
+Next: finish the visual pass (folded filter card, card density), fix housing preview harness test, verify SE + housing blocks visually.

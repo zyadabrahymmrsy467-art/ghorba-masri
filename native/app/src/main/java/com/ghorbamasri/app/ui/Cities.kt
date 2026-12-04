@@ -170,7 +170,60 @@ fun CitiesScreen(scroll: Int = 0) {
                 else -> ps.forEach { q -> SharedPost(q, CityRepo.answers[q.id] ?: emptyList(), scope) }
             }
         } else LocalCityBody(city)
+        ExpatQA()
     }
+}
+
+/* ---------- expat questions from Expatriates Stack Exchange (CC BY-SA 4.0), same source as the web ---------- */
+
+@Composable
+fun ExpatQA() {
+    val p = LocalPal.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val countries = remember { HS.TAG.keys.toList() }
+    var sel by remember {
+        mutableStateOf((App.profile?.country ?: "").let { c -> if (countries.contains(c)) c else (countries.firstOrNull() ?: "ألمانيا") })
+    }
+    fun open(u: String) { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) } catch (e: Exception) {} }
+    Spacer(Modifier.height(14.dp))
+    SectionHeader(t("أسئلة وأجوبة المغتربين"), null)
+    Banner(t("أسئلة حقيقية من مجتمع Expatriates Stack Exchange (بالإنجليزية). المحتوى بترخيص CC BY-SA 4.0 ومملوك لأصحابه، وكل سؤال يفتح في موقع المصدر."))
+    Field(t("الدولة")) { Select(sel, countries.map { it to it }) { sel = it } }
+    val st = androidx.compose.runtime.produceState<Pair<org.json.JSONArray?, Boolean>?>(null, sel) {
+        value = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { fetchSE(sel) } } catch (e: Exception) { Pair(null, false) }
+    }
+    val d = st.value
+    if (d == null) { Empty(t("جارٍ جلب الأسئلة...")); return }
+    val items = d.first
+    if (items == null) { Empty(t("تعذّر الاتصال بالمصدر الآن.")); return }
+    if (items.length() == 0) {
+        Empty(t("لا توجد أسئلة عن ") + sel + t(" في هذا المصدر حاليًا."))
+        GText(t("تصفح كل الأسئلة ↗"), p.primary, 13f, FontWeight.SemiBold, modifier = Modifier.clickable { open("https://expatriates.stackexchange.com/questions") })
+        return
+    }
+    for (i in 0 until items.length()) {
+        val q = items.optJSONObject(i) ?: continue
+        val link = q.optString("link")
+        GCard {
+            GText(decHtml(q.optString("title")), p.text, 14f, FontWeight.SemiBold, modifier = if (link.startsWith("https://")) Modifier.clickable { open(link) } else Modifier)
+            GText(q.optInt("score", 0).toString() + t(" تقييم | ") + q.optInt("answer_count", 0) + t(" إجابات | بقلم ") + decHtml(q.optJSONObject("owner")?.optString("display_name") ?: ""), p.muted, 11.5f, modifier = Modifier.padding(top = 4.dp))
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+    GText(t("المصدر: Expatriates Stack Exchange | الترخيص: CC BY-SA 4.0"), p.muted, 11.5f, modifier = Modifier.padding(top = 4.dp).clickable { open("https://expatriates.stackexchange.com") })
+}
+
+private fun decHtml(s: String): String = s.replace("&quot;", "\"").replace("&#39;", "'").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+
+private fun fetchSE(country: String): Pair<org.json.JSONArray?, Boolean> {
+    val tag = HS.TAG[country] ?: "germany"
+    val url = "https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=votes&site=expatriates&pagesize=10&tagged=" + java.net.URLEncoder.encode(tag, "UTF-8")
+    val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+    c.connectTimeout = 12000; c.readTimeout = 20000
+    c.setRequestProperty("Accept", "application/json")
+    val txt = c.inputStream.bufferedReader().readText()
+    val o = org.json.JSONObject(txt)
+    return Pair(o.optJSONArray("items") ?: org.json.JSONArray(), true)
 }
 
 @Composable
