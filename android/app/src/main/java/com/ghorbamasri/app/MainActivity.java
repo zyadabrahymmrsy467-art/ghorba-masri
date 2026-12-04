@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(getColor(R.color.appBg));
+        root.setBackgroundColor(getColor(R.color.appBrand));
 
         web = new WebView(this);
         web.setLayoutParams(new FrameLayout.LayoutParams(
@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
-        web.setBackgroundColor(getColor(R.color.appBg));
+        web.setBackgroundColor(getColor(R.color.appBrand));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new NotifyBridge(), "AndroidNotify");
         web.addJavascriptInterface(new NativeBridge(), "GhorbaNative");

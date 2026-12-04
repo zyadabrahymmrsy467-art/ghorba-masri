@@ -668,8 +668,75 @@ h3{font-size:15.5px;font-weight:700}
 html[dir=ltr] .hero-ava{font-size:20px}
 @media(max-width:360px){.brand{font-size:18px}.bottomnav button{font-size:9.5px}}
 </style>
+<style id="gmSplashCss">
+#gmSplash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#0b5d57,#0f766e 55%,#14958a);color:#fff;text-align:center;padding:24px;transition:opacity .45s ease,visibility .45s;font-family:inherit}
+:root[data-theme="dark"] #gmSplash{background:linear-gradient(160deg,#0a2f2c,#0d3d3a 55%,#0f4f4a)}
+#gmSplash.gm-out{opacity:0;visibility:hidden;pointer-events:none}
+#gmSplash img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:gmPop .6s ease both}
+#gmSplash .gm-sp-name{font-size:30px;font-weight:800;letter-spacing:.2px;animation:gmUp .6s .1s ease both}
+#gmSplash .gm-sp-tag{font-size:15px;opacity:.88;max-width:300px;line-height:1.5;animation:gmUp .6s .2s ease both}
+@keyframes gmPop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes gmUp{from{opacity:0;transform:translateY(10px)}to{opacity:.95;transform:none}}
+#gmWelcome{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;background:var(--bg,#f4f6f8);color:var(--text,#12212b)}
+#gmWelcome[hidden]{display:none}
+#gmWelcome .gw-skip{align-self:flex-end;margin:14px 16px 0;padding:10px 14px;border:0;background:none;color:var(--primary,#0f766e);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+#gmWelcome .gw-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#gmWelcome .gw-track::-webkit-scrollbar{display:none}
+#gmWelcome .gw-card{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 28px;text-align:center}
+#gmWelcome .gw-ico{width:104px;height:104px;border-radius:28px;background:var(--primary-soft,#e0f2f0);display:flex;align-items:center;justify-content:center}
+#gmWelcome .gw-ico svg{width:56px;height:56px;stroke:var(--primary,#0f766e);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#gmWelcome h2{margin:0;font-size:24px}
+#gmWelcome p{margin:0;font-size:16px;line-height:1.7;color:var(--muted,#51606b);max-width:320px}
+#gmWelcome .gw-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 26px;gap:12px}
+#gmWelcome .gw-dots{display:flex;gap:8px}
+#gmWelcome .gw-dots i{width:8px;height:8px;border-radius:50%;background:var(--border,#c9d3d8);transition:all .2s}
+#gmWelcome .gw-dots i.on{width:22px;border-radius:6px;background:var(--primary,#0f766e)}
+#gmWelcome .gw-next{border:0;background:var(--primary,#0f766e);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px 26px;border-radius:14px;cursor:pointer;min-width:110px}
+@media (prefers-reduced-motion:reduce){#gmSplash img,#gmSplash .gm-sp-name,#gmSplash .gm-sp-tag{animation:none}}
+</style>
 </head>
 <body>
+<div id="gmSplash" data-no-i18n="1" role="presentation"><img src="icons/icon-192.png" alt="" width="112" height="112"><div class="gm-sp-name" id="gmSpName"></div><div class="gm-sp-tag" id="gmSpTag"></div></div>
+<div id="gmWelcome" data-no-i18n="1" hidden role="dialog" aria-modal="true"></div>
+<script>(function(){
+var en=false;try{en=localStorage.getItem("gm_lang")==="en";}catch(e){}
+var sp=document.getElementById("gmSplash");if(!sp)return;
+document.getElementById("gmSpName").textContent=en?"Ghorba Masri":"\u063a\u0631\u0628\u0629 \u0645\u0635\u0631\u064a";
+document.getElementById("gmSpTag").textContent=en?"Jobs, housing, map, prayer times and official info for Egyptians abroad":"\u0648\u0638\u0627\u0626\u0641 \u0648\u0633\u0643\u0646 \u0648\u062e\u0631\u064a\u0637\u0629 \u0648\u0645\u0648\u0627\u0642\u064a\u062a \u0635\u0644\u0627\u0629 \u0648\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0631\u0633\u0645\u064a\u0629 \u0644\u0644\u0645\u0635\u0631\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u062e\u0627\u0631\u062c";
+var h=location.hash+location.search;
+/* never cover an OAuth return, a notification deep link or a QA/screenshot run */
+if(/access_token|code=|[?&]go=|nosplash/.test(h)){sp.parentNode.removeChild(sp);return;}
+var t0=Date.now(),done=false;
+function hide(){if(done)return;done=true;sp.classList.add("gm-out");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);maybeWelcome();},500);}
+function ready(){var w=Math.max(0,1300-(Date.now()-t0));setTimeout(hide,w);}
+if(document.readyState==="complete")ready();else window.addEventListener("load",ready);
+setTimeout(hide,2600);
+var C=[
+["M3 7h18v12H3zM8 7V5h8v2","\u0648\u0638\u0627\u0626\u0641 \u062d\u0642\u064a\u0642\u064a\u0629","\u0625\u0639\u0644\u0627\u0646\u0627\u062a \u0645\u0646 \u0645\u0635\u0627\u062f\u0631 \u0645\u0646\u0634\u0648\u0631\u0629\u060c \u0645\u0639 \u0631\u0627\u0628\u0637 \u0627\u0644\u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0623\u0635\u0644\u064a.","Real jobs","Listings from published sources, each linked to the original ad."],
+["M3 11l9-7 9 7v9H3zM9 20v-6h6v6","\u0633\u0643\u0646 \u0648\u0625\u0639\u0644\u0627\u0646\u0627\u062a \u0627\u0644\u0623\u0639\u0636\u0627\u0621","\u0631\u0648\u0627\u0628\u0637 \u0644\u0645\u0648\u0627\u0642\u0639 \u0639\u0642\u0627\u0631\u064a\u0629 \u0645\u0639\u0631\u0648\u0641\u0629\u060c \u0648\u0625\u0639\u0644\u0627\u0646\u0627\u062a \u0645\u0646 \u0645\u062c\u062a\u0645\u0639 \u0627\u0644\u062a\u0637\u0628\u064a\u0642.","Housing","Links to known property sites, plus listings from members."],
+["M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z","\u062e\u0631\u064a\u0637\u0629 \u0648\u0635\u0644\u0627\u0629 \u0648\u0625\u062c\u0631\u0627\u0621\u0627\u062a","\u0623\u0645\u0627\u0643\u0646 \u0645\u0647\u0645\u0629 \u062d\u0648\u0644\u0643\u060c \u0645\u0648\u0627\u0642\u064a\u062a \u0627\u0644\u0635\u0644\u0627\u0629\u060c \u0648\u0642\u0648\u0627\u0626\u0645 \u062e\u0637\u0648\u0627\u062a \u0644\u0644\u0625\u0642\u0627\u0645\u0629 \u0648\u0627\u0644\u0633\u0641\u0631.","Map, prayer, checklists","Useful places near you, prayer times, and step-by-step checklists."]
+];
+function maybeWelcome(){
+var seen=false;try{seen=localStorage.getItem("gm_welcomed")==="1";}catch(e){}
+if(seen)return;
+var el=document.getElementById("gmWelcome");if(!el)return;
+el.setAttribute("dir",en?"ltr":"rtl");
+var i,cards="",dots="";
+for(i=0;i<C.length;i++){var c=C[i];
+cards+='<div class="gw-card"><div class="gw-ico"><svg viewBox="0 0 24 24"><path d="'+c[0]+'"/></svg></div><h2>'+(en?c[3]:c[1])+'</h2><p>'+(en?c[4]:c[2])+'</p></div>';
+dots+='<i'+(i===0?' class="on"':'')+'></i>';}
+var skip=en?"Skip":"\u062a\u062e\u0637\u064a",next=en?"Next":"\u0627\u0644\u062a\u0627\u0644\u064a",go=en?"Start":"\u0627\u0628\u062f\u0623";
+el.innerHTML='<button class="gw-skip" type="button">'+skip+'</button><div class="gw-track">'+cards+'</div><div class="gw-bar"><div class="gw-dots">'+dots+'</div><button class="gw-next" type="button">'+next+'</button></div>';
+el.hidden=false;
+var tr=el.querySelector(".gw-track"),nx=el.querySelector(".gw-next"),ds=el.querySelectorAll(".gw-dots i");
+function idx(){var w=tr.clientWidth||1;return Math.min(C.length-1,Math.max(0,Math.round(Math.abs(tr.scrollLeft)/w)));}
+function upd(){var k=idx();for(var j=0;j<ds.length;j++)ds[j].className=j===k?"on":"";nx.textContent=k===C.length-1?go:next;}
+function close(){try{localStorage.setItem("gm_welcomed","1");}catch(e){}el.hidden=true;}
+tr.addEventListener("scroll",upd);
+nx.addEventListener("click",function(){var k=idx();if(k>=C.length-1){close();return;}var w=tr.clientWidth,d=en?1:-1;tr.scrollTo({left:Math.abs(tr.scrollLeft)*d+w*d*(1)*1,behavior:"smooth"});});
+el.querySelector(".gw-skip").addEventListener("click",close);
+}
+})();</script>
 <header class="topbar">
   <div class="brand"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="9" fill="rgba(255,255,255,.17)" stroke="rgba(255,255,255,.34)" stroke-width="1.2"/><path d="M10.5 24.2v-7.1a5.5 5.5 0 0 1 11 0v7.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><circle cx="16" cy="8.4" r="1.55" fill="#fff"/></svg>غربة مصري</div>
   <div class="topbar-actions">
