@@ -88,5 +88,7 @@ class PreviewTest {
     @Test fun langArUnit() = shot("lang_ar_unit", "ar", false, langBody("unit"))
     @Test fun langEnQuiz() = shot("lang_en_quiz_dark", "en", true, langBody("quiz", 1500))
     @Test fun langArPhrase() = shot("lang_ar_phrase", "ar", false, langBody("phrase"))
+    @Test fun prayerArLight() = shot("prayer_ar_light", "ar", false) { App.profile = it; PrayerScreen() }
+    @Test fun prayerEnDark() = shot("prayer_en_dark", "en", true) { App.profile = it; PrayerScreen(1200) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

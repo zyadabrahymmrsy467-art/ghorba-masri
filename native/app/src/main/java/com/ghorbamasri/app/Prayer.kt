@@ -81,7 +81,7 @@ object Prayer {
         }
         return tm
     }
-    private fun calcDay(y: Int, m: Int, d: Int, lat: Double, lon: Double, off: Double, P: Method): MutableMap<String, Double> {
+    private fun calcDay(y: Int, m: Int, d: Int, lat: Double, lon: Double, off: Double, P: Method, hanafi: Boolean): MutableMap<String, Double> {
         val jd = julian(y, m, d) - lon / (15 * 24)
         fun mid(t: Double) = fixHour(12 - sunPos(jd + t).second)
         fun raw(angle: Double, t: Double, ccw: Boolean): Double {
@@ -90,7 +90,7 @@ object Prayer {
             if (v < -1 || v > 1) return Double.NaN
             return mid(t) + (if (ccw) -1 else 1) * darccos(v) / 15
         }
-        val base = hours(y, m, d, lat, lon, P, false)
+        val base = hours(y, m, d, lat, lon, P, hanafi)
         val shift = off - lon / 15
         val out = HashMap<String, Double>(); base.forEach { (k, v) -> out[k] = v + shift }
         out["dhuhr"] = out["dhuhr"]!! + 1.0 / 60
@@ -104,15 +104,18 @@ object Prayer {
     }
     fun tzOff(tz: String, utcMs: Long): Double = ZoneId.of(tz).rules.getOffset(Instant.ofEpochMilli(utcMs)).totalSeconds / 3600.0
     /** Prayer instants (epoch ms) for a civil day in the city's time zone. */
+    /** Selected calc options from prefs, like the web's X.prefs.method/asr. */
+    fun methodFor(c: PCity): String = (App.sp.getString("prayer_method", "") ?: "").ifEmpty { c.method }.ifEmpty { "mwl" }
+    fun hanafi(): Boolean = App.sp.getString("prayer_asr", "") == "hanafi"
     fun day(c: PCity, y: Int, m: Int, d: Int, method: String): Map<String, Long> {
         val off = tzOff(c.tz, java.time.LocalDateTime.of(y, m, d, 12, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli() - 3 * 3600000L)
         val P = methods[method] ?: methods["mwl"]!!
-        val tm = calcDay(y, m, d, c.lat, c.lon, off, P)
+        val tm = calcDay(y, m, d, c.lat, c.lon, off, P, hanafi())
         val midnight = java.time.LocalDateTime.of(y, m, d, 0, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
         return order.associateWith { k -> val hrs = Math.round(tm[k]!! * 60) / 60.0; midnight + ((hrs - off) * 3600000).toLong() }
     }
     fun next(c: PCity, now: Long): NextPrayer {
-        val method = (App.sp.getString("prayer_method", "") ?: "").ifEmpty { c.method }
+        val method = methodFor(c)
         val z = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZoneId.of(c.tz))
         val today = day(c, z.year, z.monthValue, z.dayOfMonth, method)
         for (k in listOf("fajr", "dhuhr", "asr", "maghrib", "isha")) if (today[k]!! > now) return NextPrayer(k, today[k]!!)
@@ -125,4 +128,38 @@ object Prayer {
         return "${if (h % 12 == 0) 12 else h % 12}:$mm " + (if (h >= 12) "م" else "ص")
     }
     fun countdown(ms0: Long): String { val ms = max(0L, ms0); val s = ms / 1000; return "%02d:%02d:%02d".format(s / 3600, s % 3600 / 60, s % 60) }
+
+    val KAABA_LAT = 21.422487; val KAABA_LON = 39.826206
+    fun qiblaBearing(lat: Double, lon: Double): Double {
+        val f1 = lat * D2R; val f2 = KAABA_LAT * D2R; val dl = (KAABA_LON - lon) * D2R
+        return fixAngle(atan2(sin(dl), cos(f1) * tan(f2) - sin(f1) * cos(dl)) * R2D)
+    }
+    fun distKm(lat: Double, lon: Double): Double {
+        val R = 6371.0; val f1 = lat * D2R; val f2 = KAABA_LAT * D2R; val dp = f2 - f1; val dl = (KAABA_LON - lon) * D2R
+        val a = sin(dp / 2).pow(2) + cos(f1) * cos(f2) * sin(dl / 2).pow(2)
+        return 2 * R * asin(sqrt(a))
+    }
+    fun compassWord(b: Double): String {
+        val ar = listOf("شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب")
+        val en = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+        return (if (App.lang == "en") en else ar)[(Math.round(b / 45) % 8).toInt()]
+    }
+
+    /** City prefs, like the web's X.prefs.cityKey/custom. */
+    fun customCity(): PCity? {
+        val s = App.sp.getString("prayer_custom", "") ?: ""
+        if (s.isEmpty()) return null
+        return try { val o = org.json.JSONObject(s); PCity("custom", o.getString("name"), "", o.getDouble("lat"), o.getDouble("lon"), o.getString("tz"), o.optString("method", "mwl")) } catch (e: Exception) { null }
+    }
+    fun selectedCity(p: Profile?): PCity? {
+        val saved = App.sp.getString("prayer_city", "") ?: ""
+        if (saved == "custom") customCity()?.let { return it }
+        cities.firstOrNull { it.key == saved }?.let { return it }
+        val n = normAr(p?.city ?: ""); if (n.isEmpty()) return null
+        return cities.firstOrNull { normAr(it.name) == n }
+    }
+    fun selectCity(c: PCity) {
+        App.sp.edit().putString("prayer_city", c.key).apply()
+        if (c.key != "custom") App.sp.edit().putString("prayer_custom", "").apply()
+    }
 }
