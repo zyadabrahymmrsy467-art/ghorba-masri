@@ -1,2 +1,4 @@
-# Android wrapper (WebView) for Ghorba Masri
-Package: com.ghorbamasri.app. Loads the live site. Build: aapt2 compile/link, javac (JDK 17, -source 8), d8, zipalign, apksigner (build-tools 34, android.jar 35). The signing keystore is NOT in this repo.
+# Android wrapper for Ghorba Masri (branch fcm: Firebase push, NOT live)
+Package com.ghorbamasri.app. WebView wrapper around the live site.
+Build: `gradle :app:assembleRelease` (JDK 17, Gradle 8.7, AGP 8.5.2). Signing keystore path/password come from env GHORBA_KS_FILE / GHORBA_KS_PASS and are never in the repo.
+Push: put the Firebase `google-services.json` at app/src/main/res/raw/google_services.json. Without it the app builds and runs, push stays off.
