@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "42093198538",
+    "project_id": "ghorba-80e84",
+    "storage_bucket": "ghorba-80e84.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:42093198538:android:271e007930ffdc8c0a8833",
+        "android_client_info": {
+          "package_name": "com.ghorbamasri.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQ9je90j6pOkS_rMhY3LfOt6mPCl6-3wA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
