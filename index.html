@@ -731,7 +731,7 @@ async function init(){
   await purgeDemoData();
   await loadAll();
   render();
-  handleAuthRedirect();
+  if(window.handleAuthRedirect){ try { handleAuthRedirect(); } catch(e){} }
   if(window.jaHandleUnsubLink) jaHandleUnsubLink();
 }
 
@@ -3847,6 +3847,8 @@ EXT.forms.x_sResetForm = async function(form){
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
 };
 window.handleAuthRedirect = handleAuthRedirect;
+/* the startup call in init() runs before this script block exists, so handle the redirect here */
+try { handleAuthRedirect(); } catch(e){ console.error(e); }
 function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
@@ -5630,6 +5632,20 @@ function svcDocs(arr){
   const xs = svcArr(arr);
   return xs.length ? '<ul class="svc-docs">' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
 }
+/* عدّ عربي صحيح: 1 خطوة، 2 خطوتان، 3-10 خطوات، 11+ خطوة */
+function arCount(n, one, two, few, many){
+  const abs = Math.abs(n) % 100;
+  if(abs === 1) return one;
+  if(abs === 2) return two;
+  if(abs >= 3 && abs <= 10) return few;
+  return many;
+}
+function svcStepLabel(n){
+  if(!n) return '';
+  if(n === 1) return 'خطوة واحدة';
+  if(n === 2) return 'خطوتان';
+  return n + ' ' + arCount(n, 'خطوة', 'خطوتان', 'خطوات', 'خطوة');
+}
 function svcStepCount(s){
   let n = svcArr(s.steps_ar).length;
   if(!n) n = svcArr(s.stages_ar).length;
@@ -5691,7 +5707,7 @@ EXT.views.svc = function(){
   const items = (cur.services || []).filter(function(s){ return s && svcTxt(s.title_ar); }).map(function(s){
     const n = svcStepCount(s);
     return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
-      + '<div class="svc-item-h"><strong>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + n + ' خطوة</span>' : '') + '</div>'
+      + '<div class="svc-item-h"><strong>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
       + (svcTxt(s.who_ar) ? '<p class="svc-item-who">' + escapeHtml(svcTxt(s.who_ar).slice(0, 130)) + '</p>' : '')
       + (rev ? '<p class="svc-item-rev">آخر مراجعة: ' + escapeHtml(rev) + '</p>' : '')
       + '</button>';
