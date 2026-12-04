@@ -25,57 +25,92 @@ private fun MGroup(title: String, content: @Composable () -> Unit) {
     Spacer(Modifier.height(4.dp))
 }
 
+private data class MT(val view: String, val icon: String, val ar: String, val en: String)
+
+/** Tile geometry copied from the web's .more-tile / .more-ico CSS: 112 min height, 18 radius, 52 icon box, 28 icon, 14 label. */
 @Composable
-private fun MTile(view: String, icon: String, ar: String, en: String, go: (String) -> Unit) {
+private fun MTile(tile: MT, go: (String) -> Unit) {
     val p = LocalPal.current
-    val shape = RoundedCornerShape(16.dp)
-    Column(Modifier.clip(shape).background(p.card).border(1.dp, p.cardBorder, shape).clickable { go(view) }.padding(vertical = 14.dp, horizontal = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(p.primarySoft), contentAlignment = Alignment.Center) { GIcon(icon, p.primary, 21.dp) }
-        GText(t(ar, en), p.text, 12.5f, FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
+    val shape = RoundedCornerShape(18.dp)
+    Column(Modifier.fillMaxWidth().heightIn(min = 112.dp).clip(shape).background(p.card).border(1.dp, p.cardBorder, shape)
+            .clickable { go(tile.view) }.padding(horizontal = 10.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(p.primarySoft), contentAlignment = Alignment.Center) {
+            GIcon(tile.icon, p.primary, 28.dp)
+        }
+        GText(t(tile.ar, tile.en), p.text, 14f, FontWeight.Bold, align = TextAlign.Center, maxLines = 2)
     }
 }
 
+/** The web's .more-grid: two equal columns with 12px gaps, so every tile is the same width. */
 @Composable
-private fun MGrid(go: (String) -> Unit, tiles: @Composable () -> Unit) {
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { tiles() }
+private fun MGrid(go: (String) -> Unit, tiles: List<MT>) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        tiles.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { tile -> Box(Modifier.weight(1f)) { MTile(tile, go) } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** The web injects this card at the top of More (and Settings): language name, the pair, and a switch button. */
+@Composable
+private fun LangCard() {
+    val p = LocalPal.current
+    GCard {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                GText(t("اللغة", "Language"), p.text, 15f, FontWeight.Bold)
+                GText(t("العربية / English", "English / العربية"), p.muted, 12.5f)
+            }
+            Btn(if (App.lang == "en") t("العربية", "Arabic") else "English", true, { App.changeLang(if (App.lang == "en") "ar" else "en") })
+        }
+    }
+    Spacer(Modifier.height(14.dp))
 }
 
 @Composable
 fun MoreScreen(go: (String) -> Unit, scroll: Int = 0) {
     val p = LocalPal.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(scroll)).padding(16.dp)) {
-        GText(t("المزيد", "More"), p.text, 23f, FontWeight.ExtraBold, Modifier.padding(bottom = 2.dp))
+        LangCard()
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 2.dp)) {
+            GIcon("more", p.text, 24.dp)
+            GText(t("المزيد", "More"), p.text, 23f, FontWeight.ExtraBold)
+        }
         MGroup(t("أدلة وإرشاد", "Guides")) {
-            MGrid(go) {
-                MTile("svc", "guides", "أدلة الخدمات", "Service guides", go)
-                MTile("lang", "docs", "تعلّم اللغة", "Learn the language", go)
-                MTile("country", "country", "دليل الدولة", "Country guide", go)
-                MTile("first30", "checklist", "أول 30 يوم", "First 30 days", go)
-                MTile("scams", "scams", "احذر النصب", "Beware of scams", go)
-                MTile("news", "news", "أخبار بلدي", "My country news", go)
-                MTile("assistant", "assistant", "اسأل غربة مصري", "Ask Ghorba Masri", go)
-                MTile("search", "advsearch", "بحث متقدم", "Advanced search", go)
-            }
+            MGrid(go, listOf(
+                MT("svc", "guides", "أدلة الخدمات", "Service guides"),
+                MT("lang", "docs", "تعلّم اللغة", "Learn the language"),
+                MT("country", "country", "دليل الدولة", "Country guide"),
+                MT("first30", "checklist", "أول 30 يوم", "First 30 days"),
+                MT("scams", "scams", "احذر النصب", "Beware of scams"),
+                MT("news", "news", "أخبار بلدي", "My country news"),
+                MT("assistant", "assistant", "اسأل غربة مصري", "Ask Ghorba Masri"),
+                MT("search", "advsearch", "بحث متقدم", "Advanced search"),
+            ))
         }
         MGroup(t("أدواتي", "My tools")) {
-            MGrid(go) {
-                MTile("prayer", "prayer", "أوقات الصلاة والقبلة", "Prayer times and Qibla", go)
-                MTile("docs", "docs", "مستنداتي", "My documents", go)
-                MTile("apps", "apps", "متابعة طلباتي", "Track my applications", go)
-                MTile("checklists", "checklist", "قوائم الإجراءات", "Procedure checklists", go)
-                MTile("saved", "saved", "المحفوظات", "Saved", go)
-                MTile("tools", "tools", "الأدوات والحاسبة", "Tools and calculator", go)
-            }
+            MGrid(go, listOf(
+                MT("prayer", "prayer", "أوقات الصلاة والقبلة", "Prayer times and Qibla"),
+                MT("docs", "docs", "مستنداتي", "My documents"),
+                MT("apps", "apps", "متابعة طلباتي", "Track my applications"),
+                MT("checklists", "checklist", "قوائم الإجراءات", "Procedure checklists"),
+                MT("saved", "saved", "المحفوظات", "Saved"),
+                MT("tools", "tools", "الأدوات والحاسبة", "Tools and calculator"),
+            ))
         }
         MGroup(t("حسابي", "Account")) {
-            MGrid(go) {
-                MTile("profile", "user", "الملف الشخصي", "Profile", go)
-                MTile("account", "user", "حسابي", "My account", go)
-                MTile("support", "support", "الدعم والمساعدة", "Support and help", go)
-                MTile("settings", "settings", "الإعدادات والخصوصية", "Settings and privacy", go)
-                if (Sb.session != null && AdminRepo.isAdmin) MTile("admin", "settings", "لوحة الإدارة", "Admin dashboard", go)
-            }
+            val acc = mutableListOf(
+                MT("profile", "user", "الملف الشخصي", "Profile"),
+                MT("account", "user", "حسابي", "My account"),
+                MT("support", "support", "الدعم والمساعدة", "Support and help"),
+                MT("settings", "settings", "الإعدادات والخصوصية", "Settings and privacy"),
+            )
+            if (Sb.session != null && AdminRepo.isAdmin) acc.add(MT("admin", "settings", "لوحة الإدارة", "Admin dashboard"))
+            MGrid(go, acc)
         }
     }
 }

@@ -172,6 +172,7 @@ class PreviewTest {
         AccountScreen({}, 0)
     }
     @Test fun accountEnDark() = shot("account_en_dark", "en", true) { seedSession(); AccountRepo.data = emptyMap(); AccountScreen({}, 0) }
+    @Test fun cityPickAr() = shot("citypick_ar_light", "ar", false) { Column(Modifier.padding(16.dp)) { WorldCities.load(paparazzi.context); CityPickForm("ألمانيا") } }
     @Test fun moreAr() = shot("more_ar_light", "ar", false) { MoreScreen({}, 0) }
     @Test fun moreEnDark() = shot("more_en_dark", "en", true) { MoreScreen({}, 500) }
     @Test fun settingsAr() = shot("settings_ar_light", "ar", false) { SettingsScreen(0) }

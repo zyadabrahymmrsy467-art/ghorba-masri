@@ -282,6 +282,7 @@ fun MapPanel(scope: kotlinx.coroutines.CoroutineScope) {
         if (pc != null) Btn(t("مدينتي: ", "My city: ") + pc.first, false, { MapRepo.ref = pc; MapRepo.center = GeoPoint(pc.second, pc.third); MapRepo.zoom = 12.0; MapRepo.redraw() })
         if (MapRepo.pos != null) Btn(t("إيقاف الموقع ومسحه", "Stop and clear my location"), false, { MapRepo.pos = null; MapRepo.redraw() })
     }
+    LocNotice()
     // layer chips
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
         MapChip(MapRepo.appOn, t("أماكن التطبيق", "App places"), 0xFF0F766E) { MapRepo.appOn = !MapRepo.appOn; MapRepo.redraw() }
@@ -316,56 +317,44 @@ fun MapChip(on: Boolean, label: String, color: Long, onClick: () -> Unit) {
 fun MapLocButton() {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val hasRegistry = ctx as? androidx.activity.result.ActivityResultRegistryOwner != null
-    val launcher = if (hasRegistry) androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) geoFixMap(ctx) else Ui.toast("رفضت إذن الموقع. تقدر تكمل بدونه: اكتب اسم مدينتك في البحث.", "Location permission denied. You can continue without it: search for your city.")
+    val launcher = if (hasRegistry) androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()
+    ) { res ->
+        if (res.values.any { it }) Loc.locate(ctx, { s -> LocUi.state = s }, { applyFix(it) })
+        else LocUi.state = Loc.BLOCKED
     } else null
-    Btn(t("موقعي الحالي", "My location"), false, {
-        if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) geoFixMap(ctx)
-        else launcher?.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    Btn(if (LocUi.state == Loc.WORKING) t("جارٍ تحديد موقعك…", "Finding your location…") else t("موقعي الحالي", "My location"), false, {
+        if (LocUi.state == Loc.WORKING) return@Btn
+        when {
+            !Loc.hasPermission(ctx) -> { if (launcher != null) launcher.launch(arrayOf(Loc.FINE, Loc.COARSE)) else LocUi.state = Loc.BLOCKED }
+            !Loc.systemEnabled(ctx) -> LocUi.state = Loc.DISABLED
+            else -> Loc.locate(ctx, { s -> LocUi.state = s }, { applyFix(it) })
+        }
     })
 }
 
-fun geoFixMap(ctx: android.content.Context) {
-    try {
-        val lm = ctx.getSystemService(android.content.Context.LOCATION_SERVICE) as android.location.LocationManager
-        var best: android.location.Location? = null
-        for (prov in listOf(android.location.LocationManager.GPS_PROVIDER, android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.PASSIVE_PROVIDER)) {
-            try { val l = lm.getLastKnownLocation(prov); if (l != null && (best == null || l.time > best!!.time)) best = l } catch (e: SecurityException) {}
-        }
-        if (best != null && System.currentTimeMillis() - best!!.time < 300000L) { applyFix(best!!); return }
-        val providers = listOf(android.location.LocationManager.GPS_PROVIDER, android.location.LocationManager.NETWORK_PROVIDER).filter {
-            try { lm.isProviderEnabled(it) } catch (e: Exception) { false }
-        }
-        if (providers.isEmpty()) {
-            if (best != null) applyFix(best!!) else Ui.toast("تعذّر تحديد موقعك الآن. جرّب مرة ثانية أو اكتب مدينتك.", "Could not find your position now. Try again or search for your city.")
-            return
-        }
-        Ui.toast("جارٍ تحديد موقعك…", "Finding your location…")
-        val main = android.os.Handler(android.os.Looper.getMainLooper())
-        var done = false
-        val listener = object : android.location.LocationListener {
-            override fun onLocationChanged(loc: android.location.Location) {
-                if (done) return
-                done = true
-                try { lm.removeUpdates(this) } catch (e: Exception) {}
-                applyFix(loc)
-            }
-            override fun onProviderEnabled(provider: String) {}
-            override fun onProviderDisabled(provider: String) {}
-            override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
-        }
-        main.post {
-            providers.forEach { prov -> try { lm.requestLocationUpdates(prov, 0L, 0f, listener, android.os.Looper.getMainLooper()) } catch (e: Exception) {} }
-            main.postDelayed({
-                if (!done) {
-                    done = true
-                    try { lm.removeUpdates(listener) } catch (e: Exception) {}
-                    if (best != null) applyFix(best!!) else Ui.toast("تعذّر تحديد موقعك الآن. جرّب مرة ثانية أو اكتب مدينتك.", "Could not find your position now. Try again or search for your city.")
-                }
-            }, 25000L)
-        }
-    } catch (e: Exception) { Ui.toast("تعذّر تحديد موقعك", "Could not find your position") }
+/** Says exactly what to fix, with the button that fixes it - instead of one generic "could not find your location". */
+@Composable
+fun LocNotice() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val p = LocalPal.current
+    val st = LocUi.state
+    if (st == Loc.IDLE || st == Loc.OK) return
+    val (msg, action, run) = when (st) {
+        Loc.WORKING -> Triple(t("بندور على موقعك… لو إحنا جوّه مبنى ممكن ياخد ثواني.", "Finding your position… indoors it can take a few seconds."), t("إلغاء", "Cancel"), { LocUi.state = Loc.IDLE })
+        Loc.DISABLED -> Triple(t("الموقع مقفول من إعدادات الموبايل. فعّل الموقع، وبعدين اضغط \"موقعي الحالي\" تاني.", "Location is switched off in the phone settings. Turn it on, then tap My location again."), t("فتح إعدادات الموقع", "Open location settings"), { Loc.openLocationSettings(ctx) })
+        Loc.BLOCKED -> Triple(t("إذن الموقع مرفوض. من إعدادات التطبيق فعّل \"الموقع\" ثم ارجع.", "Location permission is denied. In the app settings allow Location, then come back."), t("فتح إعدادات التطبيق", "Open app settings"), { Loc.openAppSettings(ctx) })
+        Loc.NO_PERM -> Triple(t("محتاجين إذن الموقع عشان نعرف مكانك.", "We need location permission to find you."), t("إعادة المحاولة", "Try again"), { LocUi.state = Loc.IDLE })
+        else -> Triple(t("مفيش إشارة موقع دلوقتي (غالبًا إحنا جوّه مبنى). جرّب عند شباك أو بره، أو اكتب مدينتك في البحث.", "No position signal right now (usually indoors). Try near a window or outside, or search for your city."), t("إعادة المحاولة", "Try again"), { LocUi.state = Loc.IDLE })
+    }
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).background(p.soft).border(1.dp, p.border, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        GText(msg, p.muted, 12.5f, modifier = Modifier.weight(1f))
+        GText(action, p.primary, 12.5f, FontWeight.Bold, modifier = Modifier.clickable { run() })
+    }
 }
+
+fun geoFixMap(ctx: android.content.Context) = Loc.locate(ctx, { s -> LocUi.state = s }, { applyFix(it) })
 
 private fun applyFix(loc: android.location.Location) {
     MapRepo.pos = GeoPoint(loc.latitude, loc.longitude)
@@ -377,9 +366,10 @@ private fun applyFix(loc: android.location.Location) {
 @Composable
 fun MapCanvas(scope: kotlinx.coroutines.CoroutineScope, go: (String) -> Unit) {
     val ver = MapRepo.version
+    val dark = LocalPal.current.dark
     AndroidView(factory = { ctx ->
         val m = MapView(ctx)
-        m.setTileSource(TileSourceFactory.MAPNIK)
+        m.setTileSource(cartoTiles(dark))
         m.setMultiTouchControls(true)
         m.minZoomLevel = 2.0
         m.controller.setZoom(MapRepo.zoom); m.controller.setCenter(MapRepo.center)
@@ -532,4 +522,11 @@ fun AddPlaceForm(scope: kotlinx.coroutines.CoroutineScope) {
         })
         Btn(t("إلغاء", "Cancel"), false, { Ui.close() })
     }
+}
+
+/** Modern OSM-based basemap: CARTO Voyager by day, CARTO Dark Matter by night (same tiles the web is moving to). */
+fun cartoTiles(dark: Boolean): org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase {
+    val dir = if (dark) "dark_all" else "rastertiles/voyager"
+    val hosts = arrayOf("https://a.basemaps.cartocdn.com/$dir/", "https://b.basemaps.cartocdn.com/$dir/", "https://c.basemaps.cartocdn.com/$dir/")
+    return org.osmdroid.tileprovider.tilesource.XYTileSource("carto-" + (if (dark) "dark" else "voyager"), 1, 19, 256, ".png", hosts, "© OpenStreetMap contributors © CARTO")
 }

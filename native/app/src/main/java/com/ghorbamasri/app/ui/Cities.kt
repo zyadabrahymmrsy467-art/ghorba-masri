@@ -36,7 +36,10 @@ object CityRepo {
         return (0 until a.length()).map { a.getString(it) }
     }
     fun allCities() = BASE + customCities()
-    fun isShared(c: String) = BASE.contains(c)
+    fun isBase(c: String) = BASE.contains(c)
+    /** Every city is a real shared community now: the server query is city=eq.<name>, so any city name works. */
+    fun isShared(c: String) = true
+    var pickCountry by mutableStateOf("")
     fun current(): String {
         val cs = allCities()
         if (tab.isEmpty() || !cs.contains(tab)) tab = if (cs.contains(App.profile?.city)) App.profile!!.city else cs[0]
@@ -106,7 +109,9 @@ object CityRepo {
         val t = Sb.token() ?: run { Ui.toast("سجّل الدخول أولًا"); showAuth("login"); return }
         scope.launch {
             val r = withContext(Dispatchers.IO) { Sb.fetch("/rest/v1/posts", "POST", JSONObject().put("city", current()).put("body", body), t) }
-            if (r.ok) { Ui.toast("تم النشر للجميع"); load(scope, true) } else Ui.toast(Sb.err(r))
+            if (r.ok) { Ui.toast("تم النشر للجميع"); load(scope, true) }
+            else if (!isBase(current())) { addLocal(current(), "q", "", body); Ui.toast("تم النشر على جهازك") }
+            else Ui.toast(Sb.err(r))
         }
     }
     fun answer(scope: kotlinx.coroutines.CoroutineScope, qid: String, body: String) {
@@ -144,14 +149,30 @@ fun CitiesScreen(scroll: Int = 0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
             GIcon("community", p.text, 24.dp); GText(t("مجتمعات المدن", "City communities"), p.text, 22f, FontWeight.ExtraBold)
         }
-        GroupsBlock()
-        if (CityRepo.isShared(city)) {
-            GCard { GText(t("مجتمع مشترك: ما تنشره يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تكتب بياناتك الشخصية.", "Shared community: what you post is visible to all app users with your display name. Do not write personal data."), p.muted, 13f) }
-            if (CityRepo.failed && CityRepo.posts != null) GCard { GText(t("لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة، والنشر غير متاح حتى يعود الاتصال.", "No connection now. Showing the last saved copy; posting is unavailable until the connection returns."), p.muted, 13f) }
-            AuthBar {}
-        } else {
-            GCard { GText(t("هذه مدينة أضفتها بنفسك. المنشورات هنا على جهازك فقط ولا يراها أحد غيرك.", "You added this city yourself. Posts here stay on this device only."), p.muted, 13f) }
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val countries = remember { App.strings("COUNTRIES") }
+        val pickC = CityRepo.pickCountry.ifEmpty { App.profile?.country ?: "" }
+        LaunchedEffect(Unit) { withContext(Dispatchers.IO) { WorldCities.load(ctx) } }
+        GCard {
+            GText(t("كل الدول والمدن متاحة: اختر دولتك ثم مدينتك", "Every country and city is available: pick your country, then your city"), p.muted, 13f)
+            Spacer(Modifier.height(10.dp))
+            GSelect(pickC, countries, { v -> CityRepo.pickCountry = v; CityRepo.tick++ }, display = { if (it.isEmpty()) t("— الدولة —", "— Country —") else it })
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) {
+                    Btn(if (city.isNotEmpty()) city else t("اختر المدينة", "Pick a city"), false, {
+                        if (pickC.isEmpty()) Ui.toast("اختر الدولة الأول", "Pick the country first")
+                        else Ui.show { CityPickForm(pickC) }
+                    })
+                }
+                GText("+", p.primary, 22f, FontWeight.Bold, modifier = Modifier.clickable { Ui.show { NewCityForm() } }.padding(horizontal = 6.dp))
+            }
+            if (pickC.isNotEmpty()) {
+                Spacer(Modifier.height(6.dp))
+                GText(t("عدد المدن المتاحة: ", "Cities available: ") + WorldCities.count(pickC), p.muted, 11.5f)
+            }
         }
+        Spacer(Modifier.height(8.dp))
         val cities = CityRepo.allCities()
         Row {
             Box(Modifier.weight(1f)) { Chips(cities, city) { CityRepo.tab = it; CityRepo.posts = null; CityRepo.failed = false } }
@@ -159,7 +180,7 @@ fun CitiesScreen(scroll: Int = 0) {
         }
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             GText(t("أسئلة ", "Questions in ") + city, p.text, 17f, FontWeight.Bold)
-            if (!CityRepo.isShared(city)) GText(t("حذف المدينة", "Delete city"), p.danger, 12f, modifier = Modifier.clickable { CityRepo.delCity(city) })
+            if (!CityRepo.isBase(city)) GText(t("حذف المدينة", "Delete city"), p.danger, 12f, modifier = Modifier.clickable { CityRepo.delCity(city) })
         }
         if (CityRepo.isShared(city)) {
             if (Sb.session != null && !CityRepo.failed) AskCard { body -> CityRepo.ask(scope, body) }
@@ -306,6 +327,24 @@ fun LocalCityBody(city: String) {
             }
         }
     }
+}
+
+@Composable
+fun CityPickForm(country: String) {
+    val p = LocalPal.current
+    var q by remember { mutableStateOf("") }
+    ModalTitle(t("مدن ", "Cities of ") + country)
+    TextBox(q, { q = it }, hint = t("اكتب اسم المدينة", "Type a city name"))
+    val rows = remember(country, q) { WorldCities.search(country, q, 60) }
+    Spacer(Modifier.height(8.dp))
+    if (rows.isEmpty()) GText(t("مفيش مدينة بالاسم ده. اضغط + لإضافتها بنفسك.", "No city with that name. Tap + to add it yourself."), p.muted, 12.5f)
+    rows.forEach { (label, value) ->
+        GText(label, p.text, 14f, modifier = Modifier.fillMaxWidth().clickable {
+            CityRepo.addCity(value); CityRepo.posts = null; CityRepo.failed = false; Ui.close()
+        }.padding(vertical = 8.dp))
+    }
+    Spacer(Modifier.height(6.dp))
+    Btn(t("إغلاق", "Close"), false, { Ui.close() })
 }
 
 @Composable
