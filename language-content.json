@@ -1,677 +1,5827 @@
 {
  "version": 1,
- "reviewed": "2026-12",
- "sample": true,
- "courses": [
+ "languages": [
   {
-   "code": "IT",
+   "code": "it",
    "name_ar": "الإيطالي",
-   "country_ar": "إيطاليا",
-   "speech": "it-IT",
+   "country": "IT",
    "levels": [
     {
-     "code": "A1",
-     "title_ar": "المستوى الأول A1",
+     "id": "a1",
+     "title_ar": "المستوى الأول (A1): البداية",
      "units": [
       {
-       "id": "it-a1-u1",
-       "title_ar": "التحيات والتعريف بنفسك",
-       "goal_ar": "تسلّم على الناس وتقول اسمك ومنين انت.",
+       "id": "it-a1-01",
+       "title_ar": "أهلاً وتعريف بنفسك",
+       "icon": "👋",
        "vocab": [
         {
-         "target": "ciao",
-         "ar": "أهلاً / سلام",
-         "roman": "تشاو"
+         "ar": "مرحبا / سلام (للصحاب)",
+         "t": "ciao",
+         "p": "تشاو"
         },
         {
-         "target": "buongiorno",
-         "ar": "صباح الخير",
-         "roman": "بونجورنو"
+         "ar": "صباح الخير / نهارك سعيد",
+         "t": "buongiorno",
+         "p": "بوندجورنو"
         },
         {
-         "target": "buonasera",
          "ar": "مساء الخير",
-         "roman": "بوناسيرا"
+         "t": "buonasera",
+         "p": "بوناسيرا"
         },
         {
-         "target": "grazie",
-         "ar": "شكرًا",
-         "roman": "جراتسيه"
+         "ar": "تصبح على خير",
+         "t": "buonanotte",
+         "p": "بوناّنوتّيه"
         },
         {
-         "target": "prego",
-         "ar": "العفو / اتفضل",
-         "roman": "بريجو"
+         "ar": "مع السلامة",
+         "t": "arrivederci",
+         "p": "أرّيفيديرتشي"
         },
         {
-         "target": "per favore",
-         "ar": "لو سمحت",
-         "roman": "بير فافوريه"
+         "ar": "لو سمحت / من فضلك",
+         "t": "per favore",
+         "p": "بير فافوريه"
         },
         {
-         "target": "scusi",
-         "ar": "آسف / لو سمحت",
-         "roman": "سكوزي"
+         "ar": "شكراً",
+         "t": "grazie",
+         "p": "جراتسيي"
         },
         {
-         "target": "sì",
-         "ar": "أيوه",
-         "roman": "سي"
+         "ar": "العفو (رداً على الشكر)",
+         "t": "prego",
+         "p": "بريجو"
         },
         {
-         "target": "no",
-         "ar": "لأ",
-         "roman": "نو"
+         "ar": "آسف / عن إذنك",
+         "t": "scusi",
+         "p": "سكوزي"
         },
         {
-         "target": "mi chiamo",
-         "ar": "اسمي",
-         "roman": "مي كيامو"
+         "ar": "اسمي...",
+         "t": "mi chiamo...",
+         "p": "مي كيامو"
         },
         {
-         "target": "come stai?",
-         "ar": "إزيك؟",
-         "roman": "كومي ستاي"
+         "ar": "اتشرفت",
+         "t": "piacere",
+         "p": "بياتشيريه"
         },
         {
-         "target": "piacere",
-         "ar": "تشرّفت",
-         "roman": "بياتشيريه"
+         "ar": "أنا مصري (راجل)",
+         "t": "sono egiziano",
+         "p": "سونو إيدجيتسيانو"
         }
        ],
        "sentences": [
         {
-         "target": "Ciao, mi chiamo Ahmed.",
-         "ar": "أهلاً، اسمي أحمد."
+         "t": "Mi chiamo Ahmed e sono egiziano.",
+         "ar": "اسمي أحمد وأنا مصري."
         },
         {
-         "target": "Buongiorno, come stai?",
-         "ar": "صباح الخير، إزيك؟"
+         "t": "Come stai? Bene, grazie, e tu?",
+         "ar": "عامل إيه؟ كويس الحمد لله، وإنت؟"
         },
         {
-         "target": "Sono egiziano.",
-         "ar": "أنا مصري."
+         "t": "Piacere di conoscerti.",
+         "ar": "اتشرفت بمعرفتك."
         },
         {
-         "target": "Grazie mille, arrivederci.",
-         "ar": "شكرًا جزيلًا، إلى اللقاء."
+         "t": "Di dove sei? Sono del Cairo.",
+         "ar": "إنت منين؟ أنا من القاهرة."
         }
        ],
        "exercises": [
         {
-         "type": "choice",
-         "q": "إزاي تقول «شكرًا»؟",
+         "q_ar": "ازاي تقول \"شكراً\" بالإيطالي؟",
          "options": [
           "grazie",
+          "prego",
           "scusi",
           "ciao"
          ],
-         "answer": 0,
-         "explain_ar": "grazie = شكرًا."
+         "answer": 0
         },
         {
-         "type": "choice",
-         "q": "«اسمي أحمد» بالإيطالي:",
+         "q_ar": "كمّل الجملة: Mi ___ Ahmed. (اسمي أحمد)",
          "options": [
-          "Sono Ahmed",
-          "Mi chiamo Ahmed",
-          "Ho Ahmed"
+          "chiami",
+          "chiamo",
+          "chiama",
+          "chiamano"
          ],
-         "answer": 1,
-         "explain_ar": "mi chiamo = اسمي."
+         "answer": 1
         },
         {
-         "type": "choice",
-         "q": "«صباح الخير»:",
+         "q_ar": "حد قالك \"grazie\"، ترد بإيه؟",
          "options": [
-          "buonasera",
-          "buongiorno",
-          "buonanotte"
-         ],
-         "answer": 1,
-         "explain_ar": "buongiorno للصباح."
-        },
-        {
-         "type": "choice",
-         "q": "الرد على «come stai?»:",
-         "options": [
-          "bene, grazie",
-          "per favore",
+          "ciao",
+          "buonanotte",
+          "arrivederci",
           "prego"
          ],
-         "answer": 0,
-         "explain_ar": "bene, grazie = كويس، شكرًا."
+         "answer": 3
         },
         {
-         "type": "choice",
-         "q": "«لو سمحت»:",
+         "q_ar": "بتقول إيه قبل ما تنام؟",
          "options": [
-          "per favore",
-          "grazie",
-          "scusi"
+          "buonanotte",
+          "buongiorno",
+          "buonasera",
+          "prego"
          ],
-         "answer": 0,
-         "explain_ar": "per favore = لو سمحت."
+         "answer": 0
+        },
+        {
+         "q_ar": "أنا مصري (راجل). كمّل: Sono ___",
+         "options": [
+          "egiziane",
+          "egiziana",
+          "egiziani",
+          "egiziano"
+         ],
+         "answer": 3
         }
        ]
       },
       {
-       "id": "it-a1-u2",
-       "title_ar": "الأرقام والسوق",
-       "goal_ar": "تشتري حاجة وتفهم السعر والأرقام من واحد لعشرة.",
+       "id": "it-a1-02",
+       "title_ar": "الأرقام والوقت والأيام",
+       "icon": "⏰",
        "vocab": [
         {
-         "target": "uno",
          "ar": "واحد",
-         "roman": "أونو"
+         "t": "uno",
+         "p": "أونو"
         },
         {
-         "target": "due",
          "ar": "اتنين",
-         "roman": "دويه"
+         "t": "due",
+         "p": "دوّيه"
         },
         {
-         "target": "tre",
          "ar": "تلاتة",
-         "roman": "تريه"
+         "t": "tre",
+         "p": "تريه"
         },
         {
-         "target": "quattro",
          "ar": "أربعة",
-         "roman": "كواترو"
+         "t": "quattro",
+         "p": "كواتّرو"
         },
         {
-         "target": "cinque",
          "ar": "خمسة",
-         "roman": "تشينكويه"
+         "t": "cinque",
+         "p": "تشينكوِيه"
         },
         {
-         "target": "sei",
-         "ar": "ستة",
-         "roman": "سيي"
-        },
-        {
-         "target": "sette",
-         "ar": "سبعة",
-         "roman": "سيتّيه"
-        },
-        {
-         "target": "otto",
-         "ar": "تمانية",
-         "roman": "أوتو"
-        },
-        {
-         "target": "nove",
-         "ar": "تسعة",
-         "roman": "نوفيه"
-        },
-        {
-         "target": "dieci",
          "ar": "عشرة",
-         "roman": "دييتشي"
+         "t": "dieci",
+         "p": "دييتشي"
         },
         {
-         "target": "quanto costa?",
-         "ar": "بكام؟",
-         "roman": "كوانتو كوستا"
+         "ar": "عشرين",
+         "t": "venti",
+         "p": "ڤينتي"
         },
         {
-         "target": "acqua",
-         "ar": "ميه",
-         "roman": "أكوا"
+         "ar": "مية",
+         "t": "cento",
+         "p": "تشينتو"
+        },
+        {
+         "ar": "الاتنين (اليوم)",
+         "t": "lunedì",
+         "p": "لونيدي"
+        },
+        {
+         "ar": "السبت",
+         "t": "sabato",
+         "p": "سابّاتو"
+        },
+        {
+         "ar": "النهارده",
+         "t": "oggi",
+         "p": "أودجي"
+        },
+        {
+         "ar": "بكرة",
+         "t": "domani",
+         "p": "دومانِي"
         }
        ],
        "sentences": [
         {
-         "target": "Quanto costa questo?",
-         "ar": "ده بكام؟"
+         "t": "Che ore sono? Sono le tre.",
+         "ar": "الساعة كام؟ الساعة تلاتة."
         },
         {
-         "target": "Vorrei due chili di pane.",
-         "ar": "عايز كيلوين عيش."
+         "t": "Oggi è lunedì, domani è martedì.",
+         "ar": "النهارده الاتنين وبكرة التلات."
         },
         {
-         "target": "Un caffè, per favore.",
-         "ar": "قهوة، لو سمحت."
+         "t": "Il corso comincia alle nove.",
+         "ar": "الكورس بيبدأ الساعة تسعة."
         },
         {
-         "target": "Sono cinque euro.",
-         "ar": "خمسة يورو."
+         "t": "Quanti anni hai? Ho venticinque anni.",
+         "ar": "عندك كام سنة؟ عندي خمسة وعشرين سنة."
         }
        ],
        "exercises": [
         {
-         "type": "choice",
-         "q": "«بكام؟»",
-         "options": [
-          "quanto costa?",
-          "come stai?",
-          "dove sono?"
-         ],
-         "answer": 0,
-         "explain_ar": "quanto costa = بكام."
-        },
-        {
-         "type": "choice",
-         "q": "رقم ٧:",
+         "q_ar": "ازاي تقول \"خمسة\"؟",
          "options": [
           "sei",
+          "cinque",
           "sette",
-          "nove"
-         ],
-         "answer": 1,
-         "explain_ar": "sette = سبعة."
-        },
-        {
-         "type": "choice",
-         "q": "«ميه» بالإيطالي:",
-         "options": [
-          "pane",
-          "acqua",
-          "vino"
-         ],
-         "answer": 1,
-         "explain_ar": "acqua = ميه."
-        },
-        {
-         "type": "choice",
-         "q": "«عايز اتنين»:",
-         "options": [
-          "due",
-          "dieci",
           "tre"
          ],
-         "answer": 0,
-         "explain_ar": "due = اتنين."
+         "answer": 1
         },
         {
-         "type": "choice",
-         "q": "«خمسة يورو»:",
+         "q_ar": "إيه الكلمة اللي معناها \"بكرة\"؟",
          "options": [
-          "cinque euro",
-          "dieci euro",
-          "due euro"
+          "oggi",
+          "ieri",
+          "domani",
+          "sera"
          ],
-         "answer": 0,
-         "explain_ar": "cinque = خمسة."
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "code": "DE",
-   "name_ar": "الألماني",
-   "country_ar": "ألمانيا",
-   "speech": "de-DE",
-   "levels": [
-    {
-     "code": "A1",
-     "title_ar": "المستوى الأول A1",
-     "units": [
-      {
-       "id": "de-a1-u1",
-       "title_ar": "التحيات والتعريف بنفسك",
-       "goal_ar": "تسلّم وتقول اسمك وانت منين.",
-       "vocab": [
-        {
-         "target": "hallo",
-         "ar": "أهلاً",
-         "roman": "هالو"
+         "answer": 2
         },
         {
-         "target": "guten Morgen",
-         "ar": "صباح الخير",
-         "roman": "جوتن مورجن"
-        },
-        {
-         "target": "guten Tag",
-         "ar": "نهارك سعيد",
-         "roman": "جوتن تاج"
-        },
-        {
-         "target": "guten Abend",
-         "ar": "مساء الخير",
-         "roman": "جوتن آبند"
-        },
-        {
-         "target": "danke",
-         "ar": "شكرًا",
-         "roman": "دانكه"
-        },
-        {
-         "target": "bitte",
-         "ar": "لو سمحت / العفو",
-         "roman": "بيتّه"
-        },
-        {
-         "target": "entschuldigung",
-         "ar": "آسف / لو سمحت",
-         "roman": "إنتشولديجونج"
-        },
-        {
-         "target": "ja",
-         "ar": "أيوه",
-         "roman": "يا"
-        },
-        {
-         "target": "nein",
-         "ar": "لأ",
-         "roman": "نَين"
-        },
-        {
-         "target": "ich heiße",
-         "ar": "اسمي",
-         "roman": "إش هايسه"
-        },
-        {
-         "target": "wie geht es dir?",
-         "ar": "إزيك؟",
-         "roman": "في جيت إس دير"
-        },
-        {
-         "target": "freut mich",
-         "ar": "تشرّفت",
-         "roman": "فرويت ميش"
-        }
-       ],
-       "sentences": [
-        {
-         "target": "Hallo, ich heiße Ahmed.",
-         "ar": "أهلاً، اسمي أحمد."
-        },
-        {
-         "target": "Guten Tag, wie geht es Ihnen?",
-         "ar": "نهارك سعيد، إزيك؟"
-        },
-        {
-         "target": "Ich komme aus Ägypten.",
-         "ar": "أنا من مصر."
-        },
-        {
-         "target": "Danke schön, auf Wiedersehen.",
-         "ar": "شكرًا جزيلًا، إلى اللقاء."
-        }
-       ],
-       "exercises": [
-        {
-         "type": "choice",
-         "q": "«شكرًا» بالألماني:",
+         "q_ar": "كمّل: Oggi è ___, domani è domenica.",
          "options": [
-          "danke",
-          "bitte",
-          "hallo"
+          "sabato",
+          "lunedì",
+          "martedì",
+          "venerdì"
          ],
-         "answer": 0,
-         "explain_ar": "danke = شكرًا."
+         "answer": 0
         },
         {
-         "type": "choice",
-         "q": "«اسمي أحمد»:",
+         "q_ar": "ازاي تسأل عن الساعة؟",
          "options": [
-          "Ich heiße Ahmed",
-          "Ich bin Ahmed du",
-          "Ahmed heiße"
+          "Quanto costa?",
+          "Dove sei?",
+          "Come ti chiami?",
+          "Che ore sono?"
          ],
-         "answer": 0,
-         "explain_ar": "ich heiße = اسمي."
+         "answer": 3
         },
         {
-         "type": "choice",
-         "q": "«لأ»:",
+         "q_ar": "ازاي تقول \"عشرين\"؟",
          "options": [
-          "ja",
-          "nein",
-          "bitte"
+          "dieci",
+          "venti",
+          "cento",
+          "due"
          ],
-         "answer": 1,
-         "explain_ar": "nein = لأ."
-        },
-        {
-         "type": "choice",
-         "q": "«صباح الخير»:",
-         "options": [
-          "guten Abend",
-          "guten Morgen",
-          "guten Tag"
-         ],
-         "answer": 1,
-         "explain_ar": "guten Morgen للصباح."
-        },
-        {
-         "type": "choice",
-         "q": "«العفو / لو سمحت»:",
-         "options": [
-          "bitte",
-          "danke",
-          "nein"
-         ],
-         "answer": 0,
-         "explain_ar": "bitte بتستخدم للاتنين."
+         "answer": 1
         }
        ]
       },
       {
-       "id": "de-a1-u2",
-       "title_ar": "الأرقام والسوق",
-       "goal_ar": "تشتري حاجة وتفهم السعر والأرقام.",
+       "id": "it-a1-03",
+       "title_ar": "الفلوس والأسعار والدفع",
+       "icon": "💶",
        "vocab": [
         {
-         "target": "eins",
-         "ar": "واحد",
-         "roman": "آينس"
+         "ar": "يورو",
+         "t": "euro",
+         "p": "إيورو"
         },
         {
-         "target": "zwei",
-         "ar": "اتنين",
-         "roman": "تسفاي"
+         "ar": "سنت",
+         "t": "centesimo",
+         "p": "تشينتيزيمو"
         },
         {
-         "target": "drei",
-         "ar": "تلاتة",
-         "roman": "دراي"
-        },
-        {
-         "target": "vier",
-         "ar": "أربعة",
-         "roman": "فير"
-        },
-        {
-         "target": "fünf",
-         "ar": "خمسة",
-         "roman": "فونف"
-        },
-        {
-         "target": "sechs",
-         "ar": "ستة",
-         "roman": "زيكس"
-        },
-        {
-         "target": "sieben",
-         "ar": "سبعة",
-         "roman": "زيبن"
-        },
-        {
-         "target": "acht",
-         "ar": "تمانية",
-         "roman": "أخت"
-        },
-        {
-         "target": "neun",
-         "ar": "تسعة",
-         "roman": "نوين"
-        },
-        {
-         "target": "zehn",
-         "ar": "عشرة",
-         "roman": "تسين"
-        },
-        {
-         "target": "was kostet das?",
          "ar": "بكام ده؟",
-         "roman": "فاس كوستت داس"
+         "t": "quanto costa?",
+         "p": "كوانتو كوستا"
         },
         {
-         "target": "Wasser",
-         "ar": "ميه",
-         "roman": "فاسر"
+         "ar": "كاش (فلوس نقدية)",
+         "t": "contanti",
+         "p": "كونتانتيه"
+        },
+        {
+         "ar": "كارت",
+         "t": "carta",
+         "p": "كارتا"
+        },
+        {
+         "ar": "الباقي (الفكة)",
+         "t": "resto",
+         "p": "ريستو"
+        },
+        {
+         "ar": "الإيصال",
+         "t": "scontrino",
+         "p": "سكونتريينو"
+        },
+        {
+         "ar": "خصم",
+         "t": "sconto",
+         "p": "سكونتو"
+        },
+        {
+         "ar": "السعر",
+         "t": "prezzo",
+         "p": "بريتسو"
+        },
+        {
+         "ar": "الحساب (في المطعم)",
+         "t": "conto",
+         "p": "كونتو"
+        },
+        {
+         "ar": "يدفع",
+         "t": "pagare",
+         "p": "باجاريه"
+        },
+        {
+         "ar": "غالي",
+         "t": "caro",
+         "p": "كارو"
         }
        ],
        "sentences": [
         {
-         "target": "Was kostet das?",
+         "t": "Quanto costa questo?",
          "ar": "ده بكام؟"
         },
         {
-         "target": "Ich möchte zwei Kilo Brot.",
-         "ar": "عايز كيلوين عيش."
+         "t": "Costa cinque euro.",
+         "ar": "بخمسة يورو."
         },
         {
-         "target": "Einen Kaffee, bitte.",
-         "ar": "قهوة، لو سمحت."
+         "t": "Posso pagare con la carta?",
+         "ar": "أقدر أدفع بالكارت؟"
         },
         {
-         "target": "Das sind fünf Euro.",
-         "ar": "ده خمسة يورو."
+         "t": "Solo contanti, mi dispiace.",
+         "ar": "كاش بس، آسف."
         }
        ],
        "exercises": [
         {
-         "type": "choice",
-         "q": "«بكام ده؟»",
+         "q_ar": "ازاي تسأل عن السعر؟",
          "options": [
-          "was kostet das?",
-          "wie geht es dir?",
-          "wo ist das?"
+          "Dov'è?",
+          "Come stai?",
+          "Quanto costa?",
+          "Che ore sono?"
          ],
-         "answer": 0,
-         "explain_ar": "was kostet das = بكام."
+         "answer": 2
         },
         {
-         "type": "choice",
-         "q": "رقم ٧:",
+         "q_ar": "ازاي تقول \"كاش\"؟",
          "options": [
-          "sechs",
-          "sieben",
-          "neun"
+          "carta",
+          "contanti",
+          "resto",
+          "sconto"
          ],
-         "answer": 1,
-         "explain_ar": "sieben = سبعة."
+         "answer": 1
         },
         {
-         "type": "choice",
-         "q": "«ميه»:",
+         "q_ar": "كمّل: Posso ___ con la carta? (أدفع)",
          "options": [
-          "Brot",
-          "Wasser",
-          "Kaffee"
+          "pagare",
+          "pagato",
+          "pago",
+          "pagano"
          ],
-         "answer": 1,
-         "explain_ar": "Wasser = ميه."
+         "answer": 0
         },
         {
-         "type": "choice",
-         "q": "«اتنين»:",
+         "q_ar": "ازاي تقول \"الباقي\"؟",
          "options": [
-          "zwei",
-          "zehn",
-          "drei"
+          "prezzo",
+          "conto",
+          "sconto",
+          "resto"
          ],
-         "answer": 0,
-         "explain_ar": "zwei = اتنين."
+         "answer": 3
         },
         {
-         "type": "choice",
-         "q": "«خمسة يورو»:",
+         "q_ar": "ازاي تقول \"خصم\"؟",
          "options": [
-          "fünf Euro",
-          "zehn Euro",
-          "zwei Euro"
+          "sconto",
+          "euro",
+          "caro",
+          "carta"
          ],
-         "answer": 0,
-         "explain_ar": "fünf = خمسة."
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a1-04",
+       "title_ar": "التسوق",
+       "icon": "🛒",
+       "vocab": [
+        {
+         "ar": "السوبر ماركت",
+         "t": "supermercato",
+         "p": "سوبيرميركاتو"
+        },
+        {
+         "ar": "الصيدلية",
+         "t": "farmacia",
+         "p": "فارماتشيا"
+        },
+        {
+         "ar": "المحل",
+         "t": "negozio",
+         "p": "نيجوتسيو"
+        },
+        {
+         "ar": "العيش",
+         "t": "pane",
+         "p": "بانيه"
+        },
+        {
+         "ar": "اللبن",
+         "t": "latte",
+         "p": "لاتّيه"
+        },
+        {
+         "ar": "المية",
+         "t": "acqua",
+         "p": "أكوا"
+        },
+        {
+         "ar": "البيض",
+         "t": "uova",
+         "p": "أووڤا"
+        },
+        {
+         "ar": "الفاكهة",
+         "t": "frutta",
+         "p": "فروتّا"
+        },
+        {
+         "ar": "الخضار",
+         "t": "verdure",
+         "p": "ڤيردوريه"
+        },
+        {
+         "ar": "اللحمة",
+         "t": "carne",
+         "p": "كارنيه"
+        },
+        {
+         "ar": "تيشيرت",
+         "t": "maglietta",
+         "p": "مالْييتّا"
+        },
+        {
+         "ar": "الجزم",
+         "t": "scarpe",
+         "p": "سكاربيه"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Vorrei un chilo di mele, per favore.",
+         "ar": "عايز كيلو تفاح لو سمحت."
+        },
+        {
+         "t": "Dov'è la farmacia più vicina?",
+         "ar": "فين أقرب صيدلية؟"
+        },
+        {
+         "t": "Avete questa maglietta in taglia M?",
+         "ar": "عندكم التيشيرت ده مقاس ميديم؟"
+        },
+        {
+         "t": "Posso provarla?",
+         "ar": "أقدر أقيسه؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"عيش\"؟",
+         "options": [
+          "latte",
+          "pane",
+          "carne",
+          "frutta"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Vorrei un ___ di mele. (كيلو)",
+         "options": [
+          "chilo",
+          "litro",
+          "pane",
+          "euro"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تسأل لو عندهم مقاس؟",
+         "options": [
+          "Avete questa taglia?",
+          "Quanto costa?",
+          "Dov'è la stazione?",
+          "Che ore sono?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "تروح فين عشان تشتري دوا؟",
+         "options": [
+          "in farmacia",
+          "al ristorante",
+          "in stazione",
+          "in questura"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"لبن\"؟",
+         "options": [
+          "acqua",
+          "uova",
+          "latte",
+          "pane"
+         ],
+         "answer": 2
+        }
+       ]
+      },
+      {
+       "id": "it-a1-05",
+       "title_ar": "الاتجاهات والمواصلات",
+       "icon": "🚌",
+       "vocab": [
+        {
+         "ar": "فين؟",
+         "t": "dove?",
+         "p": "دوڤيه"
+        },
+        {
+         "ar": "على اليمين",
+         "t": "a destra",
+         "p": "أ ديستْرا"
+        },
+        {
+         "ar": "على الشمال",
+         "t": "a sinistra",
+         "p": "أ سينيستْرا"
+        },
+        {
+         "ar": "على طول",
+         "t": "dritto",
+         "p": "دريتّو"
+        },
+        {
+         "ar": "قريب",
+         "t": "vicino",
+         "p": "ڤيتشينو"
+        },
+        {
+         "ar": "بعيد",
+         "t": "lontano",
+         "p": "لونتانو"
+        },
+        {
+         "ar": "المحطة",
+         "t": "stazione",
+         "p": "ستاتسيّوني"
+        },
+        {
+         "ar": "موقف الأتوبيس",
+         "t": "fermata",
+         "p": "فيرماتا"
+        },
+        {
+         "ar": "الأتوبيس",
+         "t": "autobus",
+         "p": "أوتوبوس"
+        },
+        {
+         "ar": "القطر",
+         "t": "treno",
+         "p": "ترينو"
+        },
+        {
+         "ar": "التذكرة",
+         "t": "biglietto",
+         "p": "بيلْييتّو"
+        },
+        {
+         "ar": "المترو",
+         "t": "metropolitana",
+         "p": "ميتروبوليتانا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Scusi, dov'è la stazione?",
+         "ar": "لو سمحت، فين المحطة؟"
+        },
+        {
+         "t": "Vada dritto e poi giri a destra.",
+         "ar": "امشي على طول وبعدين لف يمين."
+        },
+        {
+         "t": "Un biglietto per Milano, per favore.",
+         "ar": "تذكرة لميلانو لو سمحت."
+        },
+        {
+         "t": "A che ora parte il prossimo treno?",
+         "ar": "القطر الجاي بيمشي الساعة كام؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"على طول\"؟",
+         "options": [
+          "dritto",
+          "vicino",
+          "lontano",
+          "destra"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Giri a ___. (يمين)",
+         "options": [
+          "sinistra",
+          "destra",
+          "dritto",
+          "stazione"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"محطة\"؟",
+         "options": [
+          "fermata",
+          "biglietto",
+          "stazione",
+          "treno"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تسأل عن مكان؟",
+         "options": [
+          "Quanto costa?",
+          "Come stai?",
+          "Che ore sono?",
+          "Dov'è...?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"تذكرة\"؟",
+         "options": [
+          "biglietto",
+          "treno",
+          "autobus",
+          "prezzo"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a1-06",
+       "title_ar": "الدكتور والصحة",
+       "icon": "🏥",
+       "vocab": [
+        {
+         "ar": "الدكتور",
+         "t": "medico",
+         "p": "ميديكو"
+        },
+        {
+         "ar": "المستشفى",
+         "t": "ospedale",
+         "p": "أوسبيدالي"
+        },
+        {
+         "ar": "الدوا",
+         "t": "medicina",
+         "p": "ميديتشينا"
+        },
+        {
+         "ar": "الألم",
+         "t": "dolore",
+         "p": "دولوريه"
+        },
+        {
+         "ar": "صداع",
+         "t": "mal di testa",
+         "p": "مال دي تيستا"
+        },
+        {
+         "ar": "حرارة / حمى",
+         "t": "febbre",
+         "p": "فيبريه"
+        },
+        {
+         "ar": "كحة",
+         "t": "tosse",
+         "p": "توسّيه"
+        },
+        {
+         "ar": "الروشتة",
+         "t": "ricetta",
+         "p": "ريتشيتّا"
+        },
+        {
+         "ar": "الطوارئ",
+         "t": "pronto soccorso",
+         "p": "برونتو سوكّورسو"
+        },
+        {
+         "ar": "حساسية",
+         "t": "allergia",
+         "p": "أللِرْدجيا"
+        },
+        {
+         "ar": "ميعاد",
+         "t": "appuntamento",
+         "p": "أبّونتامينتو"
+        },
+        {
+         "ar": "إسعاف",
+         "t": "ambulanza",
+         "p": "أمبولانتسا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ho mal di testa e un po' di febbre.",
+         "ar": "عندي صداع وشوية حرارة."
+        },
+        {
+         "t": "Ho bisogno di un medico.",
+         "ar": "محتاج دكتور."
+        },
+        {
+         "t": "Ha la ricetta?",
+         "ar": "معاك روشتة؟"
+        },
+        {
+         "t": "Chiami un'ambulanza, per favore!",
+         "ar": "اتصل بالإسعاف لو سمحت!"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"عندي صداع\"؟",
+         "options": [
+          "Ho tosse",
+          "Ho mal di testa",
+          "Ho febbre",
+          "Ho fame"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "تروح فين في حالة طوارئ؟",
+         "options": [
+          "al supermercato",
+          "in banca",
+          "al pronto soccorso",
+          "in negozio"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Ho la ___. (حرارة)",
+         "options": [
+          "tosse",
+          "ricetta",
+          "medicina",
+          "febbre"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"روشتة\"؟",
+         "options": [
+          "ricetta",
+          "allergia",
+          "dolore",
+          "ospedale"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"إسعاف\"؟",
+         "options": [
+          "treno",
+          "ambulanza",
+          "farmacia",
+          "medico"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "it-a1-07",
+       "title_ar": "السكن والمالك والجيران",
+       "icon": "🏠",
+       "vocab": [
+        {
+         "ar": "البيت",
+         "t": "casa",
+         "p": "كازا"
+        },
+        {
+         "ar": "الشقة",
+         "t": "appartamento",
+         "p": "أبّارتامينتو"
+        },
+        {
+         "ar": "الإيجار",
+         "t": "affitto",
+         "p": "أفّيتّو"
+        },
+        {
+         "ar": "صاحب البيت",
+         "t": "proprietario",
+         "p": "بروبرييتاريو"
+        },
+        {
+         "ar": "العقد",
+         "t": "contratto",
+         "p": "كونتراتّو"
+        },
+        {
+         "ar": "الأوضة",
+         "t": "camera",
+         "p": "كاميرا"
+        },
+        {
+         "ar": "المطبخ",
+         "t": "cucina",
+         "p": "كوتشينا"
+        },
+        {
+         "ar": "الحمام",
+         "t": "bagno",
+         "p": "بانْيو"
+        },
+        {
+         "ar": "الجار",
+         "t": "vicino",
+         "p": "ڤيتشينو"
+        },
+        {
+         "ar": "المفتاح",
+         "t": "chiave",
+         "p": "كياڤيه"
+        },
+        {
+         "ar": "الفاتورة (كهربا/غاز)",
+         "t": "bolletta",
+         "p": "بولّيتّا"
+        },
+        {
+         "ar": "التدفئة",
+         "t": "riscaldamento",
+         "p": "ريسكالداميينتو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Cerco un appartamento in affitto.",
+         "ar": "بدور على شقة للإيجار."
+        },
+        {
+         "t": "Quanto costa l'affitto al mese?",
+         "ar": "الإيجار بكام في الشهر؟"
+        },
+        {
+         "t": "Le spese sono incluse?",
+         "ar": "المصاريف مشمولة؟"
+        },
+        {
+         "t": "Il riscaldamento non funziona.",
+         "ar": "التدفئة مش شغالة."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"إيجار\"؟",
+         "options": [
+          "affitto",
+          "chiave",
+          "bagno",
+          "casa"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Cerco una ___. (أوضة)",
+         "options": [
+          "affitto",
+          "camera",
+          "contratto",
+          "vicino"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تسأل لو المصاريف مشمولة؟",
+         "options": [
+          "Dove sei?",
+          "Quanto costa?",
+          "Che ore sono?",
+          "Le spese sono incluse?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"الجار\"؟",
+         "options": [
+          "cucina",
+          "chiave",
+          "vicino",
+          "bolletta"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"العقد\"؟",
+         "options": [
+          "contratto",
+          "casa",
+          "camera",
+          "affitto"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a1-08",
+       "title_ar": "الشغل ومكان الشغل",
+       "icon": "💼",
+       "vocab": [
+        {
+         "ar": "الشغل",
+         "t": "lavoro",
+         "p": "لاڤورو"
+        },
+        {
+         "ar": "المدير / الريس",
+         "t": "capo",
+         "p": "كابو"
+        },
+        {
+         "ar": "زميل",
+         "t": "collega",
+         "p": "كوليجا"
+        },
+        {
+         "ar": "المكتب",
+         "t": "ufficio",
+         "p": "أوففيتشو"
+        },
+        {
+         "ar": "المرتب",
+         "t": "stipendio",
+         "p": "ستيبينديو"
+        },
+        {
+         "ar": "مواعيد الشغل",
+         "t": "orario",
+         "p": "أوراريو"
+        },
+        {
+         "ar": "الوردية",
+         "t": "turno",
+         "p": "تورنو"
+        },
+        {
+         "ar": "الشركة",
+         "t": "ditta",
+         "p": "ديتّا"
+        },
+        {
+         "ar": "موقع البناء",
+         "t": "cantiere",
+         "p": "كانتييريه"
+        },
+        {
+         "ar": "الإجازة",
+         "t": "ferie",
+         "p": "فيريه"
+        },
+        {
+         "ar": "إجازة مرضي",
+         "t": "malattia",
+         "p": "مالاتّيا"
+        },
+        {
+         "ar": "إيصال المرتب",
+         "t": "busta paga",
+         "p": "بوستا باجا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Cerco lavoro come cameriere.",
+         "ar": "بدور على شغل كجرسون."
+        },
+        {
+         "t": "Lavoro in una ditta di pulizie.",
+         "ar": "بشتغل في شركة نظافة."
+        },
+        {
+         "t": "A che ora comincia il turno?",
+         "ar": "الوردية بتبدأ الساعة كام؟"
+        },
+        {
+         "t": "Quando prendo lo stipendio?",
+         "ar": "هاخد المرتب إمتى؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"مرتب\"؟",
+         "options": [
+          "ferie",
+          "stipendio",
+          "turno",
+          "ufficio"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Il mio ___ è gentile. (زميلي)",
+         "options": [
+          "collega",
+          "capo",
+          "lavoro",
+          "turno"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"إجازة\"؟",
+         "options": [
+          "orario",
+          "ditta",
+          "ferie",
+          "cantiere"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تسأل عن بداية الوردية؟",
+         "options": [
+          "Quanto costa?",
+          "Dov'è l'ufficio?",
+          "Come stai?",
+          "A che ora comincia il turno?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"الريس / المدير\"؟",
+         "options": [
+          "capo",
+          "collega",
+          "ditta",
+          "lavoro"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a1-09",
+       "title_ar": "المطعم والكافيه والأكل",
+       "icon": "🍽️",
+       "vocab": [
+        {
+         "ar": "المطعم",
+         "t": "ristorante",
+         "p": "ريستورانتيه"
+        },
+        {
+         "ar": "المنيو",
+         "t": "menu",
+         "p": "ميّنو"
+        },
+        {
+         "ar": "الترابيزة",
+         "t": "tavolo",
+         "p": "تافولو"
+        },
+        {
+         "ar": "الجرسون",
+         "t": "cameriere",
+         "p": "كامييريه"
+        },
+        {
+         "ar": "القهوة",
+         "t": "caffè",
+         "p": "كاففيه"
+        },
+        {
+         "ar": "البيتزا",
+         "t": "pizza",
+         "p": "بيتّسا"
+        },
+        {
+         "ar": "الفراخ",
+         "t": "pollo",
+         "p": "بولّو"
+        },
+        {
+         "ar": "السمك",
+         "t": "pesce",
+         "p": "بيشّيه"
+        },
+        {
+         "ar": "من غير لحم خنزير",
+         "t": "senza maiale",
+         "p": "سينتسا مايالي"
+        },
+        {
+         "ar": "الحساب",
+         "t": "conto",
+         "p": "كونتو"
+        },
+        {
+         "ar": "حلويات",
+         "t": "dolce",
+         "p": "دولتشيه"
+        },
+        {
+         "ar": "بالهنا والشفا",
+         "t": "buon appetito",
+         "p": "بوون أبّيتيتو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Un tavolo per due, per favore.",
+         "ar": "ترابيزة لاتنين لو سمحت."
+        },
+        {
+         "t": "Cosa mi consiglia?",
+         "ar": "إيه اللي تنصحني بيه؟"
+        },
+        {
+         "t": "C'è carne di maiale in questo piatto?",
+         "ar": "في لحم خنزير في الطبق ده؟"
+        },
+        {
+         "t": "Il conto, per favore.",
+         "ar": "الحساب لو سمحت."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تطلب الحساب؟",
+         "options": [
+          "Il conto, per favore.",
+          "Un tavolo, per favore.",
+          "Il menu, per favore.",
+          "Un caffè, per favore."
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"سمك\"؟",
+         "options": [
+          "pollo",
+          "carne",
+          "dolce",
+          "pesce"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Un ___ per due. (ترابيزة)",
+         "options": [
+          "conto",
+          "menu",
+          "tavolo",
+          "pesce"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تسأل لو في لحم خنزير؟",
+         "options": [
+          "C'è carne di maiale?",
+          "Quanto costa?",
+          "Dov'è il bagno?",
+          "Che ore sono?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"بالهنا والشفا\"؟",
+         "options": [
+          "buonanotte",
+          "buon appetito",
+          "arrivederci",
+          "prego"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "it-a1-10",
+       "title_ar": "المصالح الحكومية والطوارئ",
+       "icon": "🏛️",
+       "vocab": [
+        {
+         "ar": "مكتب الشرطة للأجانب",
+         "t": "questura",
+         "p": "كويستورا"
+        },
+        {
+         "ar": "البلدية",
+         "t": "comune",
+         "p": "كوموني"
+        },
+        {
+         "ar": "تصريح الإقامة",
+         "t": "permesso di soggiorno",
+         "p": "بيرميسّو دي سوجّورنو"
+        },
+        {
+         "ar": "الورقة / المستند",
+         "t": "documento",
+         "p": "دوكومينتو"
+        },
+        {
+         "ar": "جواز السفر",
+         "t": "passaporto",
+         "p": "باسّابورتو"
+        },
+        {
+         "ar": "الإقامة (تسجيل السكن)",
+         "t": "residenza",
+         "p": "ريزيدينتسا"
+        },
+        {
+         "ar": "الرقم الضريبي",
+         "t": "codice fiscale",
+         "p": "كوديتشيه فيسكالي"
+        },
+        {
+         "ar": "الشباك",
+         "t": "sportello",
+         "p": "سبورتيلّو"
+        },
+        {
+         "ar": "الاستمارة",
+         "t": "modulo",
+         "p": "مودولو"
+        },
+        {
+         "ar": "النجدة!",
+         "t": "aiuto!",
+         "p": "أيوتو"
+        },
+        {
+         "ar": "الشرطة",
+         "t": "polizia",
+         "p": "بوليتسيا"
+        },
+        {
+         "ar": "ألو (في التليفون)",
+         "t": "pronto",
+         "p": "برونتو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Devo rinnovare il permesso di soggiorno.",
+         "ar": "لازم أجدد تصريح الإقامة."
+        },
+        {
+         "t": "Dove posso trovare il modulo?",
+         "ar": "ألاقي الاستمارة فين؟"
+        },
+        {
+         "t": "Ho bisogno di aiuto, chiami la polizia!",
+         "ar": "محتاج مساعدة، اتصل بالشرطة!"
+        },
+        {
+         "t": "Pronto? Sono Ahmed, ho un appuntamento in questura.",
+         "ar": "ألو؟ أنا أحمد، عندي ميعاد في الكويستورا."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"تصريح الإقامة\"؟",
+         "options": [
+          "codice fiscale",
+          "permesso di soggiorno",
+          "passaporto",
+          "residenza"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "بترد إزاي على التليفون؟",
+         "options": [
+          "Prego?",
+          "Pronto?",
+          "Arrivederci?",
+          "Grazie?"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"النجدة!\"؟",
+         "options": [
+          "Piacere!",
+          "Prego!",
+          "Scusi!",
+          "Aiuto!"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Devo andare in ___ per il permesso. (الكويستورا)",
+         "options": [
+          "comune",
+          "banca",
+          "ospedale",
+          "questura"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"استمارة\"؟",
+         "options": [
+          "modulo",
+          "sportello",
+          "passaporto",
+          "comune"
+         ],
+         "answer": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title_ar": "المستوى الثاني (A2): تتكلم براحتك",
+     "units": [
+      {
+       "id": "it-a2-01",
+       "title_ar": "العيلة وتتكلم عن نفسك",
+       "icon": "👨‍👩‍👧",
+       "vocab": [
+        {
+         "ar": "العيلة",
+         "t": "famiglia",
+         "p": "فاميليا"
+        },
+        {
+         "ar": "مراتي",
+         "t": "moglie",
+         "p": "مولْييه"
+        },
+        {
+         "ar": "جوزي",
+         "t": "marito",
+         "p": "ماريتو"
+        },
+        {
+         "ar": "ابن",
+         "t": "figlio",
+         "p": "فيلْيو"
+        },
+        {
+         "ar": "بنت",
+         "t": "figlia",
+         "p": "فيلْيا"
+        },
+        {
+         "ar": "أخ",
+         "t": "fratello",
+         "p": "فراتيللو"
+        },
+        {
+         "ar": "أخت",
+         "t": "sorella",
+         "p": "سوريللا"
+        },
+        {
+         "ar": "الأهل (الأب والأم)",
+         "t": "genitori",
+         "p": "جينيتوري"
+        },
+        {
+         "ar": "الجد",
+         "t": "nonno",
+         "p": "نونّو"
+        },
+        {
+         "ar": "يسكن",
+         "t": "abitare",
+         "p": "أبيتاريه"
+        },
+        {
+         "ar": "يتكلم",
+         "t": "parlare",
+         "p": "بارلاريه"
+        },
+        {
+         "ar": "أجنبي",
+         "t": "straniero",
+         "p": "ستراندجيريو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Abito a Milano con mia moglie e mio figlio.",
+         "ar": "أنا ساكن في ميلانو مع مراتي وابني."
+        },
+        {
+         "t": "Sono in Italia da due mesi.",
+         "ar": "أنا في إيطاليا من شهرين."
+        },
+        {
+         "t": "Parlo un po' di italiano, ma capisco bene.",
+         "ar": "بتكلم إيطالي شوية، بس بفهم كويس."
+        },
+        {
+         "t": "Ho due fratelli e una sorella.",
+         "ar": "عندي أخوين وأخت."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "كمّل: Ho una ___. (أخت)",
+         "options": [
+          "sorella",
+          "fratello",
+          "figlio",
+          "nonno"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"أهلي (أبويا وأمي)\"؟",
+         "options": [
+          "i miei nonni",
+          "i miei figli",
+          "i miei genitori",
+          "i miei fratelli"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Sono in Italia ___ due mesi.",
+         "options": [
+          "a",
+          "da",
+          "di",
+          "su"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"ابني\"؟",
+         "options": [
+          "mia figlia",
+          "mio figlio",
+          "mio marito",
+          "mia moglie"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"مراتي\"؟",
+         "options": [
+          "mia moglie",
+          "mio marito",
+          "mia sorella",
+          "mio fratello"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a2-02",
+       "title_ar": "الوقت والشهور والمواعيد",
+       "icon": "📅",
+       "vocab": [
+        {
+         "ar": "الأسبوع",
+         "t": "settimana",
+         "p": "سيتّيمانا"
+        },
+        {
+         "ar": "الشهر",
+         "t": "mese",
+         "p": "ميزيه"
+        },
+        {
+         "ar": "السنة",
+         "t": "anno",
+         "p": "أنّو"
+        },
+        {
+         "ar": "امبارح",
+         "t": "ieri",
+         "p": "ييريه"
+        },
+        {
+         "ar": "بدري",
+         "t": "presto",
+         "p": "بريستو"
+        },
+        {
+         "ar": "متأخر",
+         "t": "tardi",
+         "p": "تاردي"
+        },
+        {
+         "ar": "يناير",
+         "t": "gennaio",
+         "p": "دجينّايو"
+        },
+        {
+         "ar": "مارس",
+         "t": "marzo",
+         "p": "مارتسو"
+        },
+        {
+         "ar": "يوليو",
+         "t": "luglio",
+         "p": "لولْيو"
+        },
+        {
+         "ar": "ديسمبر",
+         "t": "dicembre",
+         "p": "ديتشيمبريه"
+        },
+        {
+         "ar": "ونص (في الساعة)",
+         "t": "e mezza",
+         "p": "إي ميدّزا"
+        },
+        {
+         "ar": "وربع",
+         "t": "e un quarto",
+         "p": "إي أون كوارتو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ieri sono andato al lavoro alle otto.",
+         "ar": "امبارح رحت الشغل الساعة تمانية."
+        },
+        {
+         "t": "La visita è il quindici marzo alle dieci e mezza.",
+         "ar": "الكشف يوم خمستاشر مارس الساعة عشرة ونص."
+        },
+        {
+         "t": "Sono arrivato a dicembre.",
+         "ar": "أنا وصلت في ديسمبر."
+        },
+        {
+         "t": "Ci vediamo fra una settimana.",
+         "ar": "هنتقابل بعد أسبوع."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"امبارح\"؟",
+         "options": [
+          "domani",
+          "oggi",
+          "ieri",
+          "presto"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Sono arrivato ___ dicembre.",
+         "options": [
+          "a",
+          "di",
+          "su",
+          "con"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"الساعة تمانية ونص\"؟",
+         "options": [
+          "Sono le otto e mezza",
+          "Sono le otto e un quarto",
+          "Sono le nove",
+          "Sono le otto"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"بدري\"؟",
+         "options": [
+          "tardi",
+          "presto",
+          "ieri",
+          "mese"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"بعد أسبوع\"؟",
+         "options": [
+          "fra un mese",
+          "fra un anno",
+          "fra una settimana",
+          "fra un giorno"
+         ],
+         "answer": 2
+        }
+       ]
+      },
+      {
+       "id": "it-a2-03",
+       "title_ar": "البنك والفلوس",
+       "icon": "🏦",
+       "vocab": [
+        {
+         "ar": "البنك",
+         "t": "banca",
+         "p": "بانكا"
+        },
+        {
+         "ar": "الحساب البنكي",
+         "t": "conto corrente",
+         "p": "كونتو كورّينتيه"
+        },
+        {
+         "ar": "تحويل بنكي",
+         "t": "bonifico",
+         "p": "بونيفيكو"
+        },
+        {
+         "ar": "يسحب",
+         "t": "prelevare",
+         "p": "بريليفاريه"
+        },
+        {
+         "ar": "يودع",
+         "t": "versare",
+         "p": "ڤيرساريه"
+        },
+        {
+         "ar": "الرصيد",
+         "t": "saldo",
+         "p": "سالدو"
+        },
+        {
+         "ar": "العمولة",
+         "t": "commissione",
+         "p": "كومّيسّيونيه"
+        },
+        {
+         "ar": "كارت الائتمان",
+         "t": "carta di credito",
+         "p": "كارتا دي كريديتو"
+        },
+        {
+         "ar": "رقم الحساب الدولي",
+         "t": "IBAN",
+         "p": "إيبان"
+        },
+        {
+         "ar": "القسط",
+         "t": "rata",
+         "p": "راتا"
+        },
+        {
+         "ar": "يوفر",
+         "t": "risparmiare",
+         "p": "ريسبارمياريه"
+        },
+        {
+         "ar": "يبعت فلوس",
+         "t": "inviare soldi",
+         "p": "إنڤياريه سولدي"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Vorrei aprire un conto corrente.",
+         "ar": "عايز أفتح حساب في البنك."
+        },
+        {
+         "t": "Posso fare un bonifico all'estero?",
+         "ar": "أقدر أعمل تحويل لبره؟"
+        },
+        {
+         "t": "Quanto costa la commissione?",
+         "ar": "العمولة بكام؟"
+        },
+        {
+         "t": "Voglio prelevare cento euro.",
+         "ar": "عايز أسحب مية يورو."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يسحب\"؟",
+         "options": [
+          "versare",
+          "prelevare",
+          "risparmiare",
+          "pagare"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"العمولة\"؟",
+         "options": [
+          "commissione",
+          "rata",
+          "saldo",
+          "banca"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Vorrei aprire un ___. (حساب)",
+         "options": [
+          "bonifico",
+          "saldo",
+          "conto corrente",
+          "IBAN"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"الرصيد\"؟",
+         "options": [
+          "rata",
+          "saldo",
+          "conto",
+          "banca"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"تحويل بنكي\"؟",
+         "options": [
+          "prelievo",
+          "saldo",
+          "rata",
+          "bonifico"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "it-a2-04",
+       "title_ar": "الملابس والمرتجعات",
+       "icon": "👕",
+       "vocab": [
+        {
+         "ar": "المقاس",
+         "t": "taglia",
+         "p": "تاليا"
+        },
+        {
+         "ar": "يقيس (يجرب)",
+         "t": "provare",
+         "p": "بروڤاريه"
+        },
+        {
+         "ar": "غرفة القياس",
+         "t": "camerino",
+         "p": "كامّيرينو"
+        },
+        {
+         "ar": "كبير قوي",
+         "t": "troppo grande",
+         "p": "تروبّو جراندِه"
+        },
+        {
+         "ar": "صغير قوي",
+         "t": "troppo piccolo",
+         "p": "تروبّو بيكّولو"
+        },
+        {
+         "ar": "استرجاع فلوس",
+         "t": "rimborso",
+         "p": "ريمبورسو"
+        },
+        {
+         "ar": "يبدّل",
+         "t": "cambiare",
+         "p": "كامبياريه"
+        },
+        {
+         "ar": "الإيصال",
+         "t": "ricevuta",
+         "p": "ريتشيڤوتا"
+        },
+        {
+         "ar": "عرض",
+         "t": "offerta",
+         "p": "أففيرتا"
+        },
+        {
+         "ar": "تخفيضات",
+         "t": "saldi",
+         "p": "سالدي"
+        },
+        {
+         "ar": "الكيس",
+         "t": "sacchetto",
+         "p": "ساكّيتّو"
+        },
+        {
+         "ar": "جاكيت",
+         "t": "giacca",
+         "p": "دجاكّا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Posso provare questa giacca?",
+         "ar": "أقدر أقيس الجاكيت ده؟"
+        },
+        {
+         "t": "È troppo grande, avete una taglia più piccola?",
+         "ar": "كبير عليا قوي، عندكم مقاس أصغر؟"
+        },
+        {
+         "t": "Vorrei cambiare questa maglietta.",
+         "ar": "عايز أبدّل التيشيرت ده."
+        },
+        {
+         "t": "Posso avere il rimborso?",
+         "ar": "أقدر أسترجع فلوسي؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يقيس\"؟",
+         "options": [
+          "provare",
+          "cambiare",
+          "pagare",
+          "comprare"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: È troppo ___. (كبير)",
+         "options": [
+          "piccolo",
+          "caro",
+          "grande",
+          "presto"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"استرجاع فلوس\"؟",
+         "options": [
+          "saldi",
+          "offerta",
+          "taglia",
+          "rimborso"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"تخفيضات\"؟",
+         "options": [
+          "saldi",
+          "taglia",
+          "ricevuta",
+          "sacchetto"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"يبدّل\"؟",
+         "options": [
+          "provare",
+          "cambiare",
+          "pagare",
+          "aprire"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "it-a2-05",
+       "title_ar": "المواصلات والسفر",
+       "icon": "🚆",
+       "vocab": [
+        {
+         "ar": "الاشتراك الشهري",
+         "t": "abbonamento",
+         "p": "أبّوناميينتو"
+        },
+        {
+         "ar": "الترام",
+         "t": "tram",
+         "p": "ترام"
+        },
+        {
+         "ar": "المطار",
+         "t": "aeroporto",
+         "p": "أيروبورتو"
+        },
+        {
+         "ar": "ينزل",
+         "t": "scendere",
+         "p": "شيندِريه"
+        },
+        {
+         "ar": "يطلع / يركب",
+         "t": "salire",
+         "p": "ساليريه"
+        },
+        {
+         "ar": "يغيّر الخط",
+         "t": "cambiare linea",
+         "p": "كامبياريه لينيا"
+        },
+        {
+         "ar": "تأخير",
+         "t": "ritardo",
+         "p": "ريتاردو"
+        },
+        {
+         "ar": "إضراب",
+         "t": "sciopero",
+         "p": "شوبيرو"
+        },
+        {
+         "ar": "التقاطع",
+         "t": "incrocio",
+         "p": "إنكروتشو"
+        },
+        {
+         "ar": "الإشارة",
+         "t": "semaforo",
+         "p": "سيمافورو"
+        },
+        {
+         "ar": "الرصيف",
+         "t": "binario",
+         "p": "بينّاريو"
+        },
+        {
+         "ar": "شباك التذاكر",
+         "t": "biglietteria",
+         "p": "بيلْييتّيريا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Scusi, a quale fermata devo scendere?",
+         "ar": "لو سمحت، أنزل في أنهي محطة؟"
+        },
+        {
+         "t": "Il treno ha un'ora di ritardo.",
+         "ar": "القطر متأخر ساعة."
+        },
+        {
+         "t": "Dobbiamo cambiare linea alla prossima fermata.",
+         "ar": "لازم نغيّر الخط في المحطة الجاية."
+        },
+        {
+         "t": "Quanto tempo ci vuole per arrivare all'aeroporto?",
+         "ar": "الوصول للمطار بياخد قد إيه؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"ينزل\"؟",
+         "options": [
+          "salire",
+          "scendere",
+          "partire",
+          "arrivare"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"تأخير\"؟",
+         "options": [
+          "ritardo",
+          "sciopero",
+          "binario",
+          "incrocio"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Il treno ha un'ora di ___.",
+         "options": [
+          "sciopero",
+          "binario",
+          "abbonamento",
+          "ritardo"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"الاشتراك الشهري\"؟",
+         "options": [
+          "biglietteria",
+          "abbonamento",
+          "aeroporto",
+          "tram"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"إضراب\"؟",
+         "options": [
+          "ritardo",
+          "incrocio",
+          "sciopero",
+          "semaforo"
+         ],
+         "answer": 2
+        }
+       ]
+      },
+      {
+       "id": "it-a2-06",
+       "title_ar": "عند الدكتور: التفاصيل",
+       "icon": "🩺",
+       "vocab": [
+        {
+         "ar": "الكشف",
+         "t": "visita",
+         "p": "ڤيزيتا"
+        },
+        {
+         "ar": "تحاليل الدم",
+         "t": "esami del sangue",
+         "p": "إيزامي ديل سانجوي"
+        },
+        {
+         "ar": "الضغط",
+         "t": "pressione",
+         "p": "بريسّيونيه"
+        },
+        {
+         "ar": "أقراص",
+         "t": "compresse",
+         "p": "كومبريسّيه"
+        },
+        {
+         "ar": "شراب",
+         "t": "sciroppo",
+         "p": "شيروبّو"
+        },
+        {
+         "ar": "مضاد حيوي",
+         "t": "antibiotico",
+         "p": "أنتيبيوتيكو"
+        },
+        {
+         "ar": "ثلاث مرات في اليوم",
+         "t": "tre volte al giorno",
+         "p": "تريه ڤولتيه آل جورنو"
+        },
+        {
+         "ar": "آثار جانبية",
+         "t": "effetti collaterali",
+         "p": "إيفّيتّي كوللاتيراليه"
+        },
+        {
+         "ar": "عندي حساسية من...",
+         "t": "sono allergico a...",
+         "p": "سونو أللِرجيكو آ"
+        },
+        {
+         "ar": "بيوجعني",
+         "t": "mi fa male",
+         "p": "مي فا ماليه"
+        },
+        {
+         "ar": "الراحة",
+         "t": "riposo",
+         "p": "ريبوزو"
+        },
+        {
+         "ar": "التحويل لأخصائي",
+         "t": "visita specialistica",
+         "p": "ڤيزيتا سبيتشاليستيكا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Mi fa male la schiena da tre giorni.",
+         "ar": "ضهري بيوجعني من تلات أيام."
+        },
+        {
+         "t": "Prenda una compressa tre volte al giorno.",
+         "ar": "خد قرص تلات مرات في اليوم."
+        },
+        {
+         "t": "Sono allergico alla penicillina.",
+         "ar": "عندي حساسية من البنسلين."
+        },
+        {
+         "t": "Devo fare gli esami del sangue?",
+         "ar": "لازم أعمل تحاليل دم؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"بيوجعني\"؟",
+         "options": [
+          "mi fa male",
+          "mi piace",
+          "mi chiamo",
+          "mi dispiace"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"ثلاث مرات في اليوم\"؟",
+         "options": [
+          "una volta al mese",
+          "tre volte al giorno",
+          "due volte a settimana",
+          "ogni sera"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Sono ___ alla penicillina. (عندي حساسية)",
+         "options": [
+          "stanco",
+          "allergico",
+          "malato",
+          "felice"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"تحاليل الدم\"؟",
+         "options": [
+          "gli esami del sangue",
+          "la pressione",
+          "lo sciroppo",
+          "il riposo"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"مضاد حيوي\"؟",
+         "options": [
+          "compresse",
+          "visita",
+          "effetti collaterali",
+          "antibiotico"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "it-a2-07",
+       "title_ar": "السكن: العقد والمشاكل",
+       "icon": "🔑",
+       "vocab": [
+        {
+         "ar": "التأمين (مبلغ مقدم)",
+         "t": "caparra",
+         "p": "كابّارّا"
+        },
+        {
+         "ar": "المستأجر",
+         "t": "inquilino",
+         "p": "إنكويلينو"
+        },
+        {
+         "ar": "مصاريف العمارة",
+         "t": "spese condominiali",
+         "p": "سبيزيه كوندوميينياليه"
+        },
+        {
+         "ar": "عطل",
+         "t": "guasto",
+         "p": "جواستو"
+        },
+        {
+         "ar": "السباك",
+         "t": "idraulico",
+         "p": "إيدراوليكو"
+        },
+        {
+         "ar": "الخدمات (كهربا ومية وغاز)",
+         "t": "utenze",
+         "p": "أوتينتسيه"
+        },
+        {
+         "ar": "جيران دوشة",
+         "t": "vicini rumorosi",
+         "p": "ڤيتشيني روموروزي"
+        },
+        {
+         "ar": "يأجّر",
+         "t": "affittare",
+         "p": "أففيتّاريه"
+        },
+        {
+         "ar": "مدة العقد",
+         "t": "durata del contratto",
+         "p": "دوراتا ديل كونتراتّو"
+        },
+        {
+         "ar": "يلغي العقد",
+         "t": "disdire",
+         "p": "ديزديريه"
+        },
+        {
+         "ar": "مفروش",
+         "t": "ammobiliato",
+         "p": "أمّوبيلْياتو"
+        },
+        {
+         "ar": "الدور",
+         "t": "piano",
+         "p": "بيانو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Devo pagare una caparra di due mensilità.",
+         "ar": "لازم أدفع تأمين شهرين."
+        },
+        {
+         "t": "C'è un guasto: manca l'acqua calda.",
+         "ar": "في عطل: مفيش مية سخنة."
+        },
+        {
+         "t": "Il contratto dura quattro anni.",
+         "ar": "العقد مدته أربع سنين."
+        },
+        {
+         "t": "I vicini fanno troppo rumore la sera.",
+         "ar": "الجيران بيعملوا دوشة قوي بالليل."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"عطل\"؟",
+         "options": [
+          "piano",
+          "guasto",
+          "rumore",
+          "caparra"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"مفروش\"؟",
+         "options": [
+          "affittato",
+          "ammobiliato",
+          "rumoroso",
+          "condominiale"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Devo pagare la ___. (التأمين)",
+         "options": [
+          "piano",
+          "caparra",
+          "utenze",
+          "chiave"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"السباك\"؟",
+         "options": [
+          "inquilino",
+          "idraulico",
+          "vicino",
+          "proprietario"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"الخدمات (كهربا ومية)\"؟",
+         "options": [
+          "utenze",
+          "caparra",
+          "spese",
+          "affitto"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a2-08",
+       "title_ar": "الشغل: مقابلة وعقود",
+       "icon": "🤝",
+       "vocab": [
+        {
+         "ar": "مقابلة شخصية",
+         "t": "colloquio",
+         "p": "كولّوكويو"
+        },
+        {
+         "ar": "السيرة الذاتية",
+         "t": "curriculum",
+         "p": "كوريكولوم"
+        },
+        {
+         "ar": "يقدّم على وظيفة",
+         "t": "candidarsi",
+         "p": "كانديداريسي"
+        },
+        {
+         "ar": "الخبرة",
+         "t": "esperienza",
+         "p": "إسبيرييينتسا"
+        },
+        {
+         "ar": "دوام كامل",
+         "t": "tempo pieno",
+         "p": "تيمبو بْيينو"
+        },
+        {
+         "ar": "دوام جزئي",
+         "t": "part-time",
+         "p": "بارت تايم"
+        },
+        {
+         "ar": "عقد دائم",
+         "t": "contratto a tempo indeterminato",
+         "p": "كونتراتّو آ تيمبو إنديتيرميناتو"
+        },
+        {
+         "ar": "عقد مؤقت",
+         "t": "contratto a tempo determinato",
+         "p": "كونتراتّو آ تيمبو ديتيرميناتو"
+        },
+        {
+         "ar": "الفصل من الشغل",
+         "t": "licenziamento",
+         "p": "ليتشينتسياميينتو"
+        },
+        {
+         "ar": "الاستقالة",
+         "t": "dimissioni",
+         "p": "ديميسّيوني"
+        },
+        {
+         "ar": "النقابة",
+         "t": "sindacato",
+         "p": "سينداكاتو"
+        },
+        {
+         "ar": "راتب صافي",
+         "t": "stipendio netto",
+         "p": "ستيبينديو نيتّو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ho un colloquio domani alle dieci.",
+         "ar": "عندي مقابلة بكرة الساعة عشرة."
+        },
+        {
+         "t": "Ho tre anni di esperienza come muratore.",
+         "ar": "عندي تلات سنين خبرة كبنّاء."
+        },
+        {
+         "t": "Cerco un lavoro a tempo pieno.",
+         "ar": "بدور على شغل دوام كامل."
+        },
+        {
+         "t": "Il contratto è a tempo determinato.",
+         "ar": "العقد مؤقت."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"مقابلة شخصية\"؟",
+         "options": [
+          "colloquio",
+          "sindacato",
+          "turno",
+          "stipendio"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"دوام كامل\"؟",
+         "options": [
+          "part-time",
+          "a tempo pieno",
+          "a tempo determinato",
+          "netto"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ho tre anni di ___. (خبرة)",
+         "options": [
+          "esperienza",
+          "colloquio",
+          "ferie",
+          "licenziamento"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"السيرة الذاتية\"؟",
+         "options": [
+          "curriculum",
+          "colloquio",
+          "contratto",
+          "sindacato"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"استقالة\"؟",
+         "options": [
+          "licenziamento",
+          "esperienza",
+          "candidarsi",
+          "dimissioni"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "it-a2-09",
+       "title_ar": "المطعم: الحجز والطلب",
+       "icon": "🍝",
+       "vocab": [
+        {
+         "ar": "الحجز",
+         "t": "prenotazione",
+         "p": "بريّنوتاتسيّوني"
+        },
+        {
+         "ar": "يحجز",
+         "t": "prenotare",
+         "p": "بريّنوتاريه"
+        },
+        {
+         "ar": "المقبلات",
+         "t": "antipasto",
+         "p": "أنتيباستو"
+        },
+        {
+         "ar": "الطبق الأول (مكرونة/رز)",
+         "t": "primo",
+         "p": "بريمو"
+        },
+        {
+         "ar": "الطبق التاني (لحمة/سمك)",
+         "t": "secondo",
+         "p": "سيكوندو"
+        },
+        {
+         "ar": "الطبق الجانبي",
+         "t": "contorno",
+         "p": "كونتورنو"
+        },
+        {
+         "ar": "عندي حساسية",
+         "t": "sono allergico",
+         "p": "سونو أللِرجيكو"
+        },
+        {
+         "ar": "الحصة / الطبق",
+         "t": "porzione",
+         "p": "بورتسيّونيه"
+        },
+        {
+         "ar": "المشروب",
+         "t": "bevanda",
+         "p": "بيڤاندا"
+        },
+        {
+         "ar": "ناقص / مفيش",
+         "t": "senza",
+         "p": "سينتسا"
+        },
+        {
+         "ar": "حار",
+         "t": "piccante",
+         "p": "بيكّانتيه"
+        },
+        {
+         "ar": "من غير كحول",
+         "t": "senza alcol",
+         "p": "سينتسا ألكول"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Vorrei prenotare un tavolo per stasera alle otto.",
+         "ar": "عايز أحجز ترابيزة النهارده بالليل الساعة تمانية."
+        },
+        {
+         "t": "Come primo prendo la pasta, come secondo il pollo.",
+         "ar": "هاخد مكرونة كطبق أول وفراخ كطبق تاني."
+        },
+        {
+         "t": "Sono allergico alle noci, c'è qualcosa senza noci?",
+         "ar": "عندي حساسية من المكسرات، في حاجة من غيرها؟"
+        },
+        {
+         "t": "Il piatto è troppo piccante per me.",
+         "ar": "الطبق حرّيف قوي بالنسبة لي."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يحجز\"؟",
+         "options": [
+          "ordinare",
+          "pagare",
+          "prenotare",
+          "mangiare"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"الطبق التاني\"؟",
+         "options": [
+          "primo",
+          "contorno",
+          "antipasto",
+          "secondo"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Il piatto è troppo ___. (حار)",
+         "options": [
+          "piccante",
+          "grande",
+          "presto",
+          "tardi"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"مشروب\"؟",
+         "options": [
+          "porzione",
+          "bevanda",
+          "contorno",
+          "conto"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"من غير\"؟",
+         "options": [
+          "senza",
+          "con",
+          "molto",
+          "poco"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "it-a2-10",
+       "title_ar": "المصالح: التجديد والورق",
+       "icon": "📄",
+       "vocab": [
+        {
+         "ar": "التجديد",
+         "t": "rinnovo",
+         "p": "ريننوڤو"
+        },
+        {
+         "ar": "تاريخ الانتهاء",
+         "t": "scadenza",
+         "p": "سكادينتسا"
+        },
+        {
+         "ar": "جواب مسجل",
+         "t": "raccomandata",
+         "p": "راكّومانداتا"
+        },
+        {
+         "ar": "إيصال استلام",
+         "t": "ricevuta",
+         "p": "ريتشيڤوتا"
+        },
+        {
+         "ar": "طابع الدمغة",
+         "t": "marca da bollo",
+         "p": "ماركا دا بولّو"
+        },
+        {
+         "ar": "يقف في الطابور",
+         "t": "fare la fila",
+         "p": "فاريه لا فيلا"
+        },
+        {
+         "ar": "الدور (رقم)",
+         "t": "numero",
+         "p": "نوميرو"
+        },
+        {
+         "ar": "توكيل",
+         "t": "delega",
+         "p": "ديليجا"
+        },
+        {
+         "ar": "شهادة",
+         "t": "certificato",
+         "p": "تشيرتيفيكاتو"
+        },
+        {
+         "ar": "الترجمة",
+         "t": "traduzione",
+         "p": "ترادوتسيّونيه"
+        },
+        {
+         "ar": "حالة طوارئ",
+         "t": "emergenza",
+         "p": "إيميرجينتسا"
+        },
+        {
+         "ar": "بلاغ",
+         "t": "denuncia",
+         "p": "ديننتشا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Il mio permesso scade a giugno, devo fare il rinnovo.",
+         "ar": "تصريحي بينتهي في يونيو، لازم أجدد."
+        },
+        {
+         "t": "Ho spedito la domanda con la raccomandata.",
+         "ar": "بعت الطلب بجواب مسجل."
+        },
+        {
+         "t": "Serve una marca da bollo da sedici euro.",
+         "ar": "محتاج طابع دمغة بـ 16 يورو."
+        },
+        {
+         "t": "Chiamate il 112, è un'emergenza!",
+         "ar": "اتصلوا بـ 112، دي حالة طوارئ!"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"تاريخ الانتهاء\"؟",
+         "options": [
+          "rinnovo",
+          "ricevuta",
+          "scadenza",
+          "delega"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"جواب مسجل\"؟",
+         "options": [
+          "raccomandata",
+          "ricevuta",
+          "certificato",
+          "numero"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Devo fare il ___ del permesso. (تجديد)",
+         "options": [
+          "rinnovo",
+          "bollo",
+          "numero",
+          "fila"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"حالة طوارئ\"؟",
+         "options": [
+          "denuncia",
+          "emergenza",
+          "delega",
+          "traduzione"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"إيصال استلام\"؟",
+         "options": [
+          "scadenza",
+          "certificato",
+          "ricevuta",
+          "numero"
+         ],
+         "answer": 2
         }
        ]
       }
      ]
     }
+   ],
+   "phrasebook": [
+    {
+     "ar": "مش فاهم",
+     "t": "Non capisco",
+     "p": "نون كابيسكو"
+    },
+    {
+     "ar": "بتتكلم إنجليزي؟",
+     "t": "Parla inglese?",
+     "p": "بارلا إنجليزيه"
+    },
+    {
+     "ar": "ممكن تعيد لو سمحت؟",
+     "t": "Può ripetere, per favore?",
+     "p": "بوو ريبيتيريه بير فافوريه"
+    },
+    {
+     "ar": "أبطأ لو سمحت",
+     "t": "Più lentamente, per favore",
+     "p": "بيو لينتاميينتيه بير فافوريه"
+    },
+    {
+     "ar": "مبتكلمش إيطالي كويس",
+     "t": "Non parlo bene l'italiano",
+     "p": "نون بارلو بيني ليتاليانو"
+    },
+    {
+     "ar": "أيوه / نعم",
+     "t": "Sì",
+     "p": "سي"
+    },
+    {
+     "ar": "لأ",
+     "t": "No",
+     "p": "نو"
+    },
+    {
+     "ar": "معرفش",
+     "t": "Non lo so",
+     "p": "نون لو سو"
+    },
+    {
+     "ar": "فين الحمام؟",
+     "t": "Dov'è il bagno?",
+     "p": "دوڤيه إيل بانْيو"
+    },
+    {
+     "ar": "محتاج مساعدة",
+     "t": "Ho bisogno di aiuto",
+     "p": "أو بيزونْيو دي أيوتو"
+    },
+    {
+     "ar": "أنا تهت",
+     "t": "Mi sono perso",
+     "p": "مي سونو بيرسو"
+    },
+    {
+     "ar": "بكام ده؟",
+     "t": "Quanto costa?",
+     "p": "كوانتو كوستا"
+    },
+    {
+     "ar": "أنا جعان",
+     "t": "Ho fame",
+     "p": "أو فاميه"
+    },
+    {
+     "ar": "أنا عطشان",
+     "t": "Ho sete",
+     "p": "أو سيتيه"
+    },
+    {
+     "ar": "مية لو سمحت",
+     "t": "Acqua, per favore",
+     "p": "أكوا بير فافوريه"
+    },
+    {
+     "ar": "ده هياخد قد إيه؟",
+     "t": "Quanto tempo ci vuole?",
+     "p": "كوانتو تيمبو تشي ڤووليه"
+    },
+    {
+     "ar": "ممكن أقعد هنا؟",
+     "t": "Posso sedermi qui?",
+     "p": "بوسو سيدّيرمي كوي"
+    },
+    {
+     "ar": "ممكن تكتب العنوان؟",
+     "t": "Può scrivere l'indirizzo?",
+     "p": "بوو سكريڤيريه ليندريتسو"
+    },
+    {
+     "ar": "ممكن تساعدني؟",
+     "t": "Mi può aiutare?",
+     "p": "مي بوو أيوتاريه"
+    },
+    {
+     "ar": "فين أشتري شريحة موبايل؟",
+     "t": "Dove posso comprare una scheda SIM?",
+     "p": "دوڤيه بوسو كومبراريه أونا سكيدا سيم"
+    },
+    {
+     "ar": "في واي فاي؟",
+     "t": "C'è il Wi-Fi?",
+     "p": "تشي إيل واي فاي"
+    },
+    {
+     "ar": "ضيّعت جواز سفري",
+     "t": "Ho perso il passaporto",
+     "p": "أو بيرسو إيل باسّابورتو"
+    },
+    {
+     "ar": "اتصل بالشرطة",
+     "t": "Chiami la polizia",
+     "p": "كياميي لا بوليتسيا"
+    },
+    {
+     "ar": "أنا تعبان",
+     "t": "Sto male",
+     "p": "ستو ماليه"
+    },
+    {
+     "ar": "عندي ميعاد",
+     "t": "Ho un appuntamento",
+     "p": "أو أون أبّونتامينتو"
+    },
+    {
+     "ar": "أنا مصري",
+     "t": "Sono egiziano",
+     "p": "سونو إيدجيتسيانو"
+    },
+    {
+     "ar": "أنا هنا عشان الشغل",
+     "t": "Sono qui per lavoro",
+     "p": "سونو كوي بير لاڤورو"
+    },
+    {
+     "ar": "أنا هنا مع عيلتي",
+     "t": "Sono qui con la mia famiglia",
+     "p": "سونو كوي كون لا ميا فاميليا"
+    },
+    {
+     "ar": "ماشي / تمام",
+     "t": "Va bene",
+     "p": "ڤا بينيه"
+    },
+    {
+     "ar": "آسف",
+     "t": "Mi dispiace",
+     "p": "مي ديسبياتشيه"
+    }
    ]
-  }
- ],
- "phrasebook": [
-  {
-   "target": "Aiuto!",
-   "ar": "مساعدة!",
-   "category_ar": "طوارئ",
-   "lang": "IT"
   },
   {
-   "target": "Non capisco.",
-   "ar": "مش فاهم.",
-   "category_ar": "عام",
-   "lang": "IT"
-  },
-  {
-   "target": "Parla inglese?",
-   "ar": "بتتكلم إنجليزي؟",
-   "category_ar": "عام",
-   "lang": "IT"
-  },
-  {
-   "target": "Dov'è la stazione?",
-   "ar": "فين المحطة؟",
-   "category_ar": "مواصلات",
-   "lang": "IT"
-  },
-  {
-   "target": "Quanto costa?",
-   "ar": "بكام؟",
-   "category_ar": "سوق",
-   "lang": "IT"
-  },
-  {
-   "target": "Un biglietto per Roma.",
-   "ar": "تذكرة لروما.",
-   "category_ar": "مواصلات",
-   "lang": "IT"
-  },
-  {
-   "target": "Hilfe!",
-   "ar": "مساعدة!",
-   "category_ar": "طوارئ",
-   "lang": "DE"
-  },
-  {
-   "target": "Ich verstehe nicht.",
-   "ar": "مش فاهم.",
-   "category_ar": "عام",
-   "lang": "DE"
-  },
-  {
-   "target": "Sprechen Sie Englisch?",
-   "ar": "بتتكلم إنجليزي؟",
-   "category_ar": "عام",
-   "lang": "DE"
-  },
-  {
-   "target": "Wo ist der Bahnhof?",
-   "ar": "فين المحطة؟",
-   "category_ar": "مواصلات",
-   "lang": "DE"
-  },
-  {
-   "target": "Was kostet das?",
-   "ar": "بكام ده؟",
-   "category_ar": "سوق",
-   "lang": "DE"
-  },
-  {
-   "target": "Eine Fahrkarte nach Berlin.",
-   "ar": "تذكرة لبرلين.",
-   "category_ar": "مواصلات",
-   "lang": "DE"
+   "code": "de",
+   "name_ar": "الألماني",
+   "country": "DE",
+   "levels": [
+    {
+     "id": "a1",
+     "title_ar": "المستوى الأول (A1): البداية",
+     "units": [
+      {
+       "id": "de-a1-01",
+       "title_ar": "أهلاً وتعريف بنفسك",
+       "icon": "👋",
+       "vocab": [
+        {
+         "ar": "مرحبا",
+         "t": "Hallo",
+         "p": "هالو"
+        },
+        {
+         "ar": "صباح الخير",
+         "t": "Guten Morgen",
+         "p": "جوتن مورجن"
+        },
+        {
+         "ar": "نهارك سعيد (بعد الصبح)",
+         "t": "Guten Tag",
+         "p": "جوتن تاك"
+        },
+        {
+         "ar": "مساء الخير",
+         "t": "Guten Abend",
+         "p": "جوتن آبنت"
+        },
+        {
+         "ar": "تصبح على خير",
+         "t": "Gute Nacht",
+         "p": "جوته ناخت"
+        },
+        {
+         "ar": "مع السلامة",
+         "t": "Auf Wiedersehen",
+         "p": "آوف ڤيدرزيهن"
+        },
+        {
+         "ar": "سلام (وداع للصحاب)",
+         "t": "Tschüss",
+         "p": "تشوس"
+        },
+        {
+         "ar": "لو سمحت / عفواً",
+         "t": "Bitte",
+         "p": "بيته"
+        },
+        {
+         "ar": "شكراً",
+         "t": "Danke",
+         "p": "دانكه"
+        },
+        {
+         "ar": "آسف / عن إذنك",
+         "t": "Entschuldigung",
+         "p": "إنتشولديجونج"
+        },
+        {
+         "ar": "اسمي...",
+         "t": "Ich heiße...",
+         "p": "إيش هايسه"
+        },
+        {
+         "ar": "اتشرفت",
+         "t": "Freut mich",
+         "p": "فرويت ميش"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich heiße Ahmed und ich komme aus Ägypten.",
+         "ar": "اسمي أحمد وأنا جاي من مصر."
+        },
+        {
+         "t": "Wie geht's? Gut, danke, und dir?",
+         "ar": "عامل إيه؟ كويس شكراً، وإنت؟"
+        },
+        {
+         "t": "Freut mich, Sie kennenzulernen.",
+         "ar": "اتشرفت بمعرفتك."
+        },
+        {
+         "t": "Woher kommst du? Ich komme aus Kairo.",
+         "ar": "إنت منين؟ أنا من القاهرة."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"شكراً\" بالألماني؟",
+         "options": [
+          "Danke",
+          "Bitte",
+          "Tschüss",
+          "Hallo"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Ich ___ Ahmed. (اسمي أحمد)",
+         "options": [
+          "heißt",
+          "heißen",
+          "heiße",
+          "heiß"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "حد قالك \"Danke\"، ترد بإيه؟",
+         "options": [
+          "Gute Nacht",
+          "Guten Morgen",
+          "Tschüss",
+          "Bitte"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "بتقول إيه قبل ما تنام؟",
+         "options": [
+          "Guten Abend",
+          "Gute Nacht",
+          "Danke",
+          "Bitte"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ich komme ___ Ägypten.",
+         "options": [
+          "aus",
+          "in",
+          "nach",
+          "bei"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a1-02",
+       "title_ar": "الأرقام والوقت والأيام",
+       "icon": "⏰",
+       "vocab": [
+        {
+         "ar": "واحد",
+         "t": "eins",
+         "p": "آينس"
+        },
+        {
+         "ar": "اتنين",
+         "t": "zwei",
+         "p": "تسڤاي"
+        },
+        {
+         "ar": "تلاتة",
+         "t": "drei",
+         "p": "دراي"
+        },
+        {
+         "ar": "أربعة",
+         "t": "vier",
+         "p": "فير"
+        },
+        {
+         "ar": "خمسة",
+         "t": "fünf",
+         "p": "فونف"
+        },
+        {
+         "ar": "عشرة",
+         "t": "zehn",
+         "p": "تسين"
+        },
+        {
+         "ar": "عشرين",
+         "t": "zwanzig",
+         "p": "تسڤانتسيش"
+        },
+        {
+         "ar": "مية",
+         "t": "hundert",
+         "p": "هوندرت"
+        },
+        {
+         "ar": "الاتنين (اليوم)",
+         "t": "Montag",
+         "p": "مونتاك"
+        },
+        {
+         "ar": "السبت",
+         "t": "Samstag",
+         "p": "زامستاك"
+        },
+        {
+         "ar": "النهارده",
+         "t": "heute",
+         "p": "هويته"
+        },
+        {
+         "ar": "بكرة",
+         "t": "morgen",
+         "p": "مورجن"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Wie spät ist es? Es ist drei Uhr.",
+         "ar": "الساعة كام؟ الساعة تلاتة."
+        },
+        {
+         "t": "Heute ist Montag, morgen ist Dienstag.",
+         "ar": "النهارده الاتنين وبكرة التلات."
+        },
+        {
+         "t": "Der Kurs beginnt um neun Uhr.",
+         "ar": "الكورس بيبدأ الساعة تسعة."
+        },
+        {
+         "t": "Wie alt bist du? Ich bin fünfundzwanzig Jahre alt.",
+         "ar": "عندك كام سنة؟ عندي خمسة وعشرين سنة."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"خمسة\"؟",
+         "options": [
+          "sechs",
+          "fünf",
+          "sieben",
+          "drei"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"النهارده\"؟",
+         "options": [
+          "morgen",
+          "gestern",
+          "heute",
+          "Abend"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Heute ist ___, morgen ist Sonntag.",
+         "options": [
+          "Samstag",
+          "Montag",
+          "Dienstag",
+          "Freitag"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تسأل عن الساعة؟",
+         "options": [
+          "Wie heißt du?",
+          "Wo bist du?",
+          "Wie viel kostet das?",
+          "Wie spät ist es?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"عشرين\"؟",
+         "options": [
+          "zehn",
+          "zwanzig",
+          "hundert",
+          "zwei"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "de-a1-03",
+       "title_ar": "الفلوس والأسعار والدفع",
+       "icon": "💶",
+       "vocab": [
+        {
+         "ar": "اليورو",
+         "t": "der Euro",
+         "p": "دير أويرو"
+        },
+        {
+         "ar": "السنت",
+         "t": "der Cent",
+         "p": "دير تسنت"
+        },
+        {
+         "ar": "بكام ده؟",
+         "t": "Wie viel kostet das?",
+         "p": "ڤي فيل كوستت داس"
+        },
+        {
+         "ar": "كاش",
+         "t": "das Bargeld",
+         "p": "داس بارجيلت"
+        },
+        {
+         "ar": "الكارت",
+         "t": "die Karte",
+         "p": "دي كارته"
+        },
+        {
+         "ar": "الباقي (الفكة)",
+         "t": "das Wechselgeld",
+         "p": "داس ڤيكسلجيلت"
+        },
+        {
+         "ar": "الإيصال",
+         "t": "die Quittung",
+         "p": "دي كڤيتونج"
+        },
+        {
+         "ar": "الخصم",
+         "t": "der Rabatt",
+         "p": "دير رابات"
+        },
+        {
+         "ar": "السعر",
+         "t": "der Preis",
+         "p": "دير برايس"
+        },
+        {
+         "ar": "الحساب (الفاتورة)",
+         "t": "die Rechnung",
+         "p": "دي ريشنونج"
+        },
+        {
+         "ar": "يدفع",
+         "t": "bezahlen",
+         "p": "بيتسالن"
+        },
+        {
+         "ar": "غالي",
+         "t": "teuer",
+         "p": "تويا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Wie viel kostet das?",
+         "ar": "ده بكام؟"
+        },
+        {
+         "t": "Das kostet fünf Euro.",
+         "ar": "ده بخمسة يورو."
+        },
+        {
+         "t": "Kann ich mit Karte bezahlen?",
+         "ar": "أقدر أدفع بالكارت؟"
+        },
+        {
+         "t": "Nur Bargeld, tut mir leid.",
+         "ar": "كاش بس، آسف."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تسأل عن السعر؟",
+         "options": [
+          "Wie viel kostet das?",
+          "Wie geht's?",
+          "Wo ist das?",
+          "Wie spät ist es?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"كاش\"؟",
+         "options": [
+          "die Karte",
+          "das Bargeld",
+          "der Rabatt",
+          "der Preis"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Kann ich mit Karte ___? (أدفع)",
+         "options": [
+          "bezahlt",
+          "bezahle",
+          "bezahlen",
+          "bezahlst"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"الباقي (الفكة)\"؟",
+         "options": [
+          "der Preis",
+          "die Rechnung",
+          "der Rabatt",
+          "das Wechselgeld"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"غالي\"؟",
+         "options": [
+          "teuer",
+          "Bargeld",
+          "Euro",
+          "Cent"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a1-04",
+       "title_ar": "التسوق",
+       "icon": "🛒",
+       "vocab": [
+        {
+         "ar": "السوبر ماركت",
+         "t": "der Supermarkt",
+         "p": "دير زوبا-ماركت"
+        },
+        {
+         "ar": "الصيدلية",
+         "t": "die Apotheke",
+         "p": "دي أبوتيكه"
+        },
+        {
+         "ar": "المحل",
+         "t": "das Geschäft",
+         "p": "داس جيشيفت"
+        },
+        {
+         "ar": "العيش",
+         "t": "das Brot",
+         "p": "داس بروت"
+        },
+        {
+         "ar": "اللبن",
+         "t": "die Milch",
+         "p": "دي ميلش"
+        },
+        {
+         "ar": "المية",
+         "t": "das Wasser",
+         "p": "داس ڤاسا"
+        },
+        {
+         "ar": "البيض",
+         "t": "die Eier",
+         "p": "دي آيا"
+        },
+        {
+         "ar": "الفاكهة",
+         "t": "das Obst",
+         "p": "داس أوبست"
+        },
+        {
+         "ar": "الخضار",
+         "t": "das Gemüse",
+         "p": "داس جيموزه"
+        },
+        {
+         "ar": "اللحمة",
+         "t": "das Fleisch",
+         "p": "داس فلايش"
+        },
+        {
+         "ar": "التيشيرت",
+         "t": "das T-Shirt",
+         "p": "داس تي-شيرت"
+        },
+        {
+         "ar": "الجزم",
+         "t": "die Schuhe",
+         "p": "دي شوه"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich möchte ein Kilo Äpfel, bitte.",
+         "ar": "عايز كيلو تفاح لو سمحت."
+        },
+        {
+         "t": "Wo ist die nächste Apotheke?",
+         "ar": "فين أقرب صيدلية؟"
+        },
+        {
+         "t": "Haben Sie dieses T-Shirt in Größe M?",
+         "ar": "عندكم التيشيرت ده مقاس ميديم؟"
+        },
+        {
+         "t": "Kann ich es anprobieren?",
+         "ar": "أقدر أقيسه؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"عيش\"؟",
+         "options": [
+          "die Milch",
+          "das Fleisch",
+          "das Brot",
+          "das Obst"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Ich möchte ein ___ Äpfel. (كيلو)",
+         "options": [
+          "Kilo",
+          "Liter",
+          "Brot",
+          "Euro"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تسأل لو عندهم مقاس؟",
+         "options": [
+          "Wie spät ist es?",
+          "Haben Sie diese Größe?",
+          "Wo ist der Bahnhof?",
+          "Wie heißen Sie?"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "تروح فين عشان تشتري دوا؟",
+         "options": [
+          "in die Apotheke",
+          "ins Restaurant",
+          "zum Bahnhof",
+          "zur Polizei"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"لبن\"؟",
+         "options": [
+          "das Wasser",
+          "die Eier",
+          "das Brot",
+          "die Milch"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "de-a1-05",
+       "title_ar": "الاتجاهات والمواصلات",
+       "icon": "🚌",
+       "vocab": [
+        {
+         "ar": "فين؟",
+         "t": "Wo?",
+         "p": "فو"
+        },
+        {
+         "ar": "يمين",
+         "t": "rechts",
+         "p": "ريشتس"
+        },
+        {
+         "ar": "شمال",
+         "t": "links",
+         "p": "لينكس"
+        },
+        {
+         "ar": "على طول",
+         "t": "geradeaus",
+         "p": "جيراده-آوس"
+        },
+        {
+         "ar": "قريب",
+         "t": "nah",
+         "p": "ناه"
+        },
+        {
+         "ar": "بعيد",
+         "t": "weit",
+         "p": "ڤايت"
+        },
+        {
+         "ar": "المحطة (القطر)",
+         "t": "der Bahnhof",
+         "p": "دير بانهوف"
+        },
+        {
+         "ar": "موقف الأتوبيس",
+         "t": "die Haltestelle",
+         "p": "دي هالته-شتيله"
+        },
+        {
+         "ar": "الأتوبيس",
+         "t": "der Bus",
+         "p": "دير بوس"
+        },
+        {
+         "ar": "القطر",
+         "t": "der Zug",
+         "p": "دير تسوك"
+        },
+        {
+         "ar": "التذكرة",
+         "t": "die Fahrkarte",
+         "p": "دي فار-كارته"
+        },
+        {
+         "ar": "المترو",
+         "t": "die U-Bahn",
+         "p": "دي أو-بان"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Entschuldigung, wo ist der Bahnhof?",
+         "ar": "لو سمحت، فين المحطة؟"
+        },
+        {
+         "t": "Gehen Sie geradeaus und dann rechts.",
+         "ar": "امشي على طول وبعدين يمين."
+        },
+        {
+         "t": "Eine Fahrkarte nach Berlin, bitte.",
+         "ar": "تذكرة لبرلين لو سمحت."
+        },
+        {
+         "t": "Wann fährt der nächste Zug?",
+         "ar": "القطر الجاي بيمشي إمتى؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"على طول\"؟",
+         "options": [
+          "geradeaus",
+          "weit",
+          "links",
+          "nah"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Gehen Sie nach ___. (يمين)",
+         "options": [
+          "links",
+          "geradeaus",
+          "rechts",
+          "weit"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"موقف الأتوبيس\"؟",
+         "options": [
+          "der Bahnhof",
+          "die Haltestelle",
+          "der Zug",
+          "die Fahrkarte"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تسأل عن مكان؟",
+         "options": [
+          "Wie viel kostet das?",
+          "Wie spät ist es?",
+          "Wie heißt du?",
+          "Wo ist...?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"تذكرة\"؟",
+         "options": [
+          "die Fahrkarte",
+          "der Zug",
+          "der Bus",
+          "der Preis"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a1-06",
+       "title_ar": "الدكتور والصحة",
+       "icon": "🏥",
+       "vocab": [
+        {
+         "ar": "الدكتور",
+         "t": "der Arzt",
+         "p": "دير آرتست"
+        },
+        {
+         "ar": "المستشفى",
+         "t": "das Krankenhaus",
+         "p": "داس كرانكن-هاوس"
+        },
+        {
+         "ar": "الدوا",
+         "t": "das Medikament",
+         "p": "داس ميديكامنت"
+        },
+        {
+         "ar": "الألم",
+         "t": "der Schmerz",
+         "p": "دير شميرتس"
+        },
+        {
+         "ar": "صداع",
+         "t": "Kopfschmerzen",
+         "p": "كوبف-شميرتسن"
+        },
+        {
+         "ar": "الحرارة (حمى)",
+         "t": "das Fieber",
+         "p": "داس فيبا"
+        },
+        {
+         "ar": "الكحة",
+         "t": "der Husten",
+         "p": "دير هوستن"
+        },
+        {
+         "ar": "الروشتة",
+         "t": "das Rezept",
+         "p": "داس ريتسبت"
+        },
+        {
+         "ar": "الطوارئ",
+         "t": "die Notaufnahme",
+         "p": "دي نوت-آوفناهمه"
+        },
+        {
+         "ar": "الحساسية",
+         "t": "die Allergie",
+         "p": "دي أليرجي"
+        },
+        {
+         "ar": "الميعاد",
+         "t": "der Termin",
+         "p": "دير تيرمين"
+        },
+        {
+         "ar": "الإسعاف",
+         "t": "der Krankenwagen",
+         "p": "دير كرانكن-ڤاجن"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich habe Kopfschmerzen und Fieber.",
+         "ar": "عندي صداع وحرارة."
+        },
+        {
+         "t": "Ich brauche einen Arzt.",
+         "ar": "محتاج دكتور."
+        },
+        {
+         "t": "Haben Sie ein Rezept?",
+         "ar": "معاك روشتة؟"
+        },
+        {
+         "t": "Rufen Sie bitte einen Krankenwagen!",
+         "ar": "اتصل بالإسعاف لو سمحت!"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"عندي صداع\"؟",
+         "options": [
+          "Ich habe Husten",
+          "Ich habe Hunger",
+          "Ich habe Kopfschmerzen",
+          "Ich habe Fieber"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "تروح فين في حالة طوارئ؟",
+         "options": [
+          "in die Notaufnahme",
+          "in den Supermarkt",
+          "zur Bank",
+          "ins Büro"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Ich habe ___. (حرارة)",
+         "options": [
+          "Husten",
+          "Fieber",
+          "ein Rezept",
+          "einen Termin"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"روشتة\"؟",
+         "options": [
+          "die Allergie",
+          "der Schmerz",
+          "das Rezept",
+          "das Krankenhaus"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"إسعاف\"؟",
+         "options": [
+          "der Zug",
+          "der Arzt",
+          "der Termin",
+          "der Krankenwagen"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "de-a1-07",
+       "title_ar": "السكن والمالك والجيران",
+       "icon": "🏠",
+       "vocab": [
+        {
+         "ar": "البيت",
+         "t": "das Haus",
+         "p": "داس هاوس"
+        },
+        {
+         "ar": "الشقة",
+         "t": "die Wohnung",
+         "p": "دي ڤونونج"
+        },
+        {
+         "ar": "الإيجار",
+         "t": "die Miete",
+         "p": "دي ميته"
+        },
+        {
+         "ar": "صاحب البيت",
+         "t": "der Vermieter",
+         "p": "دير فيرميتا"
+        },
+        {
+         "ar": "عقد الإيجار",
+         "t": "der Mietvertrag",
+         "p": "دير ميت-فيرتراك"
+        },
+        {
+         "ar": "الأوضة",
+         "t": "das Zimmer",
+         "p": "داس تسيما"
+        },
+        {
+         "ar": "المطبخ",
+         "t": "die Küche",
+         "p": "دي كوشه"
+        },
+        {
+         "ar": "الحمام",
+         "t": "das Bad",
+         "p": "داس باد"
+        },
+        {
+         "ar": "الجار",
+         "t": "der Nachbar",
+         "p": "دير ناخبار"
+        },
+        {
+         "ar": "المفتاح",
+         "t": "der Schlüssel",
+         "p": "دير شلوسل"
+        },
+        {
+         "ar": "المصاريف الإضافية (مية/تدفئة)",
+         "t": "die Nebenkosten",
+         "p": "دي نيبن-كوستن"
+        },
+        {
+         "ar": "التدفئة",
+         "t": "die Heizung",
+         "p": "دي هايتسونج"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich suche eine Wohnung zur Miete.",
+         "ar": "بدور على شقة للإيجار."
+        },
+        {
+         "t": "Wie hoch ist die Miete pro Monat?",
+         "ar": "الإيجار بكام في الشهر؟"
+        },
+        {
+         "t": "Sind die Nebenkosten inklusive?",
+         "ar": "المصاريف الإضافية مشمولة؟"
+        },
+        {
+         "t": "Die Heizung funktioniert nicht.",
+         "ar": "التدفئة مش شغالة."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"إيجار\"؟",
+         "options": [
+          "der Schlüssel",
+          "die Miete",
+          "das Bad",
+          "das Haus"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ich suche ein ___. (أوضة)",
+         "options": [
+          "Miete",
+          "Vermieter",
+          "Zimmer",
+          "Nachbar"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تسأل لو المصاريف الإضافية مشمولة؟",
+         "options": [
+          "Sind die Nebenkosten inklusive?",
+          "Wo ist das Bad?",
+          "Wie spät ist es?",
+          "Wie heißen Sie?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"الجار\"؟",
+         "options": [
+          "die Küche",
+          "der Schlüssel",
+          "die Heizung",
+          "der Nachbar"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"عقد الإيجار\"؟",
+         "options": [
+          "der Mietvertrag",
+          "das Zimmer",
+          "die Miete",
+          "die Wohnung"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a1-08",
+       "title_ar": "الشغل ومكان الشغل",
+       "icon": "💼",
+       "vocab": [
+        {
+         "ar": "الشغل",
+         "t": "die Arbeit",
+         "p": "دي آربايت"
+        },
+        {
+         "ar": "المدير / الريس",
+         "t": "der Chef",
+         "p": "دير شيف"
+        },
+        {
+         "ar": "الزميل",
+         "t": "der Kollege",
+         "p": "دير كوليجه"
+        },
+        {
+         "ar": "المكتب",
+         "t": "das Büro",
+         "p": "داس بيرو"
+        },
+        {
+         "ar": "المرتب",
+         "t": "das Gehalt",
+         "p": "داس جيهالت"
+        },
+        {
+         "ar": "مواعيد الشغل",
+         "t": "die Arbeitszeit",
+         "p": "دي آربايتس-تسايت"
+        },
+        {
+         "ar": "الوردية",
+         "t": "die Schicht",
+         "p": "دي شيشت"
+        },
+        {
+         "ar": "الشركة",
+         "t": "die Firma",
+         "p": "دي فيرما"
+        },
+        {
+         "ar": "موقع البناء",
+         "t": "die Baustelle",
+         "p": "دي باوشتيله"
+        },
+        {
+         "ar": "الإجازة",
+         "t": "der Urlaub",
+         "p": "دير أورلاوب"
+        },
+        {
+         "ar": "مريض",
+         "t": "krank",
+         "p": "كرانك"
+        },
+        {
+         "ar": "إيصال المرتب",
+         "t": "die Gehaltsabrechnung",
+         "p": "دي جيهالتس-أبريشنونج"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich suche Arbeit als Kellner.",
+         "ar": "بدور على شغل كجرسون."
+        },
+        {
+         "t": "Ich arbeite in einer Reinigungsfirma.",
+         "ar": "بشتغل في شركة نظافة."
+        },
+        {
+         "t": "Wann beginnt die Schicht?",
+         "ar": "الوردية بتبدأ إمتى؟"
+        },
+        {
+         "t": "Wann bekomme ich mein Gehalt?",
+         "ar": "هاخد المرتب إمتى؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"مرتب\"؟",
+         "options": [
+          "der Urlaub",
+          "die Schicht",
+          "das Gehalt",
+          "das Büro"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Mein ___ ist nett. (زميلي)",
+         "options": [
+          "Kollege",
+          "Chef",
+          "Gehalt",
+          "Büro"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"إجازة\"؟",
+         "options": [
+          "die Arbeit",
+          "der Urlaub",
+          "die Firma",
+          "die Baustelle"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تسأل عن بداية الوردية؟",
+         "options": [
+          "Wo ist das Büro?",
+          "Wie viel kostet das?",
+          "Wie geht's?",
+          "Wann beginnt die Schicht?"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"المدير / الريس\"؟",
+         "options": [
+          "der Chef",
+          "der Kollege",
+          "die Firma",
+          "die Arbeit"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a1-09",
+       "title_ar": "المطعم والكافيه والأكل",
+       "icon": "🍽️",
+       "vocab": [
+        {
+         "ar": "المطعم",
+         "t": "das Restaurant",
+         "p": "داس ريستوران"
+        },
+        {
+         "ar": "المنيو",
+         "t": "die Speisekarte",
+         "p": "دي شبايزه-كارته"
+        },
+        {
+         "ar": "الترابيزة",
+         "t": "der Tisch",
+         "p": "دير تيش"
+        },
+        {
+         "ar": "الجرسون",
+         "t": "der Kellner",
+         "p": "دير كيلنا"
+        },
+        {
+         "ar": "القهوة",
+         "t": "der Kaffee",
+         "p": "دير كافيه"
+        },
+        {
+         "ar": "البيتزا",
+         "t": "die Pizza",
+         "p": "دي بيتسا"
+        },
+        {
+         "ar": "الفراخ",
+         "t": "das Hähnchen",
+         "p": "داس هينشن"
+        },
+        {
+         "ar": "السمك",
+         "t": "der Fisch",
+         "p": "دير فيش"
+        },
+        {
+         "ar": "من غير لحم خنزير",
+         "t": "ohne Schweinefleisch",
+         "p": "أونه شڤاينه-فلايش"
+        },
+        {
+         "ar": "الحساب (قول للجرسون)",
+         "t": "Zahlen, bitte",
+         "p": "تسالن بيته"
+        },
+        {
+         "ar": "الحلو",
+         "t": "das Dessert",
+         "p": "داس ديزير"
+        },
+        {
+         "ar": "بالهنا والشفا",
+         "t": "Guten Appetit",
+         "p": "جوتن أبيتيت"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Einen Tisch für zwei Personen, bitte.",
+         "ar": "ترابيزة لاتنين لو سمحت."
+        },
+        {
+         "t": "Was empfehlen Sie?",
+         "ar": "إيه اللي تنصحني بيه؟"
+        },
+        {
+         "t": "Ist Schweinefleisch in diesem Gericht?",
+         "ar": "في لحم خنزير في الطبق ده؟"
+        },
+        {
+         "t": "Die Rechnung, bitte.",
+         "ar": "الحساب لو سمحت."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تطلب الحساب؟",
+         "options": [
+          "Die Rechnung, bitte.",
+          "Einen Tisch, bitte.",
+          "Die Speisekarte, bitte.",
+          "Einen Kaffee, bitte."
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"سمك\"؟",
+         "options": [
+          "das Hähnchen",
+          "das Fleisch",
+          "das Dessert",
+          "der Fisch"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Einen ___ für zwei Personen. (ترابيزة)",
+         "options": [
+          "Kaffee",
+          "Fisch",
+          "Tisch",
+          "Kellner"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تسأل لو في لحم خنزير؟",
+         "options": [
+          "Ist Schweinefleisch im Gericht?",
+          "Wie spät ist es?",
+          "Wo ist das Bad?",
+          "Wie heißen Sie?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"بالهنا والشفا\"؟",
+         "options": [
+          "Gute Nacht",
+          "Guten Appetit",
+          "Auf Wiedersehen",
+          "Bitte"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "de-a1-10",
+       "title_ar": "المصالح الحكومية والطوارئ",
+       "icon": "🏛️",
+       "vocab": [
+        {
+         "ar": "مكتب المواطنين (للتسجيل)",
+         "t": "das Bürgeramt",
+         "p": "داس بيرجر-آمت"
+        },
+        {
+         "ar": "مكتب الأجانب",
+         "t": "die Ausländerbehörde",
+         "p": "دي آوسلندر-بيهوردِه"
+        },
+        {
+         "ar": "تصريح الإقامة",
+         "t": "die Aufenthaltserlaubnis",
+         "p": "دي آوف-إنتهالتس-إرلاوبنيس"
+        },
+        {
+         "ar": "المستند",
+         "t": "das Dokument",
+         "p": "داس دوكومنت"
+        },
+        {
+         "ar": "جواز السفر",
+         "t": "der Reisepass",
+         "p": "دير رايزه-باس"
+        },
+        {
+         "ar": "تسجيل العنوان",
+         "t": "die Anmeldung",
+         "p": "دي آن-ميلدونج"
+        },
+        {
+         "ar": "الرقم الضريبي",
+         "t": "die Steuer-ID",
+         "p": "دي شتوير-آي-دي"
+        },
+        {
+         "ar": "الاستمارة",
+         "t": "das Formular",
+         "p": "داس فورمولار"
+        },
+        {
+         "ar": "النجدة!",
+         "t": "Hilfe!",
+         "p": "هيلفه"
+        },
+        {
+         "ar": "الشرطة",
+         "t": "die Polizei",
+         "p": "دي بوليتساي"
+        },
+        {
+         "ar": "إيه؟ ممكن تعيد؟",
+         "t": "Wie bitte?",
+         "p": "ڤي بيته"
+        },
+        {
+         "ar": "رقم الطوارئ",
+         "t": "der Notruf",
+         "p": "دير نوت-روف"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich muss meine Aufenthaltserlaubnis verlängern.",
+         "ar": "لازم أجدد تصريح إقامتي."
+        },
+        {
+         "t": "Wo finde ich das Formular?",
+         "ar": "ألاقي الاستمارة فين؟"
+        },
+        {
+         "t": "Ich brauche Hilfe, rufen Sie die Polizei!",
+         "ar": "محتاج مساعدة، اتصل بالشرطة!"
+        },
+        {
+         "t": "Guten Tag, hier ist Ahmed. Ich habe einen Termin im Bürgeramt.",
+         "ar": "نهارك سعيد، أنا أحمد. عندي ميعاد في مكتب المواطنين."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"تصريح الإقامة\"؟",
+         "options": [
+          "die Steuer-ID",
+          "die Aufenthaltserlaubnis",
+          "der Reisepass",
+          "die Anmeldung"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"ممكن تعيد؟\" لما متفهمش؟",
+         "options": [
+          "Wie bitte?",
+          "Danke?",
+          "Tschüss?",
+          "Hallo?"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"النجدة!\"؟",
+         "options": [
+          "Danke!",
+          "Bitte!",
+          "Tschüss!",
+          "Hilfe!"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Ich habe einen Termin im ___. (مكتب المواطنين)",
+         "options": [
+          "Krankenhaus",
+          "Supermarkt",
+          "Restaurant",
+          "Bürgeramt"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"استمارة\"؟",
+         "options": [
+          "das Formular",
+          "die Polizei",
+          "der Reisepass",
+          "der Notruf"
+         ],
+         "answer": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "title_ar": "المستوى الثاني (A2): تتكلم براحتك",
+     "units": [
+      {
+       "id": "de-a2-01",
+       "title_ar": "العيلة وتتكلم عن نفسك",
+       "icon": "👨‍👩‍👧",
+       "vocab": [
+        {
+         "ar": "العيلة",
+         "t": "die Familie",
+         "p": "دي فاميليه"
+        },
+        {
+         "ar": "المراة / مراتي",
+         "t": "die Frau",
+         "p": "دي فراو"
+        },
+        {
+         "ar": "الراجل / جوزي",
+         "t": "der Mann",
+         "p": "دير مان"
+        },
+        {
+         "ar": "الابن",
+         "t": "der Sohn",
+         "p": "دير زون"
+        },
+        {
+         "ar": "البنت",
+         "t": "die Tochter",
+         "p": "دي توختا"
+        },
+        {
+         "ar": "الأخ",
+         "t": "der Bruder",
+         "p": "دير بروضا"
+        },
+        {
+         "ar": "الأخت",
+         "t": "die Schwester",
+         "p": "دي شڤيستا"
+        },
+        {
+         "ar": "الأهل (الأب والأم)",
+         "t": "die Eltern",
+         "p": "دي إلتن"
+        },
+        {
+         "ar": "يسكن",
+         "t": "wohnen",
+         "p": "ڤونن"
+        },
+        {
+         "ar": "يتكلم",
+         "t": "sprechen",
+         "p": "شبريشن"
+        },
+        {
+         "ar": "الأجنبي",
+         "t": "der Ausländer",
+         "p": "دير آوس-لندا"
+        },
+        {
+         "ar": "من (مدة زمنية)",
+         "t": "seit",
+         "p": "زايت"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich wohne mit meiner Frau und meinem Sohn in Berlin.",
+         "ar": "أنا ساكن في برلين مع مراتي وابني."
+        },
+        {
+         "t": "Ich bin seit zwei Monaten in Deutschland.",
+         "ar": "أنا في ألمانيا من شهرين."
+        },
+        {
+         "t": "Ich spreche ein bisschen Deutsch, aber ich verstehe viel.",
+         "ar": "بتكلم ألماني شوية، بس بفهم كتير."
+        },
+        {
+         "t": "Ich habe zwei Brüder und eine Schwester.",
+         "ar": "عندي أخوين وأخت."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "كمّل: Ich habe eine ___. (أخت)",
+         "options": [
+          "Schwester",
+          "Bruder",
+          "Sohn",
+          "Mann"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"أهلي (أبويا وأمي)\"؟",
+         "options": [
+          "meine Kinder",
+          "meine Eltern",
+          "meine Brüder",
+          "meine Töchter"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ich bin ___ zwei Monaten hier.",
+         "options": [
+          "in",
+          "bei",
+          "seit",
+          "nach"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"ابني\"؟",
+         "options": [
+          "meine Tochter",
+          "mein Mann",
+          "meine Frau",
+          "mein Sohn"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"مراتي\"؟",
+         "options": [
+          "meine Frau",
+          "mein Mann",
+          "meine Schwester",
+          "mein Bruder"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a2-02",
+       "title_ar": "الوقت والشهور والمواعيد",
+       "icon": "📅",
+       "vocab": [
+        {
+         "ar": "الأسبوع",
+         "t": "die Woche",
+         "p": "دي ڤوخه"
+        },
+        {
+         "ar": "الشهر",
+         "t": "der Monat",
+         "p": "دير موناط"
+        },
+        {
+         "ar": "السنة",
+         "t": "das Jahr",
+         "p": "داس يار"
+        },
+        {
+         "ar": "امبارح",
+         "t": "gestern",
+         "p": "جيستن"
+        },
+        {
+         "ar": "بدري",
+         "t": "früh",
+         "p": "فري"
+        },
+        {
+         "ar": "متأخر",
+         "t": "spät",
+         "p": "شبيت"
+        },
+        {
+         "ar": "يناير",
+         "t": "Januar",
+         "p": "يانوار"
+        },
+        {
+         "ar": "مارس",
+         "t": "März",
+         "p": "ميرتس"
+        },
+        {
+         "ar": "يوليو",
+         "t": "Juli",
+         "p": "يولي"
+        },
+        {
+         "ar": "ديسمبر",
+         "t": "Dezember",
+         "p": "ديتسمبا"
+        },
+        {
+         "ar": "ونص (قبل الساعة)",
+         "t": "halb",
+         "p": "هالب"
+        },
+        {
+         "ar": "ربع",
+         "t": "Viertel",
+         "p": "فيرتل"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Gestern bin ich um acht Uhr zur Arbeit gegangen.",
+         "ar": "امبارح رحت الشغل الساعة تمانية."
+        },
+        {
+         "t": "Der Termin ist am fünfzehnten März um halb elf.",
+         "ar": "الميعاد يوم خمستاشر مارس الساعة عشرة ونص."
+        },
+        {
+         "t": "Ich bin im Dezember angekommen.",
+         "ar": "أنا وصلت في ديسمبر."
+        },
+        {
+         "t": "Wir sehen uns in einer Woche.",
+         "ar": "هنتقابل بعد أسبوع."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"امبارح\"؟",
+         "options": [
+          "morgen",
+          "heute",
+          "gestern",
+          "früh"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Ich bin ___ Dezember angekommen.",
+         "options": [
+          "am",
+          "im",
+          "um",
+          "an"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"الساعة تمانية ونص\"؟",
+         "options": [
+          "Es ist halb neun",
+          "Es ist neun Uhr",
+          "Es ist halb acht",
+          "Es ist acht Uhr"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"بدري\"؟",
+         "options": [
+          "spät",
+          "Woche",
+          "Monat",
+          "früh"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"بعد أسبوع\"؟",
+         "options": [
+          "in einem Monat",
+          "in einer Woche",
+          "in einem Jahr",
+          "in einem Tag"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "de-a2-03",
+       "title_ar": "البنك والفلوس",
+       "icon": "🏦",
+       "vocab": [
+        {
+         "ar": "البنك",
+         "t": "die Bank",
+         "p": "دي بانك"
+        },
+        {
+         "ar": "الحساب البنكي",
+         "t": "das Konto",
+         "p": "داس كونتو"
+        },
+        {
+         "ar": "التحويل البنكي",
+         "t": "die Überweisung",
+         "p": "دي أوبا-ڤايزونج"
+        },
+        {
+         "ar": "يسحب",
+         "t": "abheben",
+         "p": "آب-هيبن"
+        },
+        {
+         "ar": "يودع",
+         "t": "einzahlen",
+         "p": "آين-تسالن"
+        },
+        {
+         "ar": "رصيد الحساب",
+         "t": "der Kontostand",
+         "p": "دير كونتو-شتانت"
+        },
+        {
+         "ar": "الرسوم",
+         "t": "die Gebühr",
+         "p": "دي جيبور"
+        },
+        {
+         "ar": "كارت الائتمان",
+         "t": "die Kreditkarte",
+         "p": "دي كريديت-كارته"
+        },
+        {
+         "ar": "رقم الحساب الدولي",
+         "t": "die IBAN",
+         "p": "دي إيبان"
+        },
+        {
+         "ar": "القسط",
+         "t": "die Rate",
+         "p": "دي راته"
+        },
+        {
+         "ar": "يوفر",
+         "t": "sparen",
+         "p": "شبارن"
+        },
+        {
+         "ar": "يبعت فلوس",
+         "t": "Geld senden",
+         "p": "جيلت زيندن"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich möchte ein Konto eröffnen.",
+         "ar": "عايز أفتح حساب."
+        },
+        {
+         "t": "Kann ich Geld ins Ausland überweisen?",
+         "ar": "أقدر أحول فلوس لبره؟"
+        },
+        {
+         "t": "Wie hoch ist die Gebühr?",
+         "ar": "الرسوم قد إيه؟"
+        },
+        {
+         "t": "Ich möchte hundert Euro abheben.",
+         "ar": "عايز أسحب مية يورو."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يسحب\"؟",
+         "options": [
+          "einzahlen",
+          "abheben",
+          "sparen",
+          "bezahlen"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"الرسوم\"؟",
+         "options": [
+          "die Gebühr",
+          "die Rate",
+          "der Kontostand",
+          "die Bank"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Ich möchte ein ___ eröffnen. (حساب)",
+         "options": [
+          "Euro",
+          "Konto",
+          "Geld",
+          "Rate"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"التحويل البنكي\"؟",
+         "options": [
+          "die Rate",
+          "das Konto",
+          "der Preis",
+          "die Überweisung"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"يوفر\"؟",
+         "options": [
+          "abheben",
+          "sparen",
+          "senden",
+          "zahlen"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "de-a2-04",
+       "title_ar": "الملابس والمرتجعات",
+       "icon": "👕",
+       "vocab": [
+        {
+         "ar": "المقاس",
+         "t": "die Größe",
+         "p": "دي جروسه"
+        },
+        {
+         "ar": "يقيس",
+         "t": "anprobieren",
+         "p": "آن-بروبيرن"
+        },
+        {
+         "ar": "غرفة القياس",
+         "t": "die Umkleidekabine",
+         "p": "دي أوم-كلايده-كابينه"
+        },
+        {
+         "ar": "كبير قوي",
+         "t": "zu groß",
+         "p": "تسو جروس"
+        },
+        {
+         "ar": "صغير قوي",
+         "t": "zu klein",
+         "p": "تسو كلاين"
+        },
+        {
+         "ar": "استرجاع الفلوس",
+         "t": "die Rückerstattung",
+         "p": "دي روك-إرشتاتونج"
+        },
+        {
+         "ar": "يبدّل",
+         "t": "umtauschen",
+         "p": "أوم-تاوشن"
+        },
+        {
+         "ar": "إيصال الكاشير",
+         "t": "der Kassenbon",
+         "p": "دير كاسن-بون"
+        },
+        {
+         "ar": "العرض",
+         "t": "das Angebot",
+         "p": "داس آنجيبوت"
+        },
+        {
+         "ar": "مخفّض",
+         "t": "reduziert",
+         "p": "ريدوتسيرت"
+        },
+        {
+         "ar": "الكيس",
+         "t": "die Tüte",
+         "p": "دي توته"
+        },
+        {
+         "ar": "الجاكيت",
+         "t": "die Jacke",
+         "p": "دي ياكه"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Kann ich diese Jacke anprobieren?",
+         "ar": "أقدر أقيس الجاكيت ده؟"
+        },
+        {
+         "t": "Sie ist zu groß, haben Sie eine kleinere Größe?",
+         "ar": "كبيرة عليا قوي، عندكم مقاس أصغر؟"
+        },
+        {
+         "t": "Ich möchte dieses T-Shirt umtauschen.",
+         "ar": "عايز أبدّل التيشيرت ده."
+        },
+        {
+         "t": "Kann ich mein Geld zurückbekommen?",
+         "ar": "أقدر أسترجع فلوسي؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يقيس\"؟",
+         "options": [
+          "anprobieren",
+          "umtauschen",
+          "bezahlen",
+          "kaufen"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Die Jacke ist ___ groß. (كبيرة قوي)",
+         "options": [
+          "zu",
+          "sehr klein",
+          "nicht",
+          "wenig"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"استرجاع الفلوس\"؟",
+         "options": [
+          "das Angebot",
+          "die Größe",
+          "die Tüte",
+          "die Rückerstattung"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"مخفّض\"؟",
+         "options": [
+          "reduziert",
+          "teuer",
+          "groß",
+          "klein"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"يبدّل\"؟",
+         "options": [
+          "anprobieren",
+          "umtauschen",
+          "zahlen",
+          "öffnen"
+         ],
+         "answer": 1
+        }
+       ]
+      },
+      {
+       "id": "de-a2-05",
+       "title_ar": "المواصلات والسفر",
+       "icon": "🚆",
+       "vocab": [
+        {
+         "ar": "الاشتراك الشهري",
+         "t": "die Monatskarte",
+         "p": "دي مونات-كارته"
+        },
+        {
+         "ar": "الترام",
+         "t": "die Straßenbahn",
+         "p": "دي شتراسن-بان"
+        },
+        {
+         "ar": "المطار",
+         "t": "der Flughafen",
+         "p": "دير فلوك-هافن"
+        },
+        {
+         "ar": "ينزل",
+         "t": "aussteigen",
+         "p": "آوس-شتايجن"
+        },
+        {
+         "ar": "يركب",
+         "t": "einsteigen",
+         "p": "آين-شتايجن"
+        },
+        {
+         "ar": "يغيّر (وسيلة)",
+         "t": "umsteigen",
+         "p": "أوم-شتايجن"
+        },
+        {
+         "ar": "التأخير",
+         "t": "die Verspätung",
+         "p": "دي فيرشبيتونج"
+        },
+        {
+         "ar": "الإضراب",
+         "t": "der Streik",
+         "p": "دير شترايك"
+        },
+        {
+         "ar": "التقاطع",
+         "t": "die Kreuzung",
+         "p": "دي كرويتسونج"
+        },
+        {
+         "ar": "الإشارة",
+         "t": "die Ampel",
+         "p": "دي آمبل"
+        },
+        {
+         "ar": "الرصيف (للقطر)",
+         "t": "das Gleis",
+         "p": "داس جلايس"
+        },
+        {
+         "ar": "جدول المواعيد",
+         "t": "der Fahrplan",
+         "p": "دير فار-بلان"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Entschuldigung, wo muss ich aussteigen?",
+         "ar": "لو سمحت، أنزل فين؟"
+        },
+        {
+         "t": "Der Zug hat eine Stunde Verspätung.",
+         "ar": "القطر متأخر ساعة."
+        },
+        {
+         "t": "Wir müssen an der nächsten Haltestelle umsteigen.",
+         "ar": "لازم نغيّر في المحطة الجاية."
+        },
+        {
+         "t": "Wie lange dauert die Fahrt zum Flughafen?",
+         "ar": "الرحلة للمطار بتاخد قد إيه؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"ينزل\"؟",
+         "options": [
+          "einsteigen",
+          "aussteigen",
+          "umsteigen",
+          "fahren"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"التأخير\"؟",
+         "options": [
+          "die Verspätung",
+          "der Streik",
+          "das Gleis",
+          "die Ampel"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Der Zug hat eine Stunde ___.",
+         "options": [
+          "Streik",
+          "Gleis",
+          "Monatskarte",
+          "Verspätung"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"الاشتراك الشهري\"؟",
+         "options": [
+          "der Fahrplan",
+          "die Monatskarte",
+          "der Flughafen",
+          "die Kreuzung"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"الإضراب\"؟",
+         "options": [
+          "die Verspätung",
+          "die Ampel",
+          "der Streik",
+          "das Gleis"
+         ],
+         "answer": 2
+        }
+       ]
+      },
+      {
+       "id": "de-a2-06",
+       "title_ar": "عند الدكتور: التفاصيل",
+       "icon": "🩺",
+       "vocab": [
+        {
+         "ar": "الفحص",
+         "t": "die Untersuchung",
+         "p": "دي أونتا-زوخونج"
+        },
+        {
+         "ar": "تحليل الدم",
+         "t": "der Bluttest",
+         "p": "دير بلوت-تست"
+        },
+        {
+         "ar": "ضغط الدم",
+         "t": "der Blutdruck",
+         "p": "دير بلوت-دروك"
+        },
+        {
+         "ar": "الأقراص",
+         "t": "die Tabletten",
+         "p": "دي تابليتن"
+        },
+        {
+         "ar": "شراب الكحة",
+         "t": "der Hustensaft",
+         "p": "دير هوستن-زافت"
+        },
+        {
+         "ar": "المضاد الحيوي",
+         "t": "das Antibiotikum",
+         "p": "داس أنتيبيوتيكوم"
+        },
+        {
+         "ar": "تلات مرات في اليوم",
+         "t": "dreimal täglich",
+         "p": "دراي-مال تيجليش"
+        },
+        {
+         "ar": "الآثار الجانبية",
+         "t": "die Nebenwirkungen",
+         "p": "دي نيبن-ڤيركونجن"
+        },
+        {
+         "ar": "عندي حساسية من...",
+         "t": "Ich bin allergisch gegen...",
+         "p": "إيش بين أليرجيش جيجن"
+        },
+        {
+         "ar": "بيوجع",
+         "t": "es tut weh",
+         "p": "إس توت ڤي"
+        },
+        {
+         "ar": "التحويل لأخصائي",
+         "t": "die Überweisung zum Facharzt",
+         "p": "دي أوبا-ڤايزونج تسوم فاخ-آرتست"
+        },
+        {
+         "ar": "الراحة",
+         "t": "die Ruhe",
+         "p": "دي روه"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Mein Rücken tut seit drei Tagen weh.",
+         "ar": "ضهري بيوجعني من تلات أيام."
+        },
+        {
+         "t": "Nehmen Sie dreimal täglich eine Tablette.",
+         "ar": "خد قرص تلات مرات في اليوم."
+        },
+        {
+         "t": "Ich bin allergisch gegen Penicillin.",
+         "ar": "عندي حساسية من البنسلين."
+        },
+        {
+         "t": "Muss ich einen Bluttest machen?",
+         "ar": "لازم أعمل تحليل دم؟"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"بيوجع\"؟",
+         "options": [
+          "es tut weh",
+          "es ist gut",
+          "es gibt",
+          "es kostet"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"تلات مرات في اليوم\"؟",
+         "options": [
+          "einmal im Monat",
+          "dreimal täglich",
+          "zweimal pro Woche",
+          "jeden Abend"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ich bin ___ gegen Penicillin.",
+         "options": [
+          "müde",
+          "allergisch",
+          "krank",
+          "froh"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"تحليل الدم\"؟",
+         "options": [
+          "der Bluttest",
+          "der Blutdruck",
+          "der Hustensaft",
+          "die Ruhe"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"المضاد الحيوي\"؟",
+         "options": [
+          "die Tabletten",
+          "die Untersuchung",
+          "die Nebenwirkungen",
+          "das Antibiotikum"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "de-a2-07",
+       "title_ar": "السكن: العقد والمشاكل",
+       "icon": "🔑",
+       "vocab": [
+        {
+         "ar": "التأمين (مبلغ مقدم)",
+         "t": "die Kaution",
+         "p": "دي كاوتسيون"
+        },
+        {
+         "ar": "المستأجر",
+         "t": "der Mieter",
+         "p": "دير ميتا"
+        },
+        {
+         "ar": "إدارة العمارة",
+         "t": "die Hausverwaltung",
+         "p": "دي هاوس-فيرڤالتونج"
+        },
+        {
+         "ar": "العطل",
+         "t": "der Defekt",
+         "p": "دير ديفكت"
+        },
+        {
+         "ar": "السباك",
+         "t": "der Klempner",
+         "p": "دير كليمبنا"
+        },
+        {
+         "ar": "إنهاء العقد",
+         "t": "die Kündigung",
+         "p": "دي كونديجونج"
+        },
+        {
+         "ar": "مفروش",
+         "t": "möbliert",
+         "p": "موبليرت"
+        },
+        {
+         "ar": "الدور",
+         "t": "die Etage",
+         "p": "دي إتاجه"
+        },
+        {
+         "ar": "عالي (صوت)",
+         "t": "laut",
+         "p": "لاوت"
+        },
+        {
+         "ar": "يأجّر (صاحب البيت)",
+         "t": "vermieten",
+         "p": "فيرميتن"
+        },
+        {
+         "ar": "قواعد العمارة",
+         "t": "die Hausordnung",
+         "p": "دي هاوس-أوردنونج"
+        },
+        {
+         "ar": "مدة العقد",
+         "t": "die Vertragsdauer",
+         "p": "دي فيرتراكس-داوا"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich muss zwei Monatsmieten Kaution zahlen.",
+         "ar": "لازم أدفع تأمين شهرين إيجار."
+        },
+        {
+         "t": "Es gibt ein Problem: Es gibt kein warmes Wasser.",
+         "ar": "في مشكلة: مفيش مية سخنة."
+        },
+        {
+         "t": "Der Mietvertrag läuft vier Jahre.",
+         "ar": "عقد الإيجار مدته أربع سنين."
+        },
+        {
+         "t": "Die Nachbarn sind abends sehr laut.",
+         "ar": "الجيران صوتهم عالي قوي بالليل."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"العطل\"؟",
+         "options": [
+          "die Etage",
+          "der Defekt",
+          "die Kaution",
+          "die Ordnung"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"مفروش\"؟",
+         "options": [
+          "vermietet",
+          "laut",
+          "möbliert",
+          "gekündigt"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "كمّل: Ich muss die ___ zahlen. (التأمين)",
+         "options": [
+          "Etage",
+          "Kaution",
+          "Hausordnung",
+          "Kündigung"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"السباك\"؟",
+         "options": [
+          "der Mieter",
+          "der Klempner",
+          "der Nachbar",
+          "der Vermieter"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"إنهاء العقد\"؟",
+         "options": [
+          "die Kündigung",
+          "die Kaution",
+          "die Miete",
+          "die Etage"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a2-08",
+       "title_ar": "الشغل: مقابلة وعقود",
+       "icon": "🤝",
+       "vocab": [
+        {
+         "ar": "مقابلة الشغل",
+         "t": "das Vorstellungsgespräch",
+         "p": "داس فور-شتيلونجس-جيشبراخ"
+        },
+        {
+         "ar": "السيرة الذاتية",
+         "t": "der Lebenslauf",
+         "p": "دير ليبنز-لاوف"
+        },
+        {
+         "ar": "يقدّم على وظيفة",
+         "t": "sich bewerben",
+         "p": "زيش بيڤيربن"
+        },
+        {
+         "ar": "الخبرة",
+         "t": "die Erfahrung",
+         "p": "دي إرفارونج"
+        },
+        {
+         "ar": "دوام كامل",
+         "t": "Vollzeit",
+         "p": "فول-تسايت"
+        },
+        {
+         "ar": "دوام جزئي",
+         "t": "Teilzeit",
+         "p": "تايل-تسايت"
+        },
+        {
+         "ar": "عقد غير محدد المدة",
+         "t": "unbefristet",
+         "p": "أون-بيفريستيت"
+        },
+        {
+         "ar": "عقد محدد المدة",
+         "t": "befristet",
+         "p": "بيفريستيت"
+        },
+        {
+         "ar": "عقد العمل",
+         "t": "der Arbeitsvertrag",
+         "p": "دير آربايتس-فيرتراك"
+        },
+        {
+         "ar": "النقابة",
+         "t": "die Gewerkschaft",
+         "p": "دي جيڤيرك-شافت"
+        },
+        {
+         "ar": "الصافي (بعد الضرايب)",
+         "t": "netto",
+         "p": "نيتو"
+        },
+        {
+         "ar": "الإجمالي (قبل الضرايب)",
+         "t": "brutto",
+         "p": "بروتو"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich habe morgen um zehn Uhr ein Vorstellungsgespräch.",
+         "ar": "عندي مقابلة بكرة الساعة عشرة."
+        },
+        {
+         "t": "Ich habe drei Jahre Erfahrung als Maurer.",
+         "ar": "عندي تلات سنين خبرة كبنّاء."
+        },
+        {
+         "t": "Ich suche eine Vollzeitstelle.",
+         "ar": "بدور على شغل دوام كامل."
+        },
+        {
+         "t": "Der Arbeitsvertrag ist befristet.",
+         "ar": "عقد العمل محدد المدة."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"مقابلة الشغل\"؟",
+         "options": [
+          "das Vorstellungsgespräch",
+          "die Gewerkschaft",
+          "der Lebenslauf",
+          "das Gehalt"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"دوام كامل\"؟",
+         "options": [
+          "Teilzeit",
+          "Vollzeit",
+          "befristet",
+          "netto"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "كمّل: Ich habe drei Jahre ___. (خبرة)",
+         "options": [
+          "Vorstellungsgespräch",
+          "Gewerkschaft",
+          "Erfahrung",
+          "Lebenslauf"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"السيرة الذاتية\"؟",
+         "options": [
+          "der Lebenslauf",
+          "der Arbeitsvertrag",
+          "die Erfahrung",
+          "die Gewerkschaft"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"الصافي (بعد الضرايب)\"؟",
+         "options": [
+          "brutto",
+          "befristet",
+          "unbefristet",
+          "netto"
+         ],
+         "answer": 3
+        }
+       ]
+      },
+      {
+       "id": "de-a2-09",
+       "title_ar": "المطعم: الحجز والطلب",
+       "icon": "🍝",
+       "vocab": [
+        {
+         "ar": "يحجز",
+         "t": "reservieren",
+         "p": "ريزيرڤيرن"
+        },
+        {
+         "ar": "الحجز",
+         "t": "die Reservierung",
+         "p": "دي ريزيرڤيرونج"
+        },
+        {
+         "ar": "المقبلات",
+         "t": "die Vorspeise",
+         "p": "دي فور-شبايزه"
+        },
+        {
+         "ar": "الطبق الرئيسي",
+         "t": "die Hauptspeise",
+         "p": "دي هاوبت-شبايزه"
+        },
+        {
+         "ar": "الطبق الجانبي",
+         "t": "die Beilage",
+         "p": "دي باي-لاجه"
+        },
+        {
+         "ar": "المشروب",
+         "t": "das Getränk",
+         "p": "داس جيترانك"
+        },
+        {
+         "ar": "الحصة",
+         "t": "die Portion",
+         "p": "دي بورتسيون"
+        },
+        {
+         "ar": "حار (حرّيف)",
+         "t": "scharf",
+         "p": "شارف"
+        },
+        {
+         "ar": "عندي حساسية",
+         "t": "allergisch",
+         "p": "أليرجيش"
+        },
+        {
+         "ar": "من غير",
+         "t": "ohne",
+         "p": "أونه"
+        },
+        {
+         "ar": "من غير كحول",
+         "t": "alkoholfrei",
+         "p": "ألكوهول-فراي"
+        },
+        {
+         "ar": "المكسرات",
+         "t": "die Nüsse",
+         "p": "دي نوسه"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Ich möchte für heute Abend einen Tisch für acht Uhr reservieren.",
+         "ar": "عايز أحجز ترابيزة النهارده بالليل الساعة تمانية."
+        },
+        {
+         "t": "Als Hauptspeise nehme ich das Hähnchen.",
+         "ar": "هاخد الفراخ كطبق رئيسي."
+        },
+        {
+         "t": "Ich bin allergisch gegen Nüsse. Gibt es etwas ohne Nüsse?",
+         "ar": "عندي حساسية من المكسرات. في حاجة من غيرها؟"
+        },
+        {
+         "t": "Das Essen ist mir zu scharf.",
+         "ar": "الأكل حرّيف عليا قوي."
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"يحجز\"؟",
+         "options": [
+          "bestellen",
+          "bezahlen",
+          "reservieren",
+          "essen"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"الطبق الرئيسي\"؟",
+         "options": [
+          "die Vorspeise",
+          "die Beilage",
+          "die Portion",
+          "die Hauptspeise"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "كمّل: Das Essen ist mir zu ___. (حرّيف)",
+         "options": [
+          "scharf",
+          "groß",
+          "früh",
+          "spät"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "ازاي تقول \"مشروب\"؟",
+         "options": [
+          "die Portion",
+          "das Getränk",
+          "die Beilage",
+          "die Rechnung"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"من غير\"؟",
+         "options": [
+          "ohne",
+          "mit",
+          "viel",
+          "wenig"
+         ],
+         "answer": 0
+        }
+       ]
+      },
+      {
+       "id": "de-a2-10",
+       "title_ar": "المصالح: التجديد والورق",
+       "icon": "📄",
+       "vocab": [
+        {
+         "ar": "التمديد (التجديد)",
+         "t": "die Verlängerung",
+         "p": "دي فير-لينجيرونج"
+        },
+        {
+         "ar": "تاريخ الانتهاء",
+         "t": "das Ablaufdatum",
+         "p": "داس آب-لاوف-داتوم"
+        },
+        {
+         "ar": "الجواب المسجل",
+         "t": "der Einschreibebrief",
+         "p": "دير آين-شرايبه-بريف"
+        },
+        {
+         "ar": "التأكيد (الإثبات)",
+         "t": "die Bestätigung",
+         "p": "دي بيشتيتيجونج"
+        },
+        {
+         "ar": "رقم الدور",
+         "t": "die Wartenummer",
+         "p": "دي ڤارته-نومر"
+        },
+        {
+         "ar": "التوكيل",
+         "t": "die Vollmacht",
+         "p": "دي فول-ماخت"
+        },
+        {
+         "ar": "الشهادة (الإفادة)",
+         "t": "die Bescheinigung",
+         "p": "دي بيشاينيجونج"
+        },
+        {
+         "ar": "الترجمة",
+         "t": "die Übersetzung",
+         "p": "دي أوبا-زيتسونج"
+        },
+        {
+         "ar": "حالة طوارئ",
+         "t": "der Notfall",
+         "p": "دير نوت-فال"
+        },
+        {
+         "ar": "البلاغ",
+         "t": "die Anzeige",
+         "p": "دي آن-تسايجه"
+        },
+        {
+         "ar": "الصورة البيومترية",
+         "t": "das Passbild",
+         "p": "داس باس-بيلد"
+        },
+        {
+         "ar": "الطلب (استمارة تقديم)",
+         "t": "der Antrag",
+         "p": "دير آن-تراك"
+        }
+       ],
+       "sentences": [
+        {
+         "t": "Meine Aufenthaltserlaubnis läuft im Juni ab, ich muss sie verlängern.",
+         "ar": "تصريح إقامتي بينتهي في يونيو، لازم أجدده."
+        },
+        {
+         "t": "Ich habe den Antrag per Einschreiben geschickt.",
+         "ar": "بعت الطلب بجواب مسجل."
+        },
+        {
+         "t": "Ich brauche ein biometrisches Passbild.",
+         "ar": "محتاج صورة بيومترية."
+        },
+        {
+         "t": "Rufen Sie die 112, es ist ein Notfall!",
+         "ar": "اتصل بـ 112، دي حالة طوارئ!"
+        }
+       ],
+       "exercises": [
+        {
+         "q_ar": "ازاي تقول \"تاريخ الانتهاء\"؟",
+         "options": [
+          "die Verlängerung",
+          "die Bestätigung",
+          "das Ablaufdatum",
+          "die Vollmacht"
+         ],
+         "answer": 2
+        },
+        {
+         "q_ar": "ازاي تقول \"الجواب المسجل\"؟",
+         "options": [
+          "der Einschreibebrief",
+          "die Anzeige",
+          "die Übersetzung",
+          "der Antrag"
+         ],
+         "answer": 0
+        },
+        {
+         "q_ar": "كمّل: Ich muss die ___ verlängern. (الإقامة)",
+         "options": [
+          "Wartenummer",
+          "Aufenthaltserlaubnis",
+          "Vollmacht",
+          "Anzeige"
+         ],
+         "answer": 1
+        },
+        {
+         "q_ar": "ازاي تقول \"حالة طوارئ\"؟",
+         "options": [
+          "der Antrag",
+          "die Anzeige",
+          "die Vollmacht",
+          "der Notfall"
+         ],
+         "answer": 3
+        },
+        {
+         "q_ar": "ازاي تقول \"الطلب (استمارة تقديم)\"؟",
+         "options": [
+          "der Antrag",
+          "das Passbild",
+          "die Übersetzung",
+          "die Anzeige"
+         ],
+         "answer": 0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "phrasebook": [
+    {
+     "ar": "مش فاهم",
+     "t": "Ich verstehe nicht",
+     "p": "إيش فيرشتيه نيشت"
+    },
+    {
+     "ar": "بتتكلم إنجليزي؟",
+     "t": "Sprechen Sie Englisch?",
+     "p": "شبريشن زي إنجليش"
+    },
+    {
+     "ar": "ممكن تعيد لو سمحت؟",
+     "t": "Können Sie das bitte wiederholen?",
+     "p": "كونن زي داس بيته ڤيدرهولن"
+    },
+    {
+     "ar": "أبطأ لو سمحت",
+     "t": "Langsamer, bitte",
+     "p": "لانجزاما بيته"
+    },
+    {
+     "ar": "مبتكلمش ألماني كويس",
+     "t": "Ich spreche nicht gut Deutsch",
+     "p": "إيش شبريشه نيشت جوت دويتش"
+    },
+    {
+     "ar": "أيوه / نعم",
+     "t": "Ja",
+     "p": "يا"
+    },
+    {
+     "ar": "لأ",
+     "t": "Nein",
+     "p": "ناين"
+    },
+    {
+     "ar": "معرفش",
+     "t": "Ich weiß nicht",
+     "p": "إيش ڤايس نيشت"
+    },
+    {
+     "ar": "فين الحمام؟",
+     "t": "Wo ist die Toilette?",
+     "p": "فو إست دي تواليته"
+    },
+    {
+     "ar": "محتاج مساعدة",
+     "t": "Ich brauche Hilfe",
+     "p": "إيش براوخه هيلفه"
+    },
+    {
+     "ar": "أنا تهت",
+     "t": "Ich habe mich verlaufen",
+     "p": "إيش هابه ميش فيرلاوفن"
+    },
+    {
+     "ar": "بكام ده؟",
+     "t": "Wie viel kostet das?",
+     "p": "ڤي فيل كوستت داس"
+    },
+    {
+     "ar": "أنا جعان",
+     "t": "Ich habe Hunger",
+     "p": "إيش هابه هونجا"
+    },
+    {
+     "ar": "أنا عطشان",
+     "t": "Ich habe Durst",
+     "p": "إيش هابه دورست"
+    },
+    {
+     "ar": "مية لو سمحت",
+     "t": "Ein Wasser, bitte",
+     "p": "آين ڤاسا بيته"
+    },
+    {
+     "ar": "ده هياخد قد إيه؟",
+     "t": "Wie lange dauert das?",
+     "p": "ڤي لانجه داوات داس"
+    },
+    {
+     "ar": "المكان ده فاضي؟",
+     "t": "Ist hier noch frei?",
+     "p": "إست هير نوخ فراي"
+    },
+    {
+     "ar": "ممكن تكتب العنوان؟",
+     "t": "Können Sie die Adresse aufschreiben?",
+     "p": "كونن زي دي أدريسه آوف-شرايبن"
+    },
+    {
+     "ar": "ممكن تساعدني؟",
+     "t": "Können Sie mir helfen?",
+     "p": "كونن زي ميا هيلفن"
+    },
+    {
+     "ar": "فين أشتري شريحة موبايل؟",
+     "t": "Wo kann ich eine SIM-Karte kaufen?",
+     "p": "فو كان إيش آينه زيم-كارته كاوفن"
+    },
+    {
+     "ar": "في واي فاي؟",
+     "t": "Gibt es WLAN?",
+     "p": "جيبت إس ڤي-لان"
+    },
+    {
+     "ar": "ضيّعت جواز سفري",
+     "t": "Ich habe meinen Pass verloren",
+     "p": "إيش هابه ماينن باس فيرلورن"
+    },
+    {
+     "ar": "اتصل بالشرطة",
+     "t": "Rufen Sie die Polizei",
+     "p": "روفن زي دي بوليتساي"
+    },
+    {
+     "ar": "أنا تعبان",
+     "t": "Mir geht es nicht gut",
+     "p": "ميا جيت إس نيشت جوت"
+    },
+    {
+     "ar": "عندي ميعاد",
+     "t": "Ich habe einen Termin",
+     "p": "إيش هابه آينن تيرمين"
+    },
+    {
+     "ar": "أنا مصري",
+     "t": "Ich bin Ägypter",
+     "p": "إيش بين إجيبتا"
+    },
+    {
+     "ar": "أنا هنا عشان الشغل",
+     "t": "Ich bin wegen der Arbeit hier",
+     "p": "إيش بين ڤيجن دا آربايت هير"
+    },
+    {
+     "ar": "أنا هنا مع عيلتي",
+     "t": "Ich bin mit meiner Familie hier",
+     "p": "إيش بين ميت ماينا فاميليه هير"
+    },
+    {
+     "ar": "ماشي / تمام",
+     "t": "In Ordnung",
+     "p": "إن أوردنونج"
+    },
+    {
+     "ar": "آسف",
+     "t": "Tut mir leid",
+     "p": "توت ميا لايت"
+    }
+   ]
   }
  ]
 }

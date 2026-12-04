@@ -365,6 +365,9 @@ html[dir=ltr] .brand{font-size:17px;white-space:nowrap;letter-spacing:0}
 .lng-score-n{font-size:30px;font-weight:800;color:var(--primary);margin:6px 0}
 .lng-hint{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
 .lng-phr-btn{margin-top:6px}
+.lng-phr-p{font-size:12px;color:var(--muted);opacity:.85}
+.lng-unit-ico{font-size:15px;margin-inline-end:2px}
+
 
 </style>
 </head>
@@ -5854,7 +5857,10 @@ function lngTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim
 function lngArr(v){ return Array.isArray(v) ? v : []; }
 function lngProgress(){ try { return JSON.parse(localStorage.getItem(LNG_KEY) || '{}') || {}; } catch(e){ return {}; } }
 function lngSetProgress(id, rec){ const p = lngProgress(); p[id] = rec; try { localStorage.setItem(LNG_KEY, JSON.stringify(p)); } catch(e){} }
-function lngCourses(){ return lngArr(LNG.data && LNG.data.courses).filter(function(c){ return c && (lngTxt(c.code) || lngTxt(c.name_ar)); }); }
+function lngCourses(){
+  const src = (LNG.data && lngArr(LNG.data.languages).length) ? LNG.data.languages : lngArr(LNG.data && LNG.data.courses);
+  return src.filter(function(c){ return c && (lngTxt(c.code) || lngTxt(c.name_ar)); });
+}
 function lngCode(c){ return lngTxt(c && (c.code || c.name_ar)).toUpperCase(); }
 function lngName(c){
   const code = lngCode(c);
@@ -5891,12 +5897,12 @@ function lngFindUnit(c, id){
 }
 function lngVocab(u){
   return lngArr(u && u.vocab).map(function(v){
-    return {target: lngTxt(v.target || v.word || v.it || v.de), ar: lngTxt(v.ar || v.meaning_ar || v.translation_ar), roman: lngTxt(v.roman || v.pron_ar)};
+    return {target: lngTxt(v.t || v.target || v.word || v.it || v.de), ar: lngTxt(v.ar || v.meaning_ar || v.translation_ar), roman: lngTxt(v.p || v.roman || v.pron_ar)};
   }).filter(function(v){ return v.target; });
 }
 function lngSentences(u){
   return lngArr(u && u.sentences).map(function(s){
-    return {target: lngTxt(s.target || s.text || s.sentence), ar: lngTxt(s.ar || s.translation_ar)};
+    return {target: lngTxt(s.t || s.target || s.text || s.sentence), ar: lngTxt(s.ar || s.translation_ar)};
   }).filter(function(s){ return s.target; });
 }
 function lngExercises(u){
@@ -5981,16 +5987,17 @@ function lngList(){
   const prog = lngProgress();
   const speech = lngSpeech(cur);
   const levels = lngLevels(cur).map(function(l){
-    const rows = lngArr(l.units).map(function(u){
+    const rows = lngArr(l.units).map(function(u, ui){
       const id = lngUnitId(u), rec = prog[id] || {};
       const exs = lngExercises(u).length;
+      const ico = lngTxt(u.icon);
       return '<button type="button" class="lng-unit' + (rec.done ? ' done' : '') + '" data-action="x_lngUnit" data-id="' + escapeHtml(id) + '">'
-        + '<span class="lng-unit-t">' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</span>'
+        + '<span class="lng-unit-t">' + (ico ? '<span class="lng-unit-ico" aria-hidden="true">' + escapeHtml(ico) + '</span> ' : '') + escapeHtml((ui + 1) + '. ' + (lngTxt(u.title_ar) || T2('وحدة','Unit'))) + '</span>'
         + '<span class="lng-unit-m">' + escapeHtml(lngWordCount(lngVocab(u).length)) + '</span>'
         + '<span class="lng-unit-badge">' + (rec.done ? '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span>' : escapeHtml(lngQCount(exs))) + '</span>'
         + '</button>';
     }).join('');
-    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml(lngTxt(l.code) || '') + '</span><strong' + (gmEn() ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
+    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml((lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase()) + '</span><strong' + (gmEn() ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
   }).join('');
   return '<div class="container">'
     + '<h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
@@ -6001,7 +6008,6 @@ function lngList(){
     + '<div class="card lng-prog"><div class="lng-prog-h"><strong>' + T2('تقدمك','Your progress') + '</strong><span>' + p.pct + '%</span></div>'
     + '<div class="lng-bar"><span style="width:' + p.pct + '%"></span></div>'
     + '<p class="lng-prog-n"><span dir="ltr">' + escapeHtml(p.done + ' / ' + p.total) + '</span> ' + T2('وحدة خلصتها','units done') + '</p></div>'
-    + (LNG.data && LNG.data.sample ? '<p class="lng-hint">' + T2('المحتوى ده عيّنة تجريبية لحد ما المحتوى الكامل يتنشر.','This is sample content until the full course is published.') + '</p>' : '')
     + (levels || '<div class="empty">' + T2('مفيش وحدات منشورة للغة دي لسه.','No units published for this language yet.') + '</div>')
     + '<button type="button" class="btn btn-ghost btn-block lng-phr-btn" data-action="x_lngPhrase">' + T2('عبارات النجاة اليومية','Everyday survival phrases') + ' ›</button>'
     + '</div>';
@@ -6076,8 +6082,9 @@ function lngUnitScreen(c, found){
 function lngPhraseScreen(c){
   const speech = lngSpeech(c);
   const ccode = lngCode(c);
-  const list = lngArr(LNG.data && LNG.data.phrasebook).map(function(p){
-    return {target: lngTxt(p.target || p.text), ar: lngTxt(p.ar || p.meaning_ar), cat: lngTxt(p.category_ar), lang: lngTxt(p.lang || p.code || p.course).toUpperCase()};
+  const src = lngArr(c && c.phrasebook).length ? lngArr(c.phrasebook) : lngArr(LNG.data && LNG.data.phrasebook);
+  const list = src.map(function(p){
+    return {target: lngTxt(p.t || p.target || p.text), ar: lngTxt(p.ar || p.meaning_ar), pron: lngTxt(p.p || p.roman), cat: lngTxt(p.category_ar), lang: lngTxt(p.lang || p.code || p.course).toUpperCase()};
   }).filter(function(p){ return p.target && (!p.lang || p.lang === ccode); });
   if(!list.length){
     return '<div class="container"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('رجوع','Back') + '</button>'
@@ -6088,7 +6095,8 @@ function lngPhraseScreen(c){
   const body = cats.map(function(k){
     const rows = list.filter(function(p){ return (p.cat || T2('عام','General')) === k; }).map(function(p){
       return '<div class="lng-phr"><div class="lng-phr-t" dir="ltr">' + escapeHtml(p.target) + '</div>'
-        + (p.ar ? '<div class="lng-phr-a" dir="rtl" data-no-i18n>' + escapeHtml(p.ar) + '</div>' : '') + lngSpkBtn(p.target, speech) + '</div>';
+        + (p.ar ? '<div class="lng-phr-a" dir="rtl" data-no-i18n>' + escapeHtml(p.ar) + '</div>' : '')
+        + (p.pron ? '<div class="lng-phr-p" dir="rtl" data-no-i18n>' + escapeHtml(p.pron) + '</div>' : '') + lngSpkBtn(p.target, speech) + '</div>';
     }).join('');
     return '<div class="card"><h3 dir="rtl" data-no-i18n>' + escapeHtml(k) + '</h3>' + rows + '</div>';
   }).join('');

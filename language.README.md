@@ -1,51 +1,48 @@
 # language-content.json — تعلّم اللغة
 
-The language-learning section reads this file at runtime (`?v=GM_BUILD`, no-cache).
-Adding a language or a unit means adding data here, with no code change.
+The language section reads this file at runtime (`?v=GM_BUILD`, no-cache).
+Adding a language, a level or a unit means adding data here, with no code change.
 
-## Shape
+## Shape (as delivered by the research pass)
 
 ```json
 {
   "version": 1,
-  "reviewed": "2026-12",
-  "sample": false,
-  "courses": [
+  "languages": [
     {
-      "code": "IT",
+      "code": "it",
       "name_ar": "الإيطالي",
-      "country_ar": "إيطاليا",
-      "speech": "it-IT",
+      "country": "IT",
       "levels": [
         {
-          "code": "A1",
-          "title_ar": "المستوى الأول A1",
+          "id": "a1",
+          "title_ar": "المستوى الأول (A1): البداية",
           "units": [
             {
-              "id": "it-a1-u1",
-              "title_ar": "التحيات والتعريف بنفسك",
-              "goal_ar": "تسلّم على الناس وتقول اسمك.",
-              "vocab": [{"target": "ciao", "ar": "أهلاً", "roman": "تشاو"}],
-              "sentences": [{"target": "Ciao, mi chiamo Ahmed.", "ar": "أهلاً، اسمي أحمد."}],
-              "exercises": [{"type": "choice", "q": "إزاي تقول شكرًا؟", "options": ["grazie", "scusi", "ciao"], "answer": 0, "explain_ar": "grazie = شكرًا."}]
+              "id": "it-a1-01",
+              "title_ar": "أهلاً وتعريف بنفسك",
+              "icon": "👋",
+              "vocab": [{"t": "ciao", "ar": "مرحبا / سلام (للصحاب)", "p": "تشاو"}],
+              "sentences": [{"t": "Mi chiamo Ahmed e sono egiziano.", "ar": "اسمي أحمد وأنا مصري."}],
+              "exercises": [{"q_ar": "ازاي تقول شكراً بالإيطالي؟", "options": ["grazie", "prego", "scusi", "ciao"], "answer": 0}]
             }
           ]
         }
-      ]
+      ],
+      "phrasebook": [{"t": "Non capisco", "ar": "مش فاهم", "p": "نون كابيسكو"}]
     }
-  ],
-  "phrasebook": [{"target": "Aiuto!", "ar": "مساعدة!", "category_ar": "طوارئ", "lang": "IT"}]
+  ]
 }
 ```
 
 ## Rules the renderer relies on
 
-- `courses[].code` is `IT` or `DE`; the section opens on the course matching the profile country (Italy → IT, Germany → DE) and offers a switcher.
-- `speech` is the BCP-47 tag used for `speechSynthesis` (`it-IT`, `de-DE`). If missing it is derived from `code`.
-- `units[].id` must be unique and stable: progress is stored in `localStorage` under that id. Renaming an id resets that unit's progress.
-- `exercises[].answer` is the index of the correct option; a string matching one of the options is also accepted.
-- Exercises with fewer than two options, or vocab without `target`, are skipped rather than rendered broken.
-- `phrasebook[].lang` filters phrases to the selected course. Entries without it show under every course.
-- `sample: true` shows a small "sample content" note in the app; set it to false (or drop it) for the real course.
-- `roman` is optional transliteration shown after a card is flipped.
+- `languages[].code` is `it` or `de`. The section opens on the language whose `country` matches the profile country (Italy → it, Germany → de) and offers a switcher.
+- The speech tag is derived from the code (`it-IT`, `de-DE`); a `speech` field overrides it.
+- `levels[].id` (`a1`, `a2`) is the badge on the level header; `title_ar` is the line beside it.
+- `units[].id` must be unique and stable: progress is stored in `localStorage` (`gm_lang_progress_v1`) under that id. Renaming an id resets that unit's progress.
+- Vocab `t` is the target-language word, `ar` the meaning, `p` the Arabic-script pronunciation (shadda for double consonants, no stress marks — rendered as-is under the flipped card).
+- `exercises[].answer` is the index of the correct option; a string that matches one option is also accepted. Exercises with fewer than two options, or vocab without `t`, are skipped rather than rendered broken.
+- `phrasebook` sits inside each language and is filtered by it; a top-level `phrasebook` with a `lang` field is also accepted.
+- Accepted aliases, in case a future pass renames fields: `t`/`target`/`text`/`word`, `p`/`roman`/`pron_ar`, `q_ar`/`q`/`prompt`/`question_ar`, `ar`/`meaning_ar`/`translation_ar`, `code`/`id` on levels.
 - Target-language text is rendered left-to-right; Arabic stays RTL and is skipped by the English word layer.
