@@ -35,5 +35,55 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "orientation": "portrait",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "store/final/shot-1-home.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الرئيسية"
+    },
+    {
+      "src": "store/final/shot-2-jobs.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "وظائف"
+    },
+    {
+      "src": "store/final/shot-3-housing.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "سكن"
+    },
+    {
+      "src": "store/final/shot-4-map.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الخريطة"
+    },
+    {
+      "src": "store/final/shot-5-prayer.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الصلاة"
+    },
+    {
+      "src": "store/final/shot-6-checklists.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "قوائم الإجراءات"
+    }
   ]
 }
