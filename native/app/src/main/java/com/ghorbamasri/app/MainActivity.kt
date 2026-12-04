@@ -95,6 +95,7 @@ fun Root() {
                             "svc" -> SvcScreen()
                             "lang" -> LangScreen()
                             "prayer" -> PrayerScreen()
+                            "map" -> MapScreen({ view = it })
                             "first30" -> First30Screen()
                             "country" -> CountryGuideScreen { view = it }
                             "scams" -> ScamsScreen()

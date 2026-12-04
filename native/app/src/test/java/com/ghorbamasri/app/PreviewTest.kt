@@ -3,6 +3,7 @@ package com.ghorbamasri.app
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -90,5 +91,15 @@ class PreviewTest {
     @Test fun langArPhrase() = shot("lang_ar_phrase", "ar", false, langBody("phrase"))
     @Test fun prayerArLight() = shot("prayer_ar_light", "ar", false) { App.profile = it; PrayerScreen() }
     @Test fun prayerEnDark() = shot("prayer_en_dark", "en", true) { App.profile = it; PrayerScreen(1200) }
+    @Test fun mapArPanel() = shot("map_ar_panel", "ar", false) {
+        MapRepo.sel["mosque"] = true; MapRepo.sel["restaurant"] = true
+        MapRepo.results = listOf(MapRepo.SearchRes("برلين، ألمانيا", 52.52, 13.405))
+        MapRepo.card = MapRepo.Place(org.json.JSONObject("""{"id":"1","name":"مكان تجمع المصريين في برلين","category":"gathering","country":"ألمانيا","city":"برلين","area":"نيوكولن","lat":52.48,"lon":13.43,"description":"كافيه وتجمع أسبوعي للمصريين","contact":"0100 1234567","website":"https://example.com","status":"approved","user_id":"u"}"""))
+        Column { MapPanel(rememberCoroutineScope()); MapCard {} }
+    }
+    @Test fun mapEnCard() = shot("map_en_card_dark", "en", true) {
+        MapRepo.card = MapRepo.Osm("n/1", 52.5, 13.4, "Al Salam", MapRepo.CATS[5], org.json.JSONObject("""{"amenity":"place_of_worship","religion":"muslim","addr:street":"Sonnenallee","addr:housenumber":"12","opening_hours":"Mo-Su 09:00-22:00","phone":"+49 30 123456"}"""))
+        MapCard {}
+    }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

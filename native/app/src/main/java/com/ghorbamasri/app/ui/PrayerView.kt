@@ -117,9 +117,9 @@ fun PrayerScreen(scroll: Int = 0) {
 }
 
 @Composable
-fun InfoBox(text: String) {
+fun InfoBox(text: String, modifier: Modifier = Modifier) {
     val p = LocalPal.current
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.soft).border(1.dp, p.border, RoundedCornerShape(14.dp)).padding(14.dp)) { GText(text, p.text, 14f, lineHeight = 21f) }
+    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(p.soft).border(1.dp, p.border, RoundedCornerShape(14.dp)).padding(14.dp)) { GText(text, p.text, 14f, lineHeight = 21f) }
 }
 
 @Composable
