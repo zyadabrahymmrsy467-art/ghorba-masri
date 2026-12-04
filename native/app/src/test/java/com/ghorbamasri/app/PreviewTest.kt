@@ -263,7 +263,10 @@ class PreviewTest {
     @Test fun onboardingEnDark() = shot("onboarding_en_dark", "en", true) { OnboardingScreen(null, false, {}, {}) }
     @Test fun settingsEnDark() = shot("settings_en_dark", "en", true) { SettingsScreen(0) }
     @Test fun privacyAr() = shot("privacy_ar", "ar", false) { PrivacyNote() }
-    @Test fun authBannerAr() = shot("auth_banner_ar", "ar", false) { Column { AuthBanner(); Spacer(Modifier.height(10.dp)) } }
+    @Test fun authBannerAr() = shot("auth_banner_ar", "ar", false) {
+        Sb.session = null
+        Column(Modifier.fillMaxWidth().padding(12.dp)) { AuthBanner(); Spacer(Modifier.height(10.dp)) }
+    }
     @Test fun adminTeamHousingAr() = shot("admin_team_ar", "ar", false) {
         seedSession(); AdminRepo.uid = "u-qa"; AdminRepo.isAdmin = true; AdminRepo.tab = "stats"; AdminRepo.err = ""; AdminRepo.loading = false
         AdminRepo.stats = org.json.JSONObject().put("users", 128).put("posts", 96).put("housing", 18).put("reports", 6)
