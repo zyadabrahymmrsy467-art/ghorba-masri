@@ -15,7 +15,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=89"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=90"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -367,7 +367,7 @@ chat:'<path d="M4 5h16v11H9l-5 4V5z"/>'
 };
 const ART = {checklist:1,home:1,jobs:1,housing:1,community:1,news:1,messages:1,assistant:1,world:1,country:1,tools:1,saved:1,advsearch:1,groups:1,settings:1,privacy:1,notif:1,expenses:1,tasks:1,savedlist:1,support:1,map:1,more:1,user:1,apps:1,scams:1,prayer:1,docs:1,cities:1};
 function ic(name, cls){
-  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=89" alt="" width="128" height="128" decoding="async">' : ''; }
+  if(name.indexOf('a-') === 0){ var k = name.slice(2); return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=90" alt="" width="128" height="128" decoding="async">' : ''; }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
   if(!p) return '';
   return '<svg class="ic' + (name === 'heartfill' ? ' ic-fill' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + p + '</svg>';
@@ -968,12 +968,33 @@ function cityMatch(cityVal, want){
   if(c.indexOf(w) !== -1) return true;
   return (CITY_ALIAS[w] || []).some(a => c.indexOf(a) !== -1);
 }
+/* Search inside imported-job descriptions on the server, only when the user searches (descriptions are not downloaded with the list). */
+let _dsTok = 0;
+async function descSearch(q){
+  const tok = ++_dsTok;
+  q = String(q || '');
+  if(!q.trim()){ state.descHits = null; return; }
+  try {
+    const cols = ['title','company','city','country','description'];
+    const clean = s => String(s).replace(/[^\p{L}\p{N} \-]/gu, '').trim();
+    const groups = qGroups(q).map(g => g.map(clean).filter(a => a.length >= 2)).filter(g => g.length);
+    if(!groups.length) return;
+    const andv = '(' + groups.map(g => 'or(' + g.map(a => cols.map(c => c + '.ilike.*' + a + '*').join(',')).join(',') + ')').join(',') + ')';
+    const r = await EXT.sb.sbFetch('/rest/v1/imported_jobs?select=id&and=' + encodeURIComponent(andv) + '&limit=1000');
+    if(tok !== _dsTok || !r.ok || !Array.isArray(r.json)) return;
+    state.descHits = {q: q, ids: new Set(r.json.map(x => String(x.id)))};
+    if(state.view === 'jobs' && state.jobFilter && state.jobFilter.q === q) render();
+  } catch(e){}
+}
 function filteredJobs(src){
   const f = state.jobFilter;
   return (src || data.jobs).filter(j => {
     if(f.q){
       const hay = normAr((j.title||'')+' '+(j.company||'')+' '+(j.country||'')+' '+(j.city||'')+' '+(j.field||'')+' '+(j.description||''));
-      if(!qMatch(hay, qGroups(f.q))) return false;
+      if(!qMatch(hay, qGroups(f.q))){
+        const dh = state.descHits;
+        if(!(j.imported && dh && dh.q === f.q && dh.ids.has(String(j.id).replace(/^imp-/, '')))) return false;
+      }
     }
     if(f.country && j.country !== f.country) return false;
     if(f.city && !cityMatch(j.city, f.city)) return false;
@@ -2841,6 +2862,7 @@ async function handleForm(form, formType){
       };
       state.jobLimit = 40;
       render();
+      descSearch(state.jobFilter.q);
       break;
     }
     case 'housingFilter': {
@@ -4468,7 +4490,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '89';
+window.GM_BUILD = '90';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
