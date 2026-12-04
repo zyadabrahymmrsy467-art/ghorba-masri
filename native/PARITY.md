@@ -71,3 +71,7 @@ Status: DONE = works in the native app, MISSING = still to build, WEB-ONLY = del
 - Expat tips section ("نصائح للمغتربين"), native + web, sourced content.
 - R8 minified release build.
 - Device QA list + final build vc7 / v2.1.
+
+## Live web check (Dec 5, 00:05)
+- Tips section opened on the live site (Services -> Tips for expats): renders, sections expand, every item shows its source link. Found and fixed a real bug first: the view used an out-of-scope `esc()` and threw, so the section stayed on "Loading...". Fixed with a local escape helper, build 92, service worker ghorba-v119.
+- Native tips screen was already correct (Kotlin escaping).
