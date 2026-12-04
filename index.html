@@ -808,7 +808,7 @@ const GI_ALIAS = {
   'a-tools':'tools','a-saved':'saved','a-advsearch':'advsearch','a-groups':'groups','a-settings':'settings',
   'a-privacy':'privacy','a-notif':'notif','a-expenses':'expenses','a-tasks':'tasks','a-savedlist':'savedlist',
   'a-support':'support','a-user':'user','a-apps':'apps','a-scams':'scams','a-prayer':'prayer','a-docs':'docs',
-  'a-cities':'cities','a-checklist':'checklist'
+  'a-cities':'cities','a-checklist':'checklist','a-guides':'guides'
 };
 const SVC_ICONS = {
   'residence-permit':'idcard','family-reunification':'family','tax-id':'receipt','codice-fiscale':'receipt',
@@ -823,12 +823,14 @@ const LNG_ICONS = {'👋':'wave','⏰':'clock','💶':'euro','🛒':'cart','🚌
   '🍽️':'fork','🏛️':'columns','👨‍👩‍👧':'family','📅':'calendar','🏦':'banknote','👕':'shirt','🚆':'train','🩺':'stethoscope',
   '🔑':'key','🤝':'handshake','🍝':'bowl','📄':'docs'};
 function lngIcoName(emoji){ return LNG_ICONS[String(emoji || '').trim()] || ''; }
+GI.guides='<path d="M12 6.5c-1.8-1.3-4.3-1.8-7.2-1.6v13.3c2.9-.2 5.4.3 7.2 1.6 1.8-1.3 4.3-1.8 7.2-1.6V4.9c-2.9-.2-5.4.3-7.2 1.6z"/><path d="M12 6.5v13.3"/>';
 GI.calendar='<rect x="3.6" y="5.6" width="16.8" height="14.8" rx="2.8"/><path d="M3.6 10.2h16.8M8.4 3.6v4M15.6 3.6v4"/>';
 
 function ic(name, cls){
+  var gk = (name.indexOf('a-') === 0) ? (GI_ALIAS[name] || name.slice(2)) : name;
+  if(GI[gk]) return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + GI[gk] + '</svg>';
   if(name.indexOf('a-') === 0){
-    var k = GI_ALIAS[name] || name.slice(2);
-    if(GI[k]) return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + GI[k] + '</svg>';
+    var k = name.slice(2);
     return ART[k] ? '<img class="ic-art' + (cls ? ' ' + cls : '') + '" src="icons/art/' + k + '.webp?v=90" alt="" width="128" height="128" decoding="async">' : '';
   }
   const p = ICONS[name === 'heartfill' ? 'heart' : name];
@@ -1366,7 +1368,7 @@ function renderHome(){
       <button data-view="jobs" type="button"><span data-ic="a-jobs"></span><span>الوظائف</span></button>
       <button data-view="housing" type="button"><span data-ic="a-housing"></span><span>السكن</span></button>
       <button data-view="news" type="button"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
-      <button data-view="services" type="button"><span data-ic="a-tools"></span><span>الخدمات</span></button>
+      <button data-view="services" type="button"><span data-ic="a-guides"></span><span>الخدمات</span></button>
       <button data-view="cities" type="button"><span data-ic="a-community"></span><span>المجتمع</span></button>
     </div>
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
@@ -5017,7 +5019,7 @@ window.GM_BUILD = '90';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
-   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-checklist','أدلة الخدمات خطوة بخطوة') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
+   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-guides','أدلة الخدمات خطوة بخطوة') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
    '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','a-apps','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
@@ -5368,7 +5370,7 @@ EXT.actions.x_apFromJob = async function(el){
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
-   '<button type="button" data-view="svc"><span data-ic="a-checklist"></span><span>أدلة الخدمات</span></button>' +
+   '<button type="button" data-view="svc"><span data-ic="a-guides"></span><span>أدلة الخدمات</span></button>' +
    '<button type="button" data-view="lang"><span data-ic="a-docs"></span><span>تعلّم اللغة</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>احذر النصب</span></button>' +
