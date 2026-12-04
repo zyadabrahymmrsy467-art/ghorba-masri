@@ -5644,7 +5644,7 @@ function svcDetail(c, s){
   const extras = svcArr(s.extra_urls).filter(function(u){ return /^https:\/\//i.test(u); });
   const extraHtml = extras.length
     ? '<p class="svc-extra-lbl">مصادر إضافية:</p><ul class="svc-extra">' + extras.map(function(u){
-        return '<li><a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(svcHost(u) || u) + ' ↗</a></li>';
+        return '<li><a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer"><span dir="ltr" style="unicode-bidi:isolate">' + escapeHtml(svcHost(u) || u) + '</span> ↗</a></li>';
       }).join('') + '</ul>'
     : '';
   const unver = svcArr(s.unverified_ar);
