@@ -111,6 +111,10 @@ fun Root() {
                             "scams" -> ScamsScreen()
                             "checklists" -> ChecklistsScreen()
                             "settings" -> SettingsScreen()
+                            "more" -> MoreScreen({ view = it })
+                            "saved" -> SavedScreen({ view = it })
+                            "search" -> AdvSearchScreen({ view = it })
+                            "support" -> SupportScreen()
                             else -> Placeholder(view)
                         }
                     }
@@ -183,28 +187,6 @@ fun Placeholder(view: String) {
             GText(t("قيد البناء"), p.text, 18f, FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
             GText(t("هذا القسم يُضاف في النسخة التجريبية القادمة. الصفحة الرئيسية والإعدادات جاهزة للتجربة."), p.muted, 14f)
-        }
-    }
-}
-
-@Composable
-fun SettingsScreen() {
-    val p = LocalPal.current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        GText(t("الإعدادات"), p.text, 23f, FontWeight.ExtraBold, Modifier.padding(bottom = 8.dp))
-        GCard {
-            GText(t("اللغة"), p.text, 16f, FontWeight.Bold); Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Btn("العربية", App.lang == "ar", { App.changeLang("ar") }); Btn("English", App.lang == "en", { App.changeLang("en") })
-            }
-        }
-        GCard {
-            GText(t("المظهر"), p.text, 16f, FontWeight.Bold); Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Btn(t("تلقائي", "Auto"), App.theme == "system", { App.changeTheme("system") })
-                Btn(t("فاتح", "Light"), App.theme == "light", { App.changeTheme("light") })
-                Btn(t("داكن", "Dark"), App.theme == "dark", { App.changeTheme("dark") })
-            }
         }
     }
 }

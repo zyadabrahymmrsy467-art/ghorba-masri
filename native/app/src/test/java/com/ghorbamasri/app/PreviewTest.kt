@@ -169,5 +169,26 @@ class PreviewTest {
         AccountScreen({}, 0)
     }
     @Test fun accountEnDark() = shot("account_en_dark", "en", true) { seedSession(); AccountRepo.data = emptyMap(); AccountScreen({}, 0) }
+    @Test fun moreAr() = shot("more_ar_light", "ar", false) { MoreScreen({}, 0) }
+    @Test fun moreEnDark() = shot("more_en_dark", "en", true) { MoreScreen({}, 500) }
+    @Test fun settingsAr() = shot("settings_ar_light", "ar", false) { SettingsScreen(0) }
+    @Test fun savedAr() = shot("saved_ar_light", "ar", false) {
+        Store.saved.clear()
+        Store.saved.add(SavedItem("s1", "job", "1", System.currentTimeMillis()))
+        Store.saved.add(SavedItem("s2", "housing", "h1", System.currentTimeMillis() - 60000))
+        Store.saved.add(SavedItem("s3", "news", "n-missing", System.currentTimeMillis() - 120000))
+        JobsRepo.jobs.clear(); Feed.jobs?.let { JobsRepo.jobs.addAll(it) }
+        HousingRepo.items.clear(); Feed.housing?.let { HousingRepo.items.addAll(it) }
+        SavedScreen({}, 0)
+    }
+    @Test fun savedEnDark() = shot("saved_en_dark", "en", true) { SavedScreen({}, 260) }
+    @Test fun searchAr() = shot("search_ar_light", "ar", false) {
+        JobsRepo.jobs.clear(); Feed.jobs?.let { JobsRepo.jobs.addAll(it) }
+        HousingRepo.items.clear(); Feed.housing?.let { HousingRepo.items.addAll(it) }
+        AdvSearchScreen({}, 0, "برلين")
+    }
+    @Test fun searchEnDark() = shot("search_en_dark", "en", true) { AdvSearchScreen({}, 620, "برلين") }
+    @Test fun supportAr() = shot("support_ar_light", "ar", false) { SupportScreen(0) }
+    @Test fun supportEnDark() = shot("support_en_dark", "en", true) { SupportScreen(520) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }
