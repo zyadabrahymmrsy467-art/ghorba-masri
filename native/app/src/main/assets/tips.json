@@ -92,7 +92,7 @@
   },
   {
    "id": "banking",
-   "icon": "saved",
+   "icon": "banknote",
    "title_ar": "البنك والفلوس",
    "title_en": "Banking and money",
    "items": [
@@ -126,7 +126,7 @@
   },
   {
    "id": "health",
-   "icon": "prayer",
+   "icon": "stethoscope",
    "title_ar": "الصحة",
    "title_en": "Health",
    "items": [
@@ -188,7 +188,7 @@
   },
   {
    "id": "language",
-   "icon": "lang",
+   "icon": "translate",
    "title_ar": "اللغة",
    "title_en": "Language",
    "items": [
@@ -219,7 +219,7 @@
   },
   {
    "id": "safety",
-   "icon": "saved",
+   "icon": "lock",
    "title_ar": "الأمان",
    "title_en": "Safety",
    "items": [
@@ -242,7 +242,7 @@
   },
   {
    "id": "remit",
-   "icon": "tools",
+   "icon": "send",
    "title_ar": "تحويل الفلوس للبيت",
    "title_en": "Sending money home",
    "items": [
@@ -276,7 +276,7 @@
   },
   {
    "id": "community",
-   "icon": "world",
+   "icon": "community",
    "title_ar": "المجتمع",
    "title_en": "Community",
    "items": [

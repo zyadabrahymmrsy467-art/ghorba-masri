@@ -587,7 +587,7 @@ fun PushCard() {
                 "Google services are missing on this device, so push cannot work here. Local document reminders still work offline and are used instead."),
                 p.warnFg, 12.5f, lineHeight = 19f, modifier = Modifier.padding(top = 6.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
+        if (usable || on) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 10.dp)) {
             Btn(if (on) t("إيقاف", "Turn off") else t("تفعيل", "Turn on"), !on, {
                 if (on) { Push.disable(); tick++ } else {
                     if (android.os.Build.VERSION.SDK_INT >= 33 && !DocNotif.granted(ctx)) permLauncher?.launch(android.Manifest.permission.POST_NOTIFICATIONS)

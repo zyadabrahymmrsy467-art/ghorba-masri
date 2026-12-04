@@ -69,6 +69,7 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
     var cityManual by remember { mutableStateOf(false) }
     var gov by remember { mutableStateOf(initial?.homeGovernorate ?: "") }
     var hcity by remember { mutableStateOf(initial?.homeCity ?: "") }
+    var hcityManual by remember { mutableStateOf(false) }
     var vill by remember { mutableStateOf(initial?.homeVillage ?: "") }
     var field by remember { mutableStateOf(initial?.jobField ?: "غير محدد") }
     var lj by remember { mutableStateOf(initial?.lookingForJob ?: false) }
@@ -95,7 +96,9 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
             }
             Field(t("المدينة الحالية *")) {
                 val list = App.citiesFor(country)
-                if (list.isEmpty() || cityManual) {
+                if (country.isEmpty()) {
+                    Select("", listOf("" to t("— اختر الدولة الأول —"))) { }
+                } else if (list.isEmpty() || cityManual) {
                     TextBox(city, { city = it.take(60) }, t("اكتب اسم المدينة"))
                     if (list.isNotEmpty()) GText(t("رجوع للقائمة"), p.primary, 12f, FontWeight.SemiBold, Modifier.clickable { cityManual = false; city = "" })
                 } else {
@@ -105,7 +108,17 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
                 }
             }
             Field(t("المحافظة المصرية (اختياري)")) { Select(gov, listOf("" to t("— بدون —")) + App.strings("EGYPT_GOVERNORATES").map { it to t(it) }) { gov = it } }
-            Field(t("المدينة/المركز المصري (اختياري)")) { TextBox(hcity, { hcity = it.take(60) }) }
+            Field(t("المدينة/المركز المصري (اختياري)")) {
+                val eg = remember { App.citiesFor("مصر") }
+                if (hcityManual || eg.isEmpty()) {
+                    TextBox(hcity, { hcity = it.take(60) }, t("اكتب المدينة"))
+                    if (eg.isNotEmpty()) GText(t("رجوع للقائمة"), p.primary, 12f, FontWeight.SemiBold, Modifier.clickable { hcityManual = false; hcity = "" })
+                } else {
+                    Select(hcity, listOf("" to t("— بدون —")) + eg.map { it to it } + listOf("__other" to t("مدينة أخرى (اكتبها)"))) { v ->
+                        if (v == "__other") { hcityManual = true; hcity = "" } else hcity = v
+                    }
+                }
+            }
             Field(t("القرية/المنطقة (اختياري)")) { TextBox(vill, { vill = it.take(60) }) }
             Field(t("مجال العمل أو المهنة")) { Select(field, App.strings("JOB_FIELDS").map { it to t(it) }) { field = it } }
             Field(t("هل تبحث عن عمل؟")) { Select(if (lj) "yes" else "no", listOf("no" to t("لا"), "yes" to t("نعم"))) { lj = it == "yes" } }

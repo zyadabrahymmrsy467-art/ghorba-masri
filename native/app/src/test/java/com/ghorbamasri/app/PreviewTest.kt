@@ -256,4 +256,18 @@ class PreviewTest {
         AdminScreen(0)
     }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
+    @Test fun tipsAr() = shot("tips_ar_light", "ar", false) { TipsScreen(0) }
+    @Test fun tipsEnDark() = shot("tips_en_dark", "en", true) { TipsScreen(0) }
+    @Test fun servicesEnDark() = shot("services_en_dark", "en", true) { ServicesScreen {} }
+    @Test fun onboardingAr() = shot("onboarding_ar", "ar", false) { OnboardingScreen(null, false, {}, {}) }
+    @Test fun onboardingEnDark() = shot("onboarding_en_dark", "en", true) { OnboardingScreen(null, false, {}, {}) }
+    @Test fun settingsEnDark() = shot("settings_en_dark", "en", true) { SettingsScreen(0) }
+    @Test fun privacyAr() = shot("privacy_ar", "ar", false) { PrivacyNote() }
+    @Test fun authBannerAr() = shot("auth_banner_ar", "ar", false) { Column { AuthBanner(); Spacer(Modifier.height(10.dp)) } }
+    @Test fun adminTeamHousingAr() = shot("admin_team_ar", "ar", false) {
+        seedSession(); AdminRepo.uid = "u-qa"; AdminRepo.isAdmin = true; AdminRepo.tab = "stats"; AdminRepo.err = ""; AdminRepo.loading = false
+        AdminRepo.stats = org.json.JSONObject().put("users", 128).put("posts", 96).put("housing", 18).put("reports", 6)
+        AdminRepo.list = null
+        AdminScreen(0)
+    }
 }
