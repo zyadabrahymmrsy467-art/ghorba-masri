@@ -50,11 +50,14 @@ class PreviewTest {
     @Test fun jobsEnResults() = shot("jobs_en_results", "en", false, jobsBody(1700))
     private fun housingBody(scroll: Int): @androidx.compose.runtime.Composable (Profile) -> Unit = {
         HousingRepo.items.clear(); HousingRepo.items.addAll(Feed.housing ?: emptyList()); HousingRepo.loadedAt = System.currentTimeMillis()
-        HousingScreen({}, scroll)
+        HousingScreen({}, scroll, preview = true)
     }
     @Test fun housingArLight() = shot("housing_ar_light", "ar", false, housingBody(0))
     @Test fun housingArResults() = shot("housing_ar_results", "ar", false, housingBody(1250))
     @Test fun housingEnDark() = shot("housing_en_dark", "en", true, housingBody(1250))
+    @Test fun housingSourcesAr() = shot("housing_sources_ar", "ar", false) { Column { HousingSources(true) } }
+    @Test fun expatQaAr() = shot("expat_qa_ar", "ar", false) { Column { ExpatQA(true) } }
+    @Test fun groupsAr() = shot("groups_ar", "ar", false) { Column { GroupsBlock() } }
     @Test fun servicesAr() = shot("services_ar", "ar", false) { ServicesScreen {} }
     @Test fun first30Ar() = shot("first30_ar", "ar", false) { First30Screen() }
     @Test fun countryEn() = shot("country_en_dark", "en", true) { CountryGuideScreen {} }

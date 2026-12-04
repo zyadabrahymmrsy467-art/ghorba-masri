@@ -80,10 +80,10 @@ fun List<Housing>.filteredH(): List<Housing> = filter { h ->
 }
 
 @Composable
-fun HousingScreen(go: (String) -> Unit, initScroll: Int = 0) {
+fun HousingScreen(go: (String) -> Unit, initScroll: Int = 0, preview: Boolean = false) {
     val p = LocalPal.current
     val scope = rememberCoroutineScope()
-    LaunchedEffect(Unit) { HousingRepo.ensure(scope) }
+    if (!preview) LaunchedEffect(Unit) { HousingRepo.ensure(scope) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(initScroll)).padding(16.dp)) {
         GText(t("السكن"), p.text, 23f, FontWeight.ExtraBold, Modifier.padding(bottom = 8.dp))
         Banner(
@@ -101,7 +101,7 @@ fun HousingScreen(go: (String) -> Unit, initScroll: Int = 0) {
             list.isEmpty() -> Empty(if (HousingFilter.active) t("لا يوجد سكن مطابق.") else t("لا توجد إعلانات سكن مشتركة بعد. كن أول من ينشر."))
             else -> list.forEach { h -> HousingCard(h) }
         }
-        HousingSources()
+        HousingSources(preview)
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -115,7 +115,13 @@ fun HousingFilterCard() {
     var kind by remember { mutableStateOf(HousingFilter.kind) }
     var maxPrice by remember { mutableStateOf(HousingFilter.maxPrice) }
     var currency by remember { mutableStateOf(HousingFilter.currency.ifEmpty { defaultCurrency() }) }
+    var open by remember { mutableStateOf(HousingFilter.active) }
     GCard {
+        Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(bottom = if (open) 10.dp else 0.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            GText(t("تصفية وبحث (الدولة، المدينة، النوع، السعر)", "Filter and search (country, city, type, price)"), p.text, 15f, FontWeight.Bold)
+            GText(if (open) "▴" else "▾", p.muted, 14f)
+        }
+        if (open) {
         Field(t("بحث")) { TextBox(q, { q = it }, hint = t("كلمة بحث")) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f)) { Field(t("الدولة")) { TextBox(country, { country = it }, hint = t("أي دولة")) } }
@@ -134,6 +140,7 @@ fun HousingFilterCard() {
             Btn(t("إعادة تعيين"), false, { q = ""; country = ""; city = ""; kind = ""; maxPrice = ""; currency = defaultCurrency(); HousingFilter.reset() })
             Btn(t("إضافة إعلان"), false, { Ui.show { AddHousingForm() } })
         }
+    }
     }
 }
 
@@ -414,7 +421,7 @@ fun resizePicked(uri: Uri): PhotoPick? {
 /* ---------- real housing sources (same list as the web app) ---------- */
 
 @Composable
-fun HousingSources() {
+fun HousingSources(preview: Boolean = false) {
     val p = LocalPal.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val country = HousingFilter.country
@@ -424,7 +431,7 @@ fun HousingSources() {
     SectionHeader(if (country.isEmpty()) t("مصادر سكن حقيقية لكل الدول (") + HS.SITES.size + ")" else t("مصادر سكن حقيقية في ") + country, null)
     Banner(if (country.isEmpty()) t("هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها. اختر دولة من «تصفية وبحث» لتضييق القائمة.")
         else t("هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها، وتفاصيل الأسعار والتوفر تأكدها من الموقع نفسه."))
-    if (country.isEmpty() || HS.DE.contains(country)) DeLiveList(city, ::open)
+    if (!preview && (country.isEmpty() || HS.DE.contains(country))) DeLiveList(city, ::open)
     val names = if (country.isNotEmpty()) listOf(country) else HS.SITES.keys.toList()
     names.forEach { c ->
         val links = HS.SITES[c] ?: emptyList()

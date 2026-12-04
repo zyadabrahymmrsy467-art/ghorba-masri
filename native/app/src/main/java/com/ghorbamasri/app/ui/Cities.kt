@@ -144,6 +144,7 @@ fun CitiesScreen(scroll: Int = 0) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
             GIcon("community", p.text, 24.dp); GText(t("مجتمعات المدن", "City communities"), p.text, 22f, FontWeight.ExtraBold)
         }
+        GroupsBlock()
         if (CityRepo.isShared(city)) {
             GCard { GText(t("مجتمع مشترك: ما تنشره يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تكتب بياناتك الشخصية.", "Shared community: what you post is visible to all app users with your display name. Do not write personal data."), p.muted, 13f) }
             if (CityRepo.failed && CityRepo.posts != null) GCard { GText(t("لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة، والنشر غير متاح حتى يعود الاتصال.", "No connection now. Showing the last saved copy; posting is unavailable until the connection returns."), p.muted, 13f) }
@@ -177,7 +178,7 @@ fun CitiesScreen(scroll: Int = 0) {
 /* ---------- expat questions from Expatriates Stack Exchange (CC BY-SA 4.0), same source as the web ---------- */
 
 @Composable
-fun ExpatQA() {
+fun ExpatQA(preview: Boolean = false) {
     val p = LocalPal.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val countries = remember { HS.TAG.keys.toList() }
@@ -189,6 +190,7 @@ fun ExpatQA() {
     SectionHeader(t("أسئلة وأجوبة المغتربين"), null)
     Banner(t("أسئلة حقيقية من مجتمع Expatriates Stack Exchange (بالإنجليزية). المحتوى بترخيص CC BY-SA 4.0 ومملوك لأصحابه، وكل سؤال يفتح في موقع المصدر."))
     Field(t("الدولة")) { Select(sel, countries.map { it to it }) { sel = it } }
+    if (preview) { Empty(t("جارٍ جلب الأسئلة...")); return }
     val st = androidx.compose.runtime.produceState<Pair<org.json.JSONArray?, Boolean>?>(null, sel) {
         value = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { fetchSE(sel) } } catch (e: Exception) { Pair(null, false) }
     }
