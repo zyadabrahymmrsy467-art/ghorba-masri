@@ -21,8 +21,53 @@ async function sb(method: string, path: string, body?: unknown) {
 type Sub = { id: string; user_id: string | null; endpoint: string; p256dh: string; auth: string; country: string | null; lang: string; tz: string | null;
   jobs: boolean; interviews: boolean; docs: boolean; city: string | null; city_alerts: boolean; last_city_at: string; last_city_push_at: string | null; doc_items: { t: string; d: string }[]; doc_sent: Record<string, string>; last_job_at: string };
 
+// ---- Android (FCM HTTP v1). Service account JSON is a function secret named FCM_SERVICE_ACCOUNT. ----
+let fcmCache: { token: string; exp: number } | null = null;
+const b64url = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function fcmAccessToken(sa: { client_email: string; private_key: string; token_uri?: string }): Promise<string> {
+  const now = Math.floor(Date.now() / 1000);
+  if (fcmCache && fcmCache.exp - 60 > now) return fcmCache.token;
+  const enc = new TextEncoder();
+  const head = b64url(enc.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claim = b64url(enc.encode(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/firebase.messaging', aud: sa.token_uri || 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })));
+  const pem = sa.private_key.replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, enc.encode(head + '.' + claim));
+  const r = await fetch(sa.token_uri || 'https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + head + '.' + claim + '.' + b64url(sig) });
+  const j = await r.json();
+  if (!r.ok || !j.access_token) throw new Error('fcm oauth ' + r.status);
+  fcmCache = { token: j.access_token, exp: now + (j.expires_in || 3600) };
+  return j.access_token;
+}
+// returns false when the token is dead and the row was removed
+async function pushFcm(sub: Sub, payload: Record<string, unknown>): Promise<boolean> {
+  const raw = Deno.env.get('FCM_SERVICE_ACCOUNT');
+  if (!raw) { console.error('FCM_SERVICE_ACCOUNT not set, skipping android push'); return true; }
+  try {
+    const sa = JSON.parse(raw);
+    const data: Record<string, string> = {};
+    for (const [k, v] of Object.entries(payload)) if (v !== undefined && v !== null) data[k] = String(v);
+    const r = await fetch('https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + await fcmAccessToken(sa), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: { token: sub.endpoint.slice(4), data, android: { priority: 'HIGH', ttl: '43200s' } } }),
+    });
+    if (r.ok) return true;
+    const txt = await r.text();
+    const dead = r.status === 404 || txt.includes('UNREGISTERED') || (r.status === 400 && txt.includes('registration token'));
+    if (dead) { await sb('DELETE', '/rest/v1/push_subs?id=eq.' + sub.id); return false; }
+    console.error('fcm push failed', r.status, txt.slice(0, 160));
+    return true;
+  } catch (e) {
+    console.error('fcm push error', String((e as Error).message || e).slice(0, 120));
+    return true;
+  }
+}
+
 // returns false when the endpoint is dead and the row was removed
 async function push(sub: Sub, payload: Record<string, unknown>): Promise<boolean> {
+  if (sub.endpoint.startsWith('fcm:')) return await pushFcm(sub, payload);
   try {
     await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 60 * 60 * 12, urgency: 'normal' });
     return true;
