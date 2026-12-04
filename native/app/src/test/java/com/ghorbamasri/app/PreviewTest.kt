@@ -1,0 +1,43 @@
+package com.ghorbamasri.app
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import app.cash.paparazzi.DeviceConfig
+import app.cash.paparazzi.Paparazzi
+import com.ghorbamasri.app.ui.*
+import org.junit.Rule
+import org.junit.Test
+
+class PreviewTest {
+    @get:Rule val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenHeight = 2000, softButtons = false))
+
+    private fun shot(name: String, lang: String, dark: Boolean, body: @androidx.compose.runtime.Composable (Profile) -> Unit) {
+        App.init(paparazzi.context)
+        App.lang = lang
+        val prof = Profile("QA Test", "ألمانيا", "برلين", "", "", "", "غير محدد", true, true, lang)
+        Feed.jobs = listOf(
+            Job("1", "Fachkraft Lager", "ألمانيا", "برلين", "", "Vollzeit", "2800 EUR", "", System.currentTimeMillis() - 3600000, "", true, true, "Beispiel GmbH", "https://example.com", false, "Arbeitsagentur"),
+            Job("2", "عامل مطعم", "ألمانيا", "برلين", "المطاعم والكافيهات", "دوام كامل", "1800 يورو", "40 ساعة", System.currentTimeMillis() - 86400000 * 2, "Ahmed", true, false, "", "", false, ""))
+        Feed.housing = listOf(Housing("h1", "غرفة في برلين", "ألمانيا", "برلين", "غرفة", "450 يورو", emptyList(), 1, 18, "2026-12-15", "yes", "Mona", false, System.currentTimeMillis() - 7200000))
+        val pal = if (dark) DarkPal else LightPal
+        paparazzi.snapshot(name = name) {
+            CompositionLocalProvider(LocalPal provides pal, LocalLayoutDirection provides (if (lang == "en") LayoutDirection.Ltr else LayoutDirection.Rtl)) {
+                Column(Modifier.fillMaxSize().background(pal.bg)) {
+                    TopBarPreview(pal)
+                    Box(Modifier.weight(1f)) { body(prof) }
+                    BottomNavPreview(pal)
+                }
+            }
+        }
+    }
+    @Test fun homeArLight() = shot("home_ar_light", "ar", false) { HomeScreen(it, {}, {}) }
+    @Test fun homeArLight2() = shot("home_ar_light_scrolled", "ar", false) { HomeScreen(it, {}, {}, 1300) }
+    @Test fun homeEnDark2() = shot("home_en_dark_scrolled", "en", true) { HomeScreen(it, {}, {}, 1300) }
+    @Test fun homeEnDark() = shot("home_en_dark", "en", true) { HomeScreen(it, {}, {}) }
+    @Test fun onboardAr() = shot("onboard_ar_light", "ar", false) { OnboardingScreen(null, false, {}, {}) }
+    @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
+}
