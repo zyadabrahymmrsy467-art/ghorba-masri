@@ -5111,7 +5111,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '90';
+window.GM_BUILD = '91';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -5130,7 +5130,7 @@ window.GM_BUILD = '90';
 EXT.views.services = function(){
   const b = (v, ic_, ar, en) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + T2(ar, en) + '</span></button>';
   return '<div class="container"><h1>' + T2('خدمات الغربة','Ghorba services') + '</h1><p class="muted">' + T2('كل أدوات التطبيق في مكان واحد.','All the app tools in one place.') + '</p>' +
-   '<div class="section-header"><h2>' + T2('معلومات وإرشاد','Information and guidance') + '</h2></div><div class="shortcuts">' + b('svc','a-guides','أدلة الخدمات خطوة بخطوة','Service guides step by step') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني','Learn Italian and German') + b('assistant','a-assistant','المساعد','Assistant') + b('country','a-country','دليل الدولة','Country guide') + b('first30','a-checklist','أول 30 يوم','First 30 days') + b('scams','a-scams','احذر النصب','Beware of scams') + b('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + b('world','a-world','من كل العالم','From around the world') + '</div>' +
+   '<div class="section-header"><h2>' + T2('معلومات وإرشاد','Information and guidance') + '</h2></div><div class="shortcuts">' + b('tips','a-guides','نصائح للمغتربين','Tips for expats') + b('svc','a-guides','أدلة الخدمات خطوة بخطوة','Service guides step by step') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني','Learn Italian and German') + b('assistant','a-assistant','المساعد','Assistant') + b('country','a-country','دليل الدولة','Country guide') + b('first30','a-checklist','أول 30 يوم','First 30 days') + b('scams','a-scams','احذر النصب','Beware of scams') + b('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + b('world','a-world','من كل العالم','From around the world') + '</div>' +
    '<div class="section-header"><h2>' + T2('أدواتي','My tools') + '</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة','Prayer and Qibla') + b('docs','a-docs','مستنداتي','My documents') + b('apps','a-apps','متابعة طلباتي','Track my applications') + b('saved','a-saved','المحفوظات','Saved') + b('tools','a-tools','الأدوات والمهام','Tools and tasks') + b('search','a-advsearch','بحث متقدم','Advanced search') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
@@ -6727,5 +6727,44 @@ if(sp||(w&&!w.hidden)){setTimeout(show,1500);return;}el.hidden=false;}
 setTimeout(show,3500);
 }catch(e){}
 })();</script>
+
+<script>
+/* ===================== نصائح للمغتربين (tips.json) ===================== */
+const TIPS = { data:null, loading:false, failed:false, open:'' };
+async function tipsLoad(){
+  if(TIPS.loading || TIPS.data) return;
+  TIPS.loading = true;
+  try {
+    const r = await fetch('tips.json?v=' + (window.GM_BUILD || '91'), {cache:'no-cache'});
+    if(r.ok){ TIPS.data = await r.json(); TIPS.failed = false; } else TIPS.failed = true;
+  } catch(e){ TIPS.failed = true; }
+  TIPS.loading = false;
+  try { if(state.view === 'tips') render(); } catch(e){}
+}
+EXT.views.tips = function(){
+  const en = (typeof gmEn === 'function') && gmEn();
+  tipsLoad();
+  let h = '<div class="container"><h1>' + T2('نصائح للمغتربين','Tips for expats') + '</h1>';
+  if(!TIPS.data) return h + '<p class="muted">' + (TIPS.failed ? T2('تعذّر تحميل النصائح. افتح الصفحة تاني.','Could not load the tips. Reopen the page.') : T2('جاري التحميل...','Loading...')) + '</p></div>';
+  const d = TIPS.data;
+  h += '<div class="demo-banner">' + esc(en ? d.intro_en : d.intro_ar) + '</div>';
+  (d.sections || []).forEach(function(s){
+    const open = TIPS.open === s.id;
+    h += '<div class="card" data-action="x_tipToggle" data-id="' + esc(s.id) + '" role="button" tabindex="0" style="cursor:pointer">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>' + esc(en ? s.title_en : s.title_ar) + '</strong><span class="muted">' + (open ? '▴' : '▾') + '</span></div>';
+    if(open) (s.items || []).forEach(function(it){
+      h += '<div style="margin-top:10px;line-height:1.9;font-size:14px">• ' + esc(en ? it.en : it.ar);
+      if(it.unverified) h += '<div class="small" style="color:#b45309">' + T2('غير متأكد - راجع المصدر الرسمي قبل ما تعتمد عليها','Unverified - check the official source before relying on it') + '</div>';
+      if(it.src) h += '<a class="small" href="' + esc(it.src) + '" target="_blank" rel="noopener" style="color:var(--primary);display:inline-block;margin-top:2px">' + esc(en ? (it.src_en || 'Source') : (it.src_ar || 'المصدر')) + ' ↗</a>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  h += '<p class="small muted">' + T2('آخر مراجعة للمحتوى: ','Content last reviewed: ') + esc(d.updated || '') + '</p></div>';
+  return h;
+};
+EXT.actions.x_tipToggle = function(el){ TIPS.open = (TIPS.open === el.id) ? '' : el.id; render(); };
+</script>
+
 </body>
 </html>

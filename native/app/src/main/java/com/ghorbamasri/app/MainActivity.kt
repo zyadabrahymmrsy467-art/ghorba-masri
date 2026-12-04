@@ -136,6 +136,7 @@ fun Root() {
                             "first30" -> First30Screen()
                             "country" -> CountryGuideScreen { view = it }
                             "scams" -> ScamsScreen()
+                            "tips" -> TipsScreen()
                             "checklists" -> ChecklistsScreen()
                             "settings" -> SettingsScreen()
                             "more" -> MoreScreen({ view = it })

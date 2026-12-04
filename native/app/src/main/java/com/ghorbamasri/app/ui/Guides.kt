@@ -63,6 +63,7 @@ fun ServicesScreen(go: (String) -> Unit) {
         GText(t("كل أدوات التطبيق في مكان واحد.", "All the app tools in one place."), p.muted, 14f, modifier = Modifier.padding(bottom = 8.dp))
         SectionHeader(t("معلومات وإرشاد", "Information and guidance"), null)
         ShortcutGrid(listOf(
+            Triple("guides", t("نصائح للمغتربين", "Tips for expats"), "tips"),
             Triple("guides", t("أدلة الخدمات خطوة بخطوة", "Service guides step by step"), "svc"),
             Triple("docs", t("تعلّم اللغة الإيطالي والألماني", "Learn Italian and German"), "lang"),
             Triple("assistant", t("المساعد", "Assistant"), "assistant"),

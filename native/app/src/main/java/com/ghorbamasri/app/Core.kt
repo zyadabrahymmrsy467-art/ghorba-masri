@@ -42,6 +42,11 @@ object App {
                 o.optBoolean("lookingForJob"), o.optBoolean("lookingForHousing"), o.optString("assistantLang", "ar"))
         } catch (e: Exception) {}
     }
+    /** Read a bundled JSON asset, null when it is missing or broken. */
+    fun asset(name: String): JSONObject? = try {
+        JSONObject(appCtx.assets.open(name).bufferedReader().readText())
+    } catch (e: Exception) { null }
+
     fun changeLang(l: String) { lang = l; sp.edit().putString("gm_lang", l).apply() }
     fun changeTheme(t: String) { theme = t; sp.edit().putString("ghorba-theme", t).apply() }
     fun setWelcomed() { welcomed = true; sp.edit().putBoolean("gm_welcomed", true).apply() }
