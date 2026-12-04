@@ -101,6 +101,7 @@ fun HousingScreen(go: (String) -> Unit, initScroll: Int = 0) {
             list.isEmpty() -> Empty(if (HousingFilter.active) t("لا يوجد سكن مطابق.") else t("لا توجد إعلانات سكن مشتركة بعد. كن أول من ينشر."))
             else -> list.forEach { h -> HousingCard(h) }
         }
+        HousingSources()
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -407,4 +408,86 @@ fun resizePicked(uri: Uri): PhotoPick? {
     }
     if (out == null) null else PhotoPick(out, mime, Bitmap.createScaledBitmap(bmp, 128, 128 * bmp.height / bmp.width, true))
     } catch (e: Exception) { null }
+}
+
+
+/* ---------- real housing sources (same list as the web app) ---------- */
+
+@Composable
+fun HousingSources() {
+    val p = LocalPal.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val country = HousingFilter.country
+    val city = HousingFilter.city
+    fun open(u: String) { try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u))) } catch (e: Exception) {} }
+    Spacer(Modifier.height(12.dp))
+    SectionHeader(if (country.isEmpty()) t("مصادر سكن حقيقية لكل الدول (") + HS.SITES.size + ")" else t("مصادر سكن حقيقية في ") + country, null)
+    Banner(if (country.isEmpty()) t("هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها. اختر دولة من «تصفية وبحث» لتضييق القائمة.")
+        else t("هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها، وتفاصيل الأسعار والتوفر تأكدها من الموقع نفسه."))
+    if (country.isEmpty() || HS.DE.contains(country)) DeLiveList(city, ::open)
+    val names = if (country.isNotEmpty()) listOf(country) else HS.SITES.keys.toList()
+    names.forEach { c ->
+        val links = HS.SITES[c] ?: emptyList()
+        GCard {
+            GText(c, p.text, 15f, FontWeight.Bold)
+            if (links.isEmpty()) GText(t("لا يوجد موقع مؤكد عندي لهذه الدولة، فأضع بحثًا عامًا بدل اختراع مصدر."), p.muted, 12f)
+            links.forEach { pair -> GText(pair.first + " ↗", p.primary, 13.5f, FontWeight.SemiBold, Modifier.padding(top = 6.dp).clickable { open(pair.second) }) }
+            GText(t("بحث عام عن سكن في ") + c + " ↗", p.primary, 13f, modifier = Modifier.padding(top = 8.dp).clickable {
+                open("https://www.google.com/search?q=" + java.net.URLEncoder.encode("شقق للإيجار " + (if (city.isNotEmpty()) city + " " else "") + c, "UTF-8"))
+            })
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun DeLiveList(city: String, open: (String) -> Unit) {
+    val p = LocalPal.current
+    val st = androidx.compose.runtime.produceState<Pair<org.json.JSONArray?, Int>?>(null, city) {
+        value = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { fetchDe(city) } } catch (e: Exception) { Pair(null, -1) }
+    }
+    val d = st.value
+    GText(t("إعلانات إيجار حية في ألمانيا"), p.text, 16f, FontWeight.Bold, Modifier.padding(top = 4.dp))
+    if (d == null) { GText(t("جارٍ جلب إعلانات الإيجار الحية من Immolibero..."), p.muted, 12.5f); return }
+    val items = d.first
+    if (items == null) { GText(t("تعذّر الاتصال بـ Immolibero الآن. جرّب المواقع بالأسفل."), p.muted, 12.5f); return }
+    if (items.length() == 0) { GText(t("لا توجد إعلانات إيجار حاليًا في Immolibero") + (if (city.isNotEmpty()) t(" لمدينة ") + city else "") + t(". جرّب المواقع بالأسفل."), p.muted, 12.5f); return }
+    GText(t("المصدر: Immolibero (واجهة مفتوحة). أحدث ") + items.length() + t(" إعلان سكني من ") + d.second + t(" إعلان إيجار عندهم. الصور وبقية التفاصيل في صفحة الإعلان عندهم."), p.muted, 11.5f, lineHeight = 17f)
+    for (i in 0 until items.length()) {
+        val o = items.optJSONObject(i) ?: continue
+        val price = o.optJSONObject("price")
+        val amt = price?.optInt("amount_cents", -1) ?: -1
+        val onReq = price?.optBoolean("on_request", false) ?: false
+        val priceTxt = if (!onReq && amt >= 0) ((amt / 100).toString() + " " + (price?.optString("currency") ?: "EUR") + (if (price?.optString("unit") == "month") t(" / شهر") else "")) else t("السعر عند الطلب")
+        val addr = o.optJSONObject("address")
+        val meta = listOf(addr?.optString("city") ?: "", addr?.optString("district") ?: "").filter { it.isNotEmpty() }.joinToString(" - ")
+        val url = o.optString("expose_url")
+        GCard {
+            GText(o.optString("title"), p.text, 14f, FontWeight.SemiBold)
+            if (meta.isNotEmpty()) GText(meta, p.muted, 12f)
+            GText(priceTxt, p.text2, 13f, FontWeight.SemiBold, Modifier.padding(top = 4.dp))
+            val r = o.optInt("rooms", 0); val ar = o.optDouble("living_area_sqm", 0.0)
+            if (r > 0 || ar > 0) GText((if (r > 0) r.toString() + t(" غرف") else "") + (if (ar > 0) "  " + ar.toInt() + " م²" else ""), p.muted, 12f)
+            if (url.startsWith("https://")) GText(t("فتح الإعلان") + " ↗", p.primary, 13f, FontWeight.SemiBold, Modifier.padding(top = 6.dp).clickable { open(url) })
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+}
+
+private fun fetchDe(city: String): Pair<org.json.JSONArray?, Int> {
+    val url = "https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12" + (if (city.isNotEmpty()) "&q=" + java.net.URLEncoder.encode(city, "UTF-8") else "")
+    val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+    c.connectTimeout = 12000; c.readTimeout = 20000
+    c.setRequestProperty("Accept", "application/json")
+    val txt = c.inputStream.bufferedReader().readText()
+    val o = org.json.JSONObject(txt)
+    val data = o.optJSONArray("data") ?: org.json.JSONArray()
+    val total = o.optJSONObject("meta")?.optInt("total", data.length()) ?: data.length()
+    val out = org.json.JSONArray()
+    for (i in 0 until data.length()) {
+        val it = data.optJSONObject(i) ?: continue
+        if (it.optString("property_category") == "commercial") continue
+        out.put(it)
+    }
+    return Pair(out, total)
 }

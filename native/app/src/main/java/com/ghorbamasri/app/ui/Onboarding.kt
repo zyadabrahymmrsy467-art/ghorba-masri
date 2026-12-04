@@ -62,6 +62,11 @@ fun Select(value: String, options: List<Pair<String, String>>, onChange: (String
 
 @Composable
 fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> Unit, onCancel: () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalPal provides DarkPal) { OnboardingBody(initial, editing, onDone, onCancel) }
+}
+
+@Composable
+private fun OnboardingBody(initial: Profile?, editing: Boolean, onDone: (Profile) -> Unit, onCancel: () -> Unit) {
     val p = LocalPal.current
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var country by remember { mutableStateOf(initial?.country ?: "") }
@@ -77,7 +82,7 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
     var al by remember { mutableStateOf(initial?.assistantLang ?: "ar") }
     var err by remember { mutableStateOf(false) }
     val countries = remember { App.strings("COUNTRIES") }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+    Column(Modifier.fillMaxSize().background(p.bg).verticalScroll(rememberScrollState()).padding(16.dp)) {
         val hs = RoundedCornerShape(16.dp)
         Column(Modifier.fillMaxWidth().padding(bottom = 14.dp).shadow(8.dp, hs, ambientColor = p.primary, spotColor = p.primary).clip(hs).background(Brush.linearGradient(p.hero)).padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
@@ -86,6 +91,16 @@ fun OnboardingScreen(initial: Profile?, editing: Boolean, onDone: (Profile) -> U
             GText(t("مرحبًا بك في غربة مصري"), Color.White, 23f, FontWeight.ExtraBold, align = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
             GText(t("قريب من بلدك، أينما كنت — منصة للمصريين في كل أنحاء العالم."), Color.White.copy(alpha = .85f), 14f, align = TextAlign.Center)
+        }
+        if (!editing) {
+            GCard {
+                GText(t("سجّل دخولك بحساب جوجل أو بالبريد، وبياناتك تتحفظ وتوصلك التنبيهات"), p.text, 13.5f)
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Btn(t("المتابعة بحساب جوجل", "Continue with Google"), true, { googleSignIn() })
+                    Btn(t("بالبريد", "Email"), false, { showAuth("signup") })
+                }
+            }
+            Spacer(Modifier.height(12.dp))
         }
         GCard {
             GText(t("أدخل بياناتك. يمكنك تغييرها لاحقًا. بياناتك تُحفظ على جهازك."), p.muted, 13f)

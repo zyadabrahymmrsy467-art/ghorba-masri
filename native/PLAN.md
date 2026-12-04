@@ -66,3 +66,5 @@ BUILD SPLIT TRICK (each bash call is capped ~120s, a cold release build is ~4 mi
 - Done: expat tips content (assets/tips.json: 9 sections, 36 tips, 14 with official source links; TipsScreen native, route tips, services grid entry) + web view (index.html EXT.views.tips, tips.json, services shortcut, GM_BUILD 91, sw cache v118). Next: visual check of web tips, R8 minified build, vc7 release, device QA list.
 Done Dec 5 00:06: web tips esc-scope bug fixed live (build 92, sw v119); authBanner preview test sets Sb.session=null (unverified - record build hit the step time cap); APK vc7 unchanged.
 Next: APKPure upload when 1.4 review clears; device checks for Google sign-in, FCM, map, camera.
+Done Dec 5 00:48: 2.2/vc8 - onboarding dark + Google/email buttons, housing real-sources block (73 countries from web data + live Immolibero DE feed), map location now requests a fresh fix (GPS+network, 25s, FINE permission).
+Next: design pass vs live web (home/housing/community/settings), housing preview harness fix, then report vc9.

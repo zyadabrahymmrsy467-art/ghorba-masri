@@ -320,24 +320,58 @@ fun MapLocButton() {
         if (granted) geoFixMap(ctx) else Ui.toast("رفضت إذن الموقع. تقدر تكمل بدونه: اكتب اسم مدينتك في البحث.", "Location permission denied. You can continue without it: search for your city.")
     } else null
     Btn(t("موقعي الحالي", "My location"), false, {
-        if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) geoFixMap(ctx)
-        else launcher?.launch(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+        if (androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) geoFixMap(ctx)
+        else launcher?.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
     })
 }
 
 fun geoFixMap(ctx: android.content.Context) {
     try {
         val lm = ctx.getSystemService(android.content.Context.LOCATION_SERVICE) as android.location.LocationManager
-        var loc: android.location.Location? = null
+        var best: android.location.Location? = null
         for (prov in listOf(android.location.LocationManager.GPS_PROVIDER, android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.PASSIVE_PROVIDER)) {
-            try { val l = lm.getLastKnownLocation(prov); if (l != null && (loc == null || l.time > loc!!.time)) loc = l } catch (e: SecurityException) {}
+            try { val l = lm.getLastKnownLocation(prov); if (l != null && (best == null || l.time > best!!.time)) best = l } catch (e: SecurityException) {}
         }
-        if (loc == null) { Ui.toast("تعذّر تحديد موقعك الآن. جرّب مرة ثانية أو اكتب مدينتك.", "Could not find your position now. Try again or search for your city."); return }
-        MapRepo.pos = GeoPoint(loc!!.latitude, loc!!.longitude)
-        MapRepo.center = MapRepo.pos!!; MapRepo.zoom = 14.0
-        Ui.toast("تم تحديد موقعك. الموقع في الذاكرة فقط ولا يتحفظ ولا يتبعت لأي حد.", "Your location was found. It stays in memory only and is never saved or shared.")
-        MapRepo.redraw()
+        if (best != null && System.currentTimeMillis() - best!!.time < 300000L) { applyFix(best!!); return }
+        val providers = listOf(android.location.LocationManager.GPS_PROVIDER, android.location.LocationManager.NETWORK_PROVIDER).filter {
+            try { lm.isProviderEnabled(it) } catch (e: Exception) { false }
+        }
+        if (providers.isEmpty()) {
+            if (best != null) applyFix(best!!) else Ui.toast("تعذّر تحديد موقعك الآن. جرّب مرة ثانية أو اكتب مدينتك.", "Could not find your position now. Try again or search for your city.")
+            return
+        }
+        Ui.toast("جارٍ تحديد موقعك…", "Finding your location…")
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        var done = false
+        val listener = object : android.location.LocationListener {
+            override fun onLocationChanged(loc: android.location.Location) {
+                if (done) return
+                done = true
+                try { lm.removeUpdates(this) } catch (e: Exception) {}
+                applyFix(loc)
+            }
+            override fun onProviderEnabled(provider: String) {}
+            override fun onProviderDisabled(provider: String) {}
+            override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
+        }
+        main.post {
+            providers.forEach { prov -> try { lm.requestLocationUpdates(prov, 0L, 0f, listener, android.os.Looper.getMainLooper()) } catch (e: Exception) {} }
+            main.postDelayed({
+                if (!done) {
+                    done = true
+                    try { lm.removeUpdates(listener) } catch (e: Exception) {}
+                    if (best != null) applyFix(best!!) else Ui.toast("تعذّر تحديد موقعك الآن. جرّب مرة ثانية أو اكتب مدينتك.", "Could not find your position now. Try again or search for your city.")
+                }
+            }, 25000L)
+        }
     } catch (e: Exception) { Ui.toast("تعذّر تحديد موقعك", "Could not find your position") }
+}
+
+private fun applyFix(loc: android.location.Location) {
+    MapRepo.pos = GeoPoint(loc.latitude, loc.longitude)
+    MapRepo.center = MapRepo.pos!!; MapRepo.zoom = 14.0
+    Ui.toast("تم تحديد موقعك. الموقع في الذاكرة فقط ولا يتحفظ ولا يتبعت لأي حد.", "Your location was found. It stays in memory only and is never saved or shared.")
+    MapRepo.redraw()
 }
 
 @Composable
