@@ -123,6 +123,34 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .assistant-input{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
 .assistant-input input{flex:1;padding:12px;border-radius:12px;border:1px solid var(--border);outline:none}
 .assistant-input button{border:0;background:var(--primary);color:#fff;padding:0 18px;border-radius:12px;font-weight:600}
+/* ---- المساعد: شاشة كاملة ---- */
+.asst-screen{display:flex;flex-direction:column;background:var(--bg);height:calc(100dvh - 110px);min-height:360px}
+.asst-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--border)}
+.asst-ava{width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.asst-ava .ic{width:22px;height:22px}
+.asst-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.asst-ttl b{font-size:15px}
+.asst-ttl span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asst-clear{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:6px 4px}
+.asst-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.asst-msgs .msg{max-width:88%}
+.asst-foot{background:var(--card);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.asst-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.asst-chips::-webkit-scrollbar{display:none}
+.asst-chips button{white-space:nowrap;font-size:12.5px;padding:7px 11px;border-radius:999px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-weight:600}
+.asst-form{display:flex;gap:8px;align-items:center}
+.asst-form input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none;font-size:14.5px;min-width:0}
+.asst-form input:focus{border-color:var(--primary)}
+.asst-form button{border:0;background:var(--primary);color:#fff;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;font-size:20px;line-height:1}
+.asst-disc{margin-top:6px}
+.asst-disc summary{font-size:11.5px;color:var(--muted);cursor:pointer;list-style:none}
+.asst-disc summary::-webkit-details-marker{display:none}
+.asst-disc p{font-size:11.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.asst-fallback{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+.asst-fallback b{display:block;margin-bottom:4px}
+.asst-fallback .row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+:root[data-theme="dark"] .asst-form input{background:var(--bg)}
+
 .tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow);flex-wrap:wrap}
 .tabs button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-weight:600;font-size:13px;color:var(--muted);min-width:80px}
 .tabs button.active{background:var(--primary-soft);color:var(--primary)}
@@ -793,9 +821,10 @@ function render(){
   updateNav();
   updateApiDot();
   if(state.view === 'assistant'){
+    if(typeof asstFit === 'function') asstFit();
     renderAssistantChat();
     const input = document.getElementById('assistantInput');
-    if(input) input.focus();
+    if(input && window.innerWidth > 720) input.focus();
   }
   if(state.view === 'messages' && state.openThreadId){
     const el = document.getElementById('threadBody');
@@ -1285,27 +1314,48 @@ function renderPost(p){
 }
 
 function asstEn(){ try { if(localStorage.getItem('gm_lang') === 'en') return true; } catch(e){} return !!(data.profile && data.profile.assistantLang === 'en'); }
+function asstFit(){
+  const sc = document.getElementById('asstScreen');
+  if(!sc) return;
+  const top = document.querySelector('.topbar');
+  const nav = document.querySelector('.bottomnav');
+  const th = (top && top.offsetHeight) || 0;
+  const nh = (nav && nav.offsetHeight) || 0;
+  sc.style.height = Math.max(340, window.innerHeight - th - nh) + 'px';
+}
+if(!window.__asstFitBound){
+  window.__asstFitBound = 1;
+  window.addEventListener('resize', function(){ if(document.getElementById('asstScreen')) asstFit(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ if(document.getElementById('asstScreen')) asstFit(); }, 250); });
+}
 function renderAssistant(){
   const en = asstEn();
   const chips = en
-    ? ['Residency steps in my country','How do I find housing?','Find a job in the app','Emergency numbers']
-    : ['إجراءات الإقامة في بلدي','ألاقي سكن إزاي؟','أدور على شغل في التطبيق','أرقام الطوارئ'];
+    ? ['Residence permit steps','Tax ID (codice fiscale)','How do I find housing?','Emergency numbers']
+    : ['خطوات تصريح الإقامة','الرقم الضريبي (codice fiscale)','ألاقي سكن إزاي؟','أرقام الطوارئ'];
   return `
-  <div class="container">
-    <h1>${en ? 'Ask Ghorba Masri' : 'اسأل غربة مصري'}</h1>
-    <div class="demo-banner">${en
-      ? 'AI assistant. It can be wrong and it is not legal or official advice, so check the official sources. Do not type your national ID, passport number or bank details. Your question is sent to Google Gemini to be answered, and on the free plan Google may use it to improve its products.'
-      : 'مساعد ذكاء اصطناعي. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق دائمًا من الجهات الرسمية. متكتبش رقمك القومي أو رقم الجواز أو بياناتك البنكية. سؤالك بيتبعت لخدمة Google Gemini عشان يترد عليه، ولو المفتاح على الخطة المجانية ممكن جوجل تستخدمه لتحسين خدماتها.'}</div>
-    <div class="card">
-      <div class="assistant-chat" id="assistantChat"></div>
-      <div class="chips wrap">${chips.map(c => '<button type="button" data-action="assistantChip" data-q="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>').join('')}</div>
-      <form class="assistant-input" data-form="assistantAsk">
-        <input name="q" id="assistantInput" placeholder="${en ? 'Type your question...' : 'اكتب سؤالك...'}" autocomplete="off" required maxlength="600">
-        <button type="submit">${en ? 'Send' : 'إرسال'}</button>
-      </form>
-      <div class="row" style="margin-top:8px">
-        <button class="btn btn-ghost btn-sm" type="button" data-action="clearAssistantChat">${en ? 'Clear chat' : 'مسح المحادثة'}</button>
+  <div class="asst-screen" id="asstScreen">
+    <div class="asst-head">
+      <div class="asst-ava"><span data-ic="a-assistant"></span></div>
+      <div class="asst-ttl">
+        <b>${en ? 'Ask Ghorba Masri' : 'اسأل غربة مصري'}</b>
+        <span>${en ? 'Knows the app guides, jobs and housing' : 'عارف أدلة الخدمات والوظايف والسكن'}</span>
       </div>
+      <button class="asst-clear" type="button" data-action="clearAssistantChat">${en ? 'Clear' : 'مسح'}</button>
+    </div>
+    <div class="asst-msgs" id="assistantChat"></div>
+    <div class="asst-foot">
+      <div class="asst-chips">${chips.map(c => '<button type="button" data-action="assistantChip" data-q="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>').join('')}</div>
+      <form class="asst-form" data-form="assistantAsk">
+        <input name="q" id="assistantInput" placeholder="${en ? 'Type your question...' : 'اكتب سؤالك...'}" autocomplete="off" required maxlength="600">
+        <button type="submit" aria-label="${en ? 'Send' : 'إرسال'}">↑</button>
+      </form>
+      <details class="asst-disc">
+        <summary>${en ? 'About this assistant' : 'عن المساعد'}</summary>
+        <p>${en
+          ? 'AI assistant. It can be wrong and it is not legal or official advice, so check the official sources. Do not type your national ID, passport number or bank details. Your question is sent to Google Gemini to be answered, and on the free plan Google may use it to improve its products.'
+          : 'مساعد ذكاء اصطناعي. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق دائمًا من الجهات الرسمية. متكتبش رقمك القومي أو رقم الجواز أو بياناتك البنكية. سؤالك بيتبعت لخدمة Google Gemini عشان يترد عليه، ولو المفتاح على الخطة المجانية ممكن جوجل تستخدمه لتحسين خدماتها.'}</p>
+      </details>
     </div>
   </div>`;
 }
@@ -1318,11 +1368,17 @@ function renderAssistantChat(){
   const en = asstEn();
   if(state.assistantChat.length === 0){
     el.innerHTML = '<div class="msg bot">' + (en
-      ? 'Hi. Ask me about residency, work, housing or emergency numbers in your country, or about any section of the app.'
-      : 'أهلاً. اسألني عن الإقامة أو الشغل أو السكن أو أرقام الطوارئ في بلدك، أو عن أي قسم في التطبيق.') + '</div>';
+      ? 'Hi. Ask me about a service in the guides (residence permit, tax ID, health insurance, driving licence, translation, CV), about housing or jobs, or about any section of the app.'
+      : 'أهلاً. اسألني عن أي خدمة في أدلة الخدمات (الإقامة، الرقم الضريبي، التأمين الصحي، رخصة القيادة، الترجمة، السيرة الذاتية)، أو عن السكن والوظايف، أو عن أي قسم في التطبيق.') + '</div>';
     return;
   }
-  el.innerHTML = state.assistantChat.map(m => '<div class="msg ' + m.role + '">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>').join('')
+  el.innerHTML = state.assistantChat.map(m => {
+    if(m.nokey) return '<div class="asst-fallback"><b>' + (en ? 'The assistant is not switched on yet' : 'المساعد الذكي لسه مش متفعّل') + '</b>'
+      + (en ? 'The AI key is not set up, so I cannot answer questions here right now. The app guides work without it.' : 'مفتاح الذكاء الاصطناعي لسه ما اتحطش، فمش قادر أرد على الأسئلة هنا دلوقتي. أدلة الخدمات شغالة عادي من غير المفتاح.')
+      + '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-view="svc">' + (en ? 'Open the service guides' : 'افتح أدلة الخدمات') + '</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-view="country">' + (en ? 'Country guide' : 'دليل الدولة') + '</button></div></div>';
+    return '<div class="msg ' + m.role + '">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>';
+  }).join('')
     + (state.assistantBusy ? '<div class="msg bot muted">...</div>' : '');
   el.scrollTop = el.scrollHeight;
 }
@@ -3212,7 +3268,9 @@ async function handleForm(form, formType){
       renderAssistantChat();
       const r = await assistantAskServer(q);
       state.assistantBusy = false;
-      state.assistantChat.push(r.ok ? {role:'bot', text:r.answer} : {role:'bot', text:assistantErrorText(r), err:1});
+      if(r.ok) state.assistantChat.push({role:'bot', text:r.answer});
+      else if(r.code === 'not_configured') state.assistantChat.push({role:'bot', text:'', nokey:1});
+      else state.assistantChat.push({role:'bot', text:assistantErrorText(r), err:1});
       renderAssistantChat();
       const input = document.getElementById('assistantInput');
       if(input) input.focus();
