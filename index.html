@@ -267,6 +267,36 @@ html[dir=ltr] .brand{font-size:17px;white-space:nowrap;letter-spacing:0}
 .gm-card{position:relative;padding-inline-end:34px}.gm-x{position:absolute;top:6px;inset-inline-end:8px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted)}
 .gm-ask{border:1px solid var(--primary)}
 .leaflet-container{font-family:inherit}
+
+/* ---- أدلة الخدمات: قائمة الخدمات وتفصيلها ---- */
+.svc-item{display:block;width:100%;text-align:start;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.svc-item:active{background:var(--primary-soft)}
+.svc-item-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.svc-item-h strong{font-size:15.5px;line-height:1.45}
+.svc-item-who{margin:6px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6}
+.svc-item-rev{margin:6px 0 0;color:var(--muted);font-size:11px}
+.svc-steps{counter-reset:svc;list-style:none;padding:0;margin:4px 0 0}
+.svc-steps li{counter-increment:svc;position:relative;padding-inline-start:34px;margin:0 0 12px;line-height:1.8}
+.svc-steps li:last-child{margin-bottom:0}
+.svc-steps li::before{content:counter(svc);position:absolute;inset-inline-start:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.svc-stages{list-style:none;padding:0;margin:4px 0 0}
+.svc-stages li{position:relative;padding-inline-start:26px;margin:0 0 9px;line-height:1.7}
+.svc-stages li:last-child{margin-bottom:0}
+.svc-stages li::before{content:"";position:absolute;inset-inline-start:7px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.svc-docs{list-style:none;padding:0;margin:4px 0 0}
+.svc-docs li{position:relative;padding-inline-start:24px;margin:0 0 8px;line-height:1.7}
+.svc-docs li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:9px;height:9px;border:2px solid var(--primary);border-radius:3px}
+.svc-note{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-fg)}
+.svc-note h3{color:var(--warn-fg)}
+.svc-check{background:var(--soft);border:1px solid var(--border)}
+.svc-check h3{color:var(--info-fg);font-size:15px}
+.svc-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:2px 0 12px}
+.svc-rev{font-size:12px;color:var(--muted)}
+.svc-off{margin-top:14px}
+.svc-extra{margin:8px 0 0;padding:0;list-style:none}
+.svc-extra li{margin:0 0 6px}
+.svc-extra a{color:var(--primary);font-size:12.5px;word-break:break-word}
+.svc-extra-lbl{font-size:12px;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -3268,7 +3298,7 @@ Object.assign(ICONS, {
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -4509,7 +4539,7 @@ window.GM_BUILD = '90';
 EXT.views.services = function(){
   const b = (v, ic_, t) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + t + '</span></button>';
   return '<div class="container"><h1>خدمات الغربة</h1><p class="muted">كل أدوات التطبيق في مكان واحد.</p>' +
-   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
+   '<div class="section-header"><h2>معلومات وإرشاد</h2></div><div class="shortcuts">' + b('svc','a-checklist','أدلة الخدمات خطوة بخطوة') + b('assistant','a-assistant','المساعد') + b('country','a-country','دليل الدولة') + b('first30','a-checklist','أول 30 يوم') + b('scams','a-scams','احذر النصب') + b('checklists','a-checklist','قوائم الإجراءات') + b('world','a-world','من كل العالم') + '</div>' +
    '<div class="section-header"><h2>أدواتي</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة') + b('docs','a-docs','مستنداتي') + b('apps','a-apps','متابعة طلباتي') + b('saved','a-saved','المحفوظات') + b('tools','a-tools','الأدوات والمهام') + b('search','a-advsearch','بحث متقدم') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
@@ -4860,6 +4890,7 @@ EXT.actions.x_apFromJob = async function(el){
 EXT.moreLinks = function(){
   return '<button type="button" data-view="prayer"><span data-ic="a-prayer"></span><span>أوقات الصلاة والقبلة</span></button>' +
    '<button type="button" data-view="apps"><span data-ic="a-apps"></span><span>متابعة طلباتي</span></button>' +
+   '<button type="button" data-view="svc"><span data-ic="a-checklist"></span><span>أدلة الخدمات</span></button>' +
    '<button type="button" data-view="docs"><span data-ic="a-docs"></span><span>مستنداتي وتذكير الانتهاء</span></button>' +
    '<button type="button" data-view="scams"><span data-ic="a-scams"></span><span>احذر النصب</span></button>' +
    '<button type="button" data-view="account"><span data-ic="a-user"></span><span>حسابي</span></button>' +
@@ -5510,7 +5541,7 @@ window.addEventListener('submit', function(e){
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync().catch(function(){}); });
   var cd = EXT.checkDocNotifs; EXT.checkDocNotifs = function(){ try { sync().catch(function(){}); } catch(e){} return cd.apply(this, arguments); };
   // open the right screen when a notification is tapped
-  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map'};
+  var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc'};
   function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
   if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
   try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
@@ -5533,6 +5564,150 @@ window.addEventListener('submit', function(e){
   };
   EXT.actions.x_authBannerHide = function(){ try { localStorage.setItem('gm_authbanner', String(Date.now())); } catch(e){} render(); };
 })();
+
+/* ===================== أدلة الخدمات حسب الدولة ===================== */
+/* المحتوى كله في guides.json: إضافة دولة أو خدمة = إضافة بيانات، بدون أي تعديل في الكود.
+   الحقول: title_ar, what_ar, who_ar, authority_ar, stages_ar, steps_ar, documents_ar,
+   fees_ar, timing_ar, official_url, extra_urls, varies_ar, unverified_ar */
+const SVC = {data:null, loading:false, failed:false, country:'', open:''};
+const SVC_MONTHS = {'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
+function svcReviewedLabel(iso){
+  const m = /^(\d{4})-(\d{2})$/.exec(String(iso || ''));
+  if(!m || !SVC_MONTHS[m[2]]) return '';
+  return SVC_MONTHS[m[2]] + ' ' + m[1];
+}
+async function svcLoad(){
+  if(SVC.loading) return;
+  SVC.loading = true;
+  try {
+    const r = await fetch('guides.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
+    if(!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json();
+    if(!j || typeof j !== 'object' || !Array.isArray(j.countries)) throw new Error('bad shape');
+    SVC.data = j; SVC.failed = false;
+  } catch(e){
+    SVC.failed = true;
+  } finally {
+    SVC.loading = false;
+    if(state.view === 'svc') render();
+  }
+}
+function svcCountries(){
+  const cs = (SVC.data && Array.isArray(SVC.data.countries)) ? SVC.data.countries : [];
+  return cs.filter(function(c){ return c && c.name_ar && Array.isArray(c.services) && c.services.length; });
+}
+function svcCurrent(){
+  const cs = svcCountries();
+  if(!cs.length) return null;
+  let c = cs.filter(function(x){ return x.code === SVC.country; })[0];
+  if(!c){
+    const home = (data.profile && data.profile.country) || '';
+    c = cs.filter(function(x){ return x.name_ar === home; })[0] || cs[0];
+  }
+  SVC.country = c.code || c.name_ar;
+  return c;
+}
+function svcTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+function svcArr(v){
+  if(!Array.isArray(v)) return [];
+  return v.map(function(x){ return svcTxt(x); }).filter(function(x){ return x; });
+}
+function svcStripNum(t){ return String(t).replace(/^\s*\d+\s*[.)\-]\s*/, ''); }
+function svcHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
+function svcCard(title, body){ return body ? '<div class="card"><h3>' + escapeHtml(title) + '</h3>' + body + '</div>' : ''; }
+function svcPara(v){ const t = svcTxt(v); return t ? '<p style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
+function svcSteps(arr){
+  const xs = svcArr(arr);
+  return xs.length ? '<ol class="svc-steps">' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ol>' : '';
+}
+function svcStages(arr){
+  const xs = svcArr(arr);
+  return xs.length ? '<ul class="svc-stages">' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ul>' : '';
+}
+function svcDocs(arr){
+  const xs = svcArr(arr);
+  return xs.length ? '<ul class="svc-docs">' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+}
+function svcStepCount(s){
+  let n = svcArr(s.steps_ar).length;
+  if(!n) n = svcArr(s.stages_ar).length;
+  return n;
+}
+function svcDetail(c, s){
+  const rev = svcReviewedLabel(SVC.data && SVC.data.reviewed);
+  const url = svcTxt(s.official_url);
+  const official = /^https:\/\//i.test(url)
+    ? '<a class="btn btn-primary btn-block svc-off" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">افتح الصفحة الرسمية ↗</a>'
+    : '';
+  const extras = svcArr(s.extra_urls).filter(function(u){ return /^https:\/\//i.test(u); });
+  const extraHtml = extras.length
+    ? '<p class="svc-extra-lbl">مصادر إضافية:</p><ul class="svc-extra">' + extras.map(function(u){
+        return '<li><a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(svcHost(u) || u) + ' ↗</a></li>';
+      }).join('') + '</ul>'
+    : '';
+  const unver = svcArr(s.unverified_ar);
+  const fees = svcTxt(s.fees_ar), timing = svcTxt(s.timing_ar);
+  const feeBody = (fees ? '<p style="margin:0 0 10px"><strong>الرسوم:</strong> ' + escapeHtml(fees) + '</p>' : '')
+    + (timing ? '<p style="margin:0"><strong>المدة:</strong> ' + escapeHtml(timing) + '</p>' : '');
+  return '<div class="container">'
+    + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_svcBack">‹ كل الخدمات</button>'
+    + '<h1 style="margin-top:12px">' + escapeHtml(svcTxt(s.title_ar)) + '</h1>'
+    + '<div class="svc-meta"><span class="badge">' + escapeHtml(svcTxt(c.name_ar)) + '</span>'
+    + (rev ? '<span class="svc-rev">آخر مراجعة: ' + escapeHtml(rev) + '</span>' : '') + '</div>'
+    + svcCard('ما هي الخدمة', svcPara(s.what_ar))
+    + svcCard('مين يحتاجها', svcPara(s.who_ar))
+    + svcCard('الجهة المسؤولة', svcPara(s.authority_ar))
+    + svcCard('المراحل', svcStages(s.stages_ar))
+    + svcCard('الخطوات', svcSteps(s.steps_ar))
+    + svcCard('المستندات المطلوبة', svcDocs(s.documents_ar))
+    + svcCard('الرسوم والمدة', feeBody)
+    + (svcTxt(s.varies_ar) ? '<div class="card svc-note"><h3>يختلف حسب المدينة</h3><p style="margin:0">' + escapeHtml(svcTxt(s.varies_ar)) + '</p></div>' : '')
+    + (unver.length ? '<div class="card svc-check"><h3>لازم تتأكد</h3><ul class="svc-stages">' + unver.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '')
+    + official + extraHtml
+    + '</div>';
+}
+EXT.views.svc = function(){
+  if(!SVC.data && !SVC.failed){
+    if(!SVC.loading) svcLoad();
+    return '<div class="container"><h1>أدلة الخدمات</h1><div class="empty">جارٍ تحميل الأدلة…</div></div>';
+  }
+  if(SVC.failed){
+    return '<div class="container"><h1>أدلة الخدمات</h1><div class="empty">تعذّر تحميل الأدلة. اتأكد من الاتصال وجرّب تاني.'
+      + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" data-action="x_svcRetry">إعادة المحاولة</button></div></div></div>';
+  }
+  const cs = svcCountries();
+  const cur = svcCurrent();
+  if(!cur){
+    return '<div class="container"><h1>أدلة الخدمات</h1>'
+      + '<p class="muted">الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة.</p>'
+      + '<div class="empty">مفيش أدلة منشورة لسه. كل دليل بيتضاف بعد مراجعة المصادر الرسمية للدولة.</div></div>';
+  }
+  const openId = SVC.open;
+  const open = openId ? (cur.services || []).filter(function(s){ return s && svcTxt(s.id) === openId; })[0] : null;
+  if(open) return svcDetail(cur, open);
+  const rev = svcReviewedLabel(SVC.data && SVC.data.reviewed);
+  const items = (cur.services || []).filter(function(s){ return s && svcTxt(s.title_ar); }).map(function(s){
+    const n = svcStepCount(s);
+    return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
+      + '<div class="svc-item-h"><strong>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + n + ' خطوة</span>' : '') + '</div>'
+      + (svcTxt(s.who_ar) ? '<p class="svc-item-who">' + escapeHtml(svcTxt(s.who_ar).slice(0, 130)) + '</p>' : '')
+      + (rev ? '<p class="svc-item-rev">آخر مراجعة: ' + escapeHtml(rev) + '</p>' : '')
+      + '</button>';
+  }).join('');
+  return '<div class="container">'
+    + '<h1>أدلة الخدمات</h1>'
+    + '<p class="muted">الأوراق والإجراءات الرسمية في الدولة اللي انت فيها، خطوة بخطوة، وكل دليل بلينك الجهة الرسمية.</p>'
+    + (cs.length > 1 ? '<div class="chips wrap">' + cs.map(function(c){
+        return '<button type="button" class="' + (c.code === cur.code ? 'active' : '') + '" data-action="x_svcCountry" data-c="' + escapeHtml(svcTxt(c.code)) + '">' + escapeHtml(svcTxt(c.name_ar)) + '</button>';
+      }).join('') + '</div>' : '')
+    + (rev ? '<p class="svc-rev" style="margin:0 0 10px">آخر مراجعة: ' + escapeHtml(rev) + '</p>' : '')
+    + (items || '<div class="empty">مفيش خدمات منشورة للدولة دي لسه.</div>')
+    + '</div>';
+};
+EXT.actions.x_svcCountry = function(el){ SVC.country = el.c || ''; SVC.open = ''; render(); window.scrollTo(0,0); };
+EXT.actions.x_svcOpen = function(el){ SVC.open = el.id || ''; render(); window.scrollTo(0,0); };
+EXT.actions.x_svcBack = function(){ SVC.open = ''; render(); window.scrollTo(0,0); };
+EXT.actions.x_svcRetry = function(){ SVC.data = null; SVC.failed = false; render(); };
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   var hadCtl = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
