@@ -74,6 +74,7 @@ fun MoreScreen(go: (String) -> Unit, scroll: Int = 0) {
                 MTile("account", "user", "حسابي", "My account", go)
                 MTile("support", "support", "الدعم والمساعدة", "Support and help", go)
                 MTile("settings", "settings", "الإعدادات والخصوصية", "Settings and privacy", go)
+                if (Sb.session != null && AdminRepo.isAdmin) MTile("admin", "settings", "لوحة الإدارة", "Admin dashboard", go)
             }
         }
     }

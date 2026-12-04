@@ -118,6 +118,8 @@ fun Root() {
                             "docs" -> DocsScreen()
                             "inbox" -> InboxScreen({ view = it })
                             "tools" -> ToolsScreen()
+                            "assistant" -> AssistantScreen({ view = it })
+                            "admin" -> AdminScreen()
                             else -> Placeholder(view)
                         }
                     }

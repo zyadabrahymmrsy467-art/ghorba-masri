@@ -230,5 +230,30 @@ class PreviewTest {
         HousingRepo.items.clear(); Feed.housing?.let { HousingRepo.items.addAll(it) }
         ToolsScreen(0, "saved")
     }
+    @Test fun assistantAr() = shot("assistant_ar_light", "ar", false) {
+        Asst.busy = false
+        Asst.chat = listOf(
+            Msg("user", "خطوات تصريح الإقامة"),
+            Msg("bot", "خطوات تصريح الإقامة تختلف حسب الدولة، لكن الأساسيات واحدة: 1) سجّل عنوانك في البلدية. 2) احجز موعد في مكتب الأجانب. 3) خد معاك الجواز وعقد العمل وإثبات السكن والتأمين الصحي. راجع دليل الدولة في التطبيق."))
+        AssistantScreen({}, 0)
+    }
+    @Test fun assistantEnDark() = shot("assistant_en_dark", "en", true) {
+        Asst.busy = false
+        Asst.chat = listOf(Msg("user", "Residence permit steps"), Msg("bot", "", noKey = true))
+        AssistantScreen({}, 0)
+    }
+    @Test fun adminStatsAr() = shot("admin_stats_ar", "ar", false) {
+        seedSession(); AdminRepo.uid = "u-qa"; AdminRepo.isAdmin = true; AdminRepo.tab = "stats"; AdminRepo.err = ""; AdminRepo.loading = false
+        AdminRepo.stats = org.json.JSONObject().put("users", 128).put("users_7d", 14).put("posts", 96).put("answers", 41).put("jobs", 23)
+            .put("housing", 18).put("reports", 6).put("hidden", 2).put("feedback", 9).put("applications", 37).put("alert_subs", 52).put("imported_jobs", 1240).put("banned", 3)
+        AdminRepo.list = null
+        AdminScreen(0)
+    }
+    @Test fun adminReportsEnDark() = shot("admin_reports_en_dark", "en", true) {
+        seedSession(); AdminRepo.uid = "u-qa"; AdminRepo.isAdmin = true; AdminRepo.tab = "reports"; AdminRepo.err = ""; AdminRepo.stats = null
+        AdminRepo.list = org.json.JSONArray().put(org.json.JSONObject().put("target_type", "post").put("target_id", "p1").put("author_name", "أحمد")
+            .put("author_id", "u2").put("report_count", 3).put("hidden", true).put("snippet", "منشور فيه إعلان مشبوه عن تحويل أموال").put("created_at", "2026-12-04T12:00:00Z"))
+        AdminScreen(0)
+    }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }
