@@ -5992,12 +5992,12 @@ function lngList(){
       const exs = lngExercises(u).length;
       const ico = lngTxt(u.icon);
       return '<button type="button" class="lng-unit' + (rec.done ? ' done' : '') + '" data-action="x_lngUnit" data-id="' + escapeHtml(id) + '">'
-        + '<span class="lng-unit-t">' + (ico ? '<span class="lng-unit-ico" aria-hidden="true">' + escapeHtml(ico) + '</span> ' : '') + escapeHtml((ui + 1) + '. ' + (lngTxt(u.title_ar) || T2('وحدة','Unit'))) + '</span>'
+        + '<span class="lng-unit-t" dir="rtl" data-no-i18n>' + (ico ? '<span class="lng-unit-ico" aria-hidden="true">' + escapeHtml(ico) + '</span> ' : '') + escapeHtml((ui + 1) + '. ' + (lngTxt(u.title_ar) || T2('وحدة','Unit'))) + '</span>'
         + '<span class="lng-unit-m">' + escapeHtml(lngWordCount(lngVocab(u).length)) + '</span>'
         + '<span class="lng-unit-badge">' + (rec.done ? '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span>' : escapeHtml(lngQCount(exs))) + '</span>'
         + '</button>';
     }).join('');
-    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml((lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase()) + '</span><strong' + (gmEn() ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
+    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml((lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase()) + '</span><strong' + ((gmEn() && lngTxt(l.title_en)) ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
   }).join('');
   return '<div class="container">'
     + '<h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
