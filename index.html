@@ -179,6 +179,15 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .thread-name{font-weight:700;font-size:14px}
 .thread-last{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .group-card{padding:12px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);margin-bottom:8px}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 10px;background:var(--card);border:1px solid var(--border);border-radius:18px;color:var(--text);font-family:inherit;box-shadow:var(--shadow);transition:transform .1s,background .15s;text-align:center}
+.more-tile:active{transform:scale(.97);background:var(--primary-soft)}
+.more-ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--primary-soft);color:var(--primary)}
+.more-ico .ic{width:28px;height:28px;color:inherit}
+.more-ico .ic-art{width:30px;height:30px}
+:root[data-theme="dark"] .more-ico{background:#12302d}
+.more-lbl{font-size:14px;font-weight:700;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+@media(min-width:760px){.more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .nav-links{display:flex;flex-direction:column;gap:8px}
 .nav-links button{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--text);box-shadow:var(--shadow);text-align:right;justify-content:flex-start}
 .nav-links button span:first-child{font-size:22px}
@@ -2028,22 +2037,17 @@ function renderMessages(){
 }
 
 function renderMore(){
+  /* شبكة بلاطات من عمودين، مقسّمة لمجموعات. كل بلاطة: أيقونة كبيرة + اسم. */
+  const tile = (v, icon, ar, en) => '<button type="button" class="more-tile" data-view="' + v + '"><span class="more-ico" data-ic="' + icon + '"></span><span class="more-lbl">' + T2(ar, en) + '</span></button>';
+  let admin = '';
+  try { admCheck(); if(SH.session && ADM.uid === SH.session.user_id && ADM.is) admin = tile('admin', 'a-settings', 'لوحة الإدارة', 'Admin dashboard'); } catch(e){}
+  const group = (ar, en, tiles) => '<div class="section-header"><h2>' + T2(ar, en) + '</h2></div><div class="more-grid">' + tiles + '</div>';
   return `
   <div class="container">
-    <h1>المزيد</h1>
-    <div class="nav-links">
-      <button type="button" data-view="news"><span data-ic="a-news"></span><span>أخبار بلدي</span></button>
-      <button type="button" data-view="country"><span data-ic="a-country"></span><span>دليل الدولة</span></button>
-      <button type="button" data-view="first30"><span data-ic="a-checklist"></span><span>أول 30 يوم</span></button>
-      <button type="button" data-view="saved"><span data-ic="a-saved"></span><span>المحفوظات</span></button>
-      <button type="button" data-view="search"><span data-ic="a-advsearch"></span><span>بحث متقدم</span></button>
-      <button type="button" data-view="assistant"><span data-ic="a-assistant"></span><span>اسأل غربة مصري</span></button>
-      <button type="button" data-view="tools"><span data-ic="a-tools"></span><span>الأدوات والحاسبة والمهام</span></button>
-      ${window.EXT ? EXT.moreLinks() : ''}
-      <button type="button" data-view="profile"><span data-ic="a-user"></span><span>الملف الشخصي</span></button>
-      <button type="button" data-view="support"><span data-ic="a-support"></span><span>الدعم والمساعدة</span></button>
-      <button type="button" data-view="settings"><span data-ic="a-settings"></span><span>الإعدادات والخصوصية</span></button>
-    </div>
+    <h1>${T2('المزيد','More')}</h1>
+    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث متقدم','Advanced search'))}
+    ${group('أدواتي', 'My tools', tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
+    ${group('حسابي', 'Account', tile('profile','a-user','الملف الشخصي','Profile') + tile('account','a-user','حسابي','My account') + tile('support','a-support','الدعم والمساعدة','Support and help') + tile('settings','a-settings','الإعدادات والخصوصية','Settings and privacy') + admin)}
   </div>`;
 }
 
