@@ -22,14 +22,18 @@ class Job(
 class Housing(
     val id: String, val title: String, val country: String, val city: String, val kind: String, val price: String,
     val photos: List<String>, val rooms: Int?, val sizeM2: Int?, val availableFrom: String, val furnished: String,
-    val author: String, val byTeam: Boolean, val createdAt: Long
-)
+    val author: String, val byTeam: Boolean, val createdAt: Long,
+    val description: String = "", val contact: String = "", val userId: String = "", val area: String = "",
+    val phone: String = "", val lat: Double? = null, val lon: Double? = null
+) {
+    val mine: Boolean get() = Sb.session != null && userId.isNotEmpty() && userId == Sb.session!!.userId
+}
 
 object Api {
-    private fun get(path: String): String? = try {
+    private fun get(path: String, token: String? = null): String? = try {
         val c = URL(Config.SB_URL + path).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 25000
-        c.setRequestProperty("apikey", Config.SB_ANON); c.setRequestProperty("Authorization", "Bearer " + Config.SB_ANON)
+        c.setRequestProperty("apikey", Config.SB_ANON); c.setRequestProperty("Authorization", "Bearer " + (token ?: Config.SB_ANON))
         if (c.responseCode in 200..299) c.inputStream.bufferedReader().readText() else null
     } catch (e: Exception) { null }
 
@@ -93,15 +97,43 @@ object Api {
         val a = JSONArray(s); for (i in 0 until a.length()) out.add(a.getJSONObject(i).str("id"))
         return out
     }
-    fun housing(): List<Housing>? {
-        val r = get("/rest/v1/housing?select=" + HOUSING_COLS + "&order=created_at.desc&limit=100") ?: return null
+    /** Shared housing (newest first). Phone numbers come only with a session token, like the web app. Null on failure. */
+    fun housing(token: String? = null): List<Housing>? {
+        val cols = if (token != null) HOUSING_COLS else HOUSING_COLS.replace(",phone", "")
+        val r = get("/rest/v1/housing?select=" + cols + "&order=created_at.desc&limit=100", token) ?: return null
         val a = JSONArray(r); val out = ArrayList<Housing>()
         for (i in 0 until a.length()) { val o = a.getJSONObject(i)
             val ph = ArrayList<String>(); o.optJSONArray("photos")?.let { p -> for (j in 0 until p.length()) (p.opt(j) as? String)?.let { ph.add(it) } }
             out.add(Housing(o.str("id"), o.str("title"), o.str("country"), o.str("city"), o.str("kind"), o.str("price"), ph,
                 if (o.isNull("rooms")) null else o.optInt("rooms"), if (o.isNull("size_m2")) null else o.optInt("size_m2"),
-                o.str("available_from"), o.str("furnished"), author(o), o.optBoolean("by_team"), ts(o.str("created_at")))) }
+                o.str("available_from"), o.str("furnished"), author(o), o.optBoolean("by_team"), ts(o.str("created_at")),
+                o.str("description"), o.str("contact"), o.str("user_id"), o.str("area"), o.str("phone"), dbl(o, "lat"), dbl(o, "lon"))) }
         return out
+    }
+
+    /** Uploads one resized photo to the housing-photos bucket; returns its storage path or null. */
+    fun uploadPhoto(bytes: ByteArray, mime: String, token: String, uid: String): String? {
+        val ext = if (mime == "image/webp") "webp" else "jpg"
+        val name = uid + "/" + java.lang.Long.toString(System.currentTimeMillis(), 36) + Integer.toHexString((Math.random() * 0xffffff).toInt()) + "." + ext
+        return try {
+            val c = URL(Config.SB_URL + "/storage/v1/object/housing-photos/" + name).openConnection() as HttpURLConnection
+            c.connectTimeout = 15000; c.readTimeout = 60000; c.requestMethod = "POST"; c.doOutput = true
+            c.setRequestProperty("apikey", Config.SB_ANON); c.setRequestProperty("Authorization", "Bearer " + token)
+            c.setRequestProperty("Content-Type", mime); c.setRequestProperty("x-upsert", "false"); c.setRequestProperty("cache-control", "max-age=31536000")
+            c.outputStream.use { it.write(bytes) }
+            if (c.responseCode in 200..299) name else null
+        } catch (e: Exception) { null }
+    }
+    fun removePhotos(paths: List<String>, token: String) {
+        try {
+            val c = URL(Config.SB_URL + "/storage/v1/object/housing-photos").openConnection() as HttpURLConnection
+            c.connectTimeout = 15000; c.readTimeout = 25000; c.requestMethod = "DELETE"; c.doOutput = true
+            c.setRequestProperty("apikey", Config.SB_ANON); c.setRequestProperty("Authorization", "Bearer " + token)
+            c.setRequestProperty("Content-Type", "application/json")
+            val a = JSONArray(); paths.forEach { a.put(it) }
+            c.outputStream.use { it.write(JSONObject().put("prefixes", a).toString().toByteArray()) }
+            c.responseCode
+        } catch (e: Exception) {}
     }
 
     fun photoUrl(p: String) = Config.SB_URL + "/storage/v1/object/public/housing-photos/" + p.split("/").joinToString("/") { enc(it).replace("+", "%20") }

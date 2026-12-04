@@ -90,6 +90,7 @@ fun Root() {
                         when (view) {
                             "home" -> HomeScreen(profile, { view = it }, soon)
                             "jobs" -> JobsScreen({ view = it })
+                            "housing" -> HousingScreen({ view = it })
                             "settings" -> SettingsScreen()
                             else -> Placeholder(view)
                         }

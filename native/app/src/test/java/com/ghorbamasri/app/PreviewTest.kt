@@ -46,6 +46,13 @@ class PreviewTest {
     @Test fun jobsEnDark() = shot("jobs_en_dark", "en", true, jobsBody(0))
     @Test fun jobsArResults() = shot("jobs_ar_results", "ar", false, jobsBody(1650))
     @Test fun jobsEnResults() = shot("jobs_en_results", "en", false, jobsBody(1700))
+    private fun housingBody(scroll: Int): @androidx.compose.runtime.Composable (Profile) -> Unit = {
+        HousingRepo.items.clear(); HousingRepo.items.addAll(Feed.housing ?: emptyList()); HousingRepo.loadedAt = System.currentTimeMillis()
+        HousingScreen({}, scroll)
+    }
+    @Test fun housingArLight() = shot("housing_ar_light", "ar", false, housingBody(0))
+    @Test fun housingArResults() = shot("housing_ar_results", "ar", false, housingBody(1250))
+    @Test fun housingEnDark() = shot("housing_en_dark", "en", true, housingBody(1250))
     @Test fun homeArLight() = shot("home_ar_light", "ar", false) { HomeScreen(it, {}, {}) }
     @Test fun homeArLight2() = shot("home_ar_light_scrolled", "ar", false) { HomeScreen(it, {}, {}, 1300) }
     @Test fun homeEnDark2() = shot("home_en_dark_scrolled", "en", true) { HomeScreen(it, {}, {}, 1300) }
