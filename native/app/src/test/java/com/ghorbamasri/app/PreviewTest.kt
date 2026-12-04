@@ -114,5 +114,15 @@ class PreviewTest {
     }
     @Test fun newsAr() = shot("news_ar_light", "ar", false) { seedNews(); NewsScreen() }
     @Test fun newsEnDark() = shot("news_en_dark", "en", true) { seedNews(); NewsScreen(1100) }
+    @Test fun citiesAr() = shot("cities_ar_light", "ar", false) {
+        CityRepo.tab = "برلين"; CityRepo.failed = false; CityRepo.loading = false
+        CityRepo.posts = listOf(
+            CityRepo.Post(org.json.JSONObject("""{"id":"q1","body":"حد يعرف أسرع طريقة لحجز موعد في البلدية؟","created_at":"2026-12-04T15:00:00Z","user_id":"u2","profiles":{"display_name":"أحمد"}}""")),
+            CityRepo.Post(org.json.JSONObject("""{"id":"q2","body":"أفضل مكان لشراء مستلزمات المطبخ بسعر كويس؟","created_at":"2026-12-03T10:00:00Z","user_id":"u3","profiles":{"display_name":"منى"}}""")))
+        CityRepo.answers = mapOf("q1" to listOf(CityRepo.Post(org.json.JSONObject("""{"id":"a1","post_id":"q1","body":"سجّل من الموقع الرسمي بدري","created_at":"2026-12-04T16:00:00Z","user_id":"u4","profiles":{"display_name":"كريم"}}"""))))
+        CityRepo.openQ["q1"] = true
+        CitiesScreen()
+    }
+    @Test fun citiesEnDark() = shot("cities_en_dark", "en", true) { CityRepo.tab = "برلين"; CitiesScreen(900) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

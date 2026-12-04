@@ -96,6 +96,10 @@ object I18n {
 fun t(ar: String, en: String? = null): String = if (App.lang == "en") (en ?: I18n.tr(ar)) else ar
 
 /** Same relative-time wording as the web app's timeAgo. */
+fun timeAgo(iso: String): String {
+    val t = try { java.time.Instant.parse(iso.replace(Regex("\\+00:00$"), "Z")).toEpochMilli() } catch (e: Exception) { return "" }
+    return timeAgo(t)
+}
 fun timeAgo(ts: Long): String {
     if (ts <= 0) return ""
     val m = (System.currentTimeMillis() - ts) / 60000

@@ -97,6 +97,8 @@ fun Root() {
                             "prayer" -> PrayerScreen()
                             "map" -> MapScreen({ view = it })
                             "news" -> NewsScreen()
+                            "cities" -> CitiesScreen()
+                            "community" -> CitiesScreen()
                             "first30" -> First30Screen()
                             "country" -> CountryGuideScreen { view = it }
                             "scams" -> ScamsScreen()
