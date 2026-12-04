@@ -101,5 +101,18 @@ class PreviewTest {
         MapRepo.card = MapRepo.Osm("n/1", 52.5, 13.4, "Al Salam", MapRepo.CATS[5], org.json.JSONObject("""{"amenity":"place_of_worship","religion":"muslim","addr:street":"Sonnenallee","addr:housenumber":"12","opening_hours":"Mo-Su 09:00-22:00","phone":"+49 30 123456"}"""))
         MapCard {}
     }
+    private fun seedNews() {
+        NewsRepo.tab = "all"; NewsRepo.country = ""; NewsRepo.loading = false; NewsRepo.error = ""
+        NewsRepo.cache.clear()
+        val f = NewsRepo.feeds()[0]
+        NewsRepo.cache[f.key] = System.currentTimeMillis() - 300000 to listOf(
+            NewsRepo.Item(f.key + "-0", "news", "egypt", "", "", "", "", "مصر تعلن عن مشروعات جديدة في قطاع الإسكان", "أعلنت الحكومة المصرية عن حزمة مشروعات...", "اليوم السابع", System.currentTimeMillis() - 3600000, "", true, false),
+            NewsRepo.Item(f.key + "-1", "news", "egypt", "", "", "", "", "أسعار الذهب اليوم في مصر", "", "اليوم السابع", System.currentTimeMillis() - 7200000, "https://example.com", true, false))
+        val f2 = NewsRepo.feeds().last()
+        NewsRepo.cache[f2.key] = System.currentTimeMillis() - 600000 to listOf(
+            NewsRepo.Item(f2.key + "-0", "news", "abroad", "ألمانيا", "", "", "", "تسهيلات جديدة للمصريين في ألمانيا", "", "Google News", System.currentTimeMillis() - 5400000, "https://example.com", true, false))
+    }
+    @Test fun newsAr() = shot("news_ar_light", "ar", false) { seedNews(); NewsScreen() }
+    @Test fun newsEnDark() = shot("news_en_dark", "en", true) { seedNews(); NewsScreen(1100) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }
