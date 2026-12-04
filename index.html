@@ -1362,6 +1362,14 @@ function renderAssistant(){
 function assistantLinkify(t){
   return t.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
 }
+function asstBidi(html){
+  return String(html).split(/(<[^>]+>)/).map(function(seg){
+    if(seg.charAt(0) === '<') return seg;
+    return seg
+      .replace(/([A-Za-z0-9])[.](?=[\s]|$)/g, '$1\u200E.')
+      .replace(/([A-Za-z0-9])([,;!?])/g, '$1\u200E$2');
+  }).join('');
+}
 function renderAssistantChat(){
   const el = document.getElementById('assistantChat');
   if(!el) return;
@@ -1377,7 +1385,7 @@ function renderAssistantChat(){
       + (en ? 'The AI key is not set up, so I cannot answer questions here right now. The app guides work without it.' : 'مفتاح الذكاء الاصطناعي لسه ما اتحطش، فمش قادر أرد على الأسئلة هنا دلوقتي. أدلة الخدمات شغالة عادي من غير المفتاح.')
       + '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-view="svc">' + (en ? 'Open the service guides' : 'افتح أدلة الخدمات') + '</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" data-view="country">' + (en ? 'Country guide' : 'دليل الدولة') + '</button></div></div>';
-    return '<div class="msg ' + m.role + '" data-no-i18n dir="auto">' + (m.role === 'bot' ? assistantLinkify(escapeHtml(m.text)) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>';
+    return '<div class="msg ' + m.role + '" data-no-i18n dir="auto">' + (m.role === 'bot' ? asstBidi(assistantLinkify(escapeHtml(m.text))) : escapeHtml(m.text)) + (m.err ? ' <button type="button" class="btn btn-ghost btn-sm" data-action="assistantRetry">' + (en ? 'Try again' : 'حاول تاني') + '</button>' : '') + '</div>';
   }).join('')
     + (state.assistantBusy ? '<div class="msg bot muted">...</div>' : '');
   el.scrollTop = el.scrollHeight;

@@ -773,8 +773,21 @@ function matchService(list: any[], q: string) {
   }
   return bestScore >= 2 ? best : null;
 }
+function countryInText(t: string) {
+  const n = ' ' + normAr(t).replace(/\s+/g, ' ') + ' ';
+  for (const k of Object.keys(SERVICES)) {
+    const e = SERVICES[k];
+    if (n.indexOf(normAr(e.name)) !== -1) return e;
+    for (const a of e.aliases) {
+      const na = normAr(a);
+      if (na.length < 4) continue;
+      if (n.indexOf(' ' + na + ' ') !== -1) return e;
+    }
+  }
+  return null;
+}
 function servicesBlock(country: string, q: string) {
-  const c = servicesCountry(country);
+  const c = countryInText(q || '') || servicesCountry(country);
   if (!c) return '';
   const best = matchService(c.services, q);
   const lines = ['دليل الخدمات اللي جوه التطبيق (' + c.name + ') - ده محتوى القسم نفسه، اعتمد عليه زي ما هو:'];
@@ -904,6 +917,7 @@ function systemPrompt(country, city, lang, q) {
       ? '- اكتب الرد كله بالإنجليزي البسيط. ممنوع تحط كلام عربي جوه الرد، ولو البيانات تحت بالعربي ترجم معناها للإنجليزي. أسماء الجهات والمصطلحات المحلية بالحروف اللاتينية.'
       : '- اتكلم بالعامية المصرية زي ما بنتكلم في الشارع: «روح»، «هات»، «مش»، «عايز»، «لازم»، «خلّي بالك»، «دوس على»، «بتاع». ممنوع الفصحى الرسمية زي «توجّه»، «يتعيّن عليك»، «عليك أن»، «يُرجى».'),
     '- لو السؤال عن خدمة موجودة في «دليل الخدمات» اللي تحت، استخدم المراحل والخطوات والورق والرسوم اللي فيه زي ما هي، واذكر إن التفاصيل الكاملة في قسم «أدلة الخدمات» جوه التطبيق (من الصفحة الرئيسية: معلومات وإرشاد > أدلة الخدمات خطوة بخطوة). ما تزوّدش خطوات من عندك.',
+    '- لو سأل عن بلد غير اللي في الملف الشخصي، استخدم دليل البلد اللي سأل عنه ده وقوله إن ده مش البلد اللي في ملفه، ومتبدّلش بينهم.',
     '',
     'معلومات التطبيق (أقسامه):',
     APP_SECTIONS.map(([n, d])=>'- ' + n + ': ' + d).join('\n'),
