@@ -6693,5 +6693,39 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
   });
 }
 </script>
+<style id="gmIosCss">
+#gmIos{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:99990;background:var(--card,#fff);color:var(--text,#12212b);border:1px solid var(--border,#d5dde2);border-radius:18px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:14px 16px 16px;font-family:inherit}
+#gmIos[hidden]{display:none}
+#gmIos .gi-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#gmIos .gi-t{font-weight:800;font-size:16px}
+#gmIos .gi-x{border:0;background:none;color:var(--muted,#51606b);font:inherit;font-size:22px;line-height:1;padding:4px 8px;cursor:pointer}
+#gmIos ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#gmIos li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5}
+#gmIos li b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--primary,#0f766e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+#gmIos li svg{width:20px;height:20px;stroke:var(--primary,#0f766e);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+</style>
+<div id="gmIos" data-no-i18n="1" hidden role="dialog"></div>
+<script>(function(){
+try{
+var ua=navigator.userAgent||"";
+var q=/[?&]iosdemo/.test(location.search);
+var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var safari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
+var standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+var seen=false;try{seen=localStorage.getItem("gm_ios_hint")==="1";}catch(e){}
+if(!q&&(!safari||standalone||seen))return;
+var el=document.getElementById("gmIos");if(!el)return;
+var en=false;try{en=localStorage.getItem("gm_lang")==="en";}catch(e){}
+el.setAttribute("dir",en?"ltr":"rtl");
+var shareSvg='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1"/></svg>';
+var T=en?{t:"Install Ghorba Masri on your iPhone",a:"Tap Share ",b:"Choose Add to Home Screen",c:"Tap Add"}:
+{t:"\u062b\u0628\u0651\u062a \u063a\u0631\u0628\u0629 \u0645\u0635\u0631\u064a \u0639\u0644\u0649 \u0627\u0644\u0622\u064a\u0641\u0648\u0646",a:"\u0627\u0636\u063a\u0637 \u0645\u0634\u0627\u0631\u0643\u0629 ",b:"\u0627\u062e\u062a\u0627\u0631 \u00ab\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629\u00bb",c:"\u0627\u0636\u063a\u0637 \u00ab\u0625\u0636\u0627\u0641\u0629\u00bb"};
+el.innerHTML='<div class="gi-top"><div class="gi-t">'+T.t+'</div><button class="gi-x" type="button" aria-label="Close">\u00d7</button></div><ol><li><b>1</b><span>'+T.a+shareSvg+'</span></li><li><b>2</b><span>'+T.b+'</span></li><li><b>3</b><span>'+T.c+'</span></li></ol>';
+el.querySelector(".gi-x").onclick=function(){el.hidden=true;try{localStorage.setItem("gm_ios_hint","1");}catch(e){}};
+function show(){var sp=document.getElementById("gmSplash"),w=document.getElementById("gmWelcome");
+if(sp||(w&&!w.hidden)){setTimeout(show,1500);return;}el.hidden=false;}
+setTimeout(show,3500);
+}catch(e){}
+})();</script>
 </body>
 </html>
