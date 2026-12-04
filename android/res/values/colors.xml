@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="appBg">#f4f6f8</color>
+    <color name="appBrand">#0f766e</color>
+    <color name="iconBg">#0f766e</color>
+</resources>
