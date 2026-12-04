@@ -190,5 +190,21 @@ class PreviewTest {
     @Test fun searchEnDark() = shot("search_en_dark", "en", true) { AdvSearchScreen({}, 620, "برلين") }
     @Test fun supportAr() = shot("support_ar_light", "ar", false) { SupportScreen(0) }
     @Test fun supportEnDark() = shot("support_en_dark", "en", true) { SupportScreen(520) }
+    private fun seedDocs() {
+        DocsRepo.loadedOnce = true
+        DocsRepo.docs = listOf(
+            DocsRepo.Doc(org.json.JSONObject().put("id", "d1").put("type", "إقامة").put("name", "إقامة ألمانيا").put("expiry", "2026-12-20").put("notes", "التجديد في مكتب الأجانب").put("createdAt", 1L)),
+            DocsRepo.Doc(org.json.JSONObject().put("id", "d2").put("type", "جواز سفر").put("name", "").put("expiry", "2028-05-10").put("notes", "").put("createdAt", 2L)),
+            DocsRepo.Doc(org.json.JSONObject().put("id", "d3").put("type", "تأمين").put("name", "تأمين صحي").put("expiry", "2026-11-01").put("notes", "").put("createdAt", 3L)))
+    }
+    @Test fun docsAr() = shot("docs_ar_light", "ar", false) { seedDocs(); DocsScreen(0) }
+    @Test fun docsEnDark() = shot("docs_en_dark", "en", true) { seedDocs(); DocsScreen(300) }
+    @Test fun docFormAr() = shot("docform_ar_light", "ar", false) { Column(Modifier.padding(16.dp)) { DocForm(null) } }
+    @Test fun inboxAr() = shot("inbox_ar_light", "ar", false) {
+        seedSession(); seedDocs()
+        AppsRepo.data = listOf(AppsRepo.Ap(apJson("1", "Fachkraft Lager", "Beispiel GmbH", "ألمانيا", "برلين", "interview", "2026-11-28", System.currentTimeMillis() + 86400000L * 2, "")))
+        InboxScreen({}, 0)
+    }
+    @Test fun inboxEnDark() = shot("inbox_en_dark", "en", true) { seedDocs(); InboxScreen({}, 260) }
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }

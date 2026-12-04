@@ -115,6 +115,8 @@ fun Root() {
                             "saved" -> SavedScreen({ view = it })
                             "search" -> AdvSearchScreen({ view = it })
                             "support" -> SupportScreen()
+                            "docs" -> DocsScreen()
+                            "inbox" -> InboxScreen({ view = it })
                             else -> Placeholder(view)
                         }
                     }
@@ -149,7 +151,7 @@ fun TopBar(p: Pal, view: String, go: (String) -> Unit) {
             GText(t("غربة مصري", "Ghorba Masri"), Color.White, 21f, FontWeight.ExtraBold)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            IconBtn("bell") { Toast.makeText(ctx, t("هذه الخاصية تُضاف في النسخة التجريبية القادمة", "This feature arrives in the next test build"), Toast.LENGTH_SHORT).show() }
+            IconBtn("bell") { go("inbox") }
             IconBtn("advsearch") { Toast.makeText(ctx, t("هذه الخاصية تُضاف في النسخة التجريبية القادمة", "This feature arrives in the next test build"), Toast.LENGTH_SHORT).show() }
             IconBtn(if (p.dark) "sun" else "moon") { App.changeTheme(if (p.dark) "light" else "dark") }
             IconBtn("settings") { go("settings") }
