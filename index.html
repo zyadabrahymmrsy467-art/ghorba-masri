@@ -5856,7 +5856,12 @@ function lngProgress(){ try { return JSON.parse(localStorage.getItem(LNG_KEY) ||
 function lngSetProgress(id, rec){ const p = lngProgress(); p[id] = rec; try { localStorage.setItem(LNG_KEY, JSON.stringify(p)); } catch(e){} }
 function lngCourses(){ return lngArr(LNG.data && LNG.data.courses).filter(function(c){ return c && (lngTxt(c.code) || lngTxt(c.name_ar)); }); }
 function lngCode(c){ return lngTxt(c && (c.code || c.name_ar)).toUpperCase(); }
-function lngName(c){ return lngTxt(c && (c.name_ar || c.code)); }
+function lngName(c){
+  const code = lngCode(c);
+  const en = (c && (c.name_en || c.english)) || ({IT: 'Italian', DE: 'German', FR: 'French', ES: 'Spanish', EN: 'English'})[code] || '';
+  if(typeof gmEn === 'function' && gmEn() && en) return en;
+  return lngTxt(c && (c.name_ar || c.code));
+}
 function lngSpeech(c){ return lngTxt(c && c.speech) || (lngCode(c) === 'DE' ? 'de-DE' : 'it-IT'); }
 function lngCurrentCourse(){
   const cs = lngCourses();
@@ -5985,7 +5990,7 @@ function lngList(){
         + '<span class="lng-unit-badge">' + (rec.done ? '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span>' : escapeHtml(lngQCount(exs))) + '</span>'
         + '</button>';
     }).join('');
-    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml(lngTxt(l.code) || '') + '</span><strong>' + escapeHtml(lngTxt(l.title_ar) || lngTxt(l.code) || '') + '</strong></div>' + rows + '</div>';
+    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml(lngTxt(l.code) || '') + '</span><strong' + (gmEn() ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
   }).join('');
   return '<div class="container">'
     + '<h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
