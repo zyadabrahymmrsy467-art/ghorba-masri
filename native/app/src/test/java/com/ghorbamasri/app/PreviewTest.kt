@@ -64,5 +64,29 @@ class PreviewTest {
     @Test fun homeEnDark2() = shot("home_en_dark_scrolled", "en", true) { HomeScreen(it, {}, {}, 1300) }
     @Test fun homeEnDark() = shot("home_en_dark", "en", true) { HomeScreen(it, {}, {}) }
     @Test fun onboardAr() = shot("onboard_ar_light", "ar", false) { OnboardingScreen(null, false, {}, {}) }
+    private fun svcBody(scroll: Int, detail: Boolean): @androidx.compose.runtime.Composable (Profile) -> Unit = {
+        if (SvcRepo.data == null) SvcRepo.data = org.json.JSONObject(paparazzi.context.assets.open("guides.json").bufferedReader().readText())
+        SvcRepo.country = ""
+        val first = SvcRepo.current()?.optJSONArray("services")?.optJSONObject(0)
+        SvcRepo.openId = if (detail) first?.optString("id")?.trim() else null
+        SvcScreen(scroll)
+    }
+    @Test fun svcArList() = shot("svc_ar_light", "ar", false, svcBody(0, false))
+    @Test fun svcEnList() = shot("svc_en_dark", "en", true, svcBody(0, false))
+    @Test fun svcArDetail() = shot("svc_ar_detail", "ar", false, svcBody(0, true))
+    @Test fun svcEnDetail() = shot("svc_en_detail_dark", "en", true, svcBody(0, true))
+    private fun langBody(mode: String, scroll: Int = 0): @androidx.compose.runtime.Composable (Profile) -> Unit = {
+        if (LngRepo.data == null) LngRepo.data = org.json.JSONObject(paparazzi.context.assets.open("language-content.json").bufferedReader().readText())
+        LngRepo.course = "it"; LngRepo.screen = if (mode == "phrase") "phrase" else "list"; LngRepo.quiz = null
+        val c = LngRepo.current()!!
+        LngRepo.unit = if (mode == "unit" || mode == "quiz") LngRepo.uid(LngRepo.allUnits(c)[0].unit) else ""
+        if (mode == "quiz") { val ex = LngRepo.exercises(LngRepo.allUnits(c)[0].unit); LngRepo.quiz = LngRepo.Quiz(ex.size, 0, 1, 0) }
+        LangScreen(scroll)
+    }
+    @Test fun langArList() = shot("lang_ar_list", "ar", false, langBody("list"))
+    @Test fun langEnList() = shot("lang_en_dark", "en", true, langBody("list"))
+    @Test fun langArUnit() = shot("lang_ar_unit", "ar", false, langBody("unit"))
+    @Test fun langEnQuiz() = shot("lang_en_quiz_dark", "en", true, langBody("quiz", 1500))
+    @Test fun langArPhrase() = shot("lang_ar_phrase", "ar", false, langBody("phrase"))
     @Test fun welcomeEnLight() = shot("welcome_en_light", "en", false) { Welcome {} }
 }
