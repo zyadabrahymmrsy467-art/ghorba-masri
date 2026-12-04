@@ -685,7 +685,7 @@ html[dir=ltr] .hero-ava{font-size:20px}
 #gmWelcome .gw-card{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 28px;text-align:center}
 #gmWelcome .gw-ico{width:104px;height:104px;border-radius:28px;background:var(--primary-soft,#e0f2f0);display:flex;align-items:center;justify-content:center}
 #gmWelcome .gw-ico svg{width:56px;height:56px;stroke:var(--primary,#0f766e);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#gmWelcome h2{margin:0;font-size:24px}
+#gmWelcome .gw-h{margin:0;font-size:24px;font-weight:800}
 #gmWelcome p{margin:0;font-size:16px;line-height:1.7;color:var(--muted,#51606b);max-width:320px}
 #gmWelcome .gw-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 26px;gap:12px}
 #gmWelcome .gw-dots{display:flex;gap:8px}
@@ -723,7 +723,7 @@ var el=document.getElementById("gmWelcome");if(!el)return;
 el.setAttribute("dir",en?"ltr":"rtl");
 var i,cards="",dots="";
 for(i=0;i<C.length;i++){var c=C[i];
-cards+='<div class="gw-card"><div class="gw-ico"><svg viewBox="0 0 24 24"><path d="'+c[0]+'"/></svg></div><h2>'+(en?c[3]:c[1])+'</h2><p>'+(en?c[4]:c[2])+'</p></div>';
+cards+='<div class="gw-card"><div class="gw-ico"><svg viewBox="0 0 24 24"><path d="'+c[0]+'"/></svg></div><div class="gw-h">'+(en?c[3]:c[1])+'</div><p>'+(en?c[4]:c[2])+'</p></div>';
 dots+='<i'+(i===0?' class="on"':'')+'></i>';}
 var skip=en?"Skip":"\u062a\u062e\u0637\u064a",next=en?"Next":"\u0627\u0644\u062a\u0627\u0644\u064a",go=en?"Start":"\u0627\u0628\u062f\u0623";
 el.innerHTML='<button class="gw-skip" type="button">'+skip+'</button><div class="gw-track">'+cards+'</div><div class="gw-bar"><div class="gw-dots">'+dots+'</div><button class="gw-next" type="button">'+next+'</button></div>';
