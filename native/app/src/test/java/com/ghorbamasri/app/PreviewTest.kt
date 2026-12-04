@@ -34,6 +34,18 @@ class PreviewTest {
             }
         }
     }
+    private fun jobsBody(scroll: Int): @androidx.compose.runtime.Composable (Profile) -> Unit = {
+        JobsRepo.jobs.clear(); Feed.jobs?.let { JobsRepo.jobs.addAll(it) }; JobsRepo.loadedAt = System.currentTimeMillis()
+        JobsRepo.status.clear()
+        JobsRepo.status.add(SrcStatus("aa", "Arbeitsagentur", "ألمانيا", System.currentTimeMillis() - 7200000, true))
+        JobsRepo.status.add(SrcStatus("adz", "Adzuna", "النمسا", System.currentTimeMillis() - 86400000, true))
+        JobsScreen({}, scroll)
+    }
+    @Test fun jobsArLight() = shot("jobs_ar_light", "ar", false, jobsBody(0))
+    @Test fun jobsArLight2() = shot("jobs_ar_light_scrolled", "ar", false, jobsBody(900))
+    @Test fun jobsEnDark() = shot("jobs_en_dark", "en", true, jobsBody(0))
+    @Test fun jobsArResults() = shot("jobs_ar_results", "ar", false, jobsBody(1650))
+    @Test fun jobsEnResults() = shot("jobs_en_results", "en", false, jobsBody(1700))
     @Test fun homeArLight() = shot("home_ar_light", "ar", false) { HomeScreen(it, {}, {}) }
     @Test fun homeArLight2() = shot("home_ar_light_scrolled", "ar", false) { HomeScreen(it, {}, {}, 1300) }
     @Test fun homeEnDark2() = shot("home_en_dark_scrolled", "en", true) { HomeScreen(it, {}, {}, 1300) }

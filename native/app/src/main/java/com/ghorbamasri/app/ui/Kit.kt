@@ -4,6 +4,18 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +28,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -82,5 +93,46 @@ fun Meta(icon: String, text: String) {
     val p = LocalPal.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         GIcon(icon, p.primary, 14.dp); GText(text, p.muted, 13f)
+    }
+}
+
+/** Styled single-line text input, like the web app's .input. */
+@Composable
+fun TextBox(value: String, onChange: (String) -> Unit, keyboard: KeyboardType = KeyboardType.Text, ltr: Boolean = false, password: Boolean = false, hint: String = "") {
+    val p = LocalPal.current
+    val shape = RoundedCornerShape(12.dp)
+    val base = LocalLayoutDirection.current
+    val style = TextStyle(color = p.text, fontSize = 14.sp, textDirection = if (ltr) TextDirection.Ltr else TextDirection.ContentOrLtr)
+    BasicTextField(value, onChange,
+        Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(shape).background(p.soft).border(1.dp, p.border, shape).padding(horizontal = 12.dp, vertical = 12.dp),
+        textStyle = style, singleLine = true, cursorBrush = SolidColor(p.primary),
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+        visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+        decorationBox = { inner ->
+            Box(Modifier.fillMaxWidth()) {
+                if (value.isEmpty() && hint.isNotEmpty()) GText(hint, p.muted, 14f)
+                inner()
+            }
+        })
+}
+
+/** Simple dropdown, used where the web app has a <select>. */
+@Composable
+fun GSelect(value: String, options: List<String>, onPick: (String) -> Unit, display: (String) -> String = { it }) {
+    val p = LocalPal.current
+    var open by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(12.dp)
+    Box {
+        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(shape).background(p.soft).border(1.dp, p.border, shape)
+            .clickable { open = true }.padding(horizontal = 12.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            GText(if (value.isEmpty()) display("") else display(value), if (value.isEmpty()) p.muted else p.text, 14f)
+            GIcon("chev-down", p.muted, 14.dp)
+        }
+        DropdownMenu(open, { open = false }, Modifier.background(p.card)) {
+            options.forEach { o ->
+                DropdownMenuItem(text = { GText(display(o), if (o == value) p.primary else p.text, 14f, if (o == value) FontWeight.Bold else FontWeight.Normal) }, onClick = { onPick(o); open = false })
+            }
+        }
     }
 }

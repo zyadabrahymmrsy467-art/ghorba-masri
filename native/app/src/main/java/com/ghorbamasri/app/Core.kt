@@ -19,18 +19,21 @@ data class Profile(
 object App {
     lateinit var sp: SharedPreferences
     lateinit var data: JSONObject
+    lateinit var appCtx: Context
     var lang by mutableStateOf("ar")
     var theme by mutableStateOf("system") // system | dark | light
     var profile by mutableStateOf<Profile?>(null)
     var welcomed by mutableStateOf(false)
 
     fun init(ctx: Context) {
+        appCtx = ctx
         sp = ctx.getSharedPreferences("ghorba", Context.MODE_PRIVATE)
         lang = sp.getString("gm_lang", "ar") ?: "ar"
         theme = sp.getString("ghorba-theme", "system") ?: "system"
         welcomed = sp.getBoolean("gm_welcomed", false)
         data = JSONObject(ctx.assets.open("data.json").bufferedReader().readText())
         I18n.init(ctx)
+        Sb.load(); Store.load()
         val pj = sp.getString("profile", null)
         if (pj != null) try {
             val o = JSONObject(pj)
@@ -91,3 +94,17 @@ object I18n {
 
 /** t("عربي") translates through the shared dictionary in English mode; t("عربي","English") uses the given text. */
 fun t(ar: String, en: String? = null): String = if (App.lang == "en") (en ?: I18n.tr(ar)) else ar
+
+/** Same relative-time wording as the web app's timeAgo. */
+fun timeAgo(ts: Long): String {
+    if (ts <= 0) return ""
+    val m = (System.currentTimeMillis() - ts) / 60000
+    if (m < 1) return "الآن"
+    if (m < 60) return "منذ " + m + " دقيقة"
+    val h = m / 60
+    if (h < 24) return "منذ " + h + " ساعة"
+    val d = h / 24
+    if (d < 30) return "منذ " + d + " يوم"
+    return java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(ts))
+}
+fun fmtDate(ts: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(ts))

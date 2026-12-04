@@ -29,6 +29,37 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContent { Root() }
+        handleAuthIntent(intent)
+    }
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        handleAuthIntent(intent)
+    }
+    /** Supabase Google sign-in returns on ghorbamasri://auth#access_token=... (same session shape as the web app). */
+    private fun handleAuthIntent(i: android.content.Intent?) {
+        val u = i?.data ?: return
+        if (u.scheme != "ghorbamasri" || u.host != "auth") return
+        val frag = u.encodedFragment ?: return
+        val kv = HashMap<String, String>()
+        frag.split('&').forEach { val ix = it.indexOf('='); if (ix > 0) kv[it.substring(0, ix)] = android.net.Uri.decode(it.substring(ix + 1)) }
+        val at = kv["access_token"] ?: return
+        val rt = kv["refresh_token"] ?: ""
+        val exp = System.currentTimeMillis() / 1000 + (kv["expires_in"]?.toLongOrNull() ?: 3600)
+        Thread {
+            val tok = "Bearer " + at
+            val c = java.net.URL(Config.SB_URL + "/auth/v1/user").openConnection() as java.net.HttpURLConnection
+            c.setRequestProperty("apikey", Config.SB_ANON); c.setRequestProperty("Authorization", tok)
+            val txt = try { c.inputStream.bufferedReader().readText() } catch (e: Exception) { "" }
+            val uo = try { org.json.JSONObject(txt) } catch (e: Exception) { null }
+            if (uo != null && uo.has("id")) {
+                val uid = uo.getString("id")
+                var name = uo.optJSONObject("user_metadata")?.optString("display_name") ?: ""
+                runOnUiThread {
+                    Sb.save(Session(at, rt, exp, uid, name.ifEmpty { "عضو" }))
+                    Ui.toast("تم تسجيل الدخول")
+                }
+            } else runOnUiThread { Ui.toast("تعذّر إكمال تسجيل الدخول بحساب Google") }
+        }.start()
     }
 }
 
@@ -58,6 +89,7 @@ fun Root() {
                     Box(Modifier.weight(1f)) {
                         when (view) {
                             "home" -> HomeScreen(profile, { view = it }, soon)
+                            "jobs" -> JobsScreen({ view = it })
                             "settings" -> SettingsScreen()
                             else -> Placeholder(view)
                         }
@@ -67,6 +99,7 @@ fun Root() {
             }
             if (profile != null && !App.welcomed && !splash) Welcome { App.setWelcomed() }
             if (splash) Splash { splash = false }
+            ModalHost()
         }
     }
 }

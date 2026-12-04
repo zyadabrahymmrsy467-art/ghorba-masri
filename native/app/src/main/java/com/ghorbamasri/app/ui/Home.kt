@@ -43,7 +43,10 @@ object Feed {
     var jobsFor = ""
     suspend fun load(country: String) {
         if (jobs == null || jobsFor != country) {
-            val j = withContext(Dispatchers.IO) { Api.jobs(country) }
+            val j = withContext(Dispatchers.IO) {
+                val sh = Api.sharedJobs()
+                if (sh == null) null else (sh + (Api.importedJobs(country, false, 0, 100) ?: emptyList())).sortedByDescending { it.createdAt }
+            }
             if (j != null) { jobs = j; jobsFor = country; jobsFailed = false } else jobsFailed = true
         }
         if (housing == null) {

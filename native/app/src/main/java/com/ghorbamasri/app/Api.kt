@@ -13,8 +13,12 @@ import java.time.Instant
 class Job(
     val id: String, val title: String, val country: String, val city: String, val field: String, val type: String,
     val salary: String, val hours: String, val createdAt: Long, val author: String, val shared: Boolean,
-    val imported: Boolean, val company: String, val url: String, val remote: Boolean, val source: String
-)
+    val imported: Boolean, val company: String, val url: String, val remote: Boolean, val source: String,
+    val description: String = "", val contact: String = "", val userId: String = "", val area: String = "",
+    val lat: Double? = null, val lon: Double? = null, val fetchedAt: Long = 0
+) {
+    val mine: Boolean get() = Sb.session != null && userId.isNotEmpty() && userId == Sb.session!!.userId
+}
 class Housing(
     val id: String, val title: String, val country: String, val city: String, val kind: String, val price: String,
     val photos: List<String>, val rooms: Int?, val sizeM2: Int?, val availableFrom: String, val furnished: String,
@@ -41,20 +45,52 @@ object Api {
     private fun author(o: JSONObject): String {
         val p = o.optJSONObject("profiles"); return p?.str("display_name")?.ifEmpty { "عضو" } ?: "عضو"
     }
-    /** Shared jobs + imported jobs for [country] first (like the web app), newest first. */
-    fun jobs(country: String): List<Job>? {
-        val out = ArrayList<Job>()
+    private fun dbl(o: JSONObject, k: String): Double? = if (o.isNull(k)) null else o.optDouble(k)
+
+    /** User-posted shared jobs (newest first). Null on failure. */
+    fun sharedJobs(): List<Job>? {
         val r = get("/rest/v1/jobs?select=" + JOBS_COLS + "&order=created_at.desc&limit=100") ?: return null
+        val out = ArrayList<Job>()
         val a = JSONArray(r)
         for (i in 0 until a.length()) { val o = a.getJSONObject(i)
             out.add(Job(o.str("id"), o.str("title"), o.str("country"), o.str("city"), o.str("field"), o.str("job_type"), o.str("salary"), o.str("hours"),
-                ts(o.str("created_at")), author(o), true, false, "", "", false, "")) }
-        val q = "/rest/v1/imported_jobs?select=" + IMP_COLS + (if (country.isNotEmpty()) "&country=eq." + enc(country) else "") + "&order=posted_at.desc.nullslast,id.asc&limit=300"
-        get(q)?.let { s -> val b = JSONArray(s)
-            for (i in 0 until b.length()) { val o = b.getJSONObject(i)
-                out.add(Job("imp-" + o.str("id"), o.str("title"), o.str("country"), o.str("city"), "", o.str("job_type"), o.str("salary"), "",
-                    ts(o.str("posted_at")).let { if (it > 0) it else ts(o.str("fetched_at")) }, "", true, true, o.str("company"), o.str("url"), o.optBoolean("remote"), o.str("source_name"))) } }
-        out.sortByDescending { it.createdAt }
+                ts(o.str("created_at")), author(o), true, false, "", "", false, "",
+                o.str("description"), o.str("contact"), o.str("user_id"), o.str("area"), dbl(o, "lat"), dbl(o, "lon"))) }
+        return out
+    }
+    /** One page of imported jobs. [country] with neq=false = only that country, neq=true = every other country. Null on failure. */
+    fun importedJobs(country: String, neq: Boolean, offset: Int, limit: Int): List<Job>? {
+        var q = "/rest/v1/imported_jobs?select=" + IMP_COLS + "&order=posted_at.desc.nullslast,id.asc&limit=" + limit + "&offset=" + offset
+        if (country.isNotEmpty()) q += "&country=" + (if (neq) "neq." else "eq.") + enc(country)
+        val s = get(q) ?: return null
+        val out = ArrayList<Job>()
+        val b = JSONArray(s)
+        for (i in 0 until b.length()) { val o = b.getJSONObject(i)
+            val posted = ts(o.str("posted_at")); val fetched = ts(o.str("fetched_at"))
+            out.add(Job("imp-" + o.str("id"), o.str("title"), o.str("country"), o.str("city"), "", o.str("job_type"), o.str("salary"), "",
+                if (posted > 0) posted else fetched, "", true, true, o.str("company"), o.str("url"), o.optBoolean("remote"), o.str("source_name"),
+                "", "", "", "", null, null, fetched)) }
+        return out
+    }
+    /** Full description of one imported job (fetched only when opened, like the web app). */
+    fun importedDesc(id: String): String? {
+        val s = get("/rest/v1/imported_jobs?id=eq." + enc(id) + "&select=description") ?: return null
+        val a = JSONArray(s); return if (a.length() > 0) a.getJSONObject(0).str("description") else ""
+    }
+    /** Imported-source freshness rows (job_source_status). Null on failure. */
+    fun jobSourceStatus(): JSONArray? {
+        val s = get("/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok") ?: return null
+        return try { JSONArray(s) } catch (e: Exception) { null }
+    }
+    /** Server-side description search for imported jobs (qGroups ilike, like the web app). Returns matching ids. */
+    fun descSearch(groups: List<List<String>>): Set<String>? {
+        val clean = groups.map { g -> g.map { it.replace(Regex("[^\\p{L}\\p{N} \\-]"), "").trim() }.filter { it.length >= 2 } }.filter { it.isNotEmpty() }
+        if (clean.isEmpty()) return emptySet()
+        val cols = listOf("title", "company", "city", "country", "description")
+        val andv = "(" + clean.joinToString(",") { g -> "or(" + g.joinToString(",") { a -> cols.joinToString(",") { c -> c + ".ilike.*" + a + "*" } } + ")" } + ")"
+        val s = get("/rest/v1/imported_jobs?select=id&and=" + enc(andv) + "&limit=1000") ?: return null
+        val out = HashSet<String>()
+        val a = JSONArray(s); for (i in 0 until a.length()) out.add(a.getJSONObject(i).str("id"))
         return out
     }
     fun housing(): List<Housing>? {
