@@ -5960,7 +5960,7 @@ async function lngLoad(){
     const r = await fetch('language-content.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
     if(!r.ok) throw new Error('http ' + r.status);
     const j = await r.json();
-    if(!j || typeof j !== 'object' || !Array.isArray(j.courses)) throw new Error('bad shape');
+    if(!j || typeof j !== 'object' || (!Array.isArray(j.languages) && !Array.isArray(j.courses))) throw new Error('bad shape');
     LNG.data = j; LNG.failed = false;
   } catch(e){
     LNG.failed = true;
