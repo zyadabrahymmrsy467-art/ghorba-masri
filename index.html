@@ -6071,7 +6071,7 @@ function lngUnitScreen(c, found){
   return '<div class="container">'
     + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('كل الوحدات','All units') + '</button>'
     + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</h1>'
-    + '<div class="lng-meta"><span class="badge">' + escapeHtml(lngName(c)) + '</span><span class="badge">' + escapeHtml(lngTxt(lvl.code) || '') + '</span></div>'
+    + '<div class="lng-meta"><span class="badge">' + escapeHtml(lngName(c)) + '</span><span class="badge">' + escapeHtml((lngTxt(lvl.code) || lngTxt(lvl.id) || '').toUpperCase()) + '</span></div>'
     + (lngTxt(u.goal_ar) ? '<p class="muted" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.goal_ar)) + '</p>' : '')
     + '<div class="card"><h3>' + T2('الكلمات','Words') + '</h3><div class="lng-cards">' + (cards || '<p class="muted">—</p>') + '</div>'
     + '<p class="lng-hint">' + T2('دوس على الكارت تشوف المعنى، ودوس على 🔊 تسمع النطق.','Tap a card for the meaning, tap the speaker to hear it.') + '</p></div>'
