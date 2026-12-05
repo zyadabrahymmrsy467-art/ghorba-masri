@@ -71,18 +71,16 @@ function nominatim(q, limit){
 /* ---------- الطبقات والتلاشي ---------- */
 function tileProviders(){
   var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  var cattr = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
-  var carto = {name:dark ? 'CARTO Dark Matter' : 'CARTO Voyager', url:'https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', attr:cattr, sub:'abcd', inv:false};
   var osm = {name:'OpenStreetMap', url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap', inv:dark};
   var fr = {name:'OSM France', url:'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap &copy; HOT', sub:'abc', inv:dark};
-  return [carto, osm, fr];
+  return [osm, fr];
 }
 function setTiles(){
   if(!S.map) return;
   var ps = tileProviders(), p = ps[S.tileIdx % ps.length];
   if(S.layers.tiles){ S.map.removeLayer(S.layers.tiles); }
   S.tileErr = 0; S.tileOk = 0;
-  var opts = {maxZoom:19, attribution:p.attr, subdomains:p.sub || 'abc', crossOrigin:true, detectRetina:true};
+  var opts = {maxZoom:19, attribution:p.attr, subdomains:p.sub || 'abc', crossOrigin:true};
   var tl = window.L.tileLayer(p.url, opts);
   tl.on('tileload', function(){ S.tileOk++; if(S.tileMsg && S.tileOk > 2){ S.tileMsg = ''; var m = document.getElementById('gmMapMsg'); if(m) m.hidden = true; } });
   tl.on('tileerror', function(){
@@ -509,7 +507,7 @@ G.pinInit = function(blk){
     var m = blk._pm = window.L.map(host, {center:c0, zoom:z0, minZoom:2, zoomControl:true, attributionControl:true});
     m.attributionControl.setPrefix(false);
     var p = tileProviders()[0];
-    window.L.tileLayer(p.url, {maxZoom:19, attribution:p.attr, subdomains:p.sub || 'abc', crossOrigin:true, detectRetina:true}).addTo(m);
+    window.L.tileLayer(p.url, {maxZoom:19, attribution:p.attr, crossOrigin:true}).addTo(m);
     host.classList.toggle('gm-inv', !!p.inv);
     var mk = null;
     function put(ll){
