@@ -72,7 +72,7 @@ function nominatim(q, limit){
 function tileProviders(){
   var dark = document.documentElement.getAttribute('data-theme') === 'dark';
   var cattr = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
-  var carto = {name:dark ? 'CARTO Dark Matter' : 'CARTO Voyager', url:'https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', attr:cattr, sub:'abcd', inv:false};
+  var carto = {name:dark ? 'CARTO Dark Matter' : 'CARTO Voyager', url:'https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png?key=cb1_5lh0_1_f233f5da77a0a8fd552e3ef3', attr:cattr, sub:'abcd', inv:false};
   var osm = {name:'OpenStreetMap', url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap', inv:dark};
   var fr = {name:'OSM France', url:'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', attr:'&copy; OpenStreetMap &copy; HOT', sub:'abc', inv:dark};
   return [carto, osm, fr];

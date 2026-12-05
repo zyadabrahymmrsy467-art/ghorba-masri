@@ -1,7 +1,7 @@
-const CACHE = 'ghorba-v126';
+const CACHE = 'ghorba-v128';
 const FILES = ['./','./index.html','./i18n-en.js?v=91','./manifest.json','./guides.json','./tips.json','./icons/icon-192.png','./icons/favicon.png'];
 /* map code is fetched in the background after install so the map also works offline; a failure here never blocks the update */
-const LATER = ['./map.js?v=93','./vendor/leaflet.js?v=91','./vendor/leaflet.css?v=91','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
+const LATER = ['./map.js?v=95','./vendor/leaflet.js?v=91','./vendor/leaflet.css?v=91','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => { e.waitUntil(Promise.all(LATER.map(u => c.add(u).catch(() => {})))); })).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
