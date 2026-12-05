@@ -4947,7 +4947,7 @@ EXT.actions.x_cityPicker = function(){
     if(nq) items = items.filter(it => cityNorm(it[0][0]).indexOf(nq) !== -1 || (it[0][1] && cityNorm(it[0][1]).indexOf(nq) !== -1));
     const total = items.length; items = items.slice(0, 80);
     list.innerHTML = items.length ? items.map(it => { const e = it[0], key = e[2] || (e[0] + ', ' + it[1]), lab = e[1] || e[0];
-      return '<button type="button" class="pk-btn" data-action="x_pickCity" data-k="' + esc(key) + '" data-l="' + esc(lab) + '">' + esc(lab) + (e[1] && e[1] !== e[0] ? ' <span class="muted small">' + esc(e[0]) + '</span>' : '') + (cs.value === 'أخرى' ? ' <span class="muted small">' + esc(it[1]) + '</span>' : '') + '</button>'; }).join('') + (total > 80 ? '<p class="muted small">يظهر أول 80 من ' + total + '. اكتب جزء من الاسم لتضييق البحث.</p>' : '')
+      return '<button type="button" class="pk-btn" data-action="x_pickCity" data-k="' + esc(key) + '" data-l="' + esc(lab) + '">' + esc(lab) + (e[1] && e[1] !== e[0] ? ' <span class="muted small">' + esc(e[0]) + '</span>' : '') + (e[2] && e[2].indexOf(', ') !== -1 && e[2].split(', ').length > 2 ? ' <span class="muted small">(' + esc(e[2].split(', ').slice(2).join(', ')) + ')</span>' : '') + (cs.value === 'أخرى' ? ' <span class="muted small">' + esc(it[1]) + '</span>' : '') + '</button>'; }).join('') + (total > 80 ? '<p class="muted small">يظهر أول 80 من ' + total + '. اكتب جزء من الاسم لتضييق البحث.</p>' : '')
       : '<div class="empty">ما لقيناش مدينة بالاسم ده. جرّب كتابة تانية أو استخدم "+ مدينة".</div>';
   };
   setTimeout(function(){ const cs = document.getElementById('cpCountry'), q = document.getElementById('cpQ'); if(!cs) return; cs.onchange = function(){ q.value = ''; draw(); }; q.oninput = draw; draw(); }, 0);
