@@ -1208,12 +1208,24 @@ function closeModal(){
   document.body.style.overflow = '';
 }
 function navigate(view){
+  /* In-app back: every real view change gets its own history entry, so the phone's back gesture
+     walks back through the screens instead of closing the app. Popstate-driven changes do not push. */
+  const prevView = state.view;
   state.view = view;
   state.openThreadId = null;
   closeModal();
+  if(!window.__gmHistNav && prevView !== view){
+    try { history.pushState({ gmView: view }, '', location.pathname + location.search); } catch(e){}
+  }
   render();
   window.scrollTo(0,0);
 }
+window.addEventListener('popstate', function(e){
+  const v = (e.state && e.state.gmView) || 'home';
+  window.__gmHistNav = true;
+  try { navigate(v); } catch(err) { console.warn('popstate', err); } finally { window.__gmHistNav = false; }
+});
+try { history.replaceState({ gmView: state.view || 'home' }, '', location.href); } catch(e){}
 
 async function purgeDemoData(){
   /* Earlier versions stored sample content on devices. Remove it once, so only real content remains. */
@@ -4401,7 +4413,7 @@ async function handleAuthRedirect(){
   const h = location.hash || '';
   if(h.indexOf('access_token=') === -1 && h.indexOf('error=') === -1) return;
   const t = {}; new URLSearchParams(h.replace(/^#/, '')).forEach((v, k) => { t[k] = v; });
-  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  try { history.replaceState(history.state, '', location.pathname); } catch(e){}
   if(t.error){ toast(t.error_code === 'otp_expired' ? 'لينك البريد منتهي الصلاحية. اطلب لينك جديد من صفحة الدخول.' : 'لينك البريد غير صالح أو استُخدم من قبل. اطلب لينك جديد.', 'warn'); return; }
   if(!t.access_token) return;
   const exp = Math.floor(Date.now()/1000) + (parseInt(t.expires_in, 10) || 3600);
@@ -4812,7 +4824,7 @@ async function jaHandleUnsubLink(){
     if(r.ok && r.json === true) toast('اتوقفت تنبيهات الوظايف على بريدك', 'success');
     else toast('لينك الإيقاف ده غير صالح أو التنبيه متوقف بالفعل', 'warn');
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
-  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  try { history.replaceState(history.state, '', location.pathname); } catch(e){}
 }
 
 window.jaCountry = jaCountry;
@@ -4831,7 +4843,7 @@ async function jaHandleUnsubInt(){
     if(r.ok && r.json === true) toast('اتوقفت تذكيرات المقابلات على بريدك', 'success');
     else toast('لينك الإيقاف ده غير صالح أو التذكيرات متوقفة بالفعل', 'warn');
   } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); }
-  try { history.replaceState(null, '', location.pathname); } catch(e){}
+  try { history.replaceState(history.state, '', location.pathname); } catch(e){}
 }
 
 EXT.sb = {SB:SB, SH:SH, sbFetch:sbFetch, sbToken:sbToken, shAuthModal:shAuthModal, shAuthBar:shAuthBar, shWrite:shWrite, sbErr:sbErr, SL:SL, slLoad:slLoad, slList:slList, slRefresh:slRefresh, slEnsure:slEnsure, slSharedItem:slSharedItem};
@@ -6136,7 +6148,7 @@ window.addEventListener('submit', function(e){
   var GO = {jobs:'jobs', apps:'apps', docs:'docs', map:'map', svc:'svc', assistant:'assistant', lang:'lang'};
   function go(v){ if(GO[v] && data.profile){ try { navigate(GO[v]); } catch(e){} } }
   if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function(e){ if(e.data && e.data.go) go(e.data.go); });
-  try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(null, '', location.pathname); }, 900); } } catch(e){}
+  try { var m = location.search.match(/[?&]go=(\w+)/); if(m){ setTimeout(function(){ go(m[1]); history.replaceState(history.state, '', location.pathname); }, 900); } } catch(e){}
 
   // sign-in banner on the home screen for signed-out visitors who already have a profile
   var rh0 = window.renderHome;
