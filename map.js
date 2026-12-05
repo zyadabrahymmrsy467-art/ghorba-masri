@@ -115,6 +115,8 @@ G.mount = function(){
     setTiles();
     S.map.on('click', function(e){ if(S.pickMode){ S.pick = {lat:e.latlng.lat, lon:e.latlng.lng}; S.pickMode = false; drawPick(); G.openAddForm(true); } });
     S.map.on('moveend', updateHint);
+    /* when a category is selected, moving or zooming the map searches the new area (debounced; skipped while a search is running) */
+    S.map.on('moveend', function(){ if(S.osmBusy) return; if(!OSM_CATS.some(function(c){ return S.sel[c.id]; })) return; clearTimeout(G._mt); G._mt = setTimeout(function(){ if(!S.osmBusy) G.searchHere(); }, 900); });
     if(pc && !ge[pc.key]) geocodeProfileCity(pc);
     loadApp(); drawAll();
   } else {
@@ -232,7 +234,11 @@ G.searchHere = function(){
   if(!S.map) return;
   var ids = OSM_CATS.filter(function(c){ return S.sel[c.id]; });
   if(!ids.length){ S.osm = []; S.osmMsg = ''; drawOsm(); refreshPanel(); return; }
-  if(S.map.getZoom() < 12){ S.osmMsg = L('قرّب الخريطة أكثر (مستوى مدينة أو حي) عشان نبحث عن الأماكن القريبة.', 'Zoom in to city or neighbourhood level to search nearby places.'); refreshPanel(); return; }
+  if(S.map.getZoom() < 12){
+    /* the city view opens at zoom 11, so a first tap on a category used to dead-end: zoom in for the user and search (moveend runs the search again) */
+    if(S.map.getZoom() >= 9){ S.osmMsg = L('جاري التقريب والبحث...', 'Zooming in and searching...'); refreshPanel(); S.map.setView(S.map.getCenter(), 13); return; }
+    S.osmMsg = L('قرّب الخريطة أكثر (مستوى مدينة أو حي) عشان نبحث عن الأماكن القريبة.', 'Zoom in to city or neighbourhood level to search nearby places.'); refreshPanel(); return;
+  }
   var b = S.map.getBounds(), st = 0.005;
   var s = Math.floor(b.getSouth()/st)*st, w = Math.floor(b.getWest()/st)*st, n = Math.ceil(b.getNorth()/st)*st, e = Math.ceil(b.getEast()/st)*st;
   if((n - s) > 0.35 || (e - w) > 0.35){ S.osmMsg = L('الجزء الظاهر كبير. قرّب أكثر.', 'The visible area is too large. Zoom in.'); refreshPanel(); return; }
