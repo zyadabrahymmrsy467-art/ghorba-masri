@@ -4352,7 +4352,9 @@ EXT.checkDocNotifs = async function(){
    ========================================================= */
 const BASE_CITIES = ['الرياض','جدة','دبي','أبو ظبي','مدينة الكويت','الدوحة','برلين','تورونتو'];
 const SEED_CITY_POSTS = [];
-function allCities(){ return BASE_CITIES.concat(X.cities.custom || []); }
+function pickedCities(){ return (X.cities && X.cities.picked) || []; }
+function cityLabel(k){ const p = pickedCities().find(x => x.k === k); return p ? p.l : String(k == null ? '' : k).replace(/^مضافة: /, ''); }
+function allCities(){ return BASE_CITIES.concat(pickedCities().map(x => x.k).filter(k => BASE_CITIES.indexOf(k) === -1), X.cities.custom || []); }
 function localCitiesView(offline){
   const cities = allCities();
   if(!state.cityTab || cities.indexOf(state.cityTab) === -1){
@@ -4363,9 +4365,9 @@ function localCitiesView(offline){
   const isCustom = (X.cities.custom || []).indexOf(c) !== -1;
   return `<div class="container"><h1>${ic('a-cities','ic-h')}مجتمعات المدن</h1>
   <div class="demo-banner">${offline ? 'لا يوجد اتصال بالمجتمع المشترك الآن، فهذا هو الوضع المحلي. ' : 'هذه مدينة أضفتها بنفسك. '}الأسئلة والإجابات هنا تُحفظ على هذا الجهاز فقط ولا يراها أحد غيرك.</div>
-  <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(x) + '</button>').join('')}<button type="button" data-action="x_addCity">+ مدينة</button></div>
-  <div class="section-header"><h2>أسئلة ${esc(c)}</h2>${isCustom ? '<button type="button" data-action="x_delCity" data-city="' + esc(c) + '">حذف المدينة</button>' : ''}</div>
-  <form class="card" data-form="x_ask"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ${esc(c)}</span><textarea name="body" rows="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>
+  <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('')}<button type="button" data-action="x_cityPicker">🌍 كل الدول والمدن</button><button type="button" data-action="x_addCity">+ مدينة</button></div>
+  <div class="section-header"><h2>أسئلة ${esc(cityLabel(c))}</h2>${isCustom ? '<button type="button" data-action="x_delCity" data-city="' + esc(c) + '">حذف المدينة</button>' : ''}</div>
+  <form class="card" data-form="x_ask"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ${esc(cityLabel(c))}</span><textarea name="body" rows="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>
   ${qs.length ? qs.map(q => {
     const ans = X.cposts.filter(a => a.type === 'a' && a.qid === q.id).sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
     const open = !!(state.openQ && state.openQ[q.id]);
@@ -4446,7 +4448,7 @@ EXT.forms.x_sResetForm = async function(form){
 window.handleAuthRedirect = handleAuthRedirect;
 /* the startup call in init() runs before this script block exists, so handle the redirect here */
 try { handleAuthRedirect(); } catch(e){ console.error(e); }
-function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1; }
+function sbIsShared(city){ return BASE_CITIES.indexOf(city) !== -1 || String(city).indexOf('مضافة: ') === 0 || pickedCities().some(x => x.k === city); }
 function sbErr(r){
   const m = JSON.stringify((r && r.json) || {});
   if(m.indexOf('rate_limit') !== -1) return 'طلبات كثيرة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى.';
@@ -4857,7 +4859,7 @@ EXT.views.cities = function(){
   const d = SH.data[c] || SH.cache[c];
   if(!d){
     if(SH.failed[c]) return localCitiesView(true);
-    return '<div class="container"><h1>' + ic('a-cities','ic-h') + 'مجتمعات المدن</h1>' + cityChips(c, cities) + '<div class="empty">جارٍ تحميل أسئلة ' + esc(c) + '...</div></div>';
+    return '<div class="container"><h1>' + ic('a-cities','ic-h') + 'مجتمعات المدن</h1>' + cityChips(c, cities) + '<div class="empty">جارٍ تحميل أسئلة ' + esc(cityLabel(c)) + '...</div></div>';
   }
   const stale = SH.failed[c];
   const cityEnc = c;
@@ -4865,12 +4867,12 @@ EXT.views.cities = function(){
    '<div class="demo-banner">مجتمع مشترك: ما تنشره يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تكتب بياناتك الشخصية. لا تتم مراجعة المنشورات قبل ظهورها، والمحتوى الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></div>' +
    (stale ? '<div class="demo-banner">لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.</div>' : '') +
    shAuthBar() + cityChips(c, cities) +
-   '<div class="section-header"><h2>أسئلة ' + esc(c) + '</h2></div>' +
-   (SH.session && !stale ? '<form class="card" data-form="x_sAsk"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ' + esc(c) + ' (يراه الجميع)</span><textarea name="body" rows="2" minlength="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>' : '') +
+   '<div class="section-header"><h2>أسئلة ' + esc(cityLabel(c)) + '</h2></div>' +
+   (SH.session && !stale ? '<form class="card" data-form="x_sAsk"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ' + esc(cityLabel(c)) + ' (يراه الجميع)</span><textarea name="body" rows="2" minlength="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>' : '') +
    (d.posts.length ? d.posts.map(q => shPostHtml(q, d.answers.filter(a => a.post_id === q.id))).join('') : '<div class="empty">لا توجد أسئلة في هذه المدينة بعد. كن أول من يسأل.</div>') + '</div>';
 };
 function cityChips(c, cities){
-  return '<div class="chips">' + cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(x) + '</button>').join('') + '<button type="button" data-action="x_addCity">+ مدينة</button></div>';
+  return '<div class="chips">' + cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('') + '<button type="button" data-action="x_cityPicker">🌍 كل الدول والمدن</button><button type="button" data-action="x_addCity">+ مدينة</button></div>';
 }
 
 function myAuthor(){ return ((data.profile && data.profile.name) || 'أنا') + ' (أنت)'; }
@@ -4899,11 +4901,58 @@ EXT.actions.x_addCity = function(){
   <div class="row"><button class="btn btn-primary" type="submit">إضافة</button><button class="btn btn-ghost" type="button" data-action="closeModal">إلغاء</button></div></form>`);
 };
 EXT.forms.x_newCity = async function(form){
-  const name = (new FormData(form).get('name')||'').toString().trim(); if(!name) return;
-  const ex = allCities().find(c => normAr(c) === normAr(name));
+  const name = (new FormData(form).get('name')||'').toString().trim(); if(name.length < 2) return;
+  const ex = allCities().find(c => normAr(cityLabel(c)) === normAr(name));
   if(ex){ toast('المدينة موجودة بالفعل', 'warn'); state.cityTab = ex; closeModal(); render(); return; }
-  X.cities.custom = (X.cities.custom || []).concat([name]); await saveExt(X.cities); state.cityTab = name; closeModal(); render();
+  if(!SH.session){ closeModal(); toast('سجّل الدخول عشان تضيف مدينة للمجتمع المشترك', 'warn'); shAuthModal('login'); return; }
+  const t = await sbToken(); if(!t){ closeModal(); shAuthModal('login'); return; }
+  let r; try { r = await sbFetch('/rest/v1/rpc/ensure_city', {method:'POST', body:{p_name:name}}, t); } catch(e){ toast('لا يوجد اتصال بالإنترنت', 'warn'); return; }
+  const k = r && r.ok && typeof r.json === 'string' ? r.json : null;
+  if(!k){
+    const m = JSON.stringify((r && r.json) || {});
+    toast(m.indexOf('too_many_cities') !== -1 ? 'أضفت مدن كتير النهاردة. جرّب بكرة أو اختار من القائمة.' : m.indexOf('banned') !== -1 ? 'حسابك غير مسموح له بالإضافة.' : 'تعذّرت إضافة المدينة. حاول لاحقًا.', 'warn'); return;
+  }
+  await cityRemember(k, name); state.cityTab = k; closeModal(); render();
 };
+async function cityRemember(k, l){
+  X.cities.picked = [{k:k, l:l}].concat(pickedCities().filter(x => x.k !== k)).slice(0, 12);
+  await saveExt(X.cities);
+}
+/* ---- كل الدول والمدن: اختيار الدولة ثم البحث في مدن فوق 15 ألف نسمة (GeoNames) ---- */
+const CITY_ISO = {"مصر": "EG", "السعودية": "SA", "الإمارات": "AE", "الكويت": "KW", "قطر": "QA", "البحرين": "BH", "عمان": "OM", "الأردن": "JO", "لبنان": "LB", "سوريا": "SY", "العراق": "IQ", "فلسطين": "PS", "اليمن": "YE", "السودان": "SD", "ليبيا": "LY", "تونس": "TN", "الجزائر": "DZ", "المغرب": "MA", "موريتانيا": "MR", "الصومال": "SO", "جيبوتي": "DJ", "جزر القمر": "KM", "تركيا": "TR", "ألمانيا": "DE", "فرنسا": "FR", "إيطاليا": "IT", "إسبانيا": "ES", "البرتغال": "PT", "المملكة المتحدة": "GB", "أيرلندا": "IE", "هولندا": "NL", "بلجيكا": "BE", "سويسرا": "CH", "النمسا": "AT", "السويد": "SE", "النرويج": "NO", "الدنمارك": "DK", "فنلندا": "FI", "بولندا": "PL", "التشيك": "CZ", "رومانيا": "RO", "اليونان": "GR", "روسيا": "RU", "أوكرانيا": "UA", "الولايات المتحدة": "US", "كندا": "CA", "المكسيك": "MX", "البرازيل": "BR", "الأرجنتين": "AR", "تشيلي": "CL", "كولومبيا": "CO", "بيرو": "PE", "أستراليا": "AU", "نيوزيلندا": "NZ", "اليابان": "JP", "الصين": "CN", "كوريا الجنوبية": "KR", "الهند": "IN", "باكستان": "PK", "بنغلاديش": "BD", "إندونيسيا": "ID", "ماليزيا": "MY", "سنغافورة": "SG", "تايلاند": "TH", "الفلبين": "PH", "فيتنام": "VN", "جنوب أفريقيا": "ZA", "نيجيريا": "NG", "كينيا": "KE", "إثيوبيا": "ET", "غانا": "GH", "تنزانيا": "TZ", "أوغندا": "UG"};
+const CITYDATA = {p:null, loading:null};
+function cityData(){
+  if(CITYDATA.p) return Promise.resolve(CITYDATA.p);
+  if(!CITYDATA.loading) CITYDATA.loading = fetch('cities.json?v=1').then(r => { if(!r.ok) throw new Error('cities'); return r.json(); }).then(j => { CITYDATA.p = j.c; return j.c; }).catch(e => { CITYDATA.loading = null; throw e; });
+  return CITYDATA.loading;
+}
+function cityNorm(s){ return normAr(String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')).replace(/[^a-z0-9\u0600-\u06ff ]+/g,' ').replace(/\s+/g,' ').trim(); }
+EXT.actions.x_cityPicker = function(){
+  const prof = data.profile && data.profile.country;
+  const cur = (state.cityPickCountry && COUNTRIES.indexOf(state.cityPickCountry) !== -1) ? state.cityPickCountry : (COUNTRIES.indexOf(prof) !== -1 ? prof : 'السعودية');
+  const sel = 'padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);width:100%';
+  showModal('<h2>اختر الدولة والمدينة</h2><p class="muted small">كل مدينة فيها أكتر من 15 ألف نسمة، الأكبر الأول. كل مدينة ليها مجتمع مشترك يشوفه كل المستخدمين.</p>' +
+    '<label class="field"><span>الدولة</span><select id="cpCountry" style="' + sel + '">' + COUNTRIES.map(c => '<option value="' + esc(c) + '"' + (c === cur ? ' selected' : '') + '>' + esc(c === 'أخرى' ? 'دول أخرى' : c) + '</option>').join('') + '</select></label>' +
+    '<label class="field"><span>ابحث عن مدينة (عربي أو English)</span><input id="cpQ" autocomplete="off" maxlength="40" placeholder="مثال: دبي أو Dubai"></label>' +
+    '<div id="cpList"></div><div class="row"><button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button></div>');
+  const draw = function(){
+    const list = document.getElementById('cpList'), cs = document.getElementById('cpCountry'), q = document.getElementById('cpQ'); if(!list || !cs || !q) return;
+    state.cityPickCountry = cs.value;
+    if(!CITYDATA.p){ list.innerHTML = '<div class="empty">جارٍ تحميل المدن...</div>'; cityData().then(draw, function(){ const l2 = document.getElementById('cpList'); if(l2) l2.innerHTML = '<div class="empty">تعذّر تحميل قائمة المدن. تأكد من الإنترنت أو استخدم "+ مدينة".</div>'; }); return; }
+    const own = Object.keys(CITY_ISO).map(k => CITY_ISO[k]);
+    let items = [];
+    if(cs.value === 'أخرى'){ Object.keys(CITYDATA.p).forEach(cc => { if(own.indexOf(cc) === -1) CITYDATA.p[cc].forEach(e => items.push([e, cc])); }); items.sort((a,b) => (b[0][3]||0) - (a[0][3]||0)); }
+    else { (CITYDATA.p[CITY_ISO[cs.value]] || []).forEach(e => items.push([e, CITY_ISO[cs.value]])); }
+    const nq = cityNorm(q.value);
+    if(nq) items = items.filter(it => cityNorm(it[0][0]).indexOf(nq) !== -1 || (it[0][1] && cityNorm(it[0][1]).indexOf(nq) !== -1));
+    const total = items.length; items = items.slice(0, 80);
+    list.innerHTML = items.length ? items.map(it => { const e = it[0], key = e[2] || (e[0] + ', ' + it[1]), lab = e[1] || e[0];
+      return '<button type="button" class="pk-btn" data-action="x_pickCity" data-k="' + esc(key) + '" data-l="' + esc(lab) + '">' + esc(lab) + (e[1] && e[1] !== e[0] ? ' <span class="muted small">' + esc(e[0]) + '</span>' : '') + (cs.value === 'أخرى' ? ' <span class="muted small">' + esc(it[1]) + '</span>' : '') + '</button>'; }).join('') + (total > 80 ? '<p class="muted small">يظهر أول 80 من ' + total + '. اكتب جزء من الاسم لتضييق البحث.</p>' : '')
+      : '<div class="empty">ما لقيناش مدينة بالاسم ده. جرّب كتابة تانية أو استخدم "+ مدينة".</div>';
+  };
+  setTimeout(function(){ const cs = document.getElementById('cpCountry'), q = document.getElementById('cpQ'); if(!cs) return; cs.onchange = function(){ q.value = ''; draw(); }; q.oninput = draw; draw(); }, 0);
+};
+EXT.actions.x_pickCity = async function(el){ await cityRemember(el.k, el.l); state.cityTab = el.k; closeModal(); render(); };
 EXT.actions.x_delCity = async function(el){
   if(!confirm('حذف هذه المدينة وكل منشوراتها من جهازك؟')) return;
   X.cities.custom = (X.cities.custom || []).filter(c => c !== el.city); await saveExt(X.cities);
