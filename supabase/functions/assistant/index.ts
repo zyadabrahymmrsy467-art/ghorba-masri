@@ -957,7 +957,8 @@ Deno.serve(async (req)=>{
   if (!GEMINI_KEY) return json({
     error: 'not_configured'
   }, 503);
-  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const ip = (req.headers.get('cf-connecting-ip') || '').trim() || xff[xff.length - 1] || 'unknown'; // never trust the first (client-supplied) entry
   const ipHash = (await sha256('ghorba:' + ip)).slice(0, 32);
   if (!await rateHit(ipHash, IP_DAILY)) return json({
     error: 'rate_limited',
