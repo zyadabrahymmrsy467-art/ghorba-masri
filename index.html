@@ -1064,7 +1064,7 @@ const state = {
   jobFilter:{q:'',country:'',city:'',field:'',type:''},
   housingFilter:{q:'',country:'',city:'',kind:'',maxPrice:'',currency:''},
   newsTab:'region',
-  toolsTab:'guide',
+  toolsTab:'expenses',
   assistantChat:[],
   assistantBusy:false,
   openComments:{},
@@ -1959,8 +1959,6 @@ async function assistantAskServer(q){
 }
 function renderTools(){
   const tabs = [
-    {key:'guide', label:'دليل الدولة'},
-    {key:'tips', label:'نصائح'},
     {key:'expenses', label:'المصروفات'},
     {key:'tasks', label:'المهام'},
     {key:'saved', label:'المحفوظات'}
