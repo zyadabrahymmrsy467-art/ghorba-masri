@@ -1631,7 +1631,7 @@ function renderJobs(){
     state._jaT = setTimeout(function(){ window.jaMarkSeen(jaC); }, 8000);
   }
   const banner = shared && !EXT.sb.SL.jobsFailed
-    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
+    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
       : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
@@ -1724,7 +1724,7 @@ function renderHousing(){
   if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
   const list = shared ? filteredHousing(shared) : filteredHousing();
   const banner = shared && !EXT.sb.SL.housingFailed
-    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
+    ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
       : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
@@ -2265,7 +2265,7 @@ function showReportForm(type, id){
   const sharedIt = (type === 'job' || type === 'housing') ? EXT.sb.slSharedItem(type, id) : null;
   showModal(`
     <h2>إبلاغ</h2>
-    <div class="demo-banner">${sharedIt ? 'يُرسَل البلاغ إلى الخادم المشترك باسم حسابك. المحتوى الذي يبلّغ عنه 3 مستخدمين يختفي للجميع.' : (apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.')}</div>
+    <div class="demo-banner">${sharedIt ? 'يُرسَل البلاغ إلى الخادم المشترك باسم حسابك. المحتوى الذي يبلّغ عنه 5 مستخدمين يختفي للجميع.' : (apiConfig.connected ? 'سيُرسَل إلى الخادم ويُحفظ محليًا.' : 'سيُحفظ محليًا فقط.')}</div>
     <form data-form="report" data-type="${escapeHtml(type)}" data-item-id="${escapeHtml(id)}">
       <label class="field"><span>السبب *</span>
         <select name="reason" required>
@@ -4542,7 +4542,7 @@ EXT.actions.x_sPrivacy = function(){
   showModal('<h2>ملاحظة الخصوصية</h2><div style="line-height:1.9;font-size:14px">' +
    '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.' + (EMAILS_ON ? ' نرسل فقط رسائل تأكيد البريد وإعادة تعيين كلمة المرور.' : '') + '</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
-   '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 3 مستخدمين يختفي تلقائيًا.</p>' +
+   '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 5 مستخدمين يختفي تلقائيًا.</p>' +
    '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
    '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p><p><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية الكاملة</a> · <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a></p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
@@ -4864,7 +4864,7 @@ EXT.views.cities = function(){
   const stale = SH.failed[c];
   const cityEnc = c;
   return '<div class="container"><h1>' + ic('a-cities','ic-h') + 'مجتمعات المدن</h1>' +
-   '<div class="demo-banner">مجتمع مشترك: ما تنشره يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تكتب بياناتك الشخصية. لا تتم مراجعة المنشورات قبل ظهورها، والمحتوى الذي يبلّغ عنه 3 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></div>' +
+   '<div class="demo-banner">مجتمع مشترك: ما تنشره يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تكتب بياناتك الشخصية. لا تتم مراجعة المنشورات قبل ظهورها، والمحتوى الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a></div>' +
    (stale ? '<div class="demo-banner">لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.</div>' : '') +
    shAuthBar() + cityChips(c, cities) +
    '<div class="section-header"><h2>أسئلة ' + esc(cityLabel(c)) + '</h2></div>' +
@@ -5140,10 +5140,10 @@ EXT.views.admin = function(){
   if(!d){ if(!ADM.loading) admLoad(ADM.tab); return h + '<div class="empty">جاري التحميل...</div></div>'; }
   const dt = x => { try { return new Date(x).toLocaleString('ar-EG', {dateStyle:'medium', timeStyle:'short'}); } catch(e){ return x; } };
   if(ADM.tab === 'stats'){
-    const L = [['users','الأعضاء'],['users_7d','أعضاء جدد (7 أيام)'],['posts','منشورات'],['answers','ردود'],['jobs','وظائف الأعضاء'],['housing','إعلانات سكن'],['reports','بلاغات'],['hidden','محتوى مخفي (3 بلاغات فأكثر)'],['feedback','ملاحظات'],['applications','طلبات توظيف مسجّلة'],['alert_subs','اشتراكات تنبيه الوظائف'],['imported_jobs','وظائف مستوردة'],['banned','أعضاء محظورون']];
+    const L = [['users','الأعضاء'],['users_7d','أعضاء جدد (7 أيام)'],['posts','منشورات'],['answers','ردود'],['jobs','وظائف الأعضاء'],['housing','إعلانات سكن'],['reports','بلاغات'],['hidden','محتوى مخفي (5 بلاغات فأكثر)'],['feedback','ملاحظات'],['applications','طلبات توظيف مسجّلة'],['alert_subs','اشتراكات تنبيه الوظائف'],['imported_jobs','وظائف مستوردة'],['banned','أعضاء محظورون']];
     h += '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">' + L.map(x => '<div class="card"><div class="muted small">' + x[1] + '</div><strong style="font-size:22px">' + esc(String(d[x[0]] == null ? 0 : d[x[0]])) + '</strong></div>').join('') + '</div>';
   } else if(ADM.tab === 'reports'){
-    h += d.length ? d.map(r => '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(ADM_T[r.target_type] || r.target_type) + ' · ' + esc(r.author_name) + '</b><span class="badge">' + esc(String(r.report_count)) + ' بلاغ' + (r.hidden ? ' · مخفي' : '') + '</span></div><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(r.snippet) + '</div><div class="muted small">' + esc(dt(r.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDismiss" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">تجاهل البلاغات</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelete" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">' + ic('trash') + ' حذف المحتوى</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(r.author_id) + '">حظر الكاتب</button></div></div>').join('') : '<div class="empty">لا توجد بلاغات.</div>';
+    h += d.length ? d.map(r => '<div class="card"' + (r.hidden ? ' style="border:2px solid #dc2626"' : '') + '><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(ADM_T[r.target_type] || r.target_type) + ' · ' + esc(r.author_name) + '</b><span class="badge">' + esc(String(r.report_count)) + ' بلاغ' + (r.hidden ? ' · مخفي' : '') + '</span></div>' + (r.hidden ? '<div class="small" style="color:#dc2626;font-weight:700;margin-top:4px">مخفي عن كل الناس بسبب البلاغات. لو بلاغ كيدي اضغط «تجاهل البلاغات» وهيرجع.</div>' : '') + '<div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(r.snippet) + '</div><div class="muted small">' + esc(dt(r.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDismiss" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">تجاهل البلاغات</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelete" data-t="' + esc(r.target_type) + '" data-id="' + esc(r.target_id) + '">' + ic('trash') + ' حذف المحتوى</button><button class="btn btn-ghost btn-sm" type="button" data-action="x_admBan" data-id="' + esc(r.author_id) + '">حظر الكاتب</button></div></div>').join('') : '<div class="empty">لا توجد بلاغات.</div>';
   } else if(ADM.tab === 'feedback'){
     h += d.length ? d.map(f => '<div class="card"><b>' + esc(f.kind) + '</b><div class="small" style="margin:6px 0;white-space:pre-wrap;word-break:break-word">' + esc(f.body) + '</div><div class="muted small">' + (f.contact ? esc(f.contact) + ' · ' : '') + esc(dt(f.created_at)) + '</div><div class="job-actions"><button class="btn btn-ghost btn-sm" type="button" data-action="x_admDelFb" data-id="' + esc(f.id) + '">' + ic('trash') + ' حذف</button></div></div>').join('') : '<div class="empty">لا توجد ملاحظات.</div>';
   } else if(ADM.tab === 'places'){
