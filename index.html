@@ -4934,7 +4934,7 @@ EXT.actions.x_cityPicker = function(){
   showModal('<h2>اختر الدولة والمدينة</h2><p class="muted small">كل مدينة فيها أكتر من 15 ألف نسمة، الأكبر الأول. كل مدينة ليها مجتمع مشترك يشوفه كل المستخدمين.</p>' +
     '<label class="field"><span>الدولة</span><select id="cpCountry" style="' + sel + '">' + COUNTRIES.map(c => '<option value="' + esc(c) + '"' + (c === cur ? ' selected' : '') + '>' + esc(c === 'أخرى' ? 'دول أخرى' : c) + '</option>').join('') + '</select></label>' +
     '<label class="field"><span>ابحث عن مدينة (عربي أو English)</span><input id="cpQ" autocomplete="off" maxlength="40" placeholder="مثال: دبي أو Dubai"></label>' +
-    '<div id="cpList"></div><div class="row"><button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button></div>');
+    '<div id="cpList"></div><p class="muted small" style="margin:10px 0">بيانات المدن من <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (ترخيص CC BY 4.0).</p><div class="row"><button class="btn btn-ghost" type="button" data-action="closeModal">إغلاق</button></div>');
   const draw = function(){
     const list = document.getElementById('cpList'), cs = document.getElementById('cpCountry'), q = document.getElementById('cpQ'); if(!list || !cs || !q) return;
     state.cityPickCountry = cs.value;
