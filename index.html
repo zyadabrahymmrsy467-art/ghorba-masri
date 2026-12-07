@@ -2941,8 +2941,10 @@ function renderSaved(){
 
 /* ---- بحث شامل: فهرس محتوى التطبيق (وظائف، سكن، أدلة، نصائح، لغة، دليل الدولة، أخبار…) ---- */
 const GS_TYPES = {page:'قسم', job:'وظيفة', housing:'سكن', post:'منشور', news:'خبر', world:'من العالم', svc:'دليل خدمة', tip:'نصيحة', lang:'تعلّم اللغة', country:'دليل الدولة', first30:'أول 30 يوم', scam:'احذر النصب', faq:'سؤال شائع', checklist:'قائمة'};
+const GS_TYPES_EN = {page:'Section', job:'Job', housing:'Housing', post:'Post', news:'News', world:'World', svc:'Service guide', tip:'Tip', lang:'Language', country:'Country guide', first30:'First 30 days', scam:'Scam warning', faq:'FAQ', checklist:'Checklist'};
+function gsTypeName(t){ return T2(GS_TYPES[t] || '', GS_TYPES_EN[t] || GS_TYPES[t] || ''); }
 const GS_ORDER = ['page','svc','country','first30','tip','scam','lang','faq','checklist','job','housing','post','news','world'];
-const GS_SCOPES = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم'],['guide','الأدلة'],['tip','نصائح'],['lang','اللغة'],['page','أقسام التطبيق']];
+const GS_SCOPES = [['all','الكل','All'],['job','وظائف','Jobs'],['housing','سكن','Housing'],['post','المجتمع','Community'],['news','أخبار','News'],['world','من العالم','World'],['guide','الأدلة','Guides'],['tip','نصائح','Tips'],['lang','اللغة','Language'],['page','أقسام التطبيق','App sections']];
 const GS_SCOPE_TYPES = {guide:['svc','country','first30','scam','faq']};
 const GS_PER = 5;
 const GS = {sig:'', items:null};
@@ -3192,7 +3194,7 @@ function advSaveCurrent(){
   list.unshift(cur); advLSset('gm_ss', list); render(); toast('تم حفظ البحث', 'success');
 }
 function gsScopeLabel(k){
-  for(let i = 0; i < GS_SCOPES.length; i++){ if(GS_SCOPES[i][0] === k) return GS_SCOPES[i][1]; }
+  for(let i = 0; i < GS_SCOPES.length; i++){ if(GS_SCOPES[i][0] === k) return T2(GS_SCOPES[i][1], GS_SCOPES[i][2] || GS_SCOPES[i][1]); }
   return '';
 }
 function advChipsHtml(){
@@ -3244,7 +3246,7 @@ function gsSaveBtn(x){
 function advRow(x, toks){
   const meta = [x.country, x.city].filter(Boolean).join(' · ');
   const inner = '<button type="button" class="gs-row" data-action="gsOpen"' + gsAttrs(x.act) + '>'
-    + '<span class="gs-badge">' + escapeHtml(GS_TYPES[x.type] || '') + '</span>'
+    + '<span class="gs-badge">' + escapeHtml(gsTypeName(x.type)) + '</span>'
     + '<span class="gs-t" dir="auto">' + escapeHtml(String(x.title || '').slice(0, 150)) + '</span>'
     + (x.text ? '<span class="gs-s" dir="auto">' + escapeHtml(gsSnippet(x.text, toks)) + '</span>' : '')
     + (meta ? '<span class="gs-meta">' + escapeHtml(meta) + '</span>' : '')
@@ -3271,7 +3273,7 @@ function advResHtml(res){
     const list = groups[t]; if(!list || !list.length) return;
     const more = !!(state.gsMore && state.gsMore[t]);
     const shown = more ? list.slice(0, 60) : list.slice(0, GS_PER);
-    h += '<div class="gs-group"><div class="gs-gh"><span>' + escapeHtml(GS_TYPES[t] || '') + '</span><span class="gs-gc">' + list.length + '</span></div>'
+    h += '<div class="gs-group"><div class="gs-gh"><span>' + escapeHtml(gsTypeName(t)) + '</span><span class="gs-gc">' + list.length + '</span></div>'
       + shown.map(function(x){ return advRow(x, toks); }).join('')
       + (!more && list.length > shown.length ? '<button type="button" class="btn btn-ghost btn-sm gs-more" data-action="gsMore" data-t="' + escapeHtml(t) + '">' + T2('عرض', 'Show') + ' ' + (list.length - shown.length) + ' ' + T2('نتيجة أخرى', 'more') + '</button>' : '')
       + '</div>';
@@ -3333,7 +3335,7 @@ function renderAdvSearch(){
   const pending = advLoadShared() || gsContentPending();
   const res = advResults();
   const scopeChips = GS_SCOPES.map(function(s){
-    return '<button type="button" class="' + (f.scope === s[0] ? 'active' : '') + '" data-action="gsScope" data-s="' + s[0] + '">' + s[1] + '</button>';
+    return '<button type="button" class="' + (f.scope === s[0] ? 'active' : '') + '" data-action="gsScope" data-s="' + s[0] + '">' + escapeHtml(T2(s[1], s[2] || s[1])) + '</button>';
   }).join('');
   return `
   <div class="container gs-page">
