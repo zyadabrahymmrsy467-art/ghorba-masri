@@ -2145,7 +2145,7 @@ function renderMore(){
   <div class="container">
     <h1>${T2('المزيد','More')}</h1>
     ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
-    ${group('أدواتي', 'My tools', tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
+    ${group('أدواتي', 'My tools', tile('inbox','a-notif','الإشعارات','Notifications') + tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
     ${group('حسابي', 'Account', tile('profile','a-user','الملف الشخصي','Profile') + tile('account','a-user','حسابي','My account') + tile('support','a-support','الدعم والمساعدة','Support and help') + tile('settings','a-settings','الإعدادات والخصوصية','Settings and privacy') + admin)}
   </div>`;
 }
@@ -2855,17 +2855,21 @@ function renderFirst30(){
   if(!F30_DATA[c]) c = F30_DATA[data.profile.country] ? data.profile.country : names[0];
   const g = F30_DATA[c];
   const tl = {gov:'مصدر حكومي رسمي', op:'جهة تشغيل رسمية'};
+  const dm = (window.GM_F30 && window.GM_F30.rec && window.GM_F30.rec.done && window.GM_F30.rec.done[c]) || {};
+  const doneN = F30_STEPS.filter(s => dm[s[0]]).length;
   const steps = F30_STEPS.map((s, i) => {
-    const l = g[s[0]];
-    return `<div class="card guide-sec"><h3><span class="badge">${i+1}</span> ${escapeHtml(s[1])}</h3><p>${escapeHtml(s[2])}</p>` + (l
+    const l = g[s[0]], done = !!dm[s[0]];
+    return `<div class="card guide-sec${done ? ' f30-done' : ''}"><h3><span class="badge">${i+1}</span> ${escapeHtml(s[1])}</h3><p>${escapeHtml(s[2])}</p>` + (l
       ? `<p class="small"><a href="${escapeHtml(l.u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.n)}</a> <span class="badge">${tl[l.t]}</span></p><p class="muted small">تم فحص الرابط بتاريخ ${F30_DATE}.</p>`
-      : `<p class="muted small">لا يوجد رابط رسمي تم التحقق منه لهذه الخطوة بعد. ابحث في موقع الحكومة أو اسأل السفارة.</p>`) + `</div>`;
+      : `<p class="muted small">لا يوجد رابط رسمي تم التحقق منه لهذه الخطوة بعد. ابحث في موقع الحكومة أو اسأل السفارة.</p>`)
+      + `<label class="f30-chk"><input type="checkbox" style="width:auto" data-xchange="f30Done" data-c="${escapeHtml(c)}" data-k="${escapeHtml(s[0])}"${done ? ' checked' : ''}> <span>خلصت الخطوة دي</span></label></div>`;
   }).join('');
   return `
   <div class="container">
     <h1>أول 30 يوم</h1>
     <div class="demo-banner">خطوات أساسية لأول شهر في الدولة، كل خطوة بلينك الموقع الرسمي. الروابط اتفحصت وشغالة بتاريخ ${F30_DATE}. الشرح عام للاسترشاد وليس نصيحة قانونية، والشروط والرسوم تتغير، فاعتمد دائمًا على الموقع الرسمي.</div>
     <div class="chips wrap">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setF30Country" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>خلصت ${doneN} من ${F30_STEPS.length}</b><span class="muted small">${doneN === F30_STEPS.length ? 'تمام، كل الخطوات خلصت.' : 'علّم على كل خطوة تخلصها، وهتلاقي تذكير بالباقي في مركز الإشعارات.'}</span></div>
     ${steps}
     <p class="muted small">الدليل يغطي ${names.length} دولة حاليًا، والباقي بيتضاف تدريجيًا.</p>
   </div>`;
@@ -5513,7 +5517,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '96';
+window.GM_BUILD = '97';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -5901,57 +5905,500 @@ document.addEventListener('keydown', function(e){
   const t = e.target;
   if((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && t.tagName !== 'BUTTON'){ e.preventDefault(); t.click(); }
 });
-/* ---- مركز الإشعارات: صندوق واحد للمستندات والوظائف الجديدة والمقابلات ---- */
-const IBX = {key:'gm_inbox_read'};
-function ibxRead(){ try { return JSON.parse(localStorage.getItem(IBX.key) || '{}') || {}; } catch(e){ return {}; } }
-function ibxSave(m){ try { localStorage.setItem(IBX.key, JSON.stringify(m)); } catch(e){} }
-const IBX_KINDS = [['doc','تنبيهات المستندات اللي قربت تنتهي'],['jobs','وظائف جديدة في دولتك'],['iv','مواعيد المقابلات']];
-function ibxOff(){ try { return JSON.parse(localStorage.getItem('gm_inbox_off') || '{}') || {}; } catch(e){ return {}; } }
-function ibxItems(){ const off = ibxOff(); return ibxItemsAll().filter(x => !off[x.kind]); }
-function ibxItemsAll(){
-  const out = [];
-  try { (X.docs ? urgentDocs() : []).forEach(d => { const i = docInfo(d); out.push({id:'doc-' + d.id + '-' + (d.expiry || ''), kind:'doc', icon:'⚠️', title:(d.name || d.type || 'مستند') + ' - ' + i.label, text:i.text + (d.type ? ' (' + d.type + ')' : ''), view:'docs', sort:i.n}); }); } catch(e){}
+/* ---- مركز الإشعارات: كل حاجة التطبيق يعرفها عنك، من بياناته الحقيقية بس ---- */
+const NB = {rec:null, loading:false, last:0, sig:'', t:null};
+const F30 = {rec:{id:'f30', done:{}}};
+const NB_KINDS = [
+  ['doc','تنبيهات المستندات والإقامة','Document expiry'],
+  ['iv','مواعيد المقابلات','Interviews'],
+  ['f30','خطوات أول 30 يوم','First 30 days'],
+  ['ss','عمليات البحث المحفوظة','Saved searches'],
+  ['jobs','وظائف جديدة في دولتك','New jobs in your country'],
+  ['housing','سكن جديد في دولتك','New housing in your country'],
+  ['list','قوائم الإجراءات','Procedure checklists']
+];
+const NB_ICON = {doc:'alert', iv:'clock', f30:'list', ss:'search', jobs:'briefcase', housing:'building', list:'check'};
+const NB_ORDER = {doc:0, iv:1, f30:2, list:3, ss:4, jobs:5, housing:6};
+window.GM_F30 = F30;
+
+async function nbLoad(){
+  if(NB.loading) return;
+  NB.loading = true;
   try {
-    const c = window.jaCountry ? window.jaCountry() : ''; const l = c && window.jaNewList ? window.jaNewList(c) : [];
-    if(l.length) out.push({id:'jobs-' + c + '-' + l.length + '-' + l[0].id, kind:'jobs', icon:'💼', title:l.length + ' وظيفة جديدة في ' + c, text:'وظائف اتضافت من آخر زيارة لك لقسم الوظائف.', view:'jobs', sort:50});
-  } catch(e){}
-  try {
-    if(SH.session && AP.data){ AP.data.filter(a => a.status === 'interview' && a.interview_at).forEach(a => { const ms = Date.parse(a.interview_at) - Date.now(); if(ms > 0 && ms < 7 * 864e5){ out.push({id:'iv-' + a.id + '-' + a.interview_at, kind:'iv', icon:'📅', title:'مقابلة: ' + a.title + (a.company ? ' - ' + a.company : ''), text:apFmtDT(a.interview_at), view:'apps', sort:Math.round(ms / 864e5)}); } }); }
-  } catch(e){}
-  return out.sort((a, b) => a.sort - b.sort);
+    NB.rec = await getExt('notifbox', {read:{}, dis:{}, seen:{}, items:{}, off:{}, first:{}, boot:Date.now()});
+    F30.rec = await getExt('f30', {done:{}});
+  } catch(e){ console.warn('notif box', e); }
+  NB.loading = false;
+  nbRec();
 }
-function ibxUnread(){ const r = ibxRead(); return ibxItems().filter(x => !r[x.id]).length; }
-function ibxBadge(){
-  const b = document.getElementById('ibxBadge'); if(!b) return;
-  const n = ibxUnread(); b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n);
+function nbRec(){
+  if(!NB.rec) NB.rec = {id:'notifbox', read:{}, dis:{}, seen:{}, items:{}, off:{}, first:{}};
+  const r = NB.rec;
+  r.read = r.read || {}; r.dis = r.dis || {}; r.seen = r.seen || {};
+  r.items = r.items || {}; r.off = r.off || {}; r.first = r.first || {};
+  return r;
 }
-EXT.views.inbox = function(){
-  if(SH.session && !AP.data && !AP.loading && !AP.failed) apLoad().then(function(){ if(state.view === 'inbox') render(); });
-  const items = ibxItems(), r = ibxRead();
-  const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
-  const on = X.notif && X.notif.enabled && perm === 'granted';
-  let h = '<div class="container"><h1>' + ic('bell', 'ic-h') + 'الإشعارات</h1>';
-  if(!items.length) h += '<div class="empty">مفيش إشعارات دلوقتي. هنا هتلاقي تنبيهات المستندات اللي قربت تنتهي، والوظائف الجديدة في دولتك، ومواعيد مقابلاتك.</div>';
-  else {
-    h += '<div style="margin:0 0 10px"><button class="btn btn-ghost btn-sm" type="button" data-action="x_ibxAll">تعليم الكل كمقروء</button></div>';
-    h += items.map(x => '<button type="button" class="card" data-action="x_ibxOpen" data-id="' + escapeHtml(x.id) + '" data-v="' + x.view + '" style="width:100%;text-align:right;display:block;font:inherit;color:inherit;' + (r[x.id] ? 'opacity:.65' : 'border-inline-start:4px solid var(--primary)') + '"><b>' + x.icon + ' ' + escapeHtml(x.title) + '</b><div class="small muted" style="margin-top:4px">' + escapeHtml(x.text) + '</div></button>').join('');
+function nbSave(){ try { if(NB.rec) saveExt(NB.rec); } catch(e){} }
+function nbProfileCountry(){ return (data.profile && data.profile.country) || ''; }
+/* وقت النشر هو اللي يحدد إن الإعلان جديد: imported_jobs بتتحدث fetched_at مع كل سحب، فلو حسبناها تبقى كل الوظائف "جديدة" كل 6 ساعات */
+function nbTsOf(x){
+  if(!x) return 0;
+  const v = (x.createdAt != null ? x.createdAt : x.fetchedAt);
+  return typeof v === 'number' ? v : (Date.parse(v || '') || 0);
+}
+function nbMerge(shared, local){
+  const seen = {}, out = [];
+  (shared || []).concat(local || []).forEach(function(x){ if(x && x.id && !seen[x.id]){ seen[x.id] = 1; out.push(x); } });
+  return out;
+}
+function nbShared(kind){
+  try { return (window.EXT && EXT.sb && EXT.sb.slList) ? EXT.sb.slList(kind) : null; } catch(e){ return null; }
+}
+function nbHit(hay, toks){
+  for(let i = 0; i < toks.length; i++){
+    const g = toks[i]; let ok = false;
+    for(let j = 0; j < g.length; j++){ if(g[j] && hay.indexOf(g[j]) !== -1){ ok = true; break; } }
+    if(!ok) return false;
   }
-  if(!SH.session) h += '<div class="info-box">سجّل دخولك عشان تظهر هنا مواعيد مقابلاتك.</div>';
-  const off = ibxOff();
-  h += '<div class="card"><b>أنواع الإشعارات اللي عايز تشوفها</b><p class="small muted">ألغِ النوع اللي مش عايزه وهيختفي من هنا ومن العدّاد.</p>' + IBX_KINDS.map(k => '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" style="width:auto" data-xchange="ibxKind" data-k="' + k[0] + '"' + (off[k[0]] ? '' : ' checked') + '> <span>' + k[1] + '</span></label>').join('') + '<p class="small muted" style="margin-bottom:0">إشعارات الجهاز (حتى والتطبيق مقفول) ليها اختياراتها الخاصة في الكارت اللي تحت.</p></div>';
-  if(perm !== 'unsupported') h += '<div class="card"><b>إشعارات الجهاز</b><p class="small muted">' + (on ? 'مفعّلة: بيجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. الإيميلات للوظائف والمقابلات بتتفعّل من أقسامها.' : 'فعّلها عشان يجيلك تنبيه على الجهاز لما مستند يقرّب ينتهي. على الآيفون بتشتغل بس لو ضفت التطبيق للشاشة الرئيسية.') + '</p><button class="btn btn-ghost btn-sm" type="button" data-action="x_docNotif">' + ic('bell') + ' ' + (on ? 'إيقاف' : 'تفعيل') + '</button></div>';
+  return true;
+}
+function nbHash(str){
+  let h = 5381;
+  for(let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function nbDismissed(x){
+  const d = nbRec().dis[x.id];
+  if(!d) return false;
+  if(x.sig && d.sig && d.sig !== x.sig) return false;
+  return true;
+}
+
+/* ---------- 1) عناصر بتتحسب من بيانات موجودة على الجهاز ---------- */
+function nbDocs(){
+  const out = [];
+  try {
+    (X.docs || []).forEach(function(d){
+      const i = docInfo(d);
+      if(isNaN(i.n) || i.n > 30) return;
+      out.push({id:'doc-' + d.id + '-' + (d.expiry || ''), kind:'doc', at:Date.now(),
+        title:(d.name || d.type || 'مستند') + ' — ' + (i.n < 0 ? 'منتهي' : i.label),
+        text:(i.text || '') + (d.type ? ' · ' + d.type : '') + (d.expiry ? ' · ينتهي ' + fmtDate(d.expiry) : ''),
+        view:'docs'});
+    });
+  } catch(e){}
+  return out;
+}
+function nbIv(){
+  const out = [];
+  try {
+    if(SH.session && AP.data) AP.data.forEach(function(a){
+      if(!a || a.status !== 'interview' || !a.interview_at) return;
+      const ms = Date.parse(a.interview_at) - Date.now();
+      if(!(ms > 0 && ms < 7 * 864e5)) return;
+      out.push({id:'iv-' + a.id + '-' + a.interview_at, kind:'iv', at:Date.now(),
+        title:'مقابلة: ' + a.title + (a.company ? ' — ' + a.company : ''),
+        text:apFmtDT(a.interview_at), view:'apps'});
+    });
+  } catch(e){}
+  return out;
+}
+function nbF30(){
+  const out = [];
+  try {
+    const c = nbProfileCountry();
+    if(!c || !F30_DATA[c]) return out;
+    const dm = (F30.rec && F30.rec.done && F30.rec.done[c]) || {};
+    const rem = F30_STEPS.filter(function(s){ return !dm[s[0]]; });
+    if(!rem.length) return out;
+    const doneN = F30_STEPS.length - rem.length;
+    out.push({id:'f30-' + c, kind:'f30', sig:rem.map(function(s){ return s[0]; }).join(','), at:Date.now(),
+      title:'أول 30 يوم في ' + c + ' — فاضل ' + rem.length + (rem.length === 1 ? ' خطوة' : ' خطوات'),
+      text:(doneN ? 'خلصت ' + doneN + '. ' : '') + 'لسه: ' + rem.map(function(s){ return s[1]; }).join('، '),
+      view:'first30'});
+  } catch(e){}
+  return out;
+}
+function nbLists(){
+  const out = [];
+  try {
+    (X.lists || []).forEach(function(l){
+      const items = (l && l.items) || [];
+      const done = items.filter(function(i){ return i.done; }).length;
+      if(!done || done >= items.length) return;
+      out.push({id:'ck-' + l.id, kind:'list', sig:done + '/' + items.length, at:Date.now(),
+        title:'قائمة: ' + (l.title || ''), text:'خلصت ' + done + ' من ' + items.length + ' — فاضل ' + (items.length - done),
+        view:'checklists'});
+    });
+  } catch(e){}
+  return out;
+}
+function nbStored(){
+  const rec = nbRec();
+  return Object.keys(rec.items).map(function(k){ return rec.items[k]; });
+}
+
+/* ---------- 2) قائمة الإشعارات الظاهرة ---------- */
+function nbItems(){
+  const rec = nbRec();
+  let dirty = false;
+  const out = nbDocs().concat(nbIv()).concat(nbF30()).concat(nbLists()).concat(nbStored());
+  const seen = {}, res = [];
+  out.forEach(function(x){
+    if(!x || !x.id || seen[x.id]) return;
+    seen[x.id] = 1;
+    if(rec.off[x.kind]) return;
+    if(nbDismissed(x)) return;
+    if(!rec.first[x.id]){ rec.first[x.id] = x.at || Date.now(); dirty = true; }
+    x.at = rec.first[x.id];
+    res.push(x);
+  });
+  res.sort(function(a, b){
+    const oa = NB_ORDER[a.kind], ob = NB_ORDER[b.kind];
+    if(oa !== ob) return oa - ob;
+    return (b.at || 0) - (a.at || 0);
+  });
+  if(dirty) nbSave();
+  return res;
+}
+function nbUnreadCount(){
+  const rec = nbRec();
+  return nbItems().filter(function(x){ return !rec.read[x.id]; }).length;
+}
+function nbBadge(){
+  const b = document.getElementById('ibxBadge'); if(!b) return;
+  let n = 0; try { n = nbUnreadCount(); } catch(e){}
+  b.hidden = !n; b.textContent = n > 9 ? '9+' : String(n);
+}
+
+/* ---------- 3) متابعة الجديد: وظائف، سكن، وعمليات بحث محفوظة ---------- */
+function nbTrack(key, list){
+  const rec = nbRec();
+  const st = rec.seen[key] || null;
+  const now = Date.now(), cut24 = now - 86400000, cut7 = now - 7 * 86400000;
+  const fresh = [], ids = {};
+  if(!st){
+    /* أول مرة: اللي نزل في آخر 24 ساعة بس يُعد جديد، زي عدّاد الوظايف الحالي في التطبيق */
+    list.forEach(function(x){ if(x.ts >= cut24) fresh.push(x); });
+  } else {
+    const old = st.ids || {};
+    list.forEach(function(x){ if(!old[x.id]) fresh.push(x); });
+    Object.keys(old).forEach(function(id){ if(old[id] >= cut7) ids[id] = old[id]; });
+  }
+  list.forEach(function(x){ ids[x.id] = x.ts; });
+  const keys = Object.keys(ids);
+  if(keys.length > 3000){
+    keys.sort(function(a, b){ return ids[b] - ids[a]; });
+    const cut = {};
+    keys.slice(0, 3000).forEach(function(id){ cut[id] = ids[id]; });
+    rec.seen[key] = {ids:cut, at:now};
+  } else {
+    rec.seen[key] = {ids:ids, at:now};
+  }
+  return {fresh:fresh, first:!st};
+}
+function nbPl(n, one, two, few, many){
+  if(n === 1) return one;
+  if(n === 2) return two;
+  if(n >= 3 && n <= 10) return n + ' ' + few;
+  return n + ' ' + many;
+}
+function nbSummary(kind, key, tr, meta){
+  const fresh = tr.fresh;
+  if(!fresh.length) return false;
+  const rec = nbRec();
+  const id = kind + '-' + key;
+  const newest = fresh.slice().sort(function(a, b){ return b.ts - a.ts; })[0];
+  const sig = fresh.length + '|' + ((newest && newest.id) || '');
+  const cur = rec.items[id];
+  if(cur && cur.sig === sig) return false;
+  /* لو لسه مقراها بنجمع الجديد فوق القديم، ولو قريتها يبدأ العد من جديد */
+  const prev = (cur && !rec.dis[id] && !rec.read[id]) ? (cur.count || 0) : 0;
+  const count = prev + fresh.length;
+  rec.items[id] = {id:id, kind:kind, sig:sig, count:count, at:Date.now(),
+    title:meta.title(count, fresh, newest, tr.first), text:meta.text(count, fresh, newest, tr.first),
+    view:meta.view, adv:meta.adv || null};
+  delete rec.read[id]; delete rec.dis[id]; delete rec.first[id];
+  return true;
+}
+const NBI = {sig:'', items:null};
+function nbMatchIndex(){
+  const j = nbShared('jobs'), h = nbShared('housing');
+  const sig = [j ? j.length : -1, h ? h.length : -1, (j && j[0] ? j[0].id : ''), (h && h[0] ? h[0].id : '')].join('|');
+  if(NBI.items && NBI.sig === sig) return NBI.items;
+  const out = [];
+  nbMerge(j, data.jobs).forEach(function(x){
+    if(!x || x.mine) return;
+    const hay = [x.title, x.company, x.field, x.type, x.description, x.country, x.city].filter(Boolean).join(' ');
+    out.push({id:x.id, type:'job', ts:nbTsOf(x), country:x.country || '', city:x.city || '',
+      title:x.title || '', sub:[x.company, x.city].filter(Boolean).join(' · '), _h:normAr(hay)});
+  });
+  nbMerge(h, data.housing).forEach(function(x){
+    if(!x || x.mine) return;
+    const hay = [x.title, x.kind, x.description, x.price, x.country, x.city].filter(Boolean).join(' ');
+    out.push({id:x.id, type:'housing', ts:nbTsOf(x), country:x.country || '', city:x.city || '',
+      title:x.title || '', sub:[x.kind, x.city, x.price].filter(Boolean).join(' · '), _h:normAr(hay)});
+  });
+  NBI.sig = sig; NBI.items = out;
+  return out;
+}
+function nbSsScopeAllows(scope){ return !scope || scope === 'all' || scope === 'job' || scope === 'housing'; }
+function nbSsLabel(s){
+  const parts = [];
+  if(s.q) parts.push(s.q);
+  if(s.scope && s.scope !== 'all'){ try { parts.push(gsScopeLabel(s.scope)); } catch(e){} }
+  if(s.country) parts.push(s.country);
+  if(s.city) parts.push(s.city);
+  return parts.join(' · ') || 'بحث محفوظ';
+}
+function nbSsKey(s){ return nbHash([s.q || '', s.scope || 'all', s.country || '', s.city || ''].join('~')); }
+function nbSavedSearches(){
+  const rec = nbRec();
+  let changed = false;
+  const valid = {};
+  const list = advLS('gm_ss');
+  if(list.length && !nbJobsReady() && !nbHousingReady()) return false;
+  if(list.length){
+    const idx = nbMatchIndex();
+    list.forEach(function(s){
+      if(!nbSsScopeAllows(s.scope)) return;
+      const toks = gsTokens(s.q || '');
+      const country = normAr(s.country || ''), city = normAr(s.city || '');
+      /* المدينة بتتكتب عربي والإعلانات المستوردة بالإنجليزي، فبنستخدم قاموس أسماء المدن */
+      const cityAlts = city ? [city].concat((window.QT && QT[city]) || []) : [];
+      if(!toks.length && !country && !city) return;
+      const key = nbSsKey(s);
+      valid['ss-' + key] = 1;
+      const types = (s.scope === 'job') ? {job:1} : (s.scope === 'housing' ? {housing:1} : {job:1, housing:1});
+      const hits = [];
+      idx.forEach(function(x){
+        if(!types[x.type]) return;
+        if(country && normAr(x.country) !== country) return;
+        if(cityAlts.length && !cityAlts.some(function(a){ return a && normAr(x.city).indexOf(a) !== -1; })) return;
+        if(toks.length && !nbHit(x._h, toks)) return;
+        hits.push({id:x.id, ts:x.ts, it:x});
+      });
+      if(nbSummary('ss', key, nbTrack('ss|' + key, hits), {
+        title:function(n){ return 'بحثك المحفوظ «' + nbSsLabel(s) + '» فيه ' + nbPl(n, 'نتيجة جديدة', 'نتيجتان جديدتان', 'نتائج جديدة', 'نتيجة جديدة'); },
+        text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.sub ? ' — ' + newest.it.sub : '')) + (first ? ' · من آخر 24 ساعة' : ''); },
+        view:'search',
+        adv:{q:s.q || '', scope:s.scope || 'all', country:s.country || '', city:s.city || '', savedOnly:false}
+      })) changed = true;
+    });
+  }
+  Object.keys(rec.items).forEach(function(id){
+    if(rec.items[id].kind === 'ss' && !valid[id]){ delete rec.items[id]; delete rec.read[id]; delete rec.dis[id]; changed = true; }
+  });
+  return changed;
+}
+/* لازم نستنى القوائم المشتركة تخلص تحميل، وإلا نحسب الأساس على قائمة فاضية ونعتبر كل حاجة جديدة */
+function nbJobsReady(){ const l = nbShared('jobs'); return l !== null || ((data.jobs || []).length > 0); }
+function nbHousingReady(){ const l = nbShared('housing'); return l !== null || ((data.housing || []).length > 0); }
+function nbDerive(){
+  if(!data.profile) return;
+  try { if(EXT.sb && EXT.sb.SL && (EXT.sb.SL.jobsLoading || EXT.sb.SL.housingLoading)) return; } catch(e){}
+  const rec = nbRec();
+  const c = nbProfileCountry();
+  let changed = false;
+  if(c && nbJobsReady()){
+    const jobs = nbMerge(nbShared('jobs'), data.jobs)
+      .filter(function(j){ return j && j.country === c && !j.mine; })
+      .map(function(j){ return {id:j.id, ts:nbTsOf(j), it:j}; });
+    if(nbSummary('jobs', c, nbTrack('jobs|' + c, jobs), {
+      title:function(n){ return nbPl(n, 'وظيفة جديدة', 'وظيفتان جديدتان', 'وظائف جديدة', 'وظيفة جديدة') + ' في ' + c; },
+      text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.company ? ' — ' + newest.it.company : '') + (newest.it.city ? ' · ' + newest.it.city : '')) + (first ? ' · نزلت في آخر 24 ساعة' : ''); },
+      view:'jobs'
+    })) changed = true;
+  }
+  if(c && nbHousingReady()){
+    const hou = nbMerge(nbShared('housing'), data.housing)
+      .filter(function(h){ return h && h.country === c && !h.mine; })
+      .map(function(h){ return {id:h.id, ts:nbTsOf(h), it:h}; });
+    if(nbSummary('housing', c, nbTrack('housing|' + c, hou), {
+      title:function(n){ return nbPl(n, 'إعلان سكن جديد', 'إعلانان للسكن', 'إعلانات سكن جديدة', 'إعلان سكن جديد') + ' في ' + c; },
+      text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.city ? ' · ' + newest.it.city : '') + (newest.it.price ? ' · ' + newest.it.price : '')) + (first ? ' · نُشرت في آخر 24 ساعة' : ''); },
+      view:'housing'
+    })) changed = true;
+  }
+  if(nbSavedSearches()) changed = true;
+  /* تنضيف السجلات القديمة */
+  const cut = Date.now() - 90 * 86400000;
+  ['read','dis','first'].forEach(function(k){
+    Object.keys(rec[k] || {}).forEach(function(id){
+      const v = rec[k][id];
+      const ts = (typeof v === 'number') ? v : ((v && v.at) || 0);
+      if(ts && ts < cut){ delete rec[k][id]; changed = true; }
+    });
+  });
+  if(changed) nbSave();
+  NB.sig = nbSig(); NB.last = Date.now();
+}
+function nbSig(){
+  const j = nbShared('jobs'), h = nbShared('housing');
+  const ss = advLS('gm_ss').map(function(x){ return nbSsKey(x); }).join(',');
+  return [nbProfileCountry(), j ? j.length : -1, h ? h.length : -1,
+    (j && j[0] ? j[0].id : ''), (h && h[0] ? h[0].id : ''), ss].join('#');
+}
+function nbMaybeDerive(force){
+  if(!data.profile) return;
+  if(!force && nbSig() === NB.sig && (Date.now() - NB.last) < 120000) return;
+  try { nbDerive(); } catch(e){ console.warn('notif derive', e); }
+}
+function nbSchedule(ms){
+  if(NB.t) return;
+  NB.t = setTimeout(function(){
+    NB.t = null;
+    try { nbMaybeDerive(); nbBadge(); } catch(e){}
+  }, ms || 2000);
+}
+
+/* ---------- 4) الشاشة ---------- */
+EXT.views.inbox = function(){
+  try { nbMaybeDerive(); } catch(e){}
+  const rec = nbRec();
+  const all = nbItems();
+  const unread = all.filter(function(x){ return !rec.read[x.id]; });
+  const filt = state.nbFilter || 'all';
+  const list = filt === 'unread' ? unread : all;
+  let h = '<div class="container nb-page"><h1>' + ic('bell', 'ic-h') + T2('الإشعارات', 'Notifications') + '</h1>';
+  h += '<p class="muted small" style="margin:-6px 0 12px">' + T2('من بياناتك أنت: مستنداتك، وظائف وسكن جديد، وعمليات بحثك المحفوظة.', 'From your own data: documents, new jobs and housing, and your saved searches.') + '</p>';
+  if(all.length){
+    h += '<div class="nb-bar">'
+      + (unread.length ? '<button class="btn btn-primary btn-sm" type="button" data-action="x_nbAll">' + T2('تعليم الكل كمقروء', 'Mark all read') + '</button>' : '')
+      + '<button class="btn btn-ghost btn-sm" type="button" data-action="x_nbClear">' + T2('مسح الكل', 'Clear all') + '</button>'
+      + '</div>';
+    h += '<div class="chips" style="margin-bottom:12px">'
+      + '<button type="button" class="' + (filt === 'all' ? 'active' : '') + '" data-action="x_nbFilter" data-f="all">' + T2('الكل', 'All') + ' (' + all.length + ')</button>'
+      + '<button type="button" class="' + (filt === 'unread' ? 'active' : '') + '" data-action="x_nbFilter" data-f="unread">' + T2('غير مقروء', 'Unread') + ' (' + unread.length + ')</button>'
+      + '</div>';
+  }
+  if(!list.length){
+    h += '<div class="empty">' + (all.length
+      ? T2('مفيش إشعارات غير مقروءة. اضغط "الكل" تشوف الباقي.', 'Nothing unread. Tap All to see the rest.')
+      : T2('مفيش إشعارات دلوقتي. هنا هتلاقي: تنبيه قبل انتهاء مستنداتك، وظائف وسكن جديد في دولتك، نتائج جديدة في عمليات البحث اللي حفظتها، وخطوات أول 30 يوم اللي لسه فاضلة.', 'No notifications right now. Here you will find: document expiry reminders, new jobs and housing in your country, new results for your saved searches, and remaining first-30-days steps.')) + '</div>';
+  } else {
+    h += list.map(function(x){
+      const un = !rec.read[x.id];
+      return '<div class="card nb-item' + (un ? ' nb-new' : '') + '">'
+        + '<button type="button" class="nb-main" data-action="x_nbOpen" data-id="' + escapeHtml(x.id) + '">'
+        + '<span class="nb-ico" aria-hidden="true">' + ic(NB_ICON[x.kind] || 'bell') + '</span>'
+        + '<span class="nb-txt"><b>' + escapeHtml(x.title) + '</b>'
+        + (x.text ? '<span class="small muted">' + escapeHtml(x.text) + '</span>' : '')
+        + '<span class="nb-time">' + escapeHtml(timeAgo(x.at)) + (un ? ' · <b class="nb-mark">' + T2('جديد', 'new') + '</b>' : '') + '</span></span></button>'
+        + '<button type="button" class="nb-x" data-action="x_nbDel" data-id="' + escapeHtml(x.id) + '" aria-label="' + T2('حذف', 'Delete') + '">×</button>'
+        + '</div>';
+    }).join('');
+  }
+  if(!SH.session) h += '<div class="info-box">' + T2('سجّل دخولك عشان تظهر هنا مواعيد مقابلاتك.', 'Sign in to see your interview reminders here.') + '</div>';
+  h += '<div class="card nb-set"><b>' + T2('أنواع الإشعارات اللي عايز تشوفها', 'Notification types you want') + '</b><p class="small muted">' + T2('ألغِ النوع اللي مش عايزه وهيختفي من هنا ومن العدّاد.', 'Untick a type to hide it here and in the counter.') + '</p>'
+    + NB_KINDS.map(function(k){
+        return '<label class="nb-opt"><input type="checkbox" style="width:auto" data-xchange="nbKind" data-k="' + k[0] + '"' + (rec.off[k[0]] ? '' : ' checked') + '> <span>' + T2(k[1], k[2]) + '</span></label>';
+      }).join('')
+    + '<p class="small muted" style="margin-bottom:0">' + T2('كل الأنواع دي بتتحسب من بيانات التطبيق نفسه على جهازك، مفيش خدمة مدفوعة ولا إشعارات وهمية.', 'All of these come from the app\'s own data on your device. No paid service, no made-up notifications.') + '</p></div>';
   return h + '</div>';
 };
-EXT.changes.ibxKind = function(el){ const o = ibxOff(); const k = el.dataset.k; if(el.checked) delete o[k]; else o[k] = 1; try { localStorage.setItem('gm_inbox_off', JSON.stringify(o)); } catch(e){} render(); try { ibxBadge(); } catch(e){} };
-EXT.actions.x_ibxOpen = function(el){ const m = ibxRead(); m[el.id] = Date.now(); ibxSave(m); navigate(el.v); };
-EXT.actions.x_ibxAll = function(){ const m = ibxRead(); ibxItems().forEach(x => { m[x.id] = Date.now(); }); ibxSave(m); render(); };
+EXT.changes.nbKind = function(el){
+  const rec = nbRec();
+  const k = el.dataset.k;
+  if(el.checked) delete rec.off[k]; else rec.off[k] = 1;
+  nbSave(); render(); try { nbBadge(); } catch(e){}
+};
+EXT.actions.x_nbFilter = function(el){ state.nbFilter = el.dataset.f === 'unread' ? 'unread' : 'all'; render(); };
+EXT.actions.x_nbOpen = function(el){
+  const rec = nbRec();
+  const id = el.dataset.id;
+  const it = nbItems().filter(function(x){ return x.id === id; })[0];
+  rec.read[id] = Date.now(); nbSave();
+  try { nbBadge(); } catch(e){}
+  if(!it){ render(); return; }
+  if(it.kind === 'ss' && it.adv){ state.adv = Object.assign({}, it.adv); state.advSort = 'rel'; state.gsMore = {}; navigate('search'); return; }
+  if(it.kind === 'jobs'){ state.jobFilter = Object.assign({}, state.jobFilter || {}, {q:'', country:nbProfileCountry(), city:''}); state.jobLimit = 40; navigate('jobs'); return; }
+  if(it.kind === 'housing'){ state.housingFilter = Object.assign({}, state.housingFilter || {}, {q:'', country:nbProfileCountry(), city:''}); navigate('housing'); return; }
+  if(it.kind === 'f30'){ state.f30Country = nbProfileCountry(); navigate('first30'); return; }
+  navigate(it.view || 'home');
+};
+EXT.actions.x_nbDel = function(el){
+  const rec = nbRec();
+  const id = el.dataset.id;
+  const it = nbItems().filter(function(x){ return x.id === id; })[0];
+  rec.dis[id] = {at:Date.now(), sig:(it && it.sig) || ''};
+  delete rec.read[id];
+  nbSave(); render(); try { nbBadge(); } catch(e){}
+  toast('اتشال من الإشعارات', 'success');
+};
+EXT.actions.x_nbAll = function(){
+  const rec = nbRec();
+  nbItems().forEach(function(x){ rec.read[x.id] = Date.now(); });
+  nbSave(); render(); try { nbBadge(); } catch(e){}
+};
+EXT.actions.x_nbClear = function(){
+  if(!confirm('مسح كل الإشعارات الظاهرة دلوقتي؟ (هترجع تاني لو نزل جديد)')) return;
+  const rec = nbRec();
+  nbItems().forEach(function(x){ rec.dis[x.id] = {at:Date.now(), sig:x.sig || ''}; delete rec.read[x.id]; });
+  nbSave(); render(); try { nbBadge(); } catch(e){}
+  toast('اتمسحت الإشعارات', 'success');
+};
+EXT.changes.f30Done = async function(el){
+  const c = el.dataset.c, k = el.dataset.k;
+  F30.rec = F30.rec || {id:'f30', done:{}};
+  F30.rec.done = F30.rec.done || {};
+  const d = F30.rec.done[c] = F30.rec.done[c] || {};
+  if(el.checked) d[k] = Date.now(); else delete d[k];
+  try { await saveExt(F30.rec); } catch(e){}
+  render();
+  try { nbMaybeDerive(true); nbBadge(); } catch(e){}
+};
+
+/* ---------- 5) التوصيل ---------- */
 if(EXT.moreViews.indexOf('inbox') === -1) EXT.moreViews.push('inbox');
 (function(){
-  const un = window.updateNav;
-  window.updateNav = function(){ un(); try { ibxBadge(); } catch(e){} };
-  setInterval(function(){ try { ibxBadge(); if(SH.session && !AP.data && !AP.loading && !AP.failed) apLoad().then(ibxBadge); } catch(e){} }, 60000);
-  setTimeout(function(){ try { if(SH.session && !AP.data && !AP.loading) apLoad().then(ibxBadge); ibxBadge(); } catch(e){} }, 4000);
+  const st = document.createElement('style');
+  st.textContent = '.nb-item{display:flex;gap:8px;align-items:flex-start;padding:12px 12px 12px 10px;border-inline-start:4px solid transparent}'
+    + '.nb-item.nb-new{border-inline-start-color:var(--primary)}'
+    + '.nb-main{flex:1;min-width:0;display:flex;gap:10px;align-items:flex-start;text-align:start;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}'
+    + '.nb-ico{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:var(--primary-soft);color:var(--primary)}'
+    + '.nb-ico .ic{width:19px;height:19px}'
+    + '.nb-txt{display:flex;flex-direction:column;gap:3px;min-width:0}'
+    + '.nb-txt > b{font-size:14.5px;font-weight:800;line-height:1.5}'
+    + '.nb-mark{color:var(--primary);font-weight:800}'
+    + '.nb-txt .small{line-height:1.6;word-break:break-word}'
+    + '.nb-time{font-size:11.5px;color:var(--muted)}'
+    + '.nb-x{border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:8px;flex:none}'
+    + '.nb-x:hover{background:var(--soft)}'
+    + '.nb-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}'
+    + '.nb-opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}'
+    + '.f30-chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:700}'
+    + '.f30-done{opacity:.72}';
+  document.head.appendChild(st);
 })();
+(function(){
+  const prev = EXT.load;
+  EXT.load = async function(){
+    try { await prev.apply(this, arguments); } catch(e){ console.warn(e); }
+    await nbLoad();
+  };
+  const badge = window.jaUpdateBadge;
+  if(badge) window.jaUpdateBadge = function(){
+    const r = badge.apply(this, arguments);
+    try { nbBadge(); nbSchedule(2500); } catch(e){}
+    return r;
+  };
+  const ssave = window.advSaveCurrent;
+  if(ssave) window.advSaveCurrent = function(){
+    const r = ssave.apply(this, arguments);
+    try { setTimeout(function(){ nbMaybeDerive(true); nbBadge(); }, 200); } catch(e){}
+    return r;
+  };
+  /* واجهة صغيرة للاختبار الآلي (مش مستخدمة في الواجهة) */
+  window.GM_NB = {items:nbItems, derive:nbDerive, badge:nbBadge, unread:nbUnreadCount, rec:nbRec, sig:nbSig, ap:function(v){ if(arguments.length) AP.data = v; return AP.data; }};
+  setTimeout(function(){ try { nbMaybeDerive(); nbBadge(); } catch(e){} }, 6000);
+  setInterval(function(){ try { nbMaybeDerive(); nbBadge(); } catch(e){} }, 300000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) return;
+    try { nbMaybeDerive(); nbBadge(); } catch(e){}
+  });
+})();
+
 startPrayerTimer();
 setInterval(function(){ EXT.checkDocNotifs(); }, 3600000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) EXT.checkDocNotifs(); });
