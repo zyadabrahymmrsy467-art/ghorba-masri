@@ -5071,13 +5071,18 @@ function jaCountry(){
   return f.country || (data.profile && data.profile.country) || '';
 }
 function jaNotifOn(){ return !!(data.settings && data.settings.notifications && data.settings.notifications.jobs); }
+function jaPostedTs(j){
+  /* تاريخ نشر الوظيفة فقط. fetchedAt بيتغير مع كل مزامنة كل 6 ساعات، فمينفعش نقيس بيه الجديد. */
+  const v = (j && j.createdAt != null) ? j.createdAt : 0;
+  return typeof v === 'number' ? v : (Date.parse(v || '') || 0);
+}
 function jaNewList(country){
   if(!country) return [];
   const l = slList('jobs'); if(!l) return [];
   const m = jaSeenMap();
-  /* First visit: count only jobs imported in the last 24h as new, not the whole back catalog. */
+  /* أول زيارة: الوظايف اللي اتنشرت في آخر 24 ساعة بس، مش الكتالوج كله. */
   const seen = (country in m) ? m[country] : Date.now() - 86400000;
-  return l.filter(j => j.country === country && (j.fetchedAt || j.createdAt) > seen);
+  return l.filter(j => j.country === country && jaPostedTs(j) > seen);
 }
 function jaMarkSeen(country){
   if(!country) return;
@@ -5088,7 +5093,7 @@ function jaUpdateBadge(){
   let n = 0;
   if(jaNotifOn() && state.view !== 'jobs') n = jaNewList(jaCountry()).length;
   el.hidden = !n;
-  el.textContent = n > 99 ? '99+' : String(n);
+  el.textContent = n > 9 ? '9+' : String(n);
 }
 function renderJobAlertsCard(){
   if(!window.EXT || !EXT.sb) return '';
