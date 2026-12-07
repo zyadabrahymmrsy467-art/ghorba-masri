@@ -6303,10 +6303,10 @@ EXT.changes.nbKind = function(el){
   if(el.checked) delete rec.off[k]; else rec.off[k] = 1;
   nbSave(); render(); try { nbBadge(); } catch(e){}
 };
-EXT.actions.x_nbFilter = function(el){ state.nbFilter = el.dataset.f === 'unread' ? 'unread' : 'all'; render(); };
+EXT.actions.x_nbFilter = function(el){ const d = el.dataset || el; state.nbFilter = d.f === 'unread' ? 'unread' : 'all'; render(); };
 EXT.actions.x_nbOpen = function(el){
   const rec = nbRec();
-  const id = el.dataset.id;
+  const id = (el.dataset || el).id;
   const it = nbItems().filter(function(x){ return x.id === id; })[0];
   rec.read[id] = Date.now(); nbSave();
   try { nbBadge(); } catch(e){}
@@ -6319,7 +6319,7 @@ EXT.actions.x_nbOpen = function(el){
 };
 EXT.actions.x_nbDel = function(el){
   const rec = nbRec();
-  const id = el.dataset.id;
+  const id = (el.dataset || el).id;
   const it = nbItems().filter(function(x){ return x.id === id; })[0];
   rec.dis[id] = {at:Date.now(), sig:(it && it.sig) || ''};
   delete rec.read[id];
