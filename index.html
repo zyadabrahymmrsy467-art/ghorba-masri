@@ -462,6 +462,28 @@ h3{font-size:15.5px;font-weight:700}
 .search-box button{border-radius:13px;padding:0 18px;min-height:42px;background:linear-gradient(135deg,var(--brand),var(--brand-2));font-weight:700}
 :root[data-theme="dark"] .search-box button{background:linear-gradient(135deg,#0f766e,#0e8f84)}
 
+/* ---------- بحث شامل ---------- */
+.gs-box{position:relative}
+.gs-box input{min-width:0}
+.search-box button.gs-clear,:root[data-theme="dark"] .search-box button.gs-clear{background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 9px;min-height:40px;font-weight:400;box-shadow:none}
+.gs-scopes{margin:10px 0 12px}
+.gs-adv{border:1px solid var(--border);border-radius:16px;background:var(--card);padding:0 13px;margin:0 0 12px}
+.gs-adv summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:11px 0;color:var(--text2)}
+.gs-loading{margin:0 0 8px}
+.gs-group{margin:0 0 14px}
+.gs-gh{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted);margin:0 4px 7px}
+.gs-gc{background:var(--soft);color:var(--text2);border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
+.gs-item{display:flex;gap:8px;align-items:stretch;margin:0 0 8px}
+.gs-row{flex:1;min-width:0;text-align:start;display:flex;flex-direction:column;gap:3px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:11px 13px;color:var(--text);font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(12,27,30,.04)}
+.gs-row:active{transform:scale(.995)}
+.gs-badge{align-self:flex-start;font-size:11px;font-weight:800;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:2px 8px}
+.gs-t{font-weight:700;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.gs-s{font-size:12.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.gs-meta{font-size:11.5px;color:var(--muted)}
+.gs-save{align-self:center;flex:0 0 auto}
+.gs-more{width:100%;margin:0 0 2px}
+.gs-empty .chips{margin-top:10px}
+
 /* ---------- shortcut tiles ---------- */
 .shortcuts{gap:9px;margin-bottom:18px}
 .shortcuts button{
@@ -934,7 +956,7 @@ const ACTION_ICONS = {
   joinGroup:'users', saveNews:'bookmark', savePost:'bookmark', saveWorld:'bookmark', openWorldPost:'plus', openAddNews:'plus', refreshNews:'refresh', resetAdv:'refresh'
 };
 const TEXT_ICONS = [['ابدأ','check'],['بحث','search'],['تطبيق','filter'],['إرسال','send'],['نشر','send'],['إنشاء','plus'],['إضافة','plus'],['حفظ','check'],['تغيير الموقع','pin']];
-const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['أول 30 يوم','a-checklist'],['المحفوظات','a-saved'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash'],['احذر النصب','alert']];
+const HEAD_ICONS = [['من كل العالم','a-world'],['دليل الدولة','a-country'],['أول 30 يوم','a-checklist'],['المحفوظات','a-saved'],['بحث شامل','a-advsearch'],['بحث متقدم','a-advsearch'],['الدعم','a-support'],['وظائف محفوظة','a-savedlist'],['سكن محفوظ','a-savedlist'],['وظائف','a-jobs'],['الوظائف','a-jobs'],['سكن','a-housing'],['السكن','a-housing'],['المجتمع','a-community'],['المجموعات','a-groups'],['المنشورات','message'],['أخبار بلدي','a-news'],['اسأل','a-assistant'],['الأدوات','a-tools'],['الرسائل','a-messages'],['المزيد','more'],['الملف الشخصي','user'],['الإعدادات','a-settings'],['النتائج','list'],['الخادم','server'],['المظهر','palette'],['الخصوصية','a-privacy'],['الإشعارات','a-notif'],['البيانات','db'],['نصائح','info'],['إضافة مصروف','a-expenses'],['إجمالي المصروفات','a-expenses'],['إضافة مهمة','a-tasks'],['إرسال الاهتمام','thumb'],['إبلاغ','flag'],['منشور جديد','plus'],['مجموعة جديدة','plus'],['إضافة إعلان','plus'],['تغيير منطقة','pin'],['تعديل الملف','edit'],['حذف الملف','trash'],['احذر النصب','alert']];
 let _decorating = false;
 function decorateIcons(root){
   if(_decorating) return; _decorating = true;
@@ -1459,7 +1481,7 @@ function renderHome(){
     </div>
     ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
-      <input name="q" placeholder="ابحث في الوظائف والسكن والأخبار والمجتمع…" autocomplete="off" enterkeyhint="search" aria-label="بحث شامل">
+      <input name="q" placeholder="ابحث في كل التطبيق: وظائف، سكن، أدلة، نصائح…" autocomplete="off" enterkeyhint="search" aria-label="بحث شامل">
       <button type="submit">بحث</button>
     </form>
     <div class="shortcuts home6">
@@ -2122,7 +2144,7 @@ function renderMore(){
   return `
   <div class="container">
     <h1>${T2('المزيد','More')}</h1>
-    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث متقدم','Advanced search'))}
+    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
     ${group('أدواتي', 'My tools', tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
     ${group('حسابي', 'Account', tile('profile','a-user','الملف الشخصي','Profile') + tile('account','a-user','حسابي','My account') + tile('support','a-support','الدعم والمساعدة','Support and help') + tile('settings','a-settings','الإعدادات والخصوصية','Settings and privacy') + admin)}
   </div>`;
@@ -2700,7 +2722,7 @@ const FAQS = [
   ['هل المحتوى في التطبيق حقيقي؟','نعم. السكن والمجتمع ينشرها مستخدمون حقيقيون بحسابات مسجلة. الوظائف بعضها ينشره مستخدمون وبعضها مستورد من مواقع وظائف معروفة وعليه اسم المصدر ورابط الإعلان الأصلي. الأخبار عناوين حية من مواقع إخبارية. لا يوجد محتوى وهمي. وإذا لم يوجد محتوى بعد في قسم، ستجده فارغًا حتى ينشر أحد.'],
   ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). أما المستندات والمصروفات والمهام والمحفوظات وإعدادات الصلاة فتُحفظ على جهازك فقط.'],
   ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
-  ['كيف أبحث في كل الأقسام؟','افتح "بحث متقدم" من قائمة المزيد أو الرئيسية، واكتب كلمة البحث واختر النوع والدولة.'],
+  ['كيف أبحث في كل الأقسام؟','من أي صفحة اضغط أيقونة البحث فوق، أو من الرئيسية أو من المزيد. البحث بيغطي الوظائف والسكن والمجتمع والأخبار وأدلة الخدمات ونصائح المغتربين وتعلّم اللغة ودليل الدولة وأرقام الطوارئ، وتقدر تحدد الدولة أو المدينة أو النوع من "تصفية متقدمة".'],
   ['المساعد بيرد إزاي؟','المساعد مساعد ذكاء اصطناعي (Google Gemini) بيرد على أسئلتك عن الإقامة والشغل والسكن وأرقام الطوارئ. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق من السفارة والجهات الحكومية. سؤالك بيتبعت للخدمة عشان يترد عليه، فمتكتبش فيه بيانات شخصية زي الرقم القومي أو الجواز. عنده حد يومي للأسئلة لكل مستخدم.'],
   ['هل معلومات دليل الدولة رسمية؟','أرقام الطوارئ مأخوذة من مواقع حكومية رسمية ومكتوب مصدر كل رقم. باقي النصائح عامة للاسترشاد فقط، وتحقق دائمًا من السفارة والمصادر الحكومية قبل أي قرار.'],
   ['كيف أستخدم التطبيق بدون إنترنت؟','بعد أول فتح يفتح التطبيق بدون إنترنت ويعرض آخر نسخة محفوظة. النشر والأخبار الحية يحتاجان اتصالًا، ويمكن تثبيت التطبيق على الشاشة الرئيسية.'],
@@ -2714,12 +2736,22 @@ const SEARCH_PAGES = [
  ['first30','أول 30 يوم','اول شهر وصول وصلت'],['saved','المحفوظات','محفوظ مفضلة'],['tools','الأدوات والحاسبة والمهام','حاسبة مصروفات مهام ميزانية'],
  ['prayer','أوقات الصلاة والقبلة','صلاة اذان قبلة'],['apps','متابعة طلباتي','طلبات تقديم مقابلة'],['docs','مستنداتي وتذكير الانتهاء','مستندات جواز اقامة تاشيرة انتهاء'],
  ['checklists','قوائم الإجراءات','قوائم اجراءات'],['scams','احذر النصب','نصب احتيال تحذير بلاغ'],['account','حسابي','حساب حذف اسم'],
- ['profile','الملف الشخصي','ملف بيانات'],['support','الدعم والمساعدة','دعم مساعدة مشكلة تواصل'],['settings','الإعدادات والخصوصية','اعدادات خصوصية مظهر ليلي']
+ ['profile','الملف الشخصي','ملف بيانات'],['support','الدعم والمساعدة','دعم مساعدة مشكلة تواصل'],['settings','الإعدادات والخصوصية','اعدادات خصوصية مظهر ليلي'],
+ ['svc','أدلة الخدمات','دليل خدمة تصريح اقامة فيزا اوراق حكومة'],['lang','تعلّم اللغة','لغة ايطالي الماني كلمات عبارات'],
+ ['tips','نصائح للمغتربين','نصيحة نصايح ارشاد'],['inbox','الإشعارات','اشعارات تنبيه']
 ];
-Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:'all', adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
+Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:'all', gsMore:{}, adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
 
 function normAr(s){
-  return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  /* توحيد الكتابة العربية: التشكيل والتطويل، أ/إ/آ ← ا، ة ← ه، ى ← ي، ؤ/ئ، الأرقام العربية، وعلامات الترقيم كمسافة */
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[\u064B-\u0655\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); })
+    .replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); })
+    .replace(/[^\p{L}\p{N}]+/gu,' ')
+    .replace(/\s+/g,' ').trim();
 }
 /* ---- ترجمة كلمات البحث (عربي -> إنجليزي/ألماني) لأن إعلانات الوظائف المستوردة بلغة بلدها ---- */
 const QT_RAW = {
@@ -2907,31 +2939,241 @@ function renderSaved(){
   </div>`;
 }
 
-/* ---- بحث متقدم ---- */
-function advResults(){
-  const f = state.adv, q = normAr(f.q.trim()), city = normAr(f.city.trim());
-  const items = [];
-  const sbx = window.EXT && EXT.sb ? EXT.sb : null;
-  const mergeL = (shared, local) => { const seen = {}; const out = []; (shared || []).concat(local || []).forEach(x => { if(!seen[x.id]){ seen[x.id] = 1; out.push(x); } }); return out; };
-  const allJobs = mergeL(sbx ? sbx.slList('jobs') : null, data.jobs), allHousing = mergeL(sbx ? sbx.slList('housing') : null, data.housing);
-  allJobs.forEach(j => items.push({type:'job', id:j.id, title:j.title, text:[j.description, j.field, j.salary, j.type, j.company].join(' '), country:j.country, city:j.city, it:j}));
-  allHousing.forEach(h => items.push({type:'housing', id:h.id, title:h.title, text:[h.description, h.kind, h.area, h.price].join(' '), country:h.country, city:h.city, it:h}));
-  data.posts.forEach(p => items.push({type:'post', id:p.id, title:p.body, text:p.author, country:'', city:'', it:p}));
-  data.news.forEach(n => items.push({type:'news', id:n.id, title:n.title, text:n.content, country:'', city:'', it:n}));
-  data.world.forEach(w => items.push({type:'world', id:w.id, title:w.body, text:w.author + ' ' + w.kind, country:w.country, city:w.city, it:w}));
-  if(q) SEARCH_PAGES.forEach(p => items.push({type:'page', id:p[0], title:p[1], text:p[2], country:'', city:'', it:{}}));
-  const qg = q ? qGroups(f.q) : [];
-  const out = items.filter(x => {
-    if(f.scope !== 'all' && x.type !== f.scope) return false;
-    if(x.type === 'page' && (f.country || city || f.savedOnly)) return false;
-    if(f.country && x.country !== f.country) return false;
-    if(city && normAr(x.city).indexOf(city) === -1) return false;
-    if(f.savedOnly && !isSavedItem(x.type, x.id)) return false;
-    if(qg.length){ const hay = normAr([x.title, x.text, x.country, x.city].join(' ')); if(!qMatch(hay, qg)) return false; }
-    return true;
+/* ---- بحث شامل: فهرس محتوى التطبيق (وظائف، سكن، أدلة، نصائح، لغة، دليل الدولة، أخبار…) ---- */
+const GS_TYPES = {page:'قسم', job:'وظيفة', housing:'سكن', post:'منشور', news:'خبر', world:'من العالم', svc:'دليل خدمة', tip:'نصيحة', lang:'تعلّم اللغة', country:'دليل الدولة', first30:'أول 30 يوم', scam:'احذر النصب', faq:'سؤال شائع', checklist:'قائمة'};
+const GS_ORDER = ['page','svc','country','first30','tip','scam','lang','faq','checklist','job','housing','post','news','world'];
+const GS_SCOPES = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم'],['guide','الأدلة'],['tip','نصائح'],['lang','اللغة'],['page','أقسام التطبيق']];
+const GS_SCOPE_TYPES = {guide:['svc','country','first30','scam','faq']};
+const GS_PER = 5;
+const GS = {sig:'', items:null};
+const GS_QUICK = ['إقامة','سكن','وظائف','طوارئ','نصائح','إيطالي'];
+
+function gsItem(type, id, title, text, country, city, act){
+  const t = String(title || ''), x = String(text || '');
+  return {type:type, id:String(id || ''), title:t, text:x, country:country || '', city:city || '', act:act || {},
+    _t:normAr(t), _h:normAr(t + ' ' + x + ' ' + (country || '') + ' ' + (city || ''))};
+}
+function gsTokens(raw){
+  const base = qGroups(raw);
+  return base.slice(0, 6).map(function(g){
+    const alts = g.slice();
+    g.forEach(function(a){ if(a.length >= 4 && a.slice(0,2) === 'ال') alts.push(a.slice(2)); });
+    return alts.filter(Boolean);
   });
-  const tsOf = x => { const v = x.it && (x.it.createdAt || x.it.created_at || x.it.ts); const n = typeof v === 'number' ? v : Date.parse(v || ''); return isNaN(n) ? 0 : n; };
-  if(state.advSort === 'new') out.sort((a, b) => tsOf(b) - tsOf(a));
+}
+function gsTs(x){
+  const v = x && x.it && (x.it.createdAt || x.it.created_at || x.it.ts);
+  const n = typeof v === 'number' ? v : Date.parse(v || '');
+  return isNaN(n) ? 0 : n;
+}
+function gsLists(){ try { return (window.GM_LISTS ? window.GM_LISTS() : []) || []; } catch(e){ return []; } }
+function gsContentPending(){
+  try { return (!SVC.data && !SVC.failed) || (!TIPS.data && !TIPS.failed) || (!LNG.data && !LNG.failed); } catch(e){ return false; }
+}
+function gsLoadContent(){
+  try { if(!SVC.data && !SVC.failed && !SVC.loading) svcLoad(); } catch(e){}
+  try { if(!TIPS.data && !TIPS.failed && !TIPS.loading) tipsLoad(); } catch(e){}
+  try { if(!LNG.data && !LNG.failed && !LNG.loading) lngLoad(); } catch(e){}
+}
+function gsSignature(){
+  const sbx = (window.EXT && EXT.sb) ? EXT.sb : null;
+  const shared = function(k){ try { const l = (sbx && sbx.slList) ? sbx.slList(k) : null; return l ? l.length : 0; } catch(e){ return 0; } };
+  return [data.jobs.length, data.housing.length, data.posts.length, data.news.length, data.world.length,
+    shared('jobs'), shared('housing'),
+    SVC.data ? ((SVC.data.countries || []).length) : 0,
+    TIPS.data ? ((TIPS.data.sections || []).length) : 0,
+    LNG.data ? 1 : 0,
+    gsLists().length].join('|');
+}
+function gsBuild(){
+  const out = [];
+  const add = function(type, id, title, text, country, city, act){ out.push(gsItem(type, id, title, text, country, city, act)); };
+  /* 1) أقسام التطبيق */
+  SEARCH_PAGES.forEach(function(p){ add('page', p[0], p[1], p[2], '', '', {v:p[0]}); });
+  /* 2) أدلة الخدمات الرسمية (guides.json) */
+  try {
+    const cs = (SVC.data && Array.isArray(SVC.data.countries)) ? SVC.data.countries : [];
+    cs.forEach(function(c){
+      const cn = svcTxt(c && c.name_ar);
+      const list = (c && Array.isArray(c.services)) ? c.services : [];
+      list.forEach(function(s){
+        if(!s) return;
+        const title = svcTxt(s.title_ar); if(!title) return;
+        const body = [svcTxt(s.what_ar), svcTxt(s.who_ar), svcTxt(s.authority_ar)]
+          .concat(svcArr(s.stages_ar), svcArr(s.steps_ar), svcArr(s.documents_ar), [svcTxt(s.fees_ar), svcTxt(s.timing_ar)])
+          .filter(Boolean).join(' ');
+        add('svc', svcTxt(s.id) || title, cn ? cn + ' — ' + title : title, body, cn, '', {v:'svc', c:svcTxt(c.code), id:svcTxt(s.id)});
+      });
+    });
+  } catch(e){}
+  /* 3) دليل الدولة: أرقام الطوارئ وسوق العمل والسكن والإقامة */
+  try {
+    Object.keys(COUNTRY_GUIDES).forEach(function(n){
+      const g = COUNTRY_GUIDES[n] || {};
+      if(g.emergency) add('country', 'emg-' + n, 'أرقام الطوارئ في ' + n, g.emergency + ' ' + (g.srcName || ''), n, '', {v:'country', c:n});
+      if(g.jobs && g.jobs.length) add('country', 'jobs-' + n, 'الشغل في ' + n, g.jobs.join(' '), n, '', {v:'country', c:n});
+      if(g.housing && g.housing.length) add('country', 'house-' + n, 'السكن في ' + n, g.housing.join(' '), n, '', {v:'country', c:n});
+      if(g.residency && g.residency.length) add('country', 'res-' + n, 'الإقامة في ' + n, g.residency.join(' ') + ' ' + (g.immiName || ''), n, '', {v:'country', c:n});
+    });
+  } catch(e){}
+  /* 4) أول 30 يوم */
+  try {
+    Object.keys(F30_DATA).forEach(function(n){
+      F30_STEPS.forEach(function(s){
+        const l = F30_DATA[n] && F30_DATA[n][s[0]];
+        add('first30', 'f30-' + n + '-' + s[0], 'أول 30 يوم في ' + n + ' — ' + s[1], s[2] + ' ' + (l ? l.n : ''), n, '', {v:'first30', c:n});
+      });
+    });
+  } catch(e){}
+  /* 5) نصائح للمغتربين (tips.json) */
+  try {
+    const secs = (TIPS.data && Array.isArray(TIPS.data.sections)) ? TIPS.data.sections : [];
+    secs.forEach(function(s){
+      if(!s) return;
+      const title = tipEsc(s.title_ar || '') || 'نصيحة';
+      (Array.isArray(s.items) ? s.items : []).forEach(function(it, i){
+        if(!it) return;
+        add('tip', (s.id || 'tip') + '-' + i, title, (it.ar || '') + ' ' + (it.src_ar || ''), '', '', {v:'tips', id:s.id || ''});
+      });
+    });
+  } catch(e){}
+  /* 6) احذر النصب */
+  try {
+    const SC = window.GM_SCAM || {};
+    (SC.signs || []).forEach(function(s, i){ add('scam', 'sign-' + i, 'علامة نصب: ' + String(s).slice(0, 46), s, '', '', {v:'scams'}); });
+    Object.keys(SC.data || {}).forEach(function(n){
+      const rows = (SC.data[n] || []).map(function(l){ return l[0] + ' ' + l[1]; }).join(' ');
+      add('scam', 'scam-' + n, 'احذر النصب في ' + n, rows, n, '', {v:'scams', c:n});
+    });
+  } catch(e){}
+  /* 7) تعلّم اللغة (language-content.json) */
+  try {
+    lngCourses().forEach(function(c){
+      const cn = lngName(c);
+      const ccode = lngTxt(c.code || c.name_ar);
+      lngLevels(c).forEach(function(l){
+        lngArr(l.units).forEach(function(u){
+          if(!u) return;
+          const id = lngUnitId(u);
+          const vs = lngVocab(u), ss = lngSentences(u);
+          const body = [lngTxt(u.goal_ar),
+            vs.map(function(v){ return [v.target, v.ar, v.roman].filter(Boolean).join(' '); }).join(' '),
+            ss.map(function(s){ return [s.target, s.ar].filter(Boolean).join(' '); }).join(' ')].filter(Boolean).join(' ');
+          const lvl = (lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase();
+          add('lang', id, cn + (lvl ? ' ' + lvl : '') + ' — ' + (lngTxt(u.title_ar) || 'وحدة'), body, '', '', {v:'lang', c:ccode, id:id});
+        });
+      });
+      const ph = lngArr(c.phrasebook).length ? lngArr(c.phrasebook) : lngArr(LNG.data && LNG.data.phrasebook);
+      ph.forEach(function(p, i){
+        if(!p) return;
+        const target = lngTxt(p.t || p.target || p.text); if(!target) return;
+        add('lang', 'phr-' + ccode + '-' + i, lngTxt(p.ar || p.meaning_ar) || target, [target, lngTxt(p.p || p.roman), lngTxt(p.category_ar)].filter(Boolean).join(' '), '', '', {v:'lang', c:ccode, screen:'phrase'});
+      });
+    });
+  } catch(e){}
+  /* 8) الأسئلة الشائعة */
+  try {
+    FAQS.forEach(function(f, i){ add('faq', 'faq-' + i, f[0], f[1], '', '', {v:'support'}); });
+  } catch(e){}
+  /* 9) قوائم الإجراءات على الجهاز */
+  try {
+    gsLists().forEach(function(l){
+      if(!l) return;
+      add('checklist', l.id, l.title || 'قائمة', (l.items || []).map(function(i){ return i.text; }).join(' '), '', '', {v:'checklists', id:l.id});
+    });
+  } catch(e){}
+  /* 10) محتوى المستخدمين والوظائف الحقيقية */
+  try {
+    const sbx = (window.EXT && EXT.sb) ? EXT.sb : null;
+    const mergeL = function(shared, local){
+      const seen = {}, o = [];
+      (shared || []).concat(local || []).forEach(function(x){ if(x && !seen[x.id]){ seen[x.id] = 1; o.push(x); } });
+      return o;
+    };
+    mergeL(sbx && sbx.slList ? sbx.slList('jobs') : null, data.jobs).forEach(function(j){
+      if(!j) return;
+      add('job', j.id, j.title, [j.description, j.field, j.salary, j.type, j.company].join(' '), j.country, j.city, {v:'job', id:j.id});
+    });
+    mergeL(sbx && sbx.slList ? sbx.slList('housing') : null, data.housing).forEach(function(h){
+      if(!h) return;
+      add('housing', h.id, h.title, [h.description, h.kind, h.area, h.price].join(' '), h.country, h.city, {v:'housing', id:h.id});
+    });
+  } catch(e){}
+  data.posts.forEach(function(p){ if(p) add('post', p.id, p.body, p.author, '', '', {v:'cities'}); });
+  data.news.forEach(function(n){ if(n) add('news', n.id, n.title, n.content, '', '', {v:'news'}); });
+  data.world.forEach(function(w){ if(w) add('world', w.id, w.body, (w.author || '') + ' ' + (w.kind || ''), w.country, w.city, {v:'world'}); });
+  return out;
+}
+function gsIndex(){
+  const sig = gsSignature();
+  if(!GS.items || GS.sig !== sig){ GS.sig = sig; GS.items = gsBuild(); }
+  return GS.items;
+}
+function gsHit(x, toks){
+  const h = x._h;
+  for(let i = 0; i < toks.length; i++){
+    const g = toks[i]; let ok = false;
+    for(let j = 0; j < g.length; j++){ if(g[j] && h.indexOf(g[j]) !== -1){ ok = true; break; } }
+    if(!ok) return false;
+  }
+  return true;
+}
+function gsScore(x, toks){
+  const t = x._t; let s = 0;
+  const a = (toks[0] && toks[0][0]) || '';
+  if(a && t === a) s += 140;
+  else if(a && t.indexOf(a) === 0) s += 90;
+  else if(a && t.indexOf(a) !== -1) s += 60;
+  for(let i = 0; i < toks.length; i++){
+    const g = toks[i];
+    for(let j = 0; j < g.length; j++){ if(g[j] && t.indexOf(g[j]) !== -1){ s += 14; break; } }
+  }
+  return s;
+}
+function gsSnippet(text, toks){
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if(!s) return '';
+  if(!toks || !toks.length) return s.slice(0, 130);
+  const words = s.split(' ');
+  let at = -1;
+  for(let i = 0; i < words.length && at < 0; i++){
+    const w = normAr(words[i]);
+    for(let j = 0; j < toks.length; j++){
+      if(toks[j].some(function(a){ return a && w.indexOf(a) !== -1; })){ at = i; break; }
+    }
+  }
+  if(at < 0) return s.slice(0, 130);
+  const from = Math.max(0, at - 4), to = Math.min(words.length, at + 12);
+  return (from > 0 ? '… ' : '') + words.slice(from, to).join(' ') + (to < words.length ? ' …' : '');
+}
+function gsAllowed(scope){
+  if(!scope || scope === 'all') return null;
+  return GS_SCOPE_TYPES[scope] || [scope];
+}
+function advResults(){
+  const f = state.adv || {q:'', scope:'all', country:'', city:'', savedOnly:false};
+  const toks = gsTokens(f.q);
+  const country = normAr(String(f.country || '').trim());
+  const city = normAr(String(f.city || '').trim());
+  const allow = gsAllowed(f.scope || 'all');
+  if(!toks.length && !country && !city && !f.savedOnly && !allow) return [];
+  const items = gsIndex();
+  const out = [];
+  for(let i = 0; i < items.length; i++){
+    const x = items[i];
+    if(allow && allow.indexOf(x.type) === -1) continue;
+    if(country && normAr(x.country) !== country) continue;
+    if(city && normAr(x.city).indexOf(city) === -1) continue;
+    if(f.savedOnly && !isSavedItem(x.type, x.id)) continue;
+    if(toks.length && !gsHit(x, toks)) continue;
+    x._s = toks.length ? gsScore(x, toks) : 0;
+    out.push(x);
+  }
+  if(state.advSort === 'new') out.sort(function(a, b){ return gsTs(b) - gsTs(a); });
+  else out.sort(function(a, b){
+    const ga = GS_ORDER.indexOf(a.type), gb = GS_ORDER.indexOf(b.type);
+    return (ga - gb) || (b._s - a._s) || (a._t.length - b._t.length);
+  });
   return out;
 }
 /* ---- سجل البحث والمحفوظات (على هذا الجهاز فقط) ---- */
@@ -2939,56 +3181,132 @@ function advLS(k){ try { const v = JSON.parse(localStorage.getItem(k) || '[]'); 
 function advLSset(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function advRemember(q){
   q = (q || '').trim(); if(q.length < 2) return;
-  const h = advLS('gm_sh').filter(x => x !== q); h.unshift(q); advLSset('gm_sh', h.slice(0, 10));
+  const h = advLS('gm_sh').filter(function(x){ return x !== q; }); h.unshift(q); advLSset('gm_sh', h.slice(0, 10));
 }
 function advSaveCurrent(){
   const f = state.adv; if(!(f.q || '').trim() && !f.country && !f.city && f.scope === 'all'){ toast('اكتب كلمة بحث أو اختر فلتر أولًا', 'warn'); return; }
   const cur = {q:(f.q || '').trim(), scope:f.scope, country:f.country, city:f.city};
   const list = advLS('gm_ss');
-  if(list.some(x => JSON.stringify(x) === JSON.stringify(cur))){ toast('هذا البحث محفوظ بالفعل', 'warn'); return; }
+  if(list.some(function(x){ return JSON.stringify(x) === JSON.stringify(cur); })){ toast('هذا البحث محفوظ بالفعل', 'warn'); return; }
   if(list.length >= 15){ toast('وصلت للحد الأقصى (15 بحثًا محفوظًا). احذف بحثًا أولًا', 'warn'); return; }
   list.unshift(cur); advLSset('gm_ss', list); render(); toast('تم حفظ البحث', 'success');
 }
+function gsScopeLabel(k){
+  for(let i = 0; i < GS_SCOPES.length; i++){ if(GS_SCOPES[i][0] === k) return GS_SCOPES[i][1]; }
+  return '';
+}
 function advChipsHtml(){
   const ss = advLS('gm_ss'), hs = advLS('gm_sh'); let h = '';
-  const lbl = x => [x.q, x.scope && x.scope !== 'all' ? ({job:'وظائف',housing:'سكن',post:'المجتمع',news:'أخبار',world:'من العالم',page:'أقسام التطبيق'}[x.scope] || '') : '', x.country, x.city].filter(Boolean).join(' · ');
-  if(ss.length) h += '<div class="section-header"><h2>عمليات بحث محفوظة</h2></div><div class="chips wrap">' + ss.map((x, i) => '<span style="display:inline-flex;gap:2px;align-items:center"><button type="button" data-action="advApplySaved" data-i="' + i + '">' + escapeHtml(lbl(x)) + '</button><button type="button" aria-label="حذف" data-action="advDelSaved" data-i="' + i + '">×</button></span>').join('') + '</div>';
-  if(hs.length) h += '<div class="section-header"><h2>آخر عمليات البحث</h2><button type="button" class="btn btn-ghost btn-sm" data-action="advClearHist">مسح</button></div><div class="chips wrap">' + hs.map((x, i) => '<button type="button" data-action="advApplyHist" data-i="' + i + '">' + escapeHtml(x) + '</button>').join('') + '</div><div class="muted small">يُحفظ السجل والمحفوظات على هذا الجهاز فقط.</div>';
+  const lbl = function(x){ return [x.q, x.scope && x.scope !== 'all' ? gsScopeLabel(x.scope) : '', x.country, x.city].filter(Boolean).join(' · '); };
+  if(ss.length) h += '<div class="section-header"><h2>عمليات بحث محفوظة</h2></div><div class="chips wrap">' + ss.map(function(x, i){
+    return '<span style="display:inline-flex;gap:2px;align-items:center"><button type="button" data-action="advApplySaved" data-i="' + i + '">' + escapeHtml(lbl(x)) + '</button><button type="button" aria-label="حذف" data-action="advDelSaved" data-i="' + i + '">×</button></span>';
+  }).join('') + '</div>';
+  if(hs.length) h += '<div class="section-header"><h2>آخر عمليات البحث</h2><button type="button" class="btn btn-ghost btn-sm" data-action="advClearHist">مسح</button></div><div class="chips wrap">' + hs.map(function(x, i){
+    return '<button type="button" data-action="advApplyHist" data-i="' + i + '">' + escapeHtml(x) + '</button>';
+  }).join('') + '</div><div class="muted small">يُحفظ السجل والمحفوظات على هذا الجهاز فقط.</div>';
   return h;
 }
-function advRow(x){
-  if(x.type === 'page') return `<div class="card"><span class="badge type-badge">قسم</span><p style="margin:6px 0 2px"><strong>${escapeHtml(x.title)}</strong></p><div class="row" style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" data-view="${escapeHtml(x.id)}">فتح</button></div></div>`;
-  const act = {job:'saveJob', housing:'saveHousing', news:'saveNews', post:'savePost', world:'saveWorld'}[x.type];
-  const open = x.type === 'job' ? 'openJobDetail' : x.type === 'housing' ? 'openHousingDetail' : '';
-  return `
-  <div class="card">
-    <span class="badge type-badge">${SAVE_TYPES[x.type]}</span>${demoBadge(x.it)}
-    <p style="margin:6px 0 2px"><strong>${escapeHtml(String(x.title).slice(0, 140))}</strong></p>
-    <p class="muted small">${[x.country, x.city].filter(Boolean).map(escapeHtml).join(' — ')}${x.type === 'news' || x.type === 'post' ? escapeHtml(String(x.text||'').slice(0, 100)) : ''}</p>
-    <div class="row" style="margin-top:8px">
-      ${open ? '<button class="btn btn-primary btn-sm" type="button" data-action="' + open + '" data-id="' + escapeHtml(x.id) + '">التفاصيل</button>' : ''}
-      ${saveBtn(act, x.id, x.type)}
-    </div>
-  </div>`;
+function gsOpen(el){
+  const v = (el && el.v) || '';
+  try {
+    if(v === 'svc'){ if(el.c) SVC.country = el.c; SVC.open = el.id || ''; navigate('svc'); return; }
+    if(v === 'tips'){ TIPS.open = el.id || ''; navigate('tips'); return; }
+    if(v === 'lang'){
+      if(el.c) LNG.course = el.c;
+      LNG.quiz = null;
+      if(el.screen === 'phrase'){ LNG.screen = 'phrase'; LNG.unit = ''; }
+      else if(el.id){ LNG.unit = el.id; LNG.screen = 'unit'; }
+      else { LNG.unit = ''; LNG.screen = 'list'; }
+      navigate('lang'); return;
+    }
+    if(v === 'country'){ state.guideCountry = el.c || ''; navigate('country'); return; }
+    if(v === 'first30'){ state.f30Country = el.c || ''; navigate('first30'); return; }
+    if(v === 'scams'){ if(el.c) state.scamCountry = el.c; navigate('scams'); return; }
+    if(v === 'checklists'){ state.openList = el.id || null; navigate('checklists'); return; }
+    if(v === 'job'){ showJobDetail(el.id); return; }
+    if(v === 'housing'){ showHousingDetail(el.id); return; }
+    if(v === 'world'){ state.worldCountry = el.c || ''; navigate('world'); return; }
+    navigate(v || 'home');
+  } catch(e){ try { navigate(v || 'home'); } catch(e2){} }
+}
+function gsAttrs(a){
+  a = a || {};
+  return ' data-v="' + escapeHtml(a.v || '') + '"'
+    + (a.id ? ' data-id="' + escapeHtml(String(a.id)) + '"' : '')
+    + (a.c ? ' data-c="' + escapeHtml(String(a.c)) + '"' : '')
+    + (a.screen ? ' data-screen="' + escapeHtml(String(a.screen)) + '"' : '');
+}
+function gsSaveBtn(x){
+  const map = {job:'saveJob', housing:'saveHousing', news:'saveNews', post:'savePost', world:'saveWorld'};
+  const act = map[x.type]; if(!act) return '';
+  return '<button type="button" class="btn btn-ghost btn-sm gs-save" data-action="' + act + '" data-id="' + escapeHtml(x.id) + '">' + (isSavedItem(x.type, x.id) ? 'ملغي' : 'حفظ') + '</button>';
+}
+function advRow(x, toks){
+  const meta = [x.country, x.city].filter(Boolean).join(' · ');
+  const inner = '<button type="button" class="gs-row" data-action="gsOpen"' + gsAttrs(x.act) + '>'
+    + '<span class="gs-badge">' + escapeHtml(GS_TYPES[x.type] || '') + '</span>'
+    + '<span class="gs-t" dir="auto">' + escapeHtml(String(x.title || '').slice(0, 150)) + '</span>'
+    + (x.text ? '<span class="gs-s" dir="auto">' + escapeHtml(gsSnippet(x.text, toks)) + '</span>' : '')
+    + (meta ? '<span class="gs-meta">' + escapeHtml(meta) + '</span>' : '')
+    + '</button>';
+  const sv = gsSaveBtn(x);
+  return sv ? '<div class="gs-item">' + inner + sv + '</div>' : inner;
 }
 function advResHtml(res){
-  return '<div class="section-header"><h2>النتائج (' + res.length + ')</h2></div>' + (res.length ? res.slice(0, 100).map(advRow).join('') + (res.length > 100 ? '<div class="muted small" style="text-align:center">أول 100 نتيجة. ضيّق البحث لنتائج أدق.</div>' : '') : '<div class="empty">لا توجد نتائج مطابقة.</div>');
+  const f = state.adv || {};
+  const toks = gsTokens(f.q);
+  const total = res.length;
+  const load = gsContentPending() ? '<div class="muted small gs-loading">' + T2('جارٍ تحميل الأدلة والنصائح ومحتوى اللغة…','Loading guides, tips and language content…') + '</div>' : '';
+  if(!total){
+    if(!toks.length && !f.country && !f.city && !f.savedOnly && (!f.scope || f.scope === 'all')){
+      return load + '<div class="gs-empty"><p class="muted">' + T2('اكتب كلمة واحدة على الأقل. البحث بيغطي كل حاجة في التطبيق: الوظائف، السكن، أدلة الخدمات، نصائح المغتربين، تعلّم اللغة، دليل الدولة، أرقام الطوارئ، والأخبار.', 'Type at least one word. Search covers everything in the app: jobs, housing, service guides, expat tips, language lessons, the country guide, emergency numbers and news.') + '</p>'
+        + '<div class="chips wrap">' + GS_QUICK.map(function(q){ return '<button type="button" data-action="gsQuick" data-q="' + escapeHtml(q) + '">' + escapeHtml(q) + '</button>'; }).join('') + '</div></div>';
+    }
+    return load + '<div class="empty">' + T2('لا توجد نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلتر.', 'No matches. Try a shorter word or remove the filter.') + '</div>';
+  }
+  const groups = {};
+  res.forEach(function(x){ (groups[x.type] = groups[x.type] || []).push(x); });
+  let h = load + '<div class="section-header"><h2>' + T2('النتائج', 'Results') + ' (' + total + ')</h2></div>';
+  GS_ORDER.forEach(function(t){
+    const list = groups[t]; if(!list || !list.length) return;
+    const more = !!(state.gsMore && state.gsMore[t]);
+    const shown = more ? list.slice(0, 60) : list.slice(0, GS_PER);
+    h += '<div class="gs-group"><div class="gs-gh"><span>' + escapeHtml(GS_TYPES[t] || '') + '</span><span class="gs-gc">' + list.length + '</span></div>'
+      + shown.map(function(x){ return advRow(x, toks); }).join('')
+      + (!more && list.length > shown.length ? '<button type="button" class="btn btn-ghost btn-sm gs-more" data-action="gsMore" data-t="' + escapeHtml(t) + '">' + T2('عرض', 'Show') + ' ' + (list.length - shown.length) + ' ' + T2('نتيجة أخرى', 'more') + '</button>' : '')
+      + '</div>';
+  });
+  if(total > 400) h += '<p class="muted small" style="text-align:center">' + T2('النتائج كتير، جرّب كلمة أدق عشان توصل أسرع.', 'Lots of matches. Try a more specific word.') + '</p>';
+  return h;
 }
-(function(){ let tm = null;
+function gsRefresh(){
+  const box = document.getElementById('advRes');
+  if(box) box.innerHTML = advResHtml(advResults());
+}
+function gsSyncForm(form){
+  try {
+    const fd = new FormData(form);
+    const g = function(k){ return (fd.get(k) || '').toString().trim(); };
+    state.adv = {q:g('q'), scope:(state.adv && state.adv.scope) || 'all', country:g('country'), city:g('city'), savedOnly:fd.get('savedOnly') === 'on'};
+    const so = form.querySelector('[name="sort"]');
+    if(so) state.advSort = so.value === 'new' ? 'new' : 'rel';
+  } catch(e){}
+}
+(function(){
+  let tm = null;
   document.addEventListener('input', function(e){
-    const f = e.target && e.target.form; if(!f || f.dataset.form !== 'advSearch' || e.target.name !== 'q') return;
-    clearTimeout(tm); tm = setTimeout(function(){
-      const fd = new FormData(f); const g = k => (fd.get(k) || '').toString().trim();
-      state.adv = {q:g('q'), scope:g('scope') || 'all', country:g('country'), city:g('city'), savedOnly:fd.get('savedOnly') === 'on'};
-      state.advSort = g('sort') === 'new' ? 'new' : 'rel';
-      try { const dl = document.getElementById('advSug'); const qq = normAr(g('q')); if(dl && qq.length >= 2){ const seen = {}; const sug = []; advResults().forEach(x => { const t = String(x.title || '').trim().slice(0, 60); if(t && x.type !== 'page' && !seen[t] && sug.length < 6){ seen[t] = 1; sug.push(t); } }); dl.innerHTML = advLS('gm_sh').concat(sug).map(x => '<option value="' + escapeHtml(x) + '">').join(''); } } catch(e){}
-      const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults());
-    }, 250);
+    const f = e.target && e.target.form;
+    if(!f || f.dataset.form !== 'advSearch' || e.target.name !== 'q') return;
+    clearTimeout(tm);
+    const cb = f.querySelector('.gs-clear');
+    if(cb) cb.style.display = (e.target.value || '').trim() ? '' : 'none';
+    tm = setTimeout(function(){ gsSyncForm(f); state.gsMore = {}; gsRefresh(); }, 220);
   });
 })();
 document.addEventListener('change', function(e){
-  const t = e.target; if(!t || !t.form || t.form.dataset.form !== 'advSearch') return;
-  if(t.name === 'sort'){ state.advSort = t.value === 'new' ? 'new' : 'rel'; const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults()); }
+  const t = e.target;
+  if(!t || !t.form || t.form.dataset.form !== 'advSearch' || t.name === 'q') return;
+  gsSyncForm(t.form); gsRefresh();
 });
 function advLoadShared(){
   const sbx = window.EXT && EXT.sb ? EXT.sb : null; if(!sbx) return false;
@@ -2998,35 +3316,50 @@ function advLoadShared(){
     let n = 0; state._advPoll = setInterval(function(){
       n++; const done = sbx.slList('jobs') && sbx.slList('housing');
       if(state.view !== 'search'){ clearInterval(state._advPoll); state._advPoll = null; return; }
-      if(done || n > 40){ clearInterval(state._advPoll); state._advPoll = null; const box = document.getElementById('advRes'); if(box) box.innerHTML = advResHtml(advResults()); }
+      if(done || n > 40){ clearInterval(state._advPoll); state._advPoll = null; gsRefresh(); }
     }, 500);
   }
   return pending;
 }
+/* بناء فهرس البحث في وقت فراغ المتصفح، عشان أول بحث يفتح بسرعة على الموبايل */
+(function(){
+  const warm = function(){ try { if(!GS.items) gsIndex(); } catch(e){} };
+  const go = function(){ try { if(window.requestIdleCallback) requestIdleCallback(warm, {timeout: 5000}); else warm(); } catch(e){ warm(); } };
+  setTimeout(go, 3000);
+})();
 function renderAdvSearch(){
   const f = state.adv;
-  const advPending = advLoadShared();
+  gsLoadContent();
+  const pending = advLoadShared() || gsContentPending();
   const res = advResults();
-  const scopes = [['all','الكل'],['job','وظائف'],['housing','سكن'],['post','المجتمع'],['news','أخبار'],['world','من العالم'],['page','أقسام التطبيق']];
+  const scopeChips = GS_SCOPES.map(function(s){
+    return '<button type="button" class="' + (f.scope === s[0] ? 'active' : '') + '" data-action="gsScope" data-s="' + s[0] + '">' + s[1] + '</button>';
+  }).join('');
   return `
-  <div class="container">
-    <h1>بحث شامل</h1>
-    <form class="field-box" data-form="advSearch">
-      <label class="field"><span>كلمة البحث</span><input name="q" value="${escapeHtml(f.q)}" list="advSug" placeholder="مثال: شقة، مهندس، برلين" autocomplete="off"><datalist id="advSug">${advLS('gm_sh').map(x => '<option value="' + escapeHtml(x) + '">').join('')}</datalist></label>
-      <div class="row">
-        <label class="field" style="flex:1;min-width:130px"><span>النوع</span><select name="scope">${scopes.map(s => '<option value="' + s[0] + '"' + (f.scope === s[0] ? ' selected' : '') + '>' + s[1] + '</option>').join('')}</select></label>
-        <label class="field" style="flex:1;min-width:130px"><span>الدولة</span><input name="country" list="advCountries" value="${escapeHtml(f.country)}" placeholder="أي دولة" autocomplete="off"><datalist id="advCountries">${COUNTRIES.map(c => '<option value="' + escapeHtml(c) + '"></option>').join('')}</datalist></label>
-        <label class="field" style="flex:1;min-width:130px"><span>المدينة</span><input name="city" value="${escapeHtml(f.city)}" placeholder="أي مدينة" autocomplete="off"></label>
+  <div class="container gs-page">
+    <h1>${T2('بحث شامل','Search')}</h1>
+    <form data-form="advSearch" role="search">
+      <div class="search-box gs-box">
+        <input name="q" value="${escapeHtml(f.q)}" placeholder="${T2('ابحث في كل التطبيق…','Search everything…')}" autocomplete="off" enterkeyhint="search" aria-label="${T2('بحث شامل','Global search')}" dir="auto">
+        <button type="button" class="gs-clear" data-action="gsClear" aria-label="${T2('مسح','Clear')}"${f.q ? '' : ' style="display:none"'}>×</button>
+        <button type="submit">${T2('بحث','Search')}</button>
       </div>
-      <label class="field"><span>الترتيب</span><select name="sort"><option value="rel"${state.advSort !== 'new' ? ' selected' : ''}>الأنسب</option><option value="new"${state.advSort === 'new' ? ' selected' : ''}>الأحدث</option></select></label>
-      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>المحفوظات فقط</span></label>
-      <div class="row"><button type="submit" class="btn btn-primary">بحث</button><button type="button" class="btn btn-ghost" data-action="resetAdv">إعادة التعيين</button><button type="button" class="btn btn-ghost" data-action="advSaveSearch">حفظ هذا البحث</button></div>
+      <div class="chips wrap gs-scopes">${scopeChips}</div>
+      <details class="gs-adv"${(f.country || f.city || f.savedOnly) ? ' open' : ''}>
+        <summary>${T2('تصفية متقدمة','Advanced filters')}</summary>
+        <div class="row" style="margin-top:6px">
+          <label class="field" style="flex:1;min-width:130px"><span>${T2('الدولة','Country')}</span><input name="country" list="advCountries" value="${escapeHtml(f.country)}" placeholder="${T2('أي دولة','Any country')}" autocomplete="off"><datalist id="advCountries">${COUNTRIES.map(function(c){ return '<option value="' + escapeHtml(c) + '"></option>'; }).join('')}</datalist></label>
+          <label class="field" style="flex:1;min-width:130px"><span>${T2('المدينة','City')}</span><input name="city" value="${escapeHtml(f.city)}" placeholder="${T2('أي مدينة','Any city')}" autocomplete="off"></label>
+        </div>
+        <label class="field"><span>${T2('الترتيب','Sort')}</span><select name="sort"><option value="rel"${state.advSort !== 'new' ? ' selected' : ''}>${T2('الأنسب','Best match')}</option><option value="new"${state.advSort === 'new' ? ' selected' : ''}>${T2('الأحدث','Newest')}</option></select></label>
+        <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px"><input type="checkbox" name="savedOnly" style="width:auto"${f.savedOnly ? ' checked' : ''}> <span>${T2('المحفوظات فقط','Saved only')}</span></label>
+        <div class="row" style="margin-bottom:10px"><button type="button" class="btn btn-ghost btn-sm" data-action="advSaveSearch">${T2('حفظ هذا البحث','Save this search')}</button><button type="button" class="btn btn-ghost btn-sm" data-action="resetAdv">${T2('إعادة التعيين','Reset')}</button></div>
+      </details>
     </form>
-    ${advChipsHtml()}
-    ${advPending ? '<div class="muted small" style="margin-top:8px">جاري تحميل الوظائف والسكن المشتركة... ستظهر نتائجها تلقائيًا.</div>' : ''}<div id="advRes">${advResHtml(res)}</div>
+    ${f.q ? '' : advChipsHtml()}
+    <div id="advRes">${advResHtml(res)}</div>
   </div>`;
 }
-
 /* ---- الدعم والمساعدة ---- */
 function renderSupport(){
   const fb = data.feedback.slice().sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
@@ -3065,7 +3398,8 @@ async function handleNewForm(form, formType){
     data.world = await storeGetAll('world');
     closeModal(); state.worldCountry = ''; render(); toast('تم النشر', 'success');
   } else if(formType === 'advSearch'){
-    state.adv = {q:s('q'), scope:s('scope') || 'all', country:s('country'), city:s('city'), savedOnly:fd.get('savedOnly') === 'on'};
+    state.adv = {q:s('q'), scope:(state.adv && state.adv.scope) || 'all', country:s('country'), city:s('city'), savedOnly:fd.get('savedOnly') === 'on'};
+    state.gsMore = {};
     state.advSort = s('sort') === 'new' ? 'new' : 'rel'; advRemember(s('q'));
     render();
   } else if(formType === 'support'){
@@ -3101,6 +3435,11 @@ async function handleNewAction(action, el){
     case 'advDelSaved': { const l = advLS('gm_ss'); l.splice(+el.i, 1); advLSset('gm_ss', l); render(); return true; }
     case 'advApplyHist': { const x = advLS('gm_sh')[+el.i]; if(x){ state.adv = {q:x, scope:'all', country:'', city:'', savedOnly:false}; render(); } return true; }
     case 'advClearHist': advLSset('gm_sh', []); render(); return true;
+    case 'gsScope': state.adv = Object.assign({}, state.adv, {scope:el.s || 'all'}); state.gsMore = {}; render(); return true;
+    case 'gsQuick': state.adv = Object.assign({}, state.adv, {q:el.q || ''}); state.gsMore = {}; render(); return true;
+    case 'gsClear': state.adv = Object.assign({}, state.adv, {q:'', country:'', city:'', savedOnly:false}); state.gsMore = {}; render(); return true;
+    case 'gsMore': state.gsMore = Object.assign({}, state.gsMore); state.gsMore[el.t] = true; gsRefresh(); return true;
+    case 'gsOpen': gsOpen(el); return true;
     case 'resetAdv': state.adv = {q:'', scope:'all', country:'', city:'', savedOnly:false}; render(); return true;
     case 'deleteFeedback': await storeDelete('feedback', el.id); data.feedback = await storeGetAll('feedback'); render(); toast('تم الحذف', 'success'); return true;
   }
@@ -3896,6 +4235,7 @@ Object.assign(ICONS, {
 });
 const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
+window.GM_LISTS = function(){ return (X && X.lists) ? X.lists : []; };
 EXT.X = X;
 EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc','lang'];
 const esc = escapeHtml;
@@ -5079,6 +5419,7 @@ const SCAM_DATA = {
  'أستراليا': [['تحذير','تحذيرات نصب الوظائف والتوظيف - Scamwatch الحكومية','https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams'],['بلاغ','الإبلاغ عن جريمة إلكترونية - ReportCyber','https://www.cyber.gov.au/report-and-recover/report']],
  'تركيا': [['بلاغ','تقديم شكوى رسمية - مركز اتصال رئاسة الجمهورية CİMER','https://www.cimer.gov.tr/'],['بلاغ','الإبلاغ عن روابط وحوادث الاحتيال الإلكتروني - USOM','https://www.usom.gov.tr/ihbar']]
 };
+window.GM_SCAM = {signs: SCAM_SIGNS, data: SCAM_DATA};
 EXT.views.scams = function(){
   const names = Object.keys(SCAM_DATA);
   let c = state.scamCountry;
@@ -5170,7 +5511,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '95';
+window.GM_BUILD = '96';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -5190,7 +5531,7 @@ EXT.views.services = function(){
   const b = (v, ic_, ar, en) => '<button data-view="' + v + '" type="button"><span data-ic="' + ic_ + '"></span><span>' + T2(ar, en) + '</span></button>';
   return '<div class="container"><h1>' + T2('خدمات الغربة','Ghorba services') + '</h1><p class="muted">' + T2('كل أدوات التطبيق في مكان واحد.','All the app tools in one place.') + '</p>' +
    '<div class="section-header"><h2>' + T2('معلومات وإرشاد','Information and guidance') + '</h2></div><div class="shortcuts">' + b('tips','a-guides','نصائح للمغتربين','Tips for expats') + b('svc','a-guides','أدلة الخدمات خطوة بخطوة','Service guides step by step') + b('lang','a-docs','تعلّم اللغة الإيطالي والألماني','Learn Italian and German') + b('assistant','a-assistant','المساعد','Assistant') + b('country','a-country','دليل الدولة','Country guide') + b('first30','a-checklist','أول 30 يوم','First 30 days') + b('scams','a-scams','احذر النصب','Beware of scams') + b('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + b('world','a-world','من كل العالم','From around the world') + '</div>' +
-   '<div class="section-header"><h2>' + T2('أدواتي','My tools') + '</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة','Prayer and Qibla') + b('docs','a-docs','مستنداتي','My documents') + b('apps','a-apps','متابعة طلباتي','Track my applications') + b('saved','a-saved','المحفوظات','Saved') + b('tools','a-tools','الأدوات والمهام','Tools and tasks') + b('search','a-advsearch','بحث متقدم','Advanced search') + '</div></div>';
+   '<div class="section-header"><h2>' + T2('أدواتي','My tools') + '</h2></div><div class="shortcuts">' + b('prayer','a-prayer','الصلاة والقبلة','Prayer and Qibla') + b('docs','a-docs','مستنداتي','My documents') + b('apps','a-apps','متابعة طلباتي','Track my applications') + b('saved','a-saved','المحفوظات','Saved') + b('tools','a-tools','الأدوات والمهام','Tools and tasks') + b('search','a-advsearch','بحث شامل','Search') + '</div></div>';
 };
 /* الخريطة: الكود يتحمّل عند فتح القسم فقط */
 EXT.views.map = function(){
@@ -6248,6 +6589,7 @@ async function svcLoad(){
   } finally {
     SVC.loading = false;
     if(state.view === 'svc') render();
+    try { if(state.view === 'search') gsRefresh(); } catch(e){}
   }
 }
 function svcCountries(){
@@ -6546,6 +6888,7 @@ async function lngLoad(){
   } finally {
     LNG.loading = false;
     if(state.view === 'lang') render();
+    try { if(state.view === 'search') gsRefresh(); } catch(e){}
   }
 }
 function lngQuizStart(u){
@@ -6800,6 +7143,7 @@ async function tipsLoad(){
   } catch(e){ TIPS.failed = true; }
   TIPS.loading = false;
   try { if(state.view === 'tips') render(); } catch(e){}
+  try { if(state.view === 'search') gsRefresh(); } catch(e){}
 }
 EXT.views.tips = function(){
   const en = (typeof gmEn === 'function') && gmEn();
