@@ -15,7 +15,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('co
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>غربة مصري — قريب من بلدك، أينما كنت</title>
-<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=90"><\/script>');}}catch(e){}</script>
+<script>try{if(localStorage.getItem("gm_lang")==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr";document.write('<script src="i18n-en.js?v=92"><\/script>');}}catch(e){}</script>
 <style>
 :root{
   --bg:#f4f6f8;--card:#fff;--primary:#0f766e;--primary-d:#0b5d57;
@@ -1072,7 +1072,7 @@ el.querySelector(".gw-skip").addEventListener("click",close);
 </header>
 
 <div id="gmOff" class="gm-off" role="status" aria-live="polite" hidden></div>
-<script>/*gmLangBtnLabel*/try{var _lb=document.getElementById("gmLangBtn");if(_lb)_lb.textContent=(document.documentElement.lang==="en")?"\u0639":"EN";}catch(e){}</script>
+<script>/*gmLangBtnLabel*/try{var _lb=document.getElementById("gmLangBtn");var _isEn=document.documentElement.lang==="en";if(_lb){_lb.textContent=_isEn?"\u0639":"EN";_lb.setAttribute("aria-label",_isEn?"Switch to Arabic":"Change language");}}catch(e){}</script>
 
 <main id="app"></main>
 
@@ -1784,7 +1784,7 @@ function renderHome(){
     </div>
     ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
-      <input name="q" placeholder="${T2('ابحث في كل التطبيق: وظائف، سكن، أدلة، نصائح…','Search the whole app: jobs, housing, guides, tips…')}" autocomplete="off" enterkeyhint="search" aria-label="${T2('بحث شامل','Global search')}">
+      <input name="q" placeholder="${T2('ابحث في كل التطبيق: وظائف، سكن، أدلة، نصائح…','Search everything…')}" autocomplete="off" enterkeyhint="search" aria-label="${T2('بحث شامل','Global search')}">
       <button type="submit">بحث</button>
     </form>
     <div class="shortcuts home6">
@@ -5825,7 +5825,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '98';
+window.GM_BUILD = '99';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
