@@ -716,6 +716,306 @@ html[dir=ltr] .hero-ava{font-size:20px}
 #gmWelcome .gw-next{border:0;background:var(--primary,#0f766e);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:12px 26px;border-radius:14px;cursor:pointer;min-width:110px}
 @media (prefers-reduced-motion:reduce){#gmSplash img,#gmSplash .gm-sp-name,#gmSplash .gm-sp-tag{animation:none}}
 </style>
+<!--GMDESIGN-->
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cairo-latin.woff2" crossorigin>
+<style id="gmDesign">
+/* ================= Design pass (v98) =================
+   One coherent layer on top of the existing styles: type scale, spacing,
+   surfaces, states. Same identity (teal), same structure. */
+
+@font-face{
+  font-family:'Cairo';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url(fonts/cairo-arabic.woff2) format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+1EE00-1EEBB;
+}
+@font-face{
+  font-family:'Cairo';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url(fonts/cairo-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --font-ui:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif;
+  --fs-11:11px;--fs-12:12.5px;--fs-13:13.5px;--fs-14:14.5px;--fs-15:15px;
+  --fs-17:17px;--fs-19:19px;--fs-22:22px;--fs-26:26px;
+  --r-sm:10px;--r:14px;--r-lg:18px;--r-xl:22px;
+  --line-1:rgba(15,23,42,.07);
+  --line-2:rgba(15,23,42,.12);
+  --shadow-1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.05);
+  --shadow-2:0 4px 14px rgba(16,24,40,.07);
+  --shadow-3:0 14px 34px rgba(13,148,136,.22);
+  --radius:var(--r-lg);
+}
+:root[data-theme="dark"]{
+  --bg:#0c1214;--card:#151d21;--line-1:rgba(255,255,255,.07);--line-2:rgba(255,255,255,.12);
+  --shadow-1:0 1px 2px rgba(0,0,0,.35);--shadow-2:0 6px 18px rgba(0,0,0,.4);
+  --shadow-3:0 14px 34px rgba(0,0,0,.45);
+}
+
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-ui);
+  font-size:var(--fs-15);
+  line-height:1.7;
+  letter-spacing:0;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[dir=ltr] body{font-family:var(--font-ui);letter-spacing:0}
+h1{font-size:var(--fs-26);font-weight:800;line-height:1.28;letter-spacing:-.2px;margin:0 0 10px}
+h2{font-size:var(--fs-19);font-weight:800;line-height:1.35;margin:22px 0 10px}
+h3{font-size:var(--fs-17);font-weight:700;line-height:1.4;margin:16px 0 8px}
+p{margin:0 0 10px}
+.muted{font-size:var(--fs-13);color:var(--muted);line-height:1.7}
+.small{font-size:var(--fs-12);line-height:1.65}
+.container{padding:16px 16px 10px;max-width:760px}
+a{color:var(--primary);text-decoration:none;font-weight:600}
+a:active{opacity:.7}
+
+/* ---- top bar ---- */
+.topbar{
+  padding:9px 14px;min-height:56px;gap:8px;
+  background:linear-gradient(120deg,#0f766e,#0d9488 58%,#14b8a6);
+  box-shadow:0 4px 18px rgba(13,148,136,.22);
+}
+:root[data-theme="dark"] .topbar{background:linear-gradient(120deg,#0b2e2b,#0d3d3a 60%,#0f4f4a)}
+.brand{font-size:var(--fs-19);font-weight:800;letter-spacing:0;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-mark{width:30px;height:30px;flex:none}
+html[dir=ltr] .brand{font-size:var(--fs-17);letter-spacing:0}
+.topbar-actions{gap:6px;flex:none}
+.icon-btn{width:35px;height:35px;border-radius:11px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);font-size:15px;transition:background .15s,transform .1s}
+.icon-btn:active{background:rgba(255,255,255,.3);transform:scale(.94)}
+.icon-btn .ic{width:19px;height:19px}
+.lang-pill{
+  width:auto;min-width:40px;padding:0 11px;height:35px;border-radius:999px;
+  font-size:12.5px;font-weight:800;letter-spacing:.4px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);
+}
+@media(max-width:360px){.brand{font-size:16px}.brand-mark{width:26px;height:26px}.icon-btn{width:32px;height:32px}.topbar{padding:8px 10px;gap:6px}.topbar-actions{gap:5px}}
+
+/* ---- hero ---- */
+.hero{
+  border-radius:var(--r-xl);padding:18px;margin-bottom:16px;
+  background:linear-gradient(135deg,#0f766e,#0d9488 55%,#1fb3a1);
+  box-shadow:var(--shadow-3);
+}
+.hero h1{font-size:var(--fs-22);font-weight:800;margin:0 0 4px}
+.hero .muted{color:rgba(255,255,255,.9);font-size:var(--fs-13)}
+.hero-ava{width:52px;height:52px;border-radius:16px;font-size:20px}
+.hero .btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);color:#fff;min-height:40px;font-size:var(--fs-13)}
+.hero .btn:active{background:rgba(255,255,255,.3)}
+.hero-logo{width:104px;height:104px;border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+
+/* ---- surfaces ---- */
+.card{
+  background:var(--card);border:1px solid var(--line-1);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-1);padding:16px;margin-bottom:14px;
+}
+.card>h2:first-child,.card>h3:first-child{margin-top:0}
+.card>:last-child{margin-bottom:0}
+
+/* ---- buttons ---- */
+.btn{min-height:44px;border-radius:12px;font-weight:700;font-size:var(--fs-14);padding:10px 16px;gap:7px}
+.btn-sm{min-height:36px;font-size:var(--fs-13);padding:7px 13px;border-radius:11px}
+.btn-primary{background:var(--primary);box-shadow:0 2px 8px rgba(15,118,110,.25)}
+.btn-ghost{background:var(--soft);color:var(--text);border:1px solid var(--line-1)}
+.btn-danger{background:var(--danger);box-shadow:0 2px 8px rgba(220,38,38,.22)}
+.btn:disabled{opacity:.55}
+
+/* ---- form controls ---- */
+.field{margin-bottom:14px}
+.field>span{font-size:var(--fs-12);font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:.1px}
+.field input,.field select,.field textarea,
+.field-box input,.field-box select,.field-box textarea{
+  min-height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);
+  padding:11px 13px;font-size:var(--fs-15);
+}
+.field textarea,.field-box textarea{min-height:96px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus,
+.field-box input:focus,.field-box select:focus,.field-box textarea:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.14);
+}
+/* checkboxes and radios were being stretched to full width by the field rule */
+input[type=checkbox],input[type=radio]{
+  width:20px;height:20px;min-height:0;flex:none;padding:0;margin:0;
+  accent-color:var(--primary);border-radius:6px;
+}
+label.row>input[type=checkbox],.x-item input[type=checkbox]{margin-inline-end:8px}
+select{
+  appearance:none;-webkit-appearance:none;padding-inline-end:38px!important;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-size:14px;
+}
+html[dir=rtl] select{background-position:left 13px center}
+html[dir=ltr] select{background-position:right 13px center}
+input[type=date],input[type=time]{min-height:46px}
+
+/* ---- search box ---- */
+.search-box{border-radius:16px;padding:5px;box-shadow:var(--shadow-1);border:1px solid var(--line-1);margin-bottom:16px}
+.search-box input{padding:12px 14px;font-size:var(--fs-14)}
+.search-box button{border-radius:12px;padding:0 18px;min-height:44px;font-weight:700}
+
+/* ---- section headers ---- */
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px}
+.section-header h2{font-size:var(--fs-19);font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.section-header button{min-height:34px;border-radius:999px;font-size:var(--fs-12);font-weight:700;padding:0 13px;background:var(--primary-soft);color:var(--info-fg);border:0}
+.section-header h2 .ic-h{width:20px;height:20px}
+
+/* ---- chips ---- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 8px;margin-bottom:6px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;min-height:36px;border-radius:999px;padding:7px 15px;font-size:var(--fs-13);font-weight:700;border:1px solid var(--line-1);background:var(--card);color:var(--text);box-shadow:none;scroll-snap-align:start}
+.chips button.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.24)}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+
+/* ---- tabs ---- */
+.tabs{border-radius:14px;padding:4px;gap:4px;background:var(--soft)}
+.tabs button{min-height:38px;border-radius:11px;font-size:var(--fs-13);font-weight:700}
+.tabs button.active{background:var(--card);box-shadow:var(--shadow-1);color:var(--primary)}
+
+/* ---- badges ---- */
+.badge{padding:3px 9px;font-size:var(--fs-11);font-weight:700;border-radius:999px}
+
+/* ---- banners / notes ---- */
+.demo-banner,.info-box,.x-banner,.news-alert{
+  border-radius:var(--r);padding:12px 14px;font-size:var(--fs-13);line-height:1.75;
+  background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-bd);
+}
+.demo-banner a,.info-box a{color:inherit;text-decoration:underline;font-weight:700}
+.info-box{background:var(--primary-soft);color:var(--info-fg);border-color:transparent}
+
+/* ---- empty states ---- */
+.empty{
+  border:1px solid var(--line-1);border-radius:var(--r-lg);padding:30px 20px 26px;
+  font-size:var(--fs-13);line-height:1.8;color:var(--muted);
+  background:radial-gradient(120% 90% at 50% 0,rgba(15,118,110,.06),transparent 70%),var(--card);
+}
+.empty::before{
+  content:'';display:block;width:46px;height:46px;margin:0 auto 12px;opacity:.5;
+  background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v9A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5z'/%3E%3Cpath d='M4 13h4l1.5 2h5L16 13h4'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+:root[data-theme="dark"] .empty::before{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314b8a6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v9A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5z'/%3E%3Cpath d='M4 13h4l1.5 2h5L16 13h4'/%3E%3C/svg%3E")}
+
+/* ---- rows used by jobs / housing / threads / services ---- */
+.job-card{border-radius:var(--r-lg);padding:15px}
+.job-title{font-size:var(--fs-15);font-weight:800;line-height:1.45}
+.job-meta{font-size:var(--fs-12);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.job-meta span{margin:0}
+.job-actions{margin-top:10px;gap:8px}
+.thread-item,.group-card{border-radius:var(--r);padding:13px 14px}
+.thread-name{font-size:var(--fs-14);font-weight:700}
+.thread-last{font-size:var(--fs-12)}
+
+/* ---- more grid ---- */
+.more-grid{gap:12px}
+.more-tile{border-radius:var(--r-lg);padding:16px 10px 14px;border:1px solid var(--line-1);box-shadow:var(--shadow-1);gap:10px}
+.more-ico{width:52px;height:52px;border-radius:16px}
+.more-ico .ic,.more-ico .ic-art{width:26px;height:26px}
+.more-lbl{font-size:var(--fs-13);font-weight:700;line-height:1.4}
+
+/* ---- service guides ---- */
+.svc-item{border-radius:var(--r-lg);padding:14px 15px;margin-bottom:10px}
+.svc-item-h strong{font-size:var(--fs-14);font-weight:800;line-height:1.5}
+.svc-item-who{font-size:var(--fs-12);line-height:1.7}
+.svc-steps li,.svc-stages li,.svc-docs li{font-size:var(--fs-13);line-height:1.8}
+.svc-note,.svc-check{border-radius:var(--r);padding:12px 14px}
+.svc-note h3,.svc-check h3{font-size:var(--fs-14)}
+
+/* ---- language units ---- */
+.lng-unit{border-radius:var(--r-lg);padding:13px 14px;margin-bottom:10px;gap:12px}
+.lng-unit-t{font-size:var(--fs-14);font-weight:700;line-height:1.5}
+.lng-unit-m{font-size:var(--fs-11)}
+.lng-unit-badge{font-size:var(--fs-11);padding:3px 8px}
+.lng-unit-ico{width:40px;height:40px;border-radius:13px}
+.lng-level-h strong{font-size:var(--fs-17)}
+.lng-prog{border-radius:var(--r-lg);padding:14px 15px}
+.lng-bar{height:8px;border-radius:99px}
+.lng-card{border-radius:var(--r);padding:12px 14px}
+.lng-card-w{font-size:var(--fs-17);font-weight:800}
+.lng-card-r{font-size:var(--fs-12)}
+.lng-sent-t,.lng-phr-t{font-size:var(--fs-15);font-weight:700}
+.lng-sent-a,.lng-phr-a{font-size:var(--fs-13)}
+.lng-opt{min-height:48px;border-radius:var(--r);font-size:var(--fs-14);font-weight:700}
+
+/* ---- bottom nav ---- */
+.bottomnav{
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  border-radius:20px 20px 0 0;border-top:1px solid var(--line-1);
+  box-shadow:0 -6px 24px rgba(16,24,40,.09);
+  background:color-mix(in srgb,var(--card) 94%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+@supports not (background:color-mix(in srgb,red,blue)){.bottomnav{background:var(--card)}}
+.bottomnav button{font-size:10.5px;gap:3px;padding:5px 2px;font-weight:700;letter-spacing:0}
+.bottomnav .ic{width:22px;height:22px}
+.bottomnav button.active{color:var(--primary)}
+.bottomnav button.active .ic{transform:translateY(-1px)}
+.nav-badge{min-width:17px;height:17px;line-height:17px;font-size:10px;border-radius:9px;background:#dc2626;box-shadow:0 0 0 2px var(--card)}
+
+/* ---- modal ---- */
+.modal{background:rgba(8,15,18,.55);backdrop-filter:blur(2px)}
+.modal-content{
+  border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(0,0,0,.28);max-height:90vh;
+}
+.modal-content h2{font-size:var(--fs-22);font-weight:800;margin:0 0 12px}
+@media(min-width:600px){.modal-content{border-radius:20px;padding:22px}}
+
+/* ---- toast ---- */
+.toast{border-radius:14px;padding:12px 18px;font-size:var(--fs-13);font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.28);bottom:calc(100px + env(safe-area-inset-bottom))}
+
+/* ---- misc lists ---- */
+.faq details{border-radius:var(--r);padding:12px 14px}
+.faq summary{font-size:var(--fs-14);font-weight:700}
+.faq details p{font-size:var(--fs-13);line-height:1.8}
+.expense-item,.task-item{border-radius:var(--r);padding:12px 14px}
+.ac-item{border-radius:var(--r);padding:13px 14px}
+.ac-name{font-size:var(--fs-14);font-weight:700}
+
+/* ---- language switch ---- */
+.lang-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;margin-bottom:14px}
+.lang-card b{font-size:var(--fs-14);font-weight:800;display:block}
+.lang-card .small{font-size:var(--fs-11);margin-top:2px}
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ---- assistant screen fits above the bottom nav ---- */
+body:has(.asst-screen){padding-bottom:0}
+.asst-screen{height:calc(100dvh - 56px - 66px - env(safe-area-inset-bottom));min-height:320px}
+.asst-msgs{padding:16px 14px}
+.asst-foot{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.asst-chips{padding:2px 16px 8px;margin-inline:-16px;scroll-padding-inline:16px}
+.asst-ava{width:42px;height:42px;border-radius:14px}
+.asst-ttl b{font-size:var(--fs-15);font-weight:800}
+.asst-form input{min-height:48px;border-radius:14px}
+.asst-form button{width:48px;height:48px;border-radius:14px}
+.msg{font-size:var(--fs-14);line-height:1.75;border-radius:16px;padding:11px 14px}
+
+/* ---- key/value rows (profile) ---- */
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-1)}
+.kv:last-of-type{border-bottom:0;padding-bottom:2px}
+.kv .k{color:var(--muted);font-size:var(--fs-13);font-weight:600}
+.kv .k strong{font-weight:600}
+.kv .v{font-weight:700;font-size:var(--fs-14);text-align:end;word-break:break-word}
+
+/* ---- link rows inside cards (housing sources, extra links) ---- */
+.card p:has(> a:only-child){margin:0!important;border-bottom:1px solid var(--line-1)}
+.card p:has(> a:only-child):last-of-type{border-bottom:0}
+.card p:has(> a:only-child)>a{display:block;padding:11px 0;font-size:var(--fs-14);font-weight:700}
+.chips{scroll-padding-inline:16px}
+
+</style>
+<!--/GMDESIGN-->
 </head>
 <body>
 <div id="gmSplash" data-no-i18n="1" role="presentation"><img src="icons/icon-192.png" alt="" width="112" height="112"><div class="gm-sp-name" id="gmSpName"></div><div class="gm-sp-tag" id="gmSpTag"></div></div>
@@ -767,10 +1067,13 @@ el.querySelector(".gw-skip").addEventListener("click",close);
     <button class="icon-btn" data-view="search" aria-label="بحث" type="button"><span data-ic="a-advsearch"></span></button>
     <button class="icon-btn" data-action="toggleTheme" id="themeBtn" aria-label="تبديل الوضع الليلي" type="button"><span data-ic="moon"></span></button>
     <button class="icon-btn" data-view="settings" aria-label="الإعدادات" type="button"><span data-ic="a-settings"></span></button>
+    <button class="icon-btn lang-pill" id="gmLangBtn" type="button" aria-label="تغيير اللغة" onclick="try{setLang(localStorage.getItem('gm_lang')==='en'?'ar':'en')}catch(e){}">EN</button>
   </div>
 </header>
 
 <div id="gmOff" class="gm-off" role="status" aria-live="polite" hidden></div>
+<script>/*gmLangBtnLabel*/try{var _lb=document.getElementById("gmLangBtn");if(_lb)_lb.textContent=(document.documentElement.lang==="en")?"\u0639":"EN";}catch(e){}</script>
+
 <main id="app"></main>
 
 <nav class="bottomnav">
@@ -1481,7 +1784,7 @@ function renderHome(){
     </div>
     ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
-      <input name="q" placeholder="ابحث في كل التطبيق: وظائف، سكن، أدلة، نصائح…" autocomplete="off" enterkeyhint="search" aria-label="بحث شامل">
+      <input name="q" placeholder="${T2('ابحث في كل التطبيق: وظائف، سكن، أدلة، نصائح…','Search the whole app: jobs, housing, guides, tips…')}" autocomplete="off" enterkeyhint="search" aria-label="${T2('بحث شامل','Global search')}">
       <button type="submit">بحث</button>
     </form>
     <div class="shortcuts home6">
@@ -1773,7 +2076,7 @@ function renderHousing(){
         </label>
         <label class="field" style="flex:1;min-width:130px"><span>الحد الأقصى للسعر</span><input name="maxPrice" type="number" min="0" value="${escapeHtml(f.maxPrice)}" placeholder="مثال: 2000" autocomplete="off"></label>
         <label class="field" style="flex:1;min-width:100px"><span>العملة</span>
-          <select name="currency">${CURRENCIES.map(c => '<option value="' + c + '"' + (c === (f.currency || defaultCurrency()) ? ' selected' : '') + '>' + c + '</option>').join('')}</select>
+          <select name="currency">${CURRENCIES.map(c => '<option value="' + c + '"' + (c === (f.currency || defaultCurrency()) ? ' selected' : '') + '>' + T2(c, ({'ريال':'SAR','درهم':'AED','جنيه':'EGP','يورو':'EUR','ليرة':'TRY','دينار':'KWD','دولار':'USD'})[c] || c) + '</option>').join('')}</select>
         </label>
       </div>
       <div class="row">
@@ -2156,15 +2459,15 @@ function renderProfile(){
   <div class="container">
     <h1>الملف الشخصي</h1>
     <div class="card">
-      <p><strong>الاسم:</strong> ${escapeHtml(p.name)}</p>
-      <p><strong>الدولة:</strong> ${escapeHtml(p.country)}</p>
-      <p><strong>المدينة:</strong> ${escapeHtml(p.city)}</p>
-      <p><strong>المحافظة:</strong> ${p.homeGovernorate ? escapeHtml(p.homeGovernorate) : '—'}</p>
-      <p><strong>المدينة المصرية:</strong> ${p.homeCity ? escapeHtml(p.homeCity) : '—'}</p>
-      <p><strong>القرية:</strong> ${p.homeVillage ? (data.settings.showVillage ? escapeHtml(p.homeVillage) : '— (مخفية)') : '—'}</p>
-      <p><strong>مجال العمل:</strong> ${escapeHtml(p.jobField)}</p>
-      <p><strong>يبحث عن عمل:</strong> ${p.lookingForJob ? 'نعم' : 'لا'}</p>
-      <p><strong>يبحث عن سكن:</strong> ${p.lookingForHousing ? 'نعم' : 'لا'}</p>
+      <div class="kv"><span class="k"><strong>الاسم:</strong></span><span class="v" dir="auto">${escapeHtml(p.name)}</span></div>
+      <div class="kv"><span class="k"><strong>الدولة:</strong></span><span class="v" dir="auto">${escapeHtml(p.country)}</span></div>
+      <div class="kv"><span class="k"><strong>المدينة:</strong></span><span class="v" dir="auto">${escapeHtml(p.city)}</span></div>
+      <div class="kv"><span class="k"><strong>المحافظة:</strong></span><span class="v" dir="auto">${p.homeGovernorate ? escapeHtml(p.homeGovernorate) : '—'}</span></div>
+      <div class="kv"><span class="k"><strong>المدينة المصرية:</strong></span><span class="v" dir="auto">${p.homeCity ? escapeHtml(p.homeCity) : '—'}</span></div>
+      <div class="kv"><span class="k"><strong>القرية:</strong></span><span class="v" dir="auto">${p.homeVillage ? (data.settings.showVillage ? escapeHtml(p.homeVillage) : '— (مخفية)') : '—'}</span></div>
+      <div class="kv"><span class="k"><strong>مجال العمل:</strong></span><span class="v" dir="auto">${escapeHtml(p.jobField)}</span></div>
+      <div class="kv"><span class="k"><strong>يبحث عن عمل:</strong></span><span class="v">${p.lookingForJob ? 'نعم' : 'لا'}</span></div>
+      <div class="kv"><span class="k"><strong>يبحث عن سكن:</strong></span><span class="v">${p.lookingForHousing ? 'نعم' : 'لا'}</span></div>
       <div class="row" style="margin-top:12px">
         <button class="btn btn-primary" type="button" data-action="editProfile">تعديل</button>
       </div>
@@ -2862,14 +3165,14 @@ function renderFirst30(){
     return `<div class="card guide-sec${done ? ' f30-done' : ''}"><h3><span class="badge">${i+1}</span> ${escapeHtml(s[1])}</h3><p>${escapeHtml(s[2])}</p>` + (l
       ? `<p class="small"><a href="${escapeHtml(l.u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.n)}</a> <span class="badge">${tl[l.t]}</span></p><p class="muted small">تم فحص الرابط بتاريخ ${F30_DATE}.</p>`
       : `<p class="muted small">لا يوجد رابط رسمي تم التحقق منه لهذه الخطوة بعد. ابحث في موقع الحكومة أو اسأل السفارة.</p>`)
-      + `<label class="f30-chk"><input type="checkbox" style="width:auto" data-xchange="f30Done" data-c="${escapeHtml(c)}" data-k="${escapeHtml(s[0])}"${done ? ' checked' : ''}> <span>خلصت الخطوة دي</span></label></div>`;
+      + `<label class="f30-chk"><input type="checkbox" style="width:auto" data-xchange="f30Done" data-c="${escapeHtml(c)}" data-k="${escapeHtml(s[0])}"${done ? ' checked' : ''}> <span>${T2('خلصت الخطوة دي','I finished this step')}</span></label></div>`;
   }).join('');
   return `
   <div class="container">
     <h1>أول 30 يوم</h1>
     <div class="demo-banner">خطوات أساسية لأول شهر في الدولة، كل خطوة بلينك الموقع الرسمي. الروابط اتفحصت وشغالة بتاريخ ${F30_DATE}. الشرح عام للاسترشاد وليس نصيحة قانونية، والشروط والرسوم تتغير، فاعتمد دائمًا على الموقع الرسمي.</div>
     <div class="chips wrap">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setF30Country" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>خلصت ${doneN} من ${F30_STEPS.length}</b><span class="muted small">${doneN === F30_STEPS.length ? 'تمام، كل الخطوات خلصت.' : 'علّم على كل خطوة تخلصها، وهتلاقي تذكير بالباقي في مركز الإشعارات.'}</span></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>${T2('خلصت ' + doneN + ' من ' + F30_STEPS.length, doneN + ' of ' + F30_STEPS.length + ' done')}</b><span class="muted small">${T2(doneN === F30_STEPS.length ? 'تمام، كل الخطوات خلصت.' : 'علّم على كل خطوة تخلصها، وهتلاقي تذكير بالباقي في مركز الإشعارات.', doneN === F30_STEPS.length ? 'All steps done.' : 'Tick each step as you finish it; the rest show up as reminders in the notification centre.')}</span></div>
     ${steps}
     <p class="muted small">الدليل يغطي ${names.length} دولة حاليًا، والباقي بيتضاف تدريجيًا.</p>
   </div>`;
@@ -2952,7 +3255,7 @@ const GS_SCOPES = [['all','الكل','All'],['job','وظائف','Jobs'],['housin
 const GS_SCOPE_TYPES = {guide:['svc','country','first30','scam','faq']};
 const GS_PER = 5;
 const GS = {sig:'', items:null};
-const GS_QUICK = ['إقامة','سكن','وظائف','طوارئ','نصائح','إيطالي'];
+const GS_QUICK = [['إقامة','Residence'],['سكن','Housing'],['وظائف','Jobs'],['طوارئ','Emergency'],['نصائح','Tips'],['إيطالي','Italian']];
 
 function gsItem(type, id, title, text, country, city, act){
   const t = String(title || ''), x = String(text || '');
@@ -3266,7 +3569,7 @@ function advResHtml(res){
   if(!total){
     if(!toks.length && !f.country && !f.city && !f.savedOnly && (!f.scope || f.scope === 'all')){
       return load + '<div class="gs-empty"><p class="muted">' + T2('اكتب كلمة واحدة على الأقل. البحث بيغطي كل حاجة في التطبيق: الوظائف، السكن، أدلة الخدمات، نصائح المغتربين، تعلّم اللغة، دليل الدولة، أرقام الطوارئ، والأخبار.', 'Type at least one word. Search covers everything in the app: jobs, housing, service guides, expat tips, language lessons, the country guide, emergency numbers and news.') + '</p>'
-        + '<div class="chips wrap">' + GS_QUICK.map(function(q){ return '<button type="button" data-action="gsQuick" data-q="' + escapeHtml(q) + '">' + escapeHtml(q) + '</button>'; }).join('') + '</div></div>';
+        + '<div class="chips wrap">' + GS_QUICK.map(function(q){ return '<button type="button" data-action="gsQuick" data-q="' + escapeHtml(q[0]) + '">' + escapeHtml(T2(q[0],q[1])) + '</button>'; }).join('') + '</div></div>';
     }
     return load + '<div class="empty">' + T2('لا توجد نتائج مطابقة. جرّب كلمة أقصر أو شيل الفلتر.', 'No matches. Try a shorter word or remove the filter.') + '</div>';
   }
@@ -4711,7 +5014,7 @@ function localCitiesView(offline){
   const isCustom = (X.cities.custom || []).indexOf(c) !== -1;
   return `<div class="container"><h1>${ic('a-cities','ic-h')}مجتمعات المدن</h1>
   <div class="demo-banner">${offline ? 'لا يوجد اتصال بالمجتمع المشترك الآن، فهذا هو الوضع المحلي. ' : 'هذه مدينة أضفتها بنفسك. '}الأسئلة والإجابات هنا تُحفظ على هذا الجهاز فقط ولا يراها أحد غيرك.</div>
-  <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('')}<button type="button" data-action="x_cityPicker">🌍 كل الدول والمدن</button><button type="button" data-action="x_addCity">+ مدينة</button></div>
+  <div class="chips">${cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('')}<button type="button" data-action="x_cityPicker">🌍 ${T2('كل الدول والمدن','All countries and cities')}</button><button type="button" data-action="x_addCity">+ مدينة</button></div>
   <div class="section-header"><h2>أسئلة ${esc(cityLabel(c))}</h2>${isCustom ? '<button type="button" data-action="x_delCity" data-city="' + esc(c) + '">حذف المدينة</button>' : ''}</div>
   <form class="card" data-form="x_ask"><label class="field" style="margin-bottom:8px"><span>اسأل سؤالًا في مجتمع ${esc(cityLabel(c))}</span><textarea name="body" rows="2" maxlength="400" required placeholder="اكتب سؤالك..."></textarea></label><button class="btn btn-primary btn-sm" type="submit">نشر السؤال</button></form>
   ${qs.length ? qs.map(q => {
@@ -5223,7 +5526,7 @@ EXT.views.cities = function(){
    (d.posts.length ? d.posts.map(q => shPostHtml(q, d.answers.filter(a => a.post_id === q.id))).join('') : '<div class="empty">لا توجد أسئلة في هذه المدينة بعد. كن أول من يسأل.</div>') + '</div>';
 };
 function cityChips(c, cities){
-  return '<div class="chips">' + cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('') + '<button type="button" data-action="x_cityPicker">🌍 كل الدول والمدن</button><button type="button" data-action="x_addCity">+ مدينة</button></div>';
+  return '<div class="chips">' + cities.map(x => '<button type="button" data-action="x_city" data-city="' + esc(x) + '" class="' + (x === c ? 'active' : '') + '">' + esc(cityLabel(x)) + '</button>').join('') + '<button type="button" data-action="x_cityPicker">🌍 ' + T2('كل الدول والمدن','All countries and cities') + '</button><button type="button" data-action="x_addCity">+ مدينة</button></div>';
 }
 
 function myAuthor(){ return ((data.profile && data.profile.name) || 'أنا') + ' (أنت)'; }
@@ -5522,7 +5825,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '97';
+window.GM_BUILD = '98';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6846,7 +7149,9 @@ window.addEventListener('submit', function(e){
       if(!on || app.querySelector('.lang-card')) return;
       var d = document.createElement('div'); d.className = 'card lang-card'; d.setAttribute('data-no-i18n', '1');
       d.innerHTML = '<span><b>' + (cur === 'en' ? 'Language' : 'اللغة') + '</b><div class="small muted">' + (cur === 'en' ? 'English / العربية' : 'العربية / English') + '</div></span><button type="button" class="btn btn-primary btn-sm" id="langBtn">' + (cur === 'en' ? 'العربية' : 'English') + '</button>';
-      var host = app.querySelector('.container') || app; host.insertBefore(d, host.firstChild);
+      var host = app.querySelector('.container') || app;
+      var h1 = host.querySelector('h1');
+      if(h1 && h1.parentNode === host) h1.insertAdjacentElement('afterend', d); else host.insertBefore(d, host.firstChild);
       d.querySelector('#langBtn').addEventListener('click', function(){ window.setLang(cur === 'en' ? 'ar' : 'en'); });
     } catch(e){ console.warn('lang', e); }
   };
