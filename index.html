@@ -3807,7 +3807,7 @@ function parseFeedItems(d, f){
     let title = plainText(it.title), source = f.src;
     if(!f.raw){ const k = title.lastIndexOf(' - '); if(k > 10){ source = title.slice(k + 3).trim() || source; title = title.slice(0, k).trim(); } }
     const dt = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z');
-    return {id:f.key + '-' + i, kind:'news', scope:f.scope, country:f.country, gov:f.gov, title:title, content:f.raw ? plainText(it.description).slice(0, 180) : '', source:source, ts:isNaN(dt) ? 0 : dt, link:safeUrl(it.link), live:true};
+    return {id:f.key + '-' + i, kind:'news', scope:f.scope, country:f.country, gov:f.gov, title:title, content:f.raw ? cutText(plainText(it.description), 180) : '', source:source, ts:isNaN(dt) ? 0 : dt, link:safeUrl(it.link), live:true};
   }).filter(x => x.title);
 }
 async function fetchFeed(f){
@@ -5827,7 +5827,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '102';
+window.GM_BUILD = '103';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7392,8 +7392,8 @@ function svcArr(v){
 }
 function svcStripNum(t){ return String(t).replace(/^\s*\d+\s*[.)\-]\s*/, ''); }
 /* قص عند آخر كلمة كاملة + علامة حذف، بدل قطع الجملة في نص الكلمة */
-function svcCut(t, n){
-  const x = svcTxt(t);
+function cutText(t, n){
+  const x = (t === null || t === undefined) ? '' : String(t).trim();
   if(x.length <= n) return x;
   let cut = x.slice(0, n);
   const sp = cut.lastIndexOf(' ');
@@ -7495,7 +7495,7 @@ EXT.views.svc = function(){
     return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
       + '<span class="svc-ico" aria-hidden="true">' + ic(svcIconName(svcTxt(s.id))) + '</span>'
       + '<div class="svc-item-h"><strong dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'title'))) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
-      + (svcTxt(svcF(s,'who')) ? '<p class="svc-item-who" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcCut(svcF(s,'who'), 130)) + '</p>' : '')
+      + (svcTxt(svcF(s,'who')) ? '<p class="svc-item-who" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(cutText(svcF(s,'who'), 130)) + '</p>' : '')
       + (rev ? '<p class="svc-item-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</p>' : '')
       + '</button>';
   }).join('');
