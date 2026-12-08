@@ -1797,7 +1797,7 @@ function renderHome(){
     </div>
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
-    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines come from Arabic-language news sources and are shown in Arabic.</p>' : ''}
+    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines are live from Egyptian news sources and appear as published, in Arabic or English, not translated.</p>' : ''}
     ${regionNews.length ? regionNews.map(n => (n.url || n.link) && typeof newsItemCard === 'function' ? newsItemCard(n) : newsCard(n)).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
   </div>`;
 }
@@ -3907,7 +3907,7 @@ function renderNews(){
   return `
   <div class="container">
     <h1>أخبار بلدي</h1>
-    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines come from Arabic-language news sources and are shown in Arabic, untranslated.</p>' : ''}
+    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines are live from Egyptian news sources and appear as published, in Arabic or English, not translated.</p>' : ''}
     <div class="demo-banner">الأخبار الحية تُجلب من مصادر خارجية عبر خدمة RSS وقد تتأخر أو تتعطل. اضغط «فتح المصدر» لقراءة الخبر كاملًا عند الناشر.</div>
     <div class="tabs">${tabs.map(t => '<button type="button" class="' + (tab === t[0] ? 'active' : '') + '" data-action="setNewsTab" data-tab="' + t[0] + '">' + t[1] + '</button>').join('')}</div>
     ${tab !== 'egypt' ? `<label class="field-box" style="display:block"><span class="muted small">دولة المصريين بالخارج</span>
@@ -5827,7 +5827,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '101';
+window.GM_BUILD = '102';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
