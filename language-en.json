@@ -1,0 +1,4087 @@
+{
+ "version": "1",
+ "langs": {
+  "it": {
+   "name": "Italian",
+   "units": {
+    "it-a1-01": {
+     "title": "Welcome and introducing yourself",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "ciao",
+       "en": "Hi / hello (to friends)"
+      },
+      {
+       "t": "buongiorno",
+       "en": "Good morning"
+      },
+      {
+       "t": "buonasera",
+       "en": "Good evening"
+      },
+      {
+       "t": "buonanotte",
+       "en": "Good night"
+      },
+      {
+       "t": "arrivederci",
+       "en": "Goodbye"
+      },
+      {
+       "t": "per favore",
+       "en": "Please"
+      },
+      {
+       "t": "grazie",
+       "en": "Thank you"
+      },
+      {
+       "t": "prego",
+       "en": "You're welcome"
+      },
+      {
+       "t": "scusi",
+       "en": "Sorry / excuse me"
+      },
+      {
+       "t": "mi chiamo...",
+       "en": "My name is..."
+      },
+      {
+       "t": "piacere",
+       "en": "Nice to meet you"
+      },
+      {
+       "t": "sono egiziano",
+       "en": "I'm Egyptian (man)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Mi chiamo Ahmed e sono egiziano.",
+       "en": "My name is Ahmed and I'm Egyptian."
+      },
+      {
+       "t": "Come stai? Bene, grazie, e tu?",
+       "en": "How are you? Fine, praise be to God, and you?"
+      },
+      {
+       "t": "Piacere di conoscerti.",
+       "en": "Nice to meet you."
+      },
+      {
+       "t": "Di dove sei? Sono del Cairo.",
+       "en": "Where are you from? I'm from Cairo."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"Thank you\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete the sentence: Mi ___ Ahmed. (my name is Ahmed)",
+       "explain": ""
+      },
+      {
+       "q": "Someone says \"grazie\" to you, what do you answer?",
+       "explain": ""
+      },
+      {
+       "q": "What do you say before you go to sleep?",
+       "explain": ""
+      },
+      {
+       "q": "I'm Egyptian (man). Complete: Sono ___",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-02": {
+     "title": "Numbers, time and days",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "uno",
+       "en": "one"
+      },
+      {
+       "t": "due",
+       "en": "two"
+      },
+      {
+       "t": "tre",
+       "en": "three"
+      },
+      {
+       "t": "quattro",
+       "en": "four"
+      },
+      {
+       "t": "cinque",
+       "en": "five"
+      },
+      {
+       "t": "dieci",
+       "en": "ten"
+      },
+      {
+       "t": "venti",
+       "en": "twenty"
+      },
+      {
+       "t": "cento",
+       "en": "a hundred"
+      },
+      {
+       "t": "lunedì",
+       "en": "Monday"
+      },
+      {
+       "t": "sabato",
+       "en": "Saturday"
+      },
+      {
+       "t": "oggi",
+       "en": "today"
+      },
+      {
+       "t": "domani",
+       "en": "tomorrow"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Che ore sono? Sono le tre.",
+       "en": "What time is it? It's three o'clock."
+      },
+      {
+       "t": "Oggi è lunedì, domani è martedì.",
+       "en": "Today is Monday and tomorrow is Tuesday."
+      },
+      {
+       "t": "Il corso comincia alle nove.",
+       "en": "The course starts at nine."
+      },
+      {
+       "t": "Quanti anni hai? Ho venticinque anni.",
+       "en": "How old are you? I'm twenty-five."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"five\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Which word means \"tomorrow\"?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Oggi è ___, domani è domenica.",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask the time?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"twenty\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-03": {
+     "title": "Money, prices and paying",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "euro",
+       "en": "euro"
+      },
+      {
+       "t": "centesimo",
+       "en": "cent"
+      },
+      {
+       "t": "quanto costa?",
+       "en": "How much is this?"
+      },
+      {
+       "t": "contanti",
+       "en": "cash"
+      },
+      {
+       "t": "carta",
+       "en": "card"
+      },
+      {
+       "t": "resto",
+       "en": "change"
+      },
+      {
+       "t": "scontrino",
+       "en": "receipt"
+      },
+      {
+       "t": "sconto",
+       "en": "discount"
+      },
+      {
+       "t": "prezzo",
+       "en": "price"
+      },
+      {
+       "t": "conto",
+       "en": "the bill (in a restaurant)"
+      },
+      {
+       "t": "pagare",
+       "en": "to pay"
+      },
+      {
+       "t": "caro",
+       "en": "expensive"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Quanto costa questo?",
+       "en": "How much is this one?"
+      },
+      {
+       "t": "Costa cinque euro.",
+       "en": "Five euros."
+      },
+      {
+       "t": "Posso pagare con la carta?",
+       "en": "Can I pay by card?"
+      },
+      {
+       "t": "Solo contanti, mi dispiace.",
+       "en": "Cash only, sorry."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you ask the price?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"cash\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Posso ___ con la carta? (I pay)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"change\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"discount\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-04": {
+     "title": "Shopping",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "supermercato",
+       "en": "supermarket"
+      },
+      {
+       "t": "farmacia",
+       "en": "pharmacy"
+      },
+      {
+       "t": "negozio",
+       "en": "shop"
+      },
+      {
+       "t": "pane",
+       "en": "bread"
+      },
+      {
+       "t": "latte",
+       "en": "milk"
+      },
+      {
+       "t": "acqua",
+       "en": "water"
+      },
+      {
+       "t": "uova",
+       "en": "eggs"
+      },
+      {
+       "t": "frutta",
+       "en": "fruit"
+      },
+      {
+       "t": "verdure",
+       "en": "vegetables"
+      },
+      {
+       "t": "carne",
+       "en": "meat"
+      },
+      {
+       "t": "maglietta",
+       "en": "T-shirt"
+      },
+      {
+       "t": "scarpe",
+       "en": "shoes"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Vorrei un chilo di mele, per favore.",
+       "en": "I'd like a kilo of apples, please."
+      },
+      {
+       "t": "Dov'è la farmacia più vicina?",
+       "en": "Where is the nearest pharmacy?"
+      },
+      {
+       "t": "Avete questa maglietta in taglia M?",
+       "en": "Do you have this T-shirt in medium?"
+      },
+      {
+       "t": "Posso provarla?",
+       "en": "Can I try it on?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"bread\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Vorrei un ___ di mele. (a kilo)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if they have your size?",
+       "explain": ""
+      },
+      {
+       "q": "Where do you go to buy medicine?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"milk\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-05": {
+     "title": "Directions and transport",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "dove?",
+       "en": "Where?"
+      },
+      {
+       "t": "a destra",
+       "en": "on the right"
+      },
+      {
+       "t": "a sinistra",
+       "en": "on the left"
+      },
+      {
+       "t": "dritto",
+       "en": "straight ahead"
+      },
+      {
+       "t": "vicino",
+       "en": "near"
+      },
+      {
+       "t": "lontano",
+       "en": "far"
+      },
+      {
+       "t": "stazione",
+       "en": "the station"
+      },
+      {
+       "t": "fermata",
+       "en": "bus stop"
+      },
+      {
+       "t": "autobus",
+       "en": "the bus"
+      },
+      {
+       "t": "treno",
+       "en": "the train"
+      },
+      {
+       "t": "biglietto",
+       "en": "ticket"
+      },
+      {
+       "t": "metropolitana",
+       "en": "the metro"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Scusi, dov'è la stazione?",
+       "en": "Excuse me, where is the station?"
+      },
+      {
+       "t": "Vada dritto e poi giri a destra.",
+       "en": "Go straight on and then turn right."
+      },
+      {
+       "t": "Un biglietto per Milano, per favore.",
+       "en": "A ticket to Milan, please."
+      },
+      {
+       "t": "A che ora parte il prossimo treno?",
+       "en": "What time does the next train leave?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"straight ahead\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Giri a ___. (right)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the station\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask where a place is?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"ticket\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-06": {
+     "title": "The doctor and health",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "medico",
+       "en": "doctor"
+      },
+      {
+       "t": "ospedale",
+       "en": "hospital"
+      },
+      {
+       "t": "medicina",
+       "en": "medicine"
+      },
+      {
+       "t": "dolore",
+       "en": "pain"
+      },
+      {
+       "t": "mal di testa",
+       "en": "headache"
+      },
+      {
+       "t": "febbre",
+       "en": "fever"
+      },
+      {
+       "t": "tosse",
+       "en": "cough"
+      },
+      {
+       "t": "ricetta",
+       "en": "prescription"
+      },
+      {
+       "t": "pronto soccorso",
+       "en": "emergency"
+      },
+      {
+       "t": "allergia",
+       "en": "allergy"
+      },
+      {
+       "t": "appuntamento",
+       "en": "appointment"
+      },
+      {
+       "t": "ambulanza",
+       "en": "ambulance"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ho mal di testa e un po' di febbre.",
+       "en": "I have a headache and a slight fever."
+      },
+      {
+       "t": "Ho bisogno di un medico.",
+       "en": "I need a doctor."
+      },
+      {
+       "t": "Ha la ricetta?",
+       "en": "Do you have a prescription?"
+      },
+      {
+       "t": "Chiami un'ambulanza, per favore!",
+       "en": "Call an ambulance, please!"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"I have a headache\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Where do you go in an emergency?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ho la ___. (fever)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"prescription\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"ambulance\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-07": {
+     "title": "Housing, landlord and neighbours",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "casa",
+       "en": "house"
+      },
+      {
+       "t": "appartamento",
+       "en": "flat"
+      },
+      {
+       "t": "affitto",
+       "en": "rent"
+      },
+      {
+       "t": "proprietario",
+       "en": "landlord"
+      },
+      {
+       "t": "contratto",
+       "en": "contract"
+      },
+      {
+       "t": "camera",
+       "en": "room"
+      },
+      {
+       "t": "cucina",
+       "en": "kitchen"
+      },
+      {
+       "t": "bagno",
+       "en": "bathroom"
+      },
+      {
+       "t": "vicino",
+       "en": "neighbour"
+      },
+      {
+       "t": "chiave",
+       "en": "key"
+      },
+      {
+       "t": "bolletta",
+       "en": "bill (electricity/gas)"
+      },
+      {
+       "t": "riscaldamento",
+       "en": "heating"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Cerco un appartamento in affitto.",
+       "en": "I'm looking for a flat to rent."
+      },
+      {
+       "t": "Quanto costa l'affitto al mese?",
+       "en": "How much is the rent per month?"
+      },
+      {
+       "t": "Le spese sono incluse?",
+       "en": "Are the bills included?"
+      },
+      {
+       "t": "Il riscaldamento non funziona.",
+       "en": "The heating is not working."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"rent\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Cerco una ___. (room)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if the bills are included?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"neighbour\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"contract\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-08": {
+     "title": "Work and the workplace",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "lavoro",
+       "en": "work"
+      },
+      {
+       "t": "capo",
+       "en": "manager / boss"
+      },
+      {
+       "t": "collega",
+       "en": "colleague"
+      },
+      {
+       "t": "ufficio",
+       "en": "office"
+      },
+      {
+       "t": "stipendio",
+       "en": "salary"
+      },
+      {
+       "t": "orario",
+       "en": "working hours"
+      },
+      {
+       "t": "turno",
+       "en": "shift"
+      },
+      {
+       "t": "ditta",
+       "en": "company"
+      },
+      {
+       "t": "cantiere",
+       "en": "building site"
+      },
+      {
+       "t": "ferie",
+       "en": "holiday / leave"
+      },
+      {
+       "t": "malattia",
+       "en": "sick leave"
+      },
+      {
+       "t": "busta paga",
+       "en": "payslip"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Cerco lavoro come cameriere.",
+       "en": "I'm looking for work as a waiter."
+      },
+      {
+       "t": "Lavoro in una ditta di pulizie.",
+       "en": "I work for a cleaning company."
+      },
+      {
+       "t": "A che ora comincia il turno?",
+       "en": "What time does the shift start?"
+      },
+      {
+       "t": "Quando ricevo lo stipendio?",
+       "en": "When do I get paid?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"salary\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Il mio ___ è gentile. (my colleague)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"leave / holiday\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask when the shift starts?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the boss / manager\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-09": {
+     "title": "Restaurant, cafe and food",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "ristorante",
+       "en": "restaurant"
+      },
+      {
+       "t": "menu",
+       "en": "menu"
+      },
+      {
+       "t": "tavolo",
+       "en": "table"
+      },
+      {
+       "t": "cameriere",
+       "en": "waiter"
+      },
+      {
+       "t": "caffè",
+       "en": "coffee"
+      },
+      {
+       "t": "pizza",
+       "en": "pizza"
+      },
+      {
+       "t": "pollo",
+       "en": "chicken"
+      },
+      {
+       "t": "pesce",
+       "en": "fish"
+      },
+      {
+       "t": "senza maiale",
+       "en": "without pork"
+      },
+      {
+       "t": "conto",
+       "en": "the bill"
+      },
+      {
+       "t": "dolce",
+       "en": "dessert"
+      },
+      {
+       "t": "buon appetito",
+       "en": "enjoy your meal"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Un tavolo per due, per favore.",
+       "en": "A table for two, please."
+      },
+      {
+       "t": "Cosa mi consiglia?",
+       "en": "What do you recommend?"
+      },
+      {
+       "t": "C'è carne di maiale in questo piatto?",
+       "en": "Does this dish contain pork?"
+      },
+      {
+       "t": "Il conto, per favore.",
+       "en": "The bill, please."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you ask for the bill?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"fish\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Un ___ per due. (table)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if there is pork?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"enjoy your meal\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a1-10": {
+     "title": "Government offices and emergencies",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "questura",
+       "en": "police station (with the foreigners' and immigration office)"
+      },
+      {
+       "t": "comune",
+       "en": "town hall"
+      },
+      {
+       "t": "permesso di soggiorno",
+       "en": "residence permit"
+      },
+      {
+       "t": "documento",
+       "en": "document"
+      },
+      {
+       "t": "passaporto",
+       "en": "passport"
+      },
+      {
+       "t": "residenza",
+       "en": "residence registration"
+      },
+      {
+       "t": "codice fiscale",
+       "en": "tax number"
+      },
+      {
+       "t": "sportello",
+       "en": "counter"
+      },
+      {
+       "t": "modulo",
+       "en": "form"
+      },
+      {
+       "t": "aiuto!",
+       "en": "Help!"
+      },
+      {
+       "t": "polizia",
+       "en": "police"
+      },
+      {
+       "t": "pronto",
+       "en": "hello (on the phone)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Devo rinnovare il permesso di soggiorno.",
+       "en": "I have to renew my residence permit."
+      },
+      {
+       "t": "Dove posso trovare il modulo?",
+       "en": "Where can I find the form?"
+      },
+      {
+       "t": "Ho bisogno di aiuto, chiami la polizia!",
+       "en": "I need help, call the police!"
+      },
+      {
+       "t": "Pronto? Sono Ahmed, ho un appuntamento in questura.",
+       "en": "Hello? This is Ahmed, I have an appointment at the Questura."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"residence permit\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you answer the phone?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"Help!\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Devo andare in ___ per il permesso. (the Questura)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"form\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-01": {
+     "title": "Family and talking about yourself",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "famiglia",
+       "en": "family"
+      },
+      {
+       "t": "moglie",
+       "en": "my wife"
+      },
+      {
+       "t": "marito",
+       "en": "my husband"
+      },
+      {
+       "t": "figlio",
+       "en": "son"
+      },
+      {
+       "t": "figlia",
+       "en": "daughter"
+      },
+      {
+       "t": "fratello",
+       "en": "brother"
+      },
+      {
+       "t": "sorella",
+       "en": "sister"
+      },
+      {
+       "t": "genitori",
+       "en": "parents"
+      },
+      {
+       "t": "nonno",
+       "en": "grandfather"
+      },
+      {
+       "t": "abitare",
+       "en": "to live"
+      },
+      {
+       "t": "parlare",
+       "en": "to speak"
+      },
+      {
+       "t": "straniero",
+       "en": "foreigner"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Abito a Milano con mia moglie e mio figlio.",
+       "en": "I live in Milan with my wife and son."
+      },
+      {
+       "t": "Sono in Italia da due mesi.",
+       "en": "I have been in Italy for two months."
+      },
+      {
+       "t": "Parlo un po' di italiano, ma capisco bene.",
+       "en": "I speak a little Italian, but I understand well."
+      },
+      {
+       "t": "Ho due fratelli e una sorella.",
+       "en": "I have two brothers and a sister."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "Complete: Ho una ___. (sister)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my parents\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Sono in Italia ___ due mesi. (for two months)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my son\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my wife\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-02": {
+     "title": "Time, months and appointments",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "settimana",
+       "en": "week"
+      },
+      {
+       "t": "mese",
+       "en": "month"
+      },
+      {
+       "t": "anno",
+       "en": "year"
+      },
+      {
+       "t": "ieri",
+       "en": "yesterday"
+      },
+      {
+       "t": "presto",
+       "en": "early"
+      },
+      {
+       "t": "tardi",
+       "en": "late"
+      },
+      {
+       "t": "gennaio",
+       "en": "January"
+      },
+      {
+       "t": "marzo",
+       "en": "March"
+      },
+      {
+       "t": "luglio",
+       "en": "July"
+      },
+      {
+       "t": "dicembre",
+       "en": "December"
+      },
+      {
+       "t": "e mezza",
+       "en": "half past"
+      },
+      {
+       "t": "e un quarto",
+       "en": "quarter past"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ieri sono andato al lavoro alle otto.",
+       "en": "Yesterday I went to work at eight."
+      },
+      {
+       "t": "La visita è il quindici marzo alle dieci e mezza.",
+       "en": "The appointment is on 15 March at half past ten."
+      },
+      {
+       "t": "Sono arrivato a dicembre.",
+       "en": "I arrived in December."
+      },
+      {
+       "t": "Ci vediamo fra una settimana.",
+       "en": "We'll meet in a week."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"yesterday\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Sono arrivato ___ dicembre. (in December)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"half past eight\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"early\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"in a week\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-03": {
+     "title": "The bank and money",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "banca",
+       "en": "bank"
+      },
+      {
+       "t": "conto corrente",
+       "en": "bank account"
+      },
+      {
+       "t": "bonifico",
+       "en": "bank transfer"
+      },
+      {
+       "t": "prelevare",
+       "en": "to withdraw"
+      },
+      {
+       "t": "versare",
+       "en": "to deposit"
+      },
+      {
+       "t": "saldo",
+       "en": "balance"
+      },
+      {
+       "t": "commissione",
+       "en": "fee"
+      },
+      {
+       "t": "carta di credito",
+       "en": "credit card"
+      },
+      {
+       "t": "IBAN",
+       "en": "IBAN"
+      },
+      {
+       "t": "rata",
+       "en": "instalment"
+      },
+      {
+       "t": "risparmiare",
+       "en": "to save"
+      },
+      {
+       "t": "inviare soldi",
+       "en": "to send money"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Vorrei aprire un conto corrente.",
+       "en": "I want to open a bank account."
+      },
+      {
+       "t": "Posso fare un bonifico all'estero?",
+       "en": "Can I make a transfer abroad?"
+      },
+      {
+       "t": "Quanto costa la commissione?",
+       "en": "How much is the fee?"
+      },
+      {
+       "t": "Voglio prelevare cento euro.",
+       "en": "I want to withdraw a hundred euros."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to withdraw\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"fee\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Vorrei aprire un ___. (account)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"balance\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"bank transfer\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-04": {
+     "title": "Clothes and returns",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "taglia",
+       "en": "size"
+      },
+      {
+       "t": "provare",
+       "en": "to try on"
+      },
+      {
+       "t": "camerino",
+       "en": "fitting room"
+      },
+      {
+       "t": "troppo grande",
+       "en": "too big"
+      },
+      {
+       "t": "troppo piccolo",
+       "en": "too small"
+      },
+      {
+       "t": "rimborso",
+       "en": "refund"
+      },
+      {
+       "t": "cambiare",
+       "en": "to exchange"
+      },
+      {
+       "t": "ricevuta",
+       "en": "receipt"
+      },
+      {
+       "t": "offerta",
+       "en": "sale"
+      },
+      {
+       "t": "saldi",
+       "en": "discounts"
+      },
+      {
+       "t": "sacchetto",
+       "en": "bag"
+      },
+      {
+       "t": "giacca",
+       "en": "jacket"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Posso provare questa giacca?",
+       "en": "Can I try this jacket on?"
+      },
+      {
+       "t": "È troppo grande, avete una taglia più piccola?",
+       "en": "It's too big for me, do you have a smaller size?"
+      },
+      {
+       "t": "Vorrei cambiare questa maglietta.",
+       "en": "I want to exchange this T-shirt."
+      },
+      {
+       "t": "Posso avere il rimborso?",
+       "en": "Can I get a refund?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to try on\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: È troppo ___. (big)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"refund\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"discounts\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"to exchange\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-05": {
+     "title": "Transport and travel",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "abbonamento",
+       "en": "travel pass (monthly or yearly ticket)"
+      },
+      {
+       "t": "tram",
+       "en": "tram"
+      },
+      {
+       "t": "aeroporto",
+       "en": "airport"
+      },
+      {
+       "t": "scendere",
+       "en": "to get off"
+      },
+      {
+       "t": "salire",
+       "en": "to get on"
+      },
+      {
+       "t": "cambiare linea",
+       "en": "to change line"
+      },
+      {
+       "t": "ritardo",
+       "en": "delay"
+      },
+      {
+       "t": "sciopero",
+       "en": "strike"
+      },
+      {
+       "t": "incrocio",
+       "en": "crossroads"
+      },
+      {
+       "t": "semaforo",
+       "en": "traffic light"
+      },
+      {
+       "t": "binario",
+       "en": "platform"
+      },
+      {
+       "t": "biglietteria",
+       "en": "ticket office"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Scusi, a quale fermata devo scendere?",
+       "en": "Which station do I get off at, please?"
+      },
+      {
+       "t": "Il treno ha un'ora di ritardo.",
+       "en": "The train is an hour late."
+      },
+      {
+       "t": "Dobbiamo cambiare linea alla prossima fermata.",
+       "en": "We have to change lines at the next station."
+      },
+      {
+       "t": "Quanto tempo ci vuole per arrivare all'aeroporto?",
+       "en": "How long does it take to get to the airport?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to get off\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"delay\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Il treno ha un'ora di ___. (delay)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"travel pass (monthly or yearly ticket)\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"strike\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-06": {
+     "title": "At the doctor: the details",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "visita",
+       "en": "check-up"
+      },
+      {
+       "t": "esami del sangue",
+       "en": "blood tests"
+      },
+      {
+       "t": "pressione",
+       "en": "blood pressure"
+      },
+      {
+       "t": "compresse",
+       "en": "tablets"
+      },
+      {
+       "t": "sciroppo",
+       "en": "syrup"
+      },
+      {
+       "t": "antibiotico",
+       "en": "antibiotic"
+      },
+      {
+       "t": "tre volte al giorno",
+       "en": "three times a day"
+      },
+      {
+       "t": "effetti collaterali",
+       "en": "side effects"
+      },
+      {
+       "t": "sono allergico a...",
+       "en": "I'm allergic to..."
+      },
+      {
+       "t": "mi fa male",
+       "en": "it hurts"
+      },
+      {
+       "t": "riposo",
+       "en": "rest"
+      },
+      {
+       "t": "visita specialistica",
+       "en": "specialist appointment"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Mi fa male la schiena da tre giorni.",
+       "en": "My back has been hurting for three days."
+      },
+      {
+       "t": "Prenda una compressa tre volte al giorno.",
+       "en": "Take one tablet three times a day."
+      },
+      {
+       "t": "Sono allergico alla penicillina.",
+       "en": "I'm allergic to penicillin."
+      },
+      {
+       "t": "Devo fare gli esami del sangue?",
+       "en": "Do I need to have blood tests?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"it hurts\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"three times a day\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Sono ___ alla penicillina. (I'm allergic)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"blood tests\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"antibiotic\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-07": {
+     "title": "Housing: the contract and problems",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "cauzione",
+       "en": "deposit"
+      },
+      {
+       "t": "inquilino",
+       "en": "tenant"
+      },
+      {
+       "t": "spese condominiali",
+       "en": "building charges"
+      },
+      {
+       "t": "guasto",
+       "en": "fault"
+      },
+      {
+       "t": "idraulico",
+       "en": "plumber"
+      },
+      {
+       "t": "utenze",
+       "en": "utilities (electricity, water, gas)"
+      },
+      {
+       "t": "vicini rumorosi",
+       "en": "noisy neighbours"
+      },
+      {
+       "t": "affittare",
+       "en": "to rent out"
+      },
+      {
+       "t": "durata del contratto",
+       "en": "contract term"
+      },
+      {
+       "t": "disdire",
+       "en": "to cancel the contract"
+      },
+      {
+       "t": "ammobiliato",
+       "en": "furnished"
+      },
+      {
+       "t": "piano",
+       "en": "floor (storey)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Devo pagare una cauzione di due mensilità.",
+       "en": "I have to pay a two-month deposit."
+      },
+      {
+       "t": "C'è un guasto: manca l'acqua calda.",
+       "en": "There's a fault: there's no hot water."
+      },
+      {
+       "t": "Il contratto dura quattro anni.",
+       "en": "The contract runs for four years."
+      },
+      {
+       "t": "I vicini fanno troppo rumore la sera.",
+       "en": "The neighbours make a lot of noise at night."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"fault\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"furnished\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Devo pagare la ___. (deposit)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"plumber\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"utilities (electricity and water)\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-08": {
+     "title": "Work: interviews and contracts",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "colloquio",
+       "en": "job interview"
+      },
+      {
+       "t": "curriculum",
+       "en": "CV"
+      },
+      {
+       "t": "candidarsi",
+       "en": "to apply for a job"
+      },
+      {
+       "t": "esperienza",
+       "en": "experience"
+      },
+      {
+       "t": "tempo pieno",
+       "en": "full time"
+      },
+      {
+       "t": "part-time",
+       "en": "part time"
+      },
+      {
+       "t": "contratto a tempo indeterminato",
+       "en": "permanent contract"
+      },
+      {
+       "t": "contratto a tempo determinato",
+       "en": "fixed-term contract"
+      },
+      {
+       "t": "licenziamento",
+       "en": "dismissal"
+      },
+      {
+       "t": "dimissioni",
+       "en": "resignation"
+      },
+      {
+       "t": "sindacato",
+       "en": "trade union"
+      },
+      {
+       "t": "stipendio netto",
+       "en": "net salary"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ho un colloquio domani alle dieci.",
+       "en": "I have an interview tomorrow at ten."
+      },
+      {
+       "t": "Ho tre anni di esperienza come muratore.",
+       "en": "I have three years of experience as a builder."
+      },
+      {
+       "t": "Cerco un lavoro a tempo pieno.",
+       "en": "I'm looking for full-time work."
+      },
+      {
+       "t": "Il contratto è a tempo determinato.",
+       "en": "The contract is temporary."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"job interview\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"full time\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ho tre anni di ___. (experience)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"CV\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"resignation\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-09": {
+     "title": "The restaurant: booking and ordering",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "prenotazione",
+       "en": "reservation"
+      },
+      {
+       "t": "prenotare",
+       "en": "to book"
+      },
+      {
+       "t": "antipasto",
+       "en": "starters"
+      },
+      {
+       "t": "primo",
+       "en": "first course (pasta/rice)"
+      },
+      {
+       "t": "secondo",
+       "en": "second course (meat/fish)"
+      },
+      {
+       "t": "contorno",
+       "en": "side dish"
+      },
+      {
+       "t": "sono allergico",
+       "en": "I have an allergy"
+      },
+      {
+       "t": "porzione",
+       "en": "portion"
+      },
+      {
+       "t": "bevanda",
+       "en": "drink"
+      },
+      {
+       "t": "senza",
+       "en": "without"
+      },
+      {
+       "t": "piccante",
+       "en": "spicy"
+      },
+      {
+       "t": "senza alcol",
+       "en": "alcohol-free"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Vorrei prenotare un tavolo per stasera alle otto.",
+       "en": "I'd like to book a table for tonight at eight."
+      },
+      {
+       "t": "Come primo prendo la pasta, come secondo il pollo.",
+       "en": "I'll have pasta as a first course and chicken as a second."
+      },
+      {
+       "t": "Sono allergico alle noci, c'è qualcosa senza noci?",
+       "en": "I'm allergic to nuts, is there anything without them?"
+      },
+      {
+       "t": "Il piatto è troppo piccante per me.",
+       "en": "The dish is too spicy for me."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to book\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the second course\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Il piatto è troppo ___. (spicy)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"drink\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"without\" in Italian?",
+       "explain": ""
+      }
+     ]
+    },
+    "it-a2-10": {
+     "title": "Offices: renewals and paperwork",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "rinnovo",
+       "en": "renewal"
+      },
+      {
+       "t": "scadenza",
+       "en": "expiry date"
+      },
+      {
+       "t": "raccomandata",
+       "en": "registered letter"
+      },
+      {
+       "t": "ricevuta",
+       "en": "receipt of delivery"
+      },
+      {
+       "t": "marca da bollo",
+       "en": "revenue stamp"
+      },
+      {
+       "t": "fare la fila",
+       "en": "to queue"
+      },
+      {
+       "t": "numero",
+       "en": "queue number"
+      },
+      {
+       "t": "delega",
+       "en": "power of attorney"
+      },
+      {
+       "t": "certificato",
+       "en": "certificate"
+      },
+      {
+       "t": "traduzione",
+       "en": "translation"
+      },
+      {
+       "t": "emergenza",
+       "en": "emergency"
+      },
+      {
+       "t": "denuncia",
+       "en": "report (to the police)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Il mio permesso scade a giugno, devo fare il rinnovo.",
+       "en": "My permit expires in June, I have to renew it."
+      },
+      {
+       "t": "Ho spedito la domanda con la raccomandata.",
+       "en": "I sent the application by registered letter."
+      },
+      {
+       "t": "Serve una marca da bollo da sedici euro.",
+       "en": "I need a 16 euro revenue stamp."
+      },
+      {
+       "t": "Chiamate il 112, è un'emergenza!",
+       "en": "Call 112, this is an emergency!"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"expiry date\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"registered letter\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Devo fare il ___ del permesso. (renewal)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"emergency\" in Italian?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"receipt of delivery\" in Italian?",
+       "explain": ""
+      }
+     ]
+    }
+   },
+   "phrasebook": [
+    {
+     "t": "Non capisco",
+     "en": "I don't understand",
+     "cat": ""
+    },
+    {
+     "t": "Parla inglese?",
+     "en": "Do you speak English?",
+     "cat": ""
+    },
+    {
+     "t": "Può ripetere, per favore?",
+     "en": "Could you repeat that, please?",
+     "cat": ""
+    },
+    {
+     "t": "Più lentamente, per favore",
+     "en": "Slower, please",
+     "cat": ""
+    },
+    {
+     "t": "Non parlo bene l'italiano",
+     "en": "I don't speak Italian well",
+     "cat": ""
+    },
+    {
+     "t": "Sì",
+     "en": "yes",
+     "cat": ""
+    },
+    {
+     "t": "No",
+     "en": "no",
+     "cat": ""
+    },
+    {
+     "t": "Non lo so",
+     "en": "I don't know",
+     "cat": ""
+    },
+    {
+     "t": "Dov'è il bagno?",
+     "en": "Where is the toilet?",
+     "cat": ""
+    },
+    {
+     "t": "Ho bisogno di aiuto",
+     "en": "I need help",
+     "cat": ""
+    },
+    {
+     "t": "Mi sono perso",
+     "en": "I'm lost",
+     "cat": ""
+    },
+    {
+     "t": "Quanto costa?",
+     "en": "How much is this?",
+     "cat": ""
+    },
+    {
+     "t": "Ho fame",
+     "en": "I'm hungry",
+     "cat": ""
+    },
+    {
+     "t": "Ho sete",
+     "en": "I'm thirsty",
+     "cat": ""
+    },
+    {
+     "t": "Acqua, per favore",
+     "en": "Water, please",
+     "cat": ""
+    },
+    {
+     "t": "Quanto tempo ci vuole?",
+     "en": "How long will this take?",
+     "cat": ""
+    },
+    {
+     "t": "Posso sedermi qui?",
+     "en": "Can I sit here?",
+     "cat": ""
+    },
+    {
+     "t": "Può scrivere l'indirizzo?",
+     "en": "Could you write the address down?",
+     "cat": ""
+    },
+    {
+     "t": "Mi può aiutare?",
+     "en": "Could you help me?",
+     "cat": ""
+    },
+    {
+     "t": "Dove posso comprare una scheda SIM?",
+     "en": "Where can I buy a mobile SIM card?",
+     "cat": ""
+    },
+    {
+     "t": "C'è il Wi-Fi?",
+     "en": "Is there Wi-Fi?",
+     "cat": ""
+    },
+    {
+     "t": "Ho perso il passaporto",
+     "en": "I've lost my passport",
+     "cat": ""
+    },
+    {
+     "t": "Chiami la polizia",
+     "en": "Call the police",
+     "cat": ""
+    },
+    {
+     "t": "Sto male",
+     "en": "I feel unwell",
+     "cat": ""
+    },
+    {
+     "t": "Ho un appuntamento",
+     "en": "I have an appointment",
+     "cat": ""
+    },
+    {
+     "t": "Sono egiziano",
+     "en": "I'm Egyptian",
+     "cat": ""
+    },
+    {
+     "t": "Sono qui per lavoro",
+     "en": "I'm here for work",
+     "cat": ""
+    },
+    {
+     "t": "Sono qui con la mia famiglia",
+     "en": "I'm here with my family",
+     "cat": ""
+    },
+    {
+     "t": "Va bene",
+     "en": "OK",
+     "cat": ""
+    },
+    {
+     "t": "Mi dispiace",
+     "en": "sorry",
+     "cat": ""
+    }
+   ],
+   "levels": {
+    "a1": "Level one (A1): getting started",
+    "a2": "Level two (A2): speaking at ease"
+   }
+  },
+  "de": {
+   "name": "German",
+   "units": {
+    "de-a1-01": {
+     "title": "Welcome and introducing yourself",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "Hallo",
+       "en": "hello"
+      },
+      {
+       "t": "Guten Morgen",
+       "en": "good morning"
+      },
+      {
+       "t": "Guten Tag",
+       "en": "good day (after the morning)"
+      },
+      {
+       "t": "Guten Abend",
+       "en": "Good evening"
+      },
+      {
+       "t": "Gute Nacht",
+       "en": "Good night"
+      },
+      {
+       "t": "Auf Wiedersehen",
+       "en": "Goodbye"
+      },
+      {
+       "t": "Tschüss",
+       "en": "bye (to friends)"
+      },
+      {
+       "t": "Bitte",
+       "en": "please / excuse me"
+      },
+      {
+       "t": "Danke",
+       "en": "Thank you"
+      },
+      {
+       "t": "Entschuldigung",
+       "en": "Sorry / excuse me"
+      },
+      {
+       "t": "Ich heiße...",
+       "en": "My name is..."
+      },
+      {
+       "t": "Freut mich",
+       "en": "Nice to meet you"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich heiße Ahmed und ich komme aus Ägypten.",
+       "en": "My name is Ahmed and I come from Egypt."
+      },
+      {
+       "t": "Wie geht's? Gut, danke, und dir?",
+       "en": "How are you? Fine, thanks, and you?"
+      },
+      {
+       "t": "Freut mich, Sie kennenzulernen.",
+       "en": "Nice to meet you."
+      },
+      {
+       "t": "Woher kommst du? Ich komme aus Kairo.",
+       "en": "Where are you from? I'm from Cairo."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"Thank you\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich ___ Ahmed. (my name is Ahmed)",
+       "explain": ""
+      },
+      {
+       "q": "Someone says \"Danke\" to you, what do you answer?",
+       "explain": ""
+      },
+      {
+       "q": "What do you say before you go to sleep?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich komme ___ Ägypten. (from Egypt)",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-02": {
+     "title": "Numbers, time and days",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "eins",
+       "en": "one"
+      },
+      {
+       "t": "zwei",
+       "en": "two"
+      },
+      {
+       "t": "drei",
+       "en": "three"
+      },
+      {
+       "t": "vier",
+       "en": "four"
+      },
+      {
+       "t": "fünf",
+       "en": "five"
+      },
+      {
+       "t": "zehn",
+       "en": "ten"
+      },
+      {
+       "t": "zwanzig",
+       "en": "twenty"
+      },
+      {
+       "t": "hundert",
+       "en": "a hundred"
+      },
+      {
+       "t": "Montag",
+       "en": "Monday"
+      },
+      {
+       "t": "Samstag",
+       "en": "Saturday"
+      },
+      {
+       "t": "heute",
+       "en": "today"
+      },
+      {
+       "t": "morgen",
+       "en": "tomorrow"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Wie spät ist es? Es ist drei Uhr.",
+       "en": "What time is it? It's three o'clock."
+      },
+      {
+       "t": "Heute ist Montag, morgen ist Dienstag.",
+       "en": "Today is Monday and tomorrow is Tuesday."
+      },
+      {
+       "t": "Der Kurs beginnt um neun Uhr.",
+       "en": "The course starts at nine."
+      },
+      {
+       "t": "Wie alt bist du? Ich bin fünfundzwanzig Jahre alt.",
+       "en": "How old are you? I'm twenty-five."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"five\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"today\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Heute ist ___, morgen ist Sonntag.",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask the time?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"twenty\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-03": {
+     "title": "Money, prices and paying",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "der Euro",
+       "en": "the euro"
+      },
+      {
+       "t": "der Cent",
+       "en": "the cent"
+      },
+      {
+       "t": "Wie viel kostet das?",
+       "en": "How much is this?"
+      },
+      {
+       "t": "das Bargeld",
+       "en": "cash"
+      },
+      {
+       "t": "die Karte",
+       "en": "the card"
+      },
+      {
+       "t": "das Wechselgeld",
+       "en": "change"
+      },
+      {
+       "t": "die Quittung",
+       "en": "receipt"
+      },
+      {
+       "t": "der Rabatt",
+       "en": "the discount"
+      },
+      {
+       "t": "der Preis",
+       "en": "price"
+      },
+      {
+       "t": "die Rechnung",
+       "en": "the bill (invoice)"
+      },
+      {
+       "t": "bezahlen",
+       "en": "to pay"
+      },
+      {
+       "t": "teuer",
+       "en": "expensive"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Wie viel kostet das?",
+       "en": "How much is this one?"
+      },
+      {
+       "t": "Das kostet fünf Euro.",
+       "en": "This is five euros."
+      },
+      {
+       "t": "Kann ich mit Karte bezahlen?",
+       "en": "Can I pay by card?"
+      },
+      {
+       "t": "Nur Bargeld, tut mir leid.",
+       "en": "Cash only, sorry."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you ask the price?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"cash\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Kann ich mit Karte ___? (I pay)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"change\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"expensive\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-04": {
+     "title": "Shopping",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "der Supermarkt",
+       "en": "supermarket"
+      },
+      {
+       "t": "die Apotheke",
+       "en": "pharmacy"
+      },
+      {
+       "t": "das Geschäft",
+       "en": "shop"
+      },
+      {
+       "t": "das Brot",
+       "en": "bread"
+      },
+      {
+       "t": "die Milch",
+       "en": "milk"
+      },
+      {
+       "t": "das Wasser",
+       "en": "water"
+      },
+      {
+       "t": "die Eier",
+       "en": "eggs"
+      },
+      {
+       "t": "das Obst",
+       "en": "fruit"
+      },
+      {
+       "t": "das Gemüse",
+       "en": "vegetables"
+      },
+      {
+       "t": "das Fleisch",
+       "en": "meat"
+      },
+      {
+       "t": "das T-Shirt",
+       "en": "the T-shirt"
+      },
+      {
+       "t": "die Schuhe",
+       "en": "shoes"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich möchte ein Kilo Äpfel, bitte.",
+       "en": "I'd like a kilo of apples, please."
+      },
+      {
+       "t": "Wo ist die nächste Apotheke?",
+       "en": "Where is the nearest pharmacy?"
+      },
+      {
+       "t": "Haben Sie dieses T-Shirt in Größe M?",
+       "en": "Do you have this T-shirt in medium?"
+      },
+      {
+       "t": "Kann ich es anprobieren?",
+       "en": "Can I try it on?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"bread\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich möchte ein ___ Äpfel. (a kilo)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if they have your size?",
+       "explain": ""
+      },
+      {
+       "q": "Where do you go to buy medicine?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"milk\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-05": {
+     "title": "Directions and transport",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "Wo?",
+       "en": "Where?"
+      },
+      {
+       "t": "rechts",
+       "en": "right"
+      },
+      {
+       "t": "links",
+       "en": "left"
+      },
+      {
+       "t": "geradeaus",
+       "en": "straight ahead"
+      },
+      {
+       "t": "nah",
+       "en": "near"
+      },
+      {
+       "t": "weit",
+       "en": "far"
+      },
+      {
+       "t": "der Bahnhof",
+       "en": "the station (train)"
+      },
+      {
+       "t": "die Haltestelle",
+       "en": "bus stop"
+      },
+      {
+       "t": "der Bus",
+       "en": "the bus"
+      },
+      {
+       "t": "der Zug",
+       "en": "the train"
+      },
+      {
+       "t": "die Fahrkarte",
+       "en": "ticket"
+      },
+      {
+       "t": "die U-Bahn",
+       "en": "the metro"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Entschuldigung, wo ist der Bahnhof?",
+       "en": "Excuse me, where is the station?"
+      },
+      {
+       "t": "Gehen Sie geradeaus und dann rechts.",
+       "en": "Go straight on and then right."
+      },
+      {
+       "t": "Eine Fahrkarte nach Berlin, bitte.",
+       "en": "A ticket to Berlin, please."
+      },
+      {
+       "t": "Wann fährt der nächste Zug?",
+       "en": "When does the next train leave?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"straight ahead\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Gehen Sie nach ___. (right)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"bus stop\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask where a place is?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"ticket\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-06": {
+     "title": "The doctor and health",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "der Arzt",
+       "en": "doctor"
+      },
+      {
+       "t": "das Krankenhaus",
+       "en": "hospital"
+      },
+      {
+       "t": "das Medikament",
+       "en": "medicine"
+      },
+      {
+       "t": "der Schmerz",
+       "en": "pain"
+      },
+      {
+       "t": "Kopfschmerzen",
+       "en": "headache"
+      },
+      {
+       "t": "das Fieber",
+       "en": "fever"
+      },
+      {
+       "t": "der Husten",
+       "en": "the cough"
+      },
+      {
+       "t": "das Rezept",
+       "en": "prescription"
+      },
+      {
+       "t": "die Notaufnahme",
+       "en": "emergency"
+      },
+      {
+       "t": "die Allergie",
+       "en": "the allergy"
+      },
+      {
+       "t": "der Termin",
+       "en": "the appointment"
+      },
+      {
+       "t": "der Krankenwagen",
+       "en": "the ambulance"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich habe Kopfschmerzen und Fieber.",
+       "en": "I have a headache and a fever."
+      },
+      {
+       "t": "Ich brauche einen Arzt.",
+       "en": "I need a doctor."
+      },
+      {
+       "t": "Haben Sie ein Rezept?",
+       "en": "Do you have a prescription?"
+      },
+      {
+       "t": "Rufen Sie bitte einen Krankenwagen!",
+       "en": "Call an ambulance, please!"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"I have a headache\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Where do you go in an emergency?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich habe ___. (fever)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"prescription\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"ambulance\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-07": {
+     "title": "Housing, landlord and neighbours",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "das Haus",
+       "en": "house"
+      },
+      {
+       "t": "die Wohnung",
+       "en": "flat"
+      },
+      {
+       "t": "die Miete",
+       "en": "rent"
+      },
+      {
+       "t": "der Vermieter",
+       "en": "landlord"
+      },
+      {
+       "t": "der Mietvertrag",
+       "en": "the tenancy contract"
+      },
+      {
+       "t": "das Zimmer",
+       "en": "room"
+      },
+      {
+       "t": "die Küche",
+       "en": "kitchen"
+      },
+      {
+       "t": "das Bad",
+       "en": "bathroom"
+      },
+      {
+       "t": "der Nachbar",
+       "en": "neighbour"
+      },
+      {
+       "t": "der Schlüssel",
+       "en": "key"
+      },
+      {
+       "t": "die Nebenkosten",
+       "en": "extra charges (water/heating)"
+      },
+      {
+       "t": "die Heizung",
+       "en": "heating"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich suche eine Wohnung zur Miete.",
+       "en": "I'm looking for a flat to rent."
+      },
+      {
+       "t": "Wie hoch ist die Miete pro Monat?",
+       "en": "How much is the rent per month?"
+      },
+      {
+       "t": "Sind die Nebenkosten inklusive?",
+       "en": "Are the extra charges included?"
+      },
+      {
+       "t": "Die Heizung funktioniert nicht.",
+       "en": "The heating is not working."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"rent\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich suche ein ___. (room)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if the extra charges are included?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"neighbour\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the tenancy contract\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-08": {
+     "title": "Work and the workplace",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Arbeit",
+       "en": "work"
+      },
+      {
+       "t": "der Chef",
+       "en": "manager / boss"
+      },
+      {
+       "t": "der Kollege",
+       "en": "the colleague"
+      },
+      {
+       "t": "das Büro",
+       "en": "office"
+      },
+      {
+       "t": "das Gehalt",
+       "en": "salary"
+      },
+      {
+       "t": "die Arbeitszeit",
+       "en": "working hours"
+      },
+      {
+       "t": "die Schicht",
+       "en": "shift"
+      },
+      {
+       "t": "die Firma",
+       "en": "company"
+      },
+      {
+       "t": "die Baustelle",
+       "en": "building site"
+      },
+      {
+       "t": "der Urlaub",
+       "en": "holiday / leave"
+      },
+      {
+       "t": "krank",
+       "en": "ill"
+      },
+      {
+       "t": "die Gehaltsabrechnung",
+       "en": "payslip"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich suche Arbeit als Kellner.",
+       "en": "I'm looking for work as a waiter."
+      },
+      {
+       "t": "Ich arbeite in einer Reinigungsfirma.",
+       "en": "I work for a cleaning company."
+      },
+      {
+       "t": "Wann beginnt die Schicht?",
+       "en": "When does the shift start?"
+      },
+      {
+       "t": "Wann bekomme ich mein Gehalt?",
+       "en": "When will I get paid?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"salary\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Mein ___ ist nett. (my colleague)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"leave / holiday\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask when the shift starts?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"manager / boss\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-09": {
+     "title": "Restaurant, cafe and food",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "das Restaurant",
+       "en": "restaurant"
+      },
+      {
+       "t": "die Speisekarte",
+       "en": "menu"
+      },
+      {
+       "t": "der Tisch",
+       "en": "table"
+      },
+      {
+       "t": "der Kellner",
+       "en": "waiter"
+      },
+      {
+       "t": "der Kaffee",
+       "en": "coffee"
+      },
+      {
+       "t": "die Pizza",
+       "en": "pizza"
+      },
+      {
+       "t": "das Hähnchen",
+       "en": "chicken"
+      },
+      {
+       "t": "der Fisch",
+       "en": "fish"
+      },
+      {
+       "t": "ohne Schweinefleisch",
+       "en": "without pork"
+      },
+      {
+       "t": "Zahlen, bitte",
+       "en": "the bill (asking the waiter)"
+      },
+      {
+       "t": "das Dessert",
+       "en": "the dessert"
+      },
+      {
+       "t": "Guten Appetit",
+       "en": "enjoy your meal"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Einen Tisch für zwei Personen, bitte.",
+       "en": "A table for two, please."
+      },
+      {
+       "t": "Was empfehlen Sie?",
+       "en": "What do you recommend?"
+      },
+      {
+       "t": "Enthält dieses Gericht Schweinefleisch?",
+       "en": "Does this dish contain pork?"
+      },
+      {
+       "t": "Die Rechnung, bitte.",
+       "en": "The bill, please."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you ask for the bill?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"fish\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Einen ___ für zwei Personen. (table)",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask if there is pork?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"enjoy your meal\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a1-10": {
+     "title": "Government offices and emergencies",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "das Bürgeramt",
+       "en": "residents' registration office (the name differs by city)"
+      },
+      {
+       "t": "die Ausländerbehörde",
+       "en": "foreigners' office"
+      },
+      {
+       "t": "die Aufenthaltserlaubnis",
+       "en": "residence permit"
+      },
+      {
+       "t": "das Dokument",
+       "en": "the document"
+      },
+      {
+       "t": "der Reisepass",
+       "en": "passport"
+      },
+      {
+       "t": "die Anmeldung",
+       "en": "address registration"
+      },
+      {
+       "t": "die Steuer-ID",
+       "en": "tax number"
+      },
+      {
+       "t": "das Formular",
+       "en": "form"
+      },
+      {
+       "t": "Hilfe!",
+       "en": "Help!"
+      },
+      {
+       "t": "die Polizei",
+       "en": "police"
+      },
+      {
+       "t": "Wie bitte?",
+       "en": "What? Could you repeat that?"
+      },
+      {
+       "t": "der Notruf",
+       "en": "emergency number"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich muss meine Aufenthaltserlaubnis verlängern.",
+       "en": "I have to renew my residence permit."
+      },
+      {
+       "t": "Wo finde ich das Formular?",
+       "en": "Where can I find the form?"
+      },
+      {
+       "t": "Ich brauche Hilfe, rufen Sie die Polizei!",
+       "en": "I need help, call the police!"
+      },
+      {
+       "t": "Guten Tag, hier ist Ahmed. Ich habe einen Termin im Bürgeramt.",
+       "en": "Good day, I'm Ahmed. I have an appointment at the residents' registration office."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"residence permit\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you ask \"could you repeat that?\" when you don't understand?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"Help!\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich habe einen Termin im ___. (residents' registration office)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"form\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-01": {
+     "title": "Family and talking about yourself",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Familie",
+       "en": "family"
+      },
+      {
+       "t": "die Frau",
+       "en": "the woman / my wife"
+      },
+      {
+       "t": "der Mann",
+       "en": "the man / my husband"
+      },
+      {
+       "t": "der Sohn",
+       "en": "the son"
+      },
+      {
+       "t": "die Tochter",
+       "en": "the daughter"
+      },
+      {
+       "t": "der Bruder",
+       "en": "the brother"
+      },
+      {
+       "t": "die Schwester",
+       "en": "the sister"
+      },
+      {
+       "t": "die Eltern",
+       "en": "parents"
+      },
+      {
+       "t": "wohnen",
+       "en": "to live"
+      },
+      {
+       "t": "sprechen",
+       "en": "to speak"
+      },
+      {
+       "t": "der Ausländer",
+       "en": "the foreigner"
+      },
+      {
+       "t": "seit",
+       "en": "for (a period of time)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich wohne mit meiner Frau und meinem Sohn in Berlin.",
+       "en": "I live in Berlin with my wife and son."
+      },
+      {
+       "t": "Ich bin seit zwei Monaten in Deutschland.",
+       "en": "I've been in Germany for two months."
+      },
+      {
+       "t": "Ich spreche ein bisschen Deutsch, aber ich verstehe viel.",
+       "en": "I speak a little German, but I understand a lot."
+      },
+      {
+       "t": "Ich habe zwei Brüder und eine Schwester.",
+       "en": "I have two brothers and a sister."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "Complete: Ich habe eine ___. (sister)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my parents\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich bin ___ zwei Monaten hier. (for two months)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my son\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"my wife\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-02": {
+     "title": "Time, months and appointments",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Woche",
+       "en": "week"
+      },
+      {
+       "t": "der Monat",
+       "en": "month"
+      },
+      {
+       "t": "das Jahr",
+       "en": "year"
+      },
+      {
+       "t": "gestern",
+       "en": "yesterday"
+      },
+      {
+       "t": "früh",
+       "en": "early"
+      },
+      {
+       "t": "spät",
+       "en": "late"
+      },
+      {
+       "t": "Januar",
+       "en": "January"
+      },
+      {
+       "t": "März",
+       "en": "March"
+      },
+      {
+       "t": "Juli",
+       "en": "July"
+      },
+      {
+       "t": "Dezember",
+       "en": "December"
+      },
+      {
+       "t": "halb",
+       "en": "half past (before the hour)"
+      },
+      {
+       "t": "Viertel",
+       "en": "quarter"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Gestern bin ich um acht Uhr zur Arbeit gegangen.",
+       "en": "Yesterday I went to work at eight."
+      },
+      {
+       "t": "Der Termin ist am fünfzehnten März um halb elf.",
+       "en": "The appointment is on 15 March at half past ten."
+      },
+      {
+       "t": "Ich bin im Dezember angekommen.",
+       "en": "I arrived in December."
+      },
+      {
+       "t": "Wir sehen uns in einer Woche.",
+       "en": "We'll meet in a week."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"yesterday\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich bin ___ Dezember angekommen. (in December)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"half past eight\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"early\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"in a week\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-03": {
+     "title": "The bank and money",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Bank",
+       "en": "bank"
+      },
+      {
+       "t": "das Konto",
+       "en": "bank account"
+      },
+      {
+       "t": "die Überweisung",
+       "en": "the bank transfer"
+      },
+      {
+       "t": "abheben",
+       "en": "to withdraw"
+      },
+      {
+       "t": "einzahlen",
+       "en": "to deposit"
+      },
+      {
+       "t": "der Kontostand",
+       "en": "account balance"
+      },
+      {
+       "t": "die Gebühr",
+       "en": "the fees"
+      },
+      {
+       "t": "die Kreditkarte",
+       "en": "credit card"
+      },
+      {
+       "t": "die IBAN",
+       "en": "IBAN"
+      },
+      {
+       "t": "die Rate",
+       "en": "instalment"
+      },
+      {
+       "t": "sparen",
+       "en": "to save"
+      },
+      {
+       "t": "Geld senden",
+       "en": "to send money"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich möchte ein Konto eröffnen.",
+       "en": "I want to open an account."
+      },
+      {
+       "t": "Kann ich Geld ins Ausland überweisen?",
+       "en": "Can I transfer money abroad?"
+      },
+      {
+       "t": "Wie hoch ist die Gebühr?",
+       "en": "How much are the fees?"
+      },
+      {
+       "t": "Ich möchte hundert Euro abheben.",
+       "en": "I want to withdraw a hundred euros."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to withdraw\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the fees\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich möchte ein ___ eröffnen. (account)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the bank transfer\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"to save\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-04": {
+     "title": "Clothes and returns",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Größe",
+       "en": "size"
+      },
+      {
+       "t": "anprobieren",
+       "en": "to try on"
+      },
+      {
+       "t": "die Umkleidekabine",
+       "en": "fitting room"
+      },
+      {
+       "t": "zu groß",
+       "en": "too big"
+      },
+      {
+       "t": "zu klein",
+       "en": "too small"
+      },
+      {
+       "t": "die Rückerstattung",
+       "en": "refund"
+      },
+      {
+       "t": "umtauschen",
+       "en": "to exchange"
+      },
+      {
+       "t": "der Kassenbon",
+       "en": "cashier receipt"
+      },
+      {
+       "t": "das Angebot",
+       "en": "the sale"
+      },
+      {
+       "t": "reduziert",
+       "en": "reduced"
+      },
+      {
+       "t": "die Tüte",
+       "en": "bag"
+      },
+      {
+       "t": "die Jacke",
+       "en": "the jacket"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Kann ich diese Jacke anprobieren?",
+       "en": "Can I try this jacket on?"
+      },
+      {
+       "t": "Sie ist zu groß, haben Sie eine kleinere Größe?",
+       "en": "It's too big for me, do you have a smaller size?"
+      },
+      {
+       "t": "Ich möchte dieses T-Shirt umtauschen.",
+       "en": "I want to exchange this T-shirt."
+      },
+      {
+       "t": "Kann ich mein Geld zurückbekommen?",
+       "en": "Can I get a refund?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to try on\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Die Jacke ist ___ groß. (too big)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"refund\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"reduced\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"to exchange\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-05": {
+     "title": "Transport and travel",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Monatskarte",
+       "en": "the monthly pass"
+      },
+      {
+       "t": "die Straßenbahn",
+       "en": "tram"
+      },
+      {
+       "t": "der Flughafen",
+       "en": "airport"
+      },
+      {
+       "t": "aussteigen",
+       "en": "to get off"
+      },
+      {
+       "t": "einsteigen",
+       "en": "to get on"
+      },
+      {
+       "t": "umsteigen",
+       "en": "to change (means of transport)"
+      },
+      {
+       "t": "die Verspätung",
+       "en": "the delay"
+      },
+      {
+       "t": "der Streik",
+       "en": "the strike"
+      },
+      {
+       "t": "die Kreuzung",
+       "en": "crossroads"
+      },
+      {
+       "t": "die Ampel",
+       "en": "traffic light"
+      },
+      {
+       "t": "das Gleis",
+       "en": "the platform (for trains)"
+      },
+      {
+       "t": "der Fahrplan",
+       "en": "the timetable"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Entschuldigung, wo muss ich aussteigen?",
+       "en": "Where do I get off, please?"
+      },
+      {
+       "t": "Der Zug hat eine Stunde Verspätung.",
+       "en": "The train is an hour late."
+      },
+      {
+       "t": "Wir müssen an der nächsten Haltestelle umsteigen.",
+       "en": "We have to change at the next station."
+      },
+      {
+       "t": "Wie lange dauert die Fahrt zum Flughafen?",
+       "en": "How long does the trip to the airport take?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to get off\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the delay\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Der Zug hat eine Stunde ___. (delay)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the monthly pass\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the strike\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-06": {
+     "title": "At the doctor: the details",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Untersuchung",
+       "en": "the examination"
+      },
+      {
+       "t": "der Bluttest",
+       "en": "the blood test"
+      },
+      {
+       "t": "der Blutdruck",
+       "en": "blood pressure"
+      },
+      {
+       "t": "die Tabletten",
+       "en": "the tablets"
+      },
+      {
+       "t": "der Hustensaft",
+       "en": "cough syrup"
+      },
+      {
+       "t": "das Antibiotikum",
+       "en": "the antibiotic"
+      },
+      {
+       "t": "dreimal täglich",
+       "en": "three times a day"
+      },
+      {
+       "t": "die Nebenwirkungen",
+       "en": "side effects"
+      },
+      {
+       "t": "Ich bin allergisch gegen...",
+       "en": "I'm allergic to..."
+      },
+      {
+       "t": "es tut weh",
+       "en": "it hurts"
+      },
+      {
+       "t": "die Überweisung zum Facharzt",
+       "en": "referral to a specialist"
+      },
+      {
+       "t": "die Ruhe",
+       "en": "rest"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Mein Rücken tut seit drei Tagen weh.",
+       "en": "My back has been hurting for three days."
+      },
+      {
+       "t": "Nehmen Sie dreimal täglich eine Tablette.",
+       "en": "Take one tablet three times a day."
+      },
+      {
+       "t": "Ich bin allergisch gegen Penicillin.",
+       "en": "I'm allergic to penicillin."
+      },
+      {
+       "t": "Muss ich einen Bluttest machen?",
+       "en": "Do I need a blood test?"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"it hurts\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"three times a day\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich bin ___ gegen Penicillin. (I'm allergic)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the blood test\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the antibiotic\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-07": {
+     "title": "Housing: the contract and problems",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Kaution",
+       "en": "the deposit"
+      },
+      {
+       "t": "der Mieter",
+       "en": "tenant"
+      },
+      {
+       "t": "die Hausverwaltung",
+       "en": "building management"
+      },
+      {
+       "t": "der Defekt",
+       "en": "the fault"
+      },
+      {
+       "t": "der Klempner",
+       "en": "plumber"
+      },
+      {
+       "t": "die Kündigung",
+       "en": "ending the contract"
+      },
+      {
+       "t": "möbliert",
+       "en": "furnished"
+      },
+      {
+       "t": "die Etage",
+       "en": "floor (storey)"
+      },
+      {
+       "t": "laut",
+       "en": "loud (noise)"
+      },
+      {
+       "t": "vermieten",
+       "en": "to rent out (landlord)"
+      },
+      {
+       "t": "die Hausordnung",
+       "en": "building rules"
+      },
+      {
+       "t": "die Vertragsdauer",
+       "en": "contract term"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich muss zwei Monatsmieten Kaution zahlen.",
+       "en": "I have to pay a deposit of two months' rent."
+      },
+      {
+       "t": "Es gibt ein Problem: Es gibt kein warmes Wasser.",
+       "en": "There's a problem: there's no hot water."
+      },
+      {
+       "t": "Der Mietvertrag ist unbefristet.",
+       "en": "The tenancy contract has no fixed term."
+      },
+      {
+       "t": "Die Nachbarn sind abends sehr laut.",
+       "en": "The neighbours are very loud at night."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"the fault\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"furnished\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich muss die ___ zahlen. (deposit)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"plumber\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"ending the contract\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-08": {
+     "title": "Work: interviews and contracts",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "das Vorstellungsgespräch",
+       "en": "the job interview"
+      },
+      {
+       "t": "der Lebenslauf",
+       "en": "CV"
+      },
+      {
+       "t": "sich bewerben",
+       "en": "to apply for a job"
+      },
+      {
+       "t": "die Erfahrung",
+       "en": "experience"
+      },
+      {
+       "t": "Vollzeit",
+       "en": "full time"
+      },
+      {
+       "t": "Teilzeit",
+       "en": "part time"
+      },
+      {
+       "t": "unbefristet",
+       "en": "open-ended contract"
+      },
+      {
+       "t": "befristet",
+       "en": "fixed-term contract"
+      },
+      {
+       "t": "der Arbeitsvertrag",
+       "en": "the employment contract"
+      },
+      {
+       "t": "die Gewerkschaft",
+       "en": "trade union"
+      },
+      {
+       "t": "netto",
+       "en": "net (after tax)"
+      },
+      {
+       "t": "brutto",
+       "en": "gross (before tax)"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich habe morgen um zehn Uhr ein Vorstellungsgespräch.",
+       "en": "I have an interview tomorrow at ten."
+      },
+      {
+       "t": "Ich habe drei Jahre Erfahrung als Maurer.",
+       "en": "I have three years of experience as a builder."
+      },
+      {
+       "t": "Ich suche eine Vollzeitstelle.",
+       "en": "I'm looking for full-time work."
+      },
+      {
+       "t": "Der Arbeitsvertrag ist befristet.",
+       "en": "The employment contract is fixed-term."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"the job interview\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"full time\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich habe drei Jahre ___. (experience)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"CV\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"net (after tax)\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-09": {
+     "title": "The restaurant: booking and ordering",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "reservieren",
+       "en": "to book"
+      },
+      {
+       "t": "die Reservierung",
+       "en": "reservation"
+      },
+      {
+       "t": "die Vorspeise",
+       "en": "starters"
+      },
+      {
+       "t": "die Hauptspeise",
+       "en": "main course"
+      },
+      {
+       "t": "die Beilage",
+       "en": "side dish"
+      },
+      {
+       "t": "das Getränk",
+       "en": "drink"
+      },
+      {
+       "t": "die Portion",
+       "en": "the portion"
+      },
+      {
+       "t": "scharf",
+       "en": "spicy"
+      },
+      {
+       "t": "allergisch",
+       "en": "I have an allergy"
+      },
+      {
+       "t": "ohne",
+       "en": "without"
+      },
+      {
+       "t": "alkoholfrei",
+       "en": "alcohol-free"
+      },
+      {
+       "t": "die Nüsse",
+       "en": "nuts"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Ich möchte für heute Abend einen Tisch für acht Uhr reservieren.",
+       "en": "I'd like to book a table for tonight at eight."
+      },
+      {
+       "t": "Als Hauptspeise nehme ich das Hähnchen.",
+       "en": "I'll have the chicken as a main course."
+      },
+      {
+       "t": "Ich bin allergisch gegen Nüsse. Gibt es etwas ohne Nüsse?",
+       "en": "I'm allergic to nuts. Is there anything without them?"
+      },
+      {
+       "t": "Das Essen ist mir zu scharf.",
+       "en": "The food is too spicy for me."
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"to book\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"main course\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Das Essen ist mir zu ___. (spicy)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"drink\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"without\" in German?",
+       "explain": ""
+      }
+     ]
+    },
+    "de-a2-10": {
+     "title": "Offices: renewals and paperwork",
+     "goal": "",
+     "vocab": [
+      {
+       "t": "die Verlängerung",
+       "en": "the extension (renewal)"
+      },
+      {
+       "t": "das Ablaufdatum",
+       "en": "expiry date"
+      },
+      {
+       "t": "der Einschreibebrief",
+       "en": "the registered letter"
+      },
+      {
+       "t": "die Bestätigung",
+       "en": "the confirmation"
+      },
+      {
+       "t": "die Wartenummer",
+       "en": "the queue number"
+      },
+      {
+       "t": "die Vollmacht",
+       "en": "the power of attorney"
+      },
+      {
+       "t": "die Bescheinigung",
+       "en": "the certificate"
+      },
+      {
+       "t": "die Übersetzung",
+       "en": "translation"
+      },
+      {
+       "t": "der Notfall",
+       "en": "emergency"
+      },
+      {
+       "t": "die Anzeige",
+       "en": "the report"
+      },
+      {
+       "t": "das Passbild",
+       "en": "passport photo (biometric)"
+      },
+      {
+       "t": "der Antrag",
+       "en": "the application form"
+      }
+     ],
+     "sentences": [
+      {
+       "t": "Meine Aufenthaltserlaubnis läuft im Juni ab, ich muss sie verlängern.",
+       "en": "My residence permit expires in June, I have to renew it."
+      },
+      {
+       "t": "Ich habe den Antrag per Einschreiben geschickt.",
+       "en": "I sent the application by registered letter."
+      },
+      {
+       "t": "Ich brauche ein biometrisches Passbild.",
+       "en": "I need a biometric photo."
+      },
+      {
+       "t": "Rufen Sie die 112, es ist ein Notfall!",
+       "en": "Call 112, this is an emergency!"
+      }
+     ],
+     "exercises": [
+      {
+       "q": "How do you say \"expiry date\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the registered letter\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "Complete: Ich muss die ___ verlängern. (residence permit)",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"emergency\" in German?",
+       "explain": ""
+      },
+      {
+       "q": "How do you say \"the application form\" in German?",
+       "explain": ""
+      }
+     ]
+    }
+   },
+   "phrasebook": [
+    {
+     "t": "Ich verstehe nicht",
+     "en": "I don't understand",
+     "cat": ""
+    },
+    {
+     "t": "Sprechen Sie Englisch?",
+     "en": "Do you speak English?",
+     "cat": ""
+    },
+    {
+     "t": "Können Sie das bitte wiederholen?",
+     "en": "Could you repeat that, please?",
+     "cat": ""
+    },
+    {
+     "t": "Langsamer, bitte",
+     "en": "Slower, please",
+     "cat": ""
+    },
+    {
+     "t": "Ich spreche nicht gut Deutsch",
+     "en": "I don't speak German well",
+     "cat": ""
+    },
+    {
+     "t": "Ja",
+     "en": "yes",
+     "cat": ""
+    },
+    {
+     "t": "Nein",
+     "en": "no",
+     "cat": ""
+    },
+    {
+     "t": "Ich weiß nicht",
+     "en": "I don't know",
+     "cat": ""
+    },
+    {
+     "t": "Wo ist die Toilette?",
+     "en": "Where is the toilet?",
+     "cat": ""
+    },
+    {
+     "t": "Ich brauche Hilfe",
+     "en": "I need help",
+     "cat": ""
+    },
+    {
+     "t": "Ich habe mich verlaufen",
+     "en": "I'm lost",
+     "cat": ""
+    },
+    {
+     "t": "Wie viel kostet das?",
+     "en": "How much is this?",
+     "cat": ""
+    },
+    {
+     "t": "Ich habe Hunger",
+     "en": "I'm hungry",
+     "cat": ""
+    },
+    {
+     "t": "Ich habe Durst",
+     "en": "I'm thirsty",
+     "cat": ""
+    },
+    {
+     "t": "Ein Wasser, bitte",
+     "en": "Water, please",
+     "cat": ""
+    },
+    {
+     "t": "Wie lange dauert das?",
+     "en": "How long will this take?",
+     "cat": ""
+    },
+    {
+     "t": "Ist hier noch frei?",
+     "en": "Is this seat free?",
+     "cat": ""
+    },
+    {
+     "t": "Können Sie die Adresse aufschreiben?",
+     "en": "Could you write the address down?",
+     "cat": ""
+    },
+    {
+     "t": "Können Sie mir helfen?",
+     "en": "Could you help me?",
+     "cat": ""
+    },
+    {
+     "t": "Wo kann ich eine SIM-Karte kaufen?",
+     "en": "Where can I buy a mobile SIM card?",
+     "cat": ""
+    },
+    {
+     "t": "Gibt es WLAN?",
+     "en": "Is there Wi-Fi?",
+     "cat": ""
+    },
+    {
+     "t": "Ich habe meinen Pass verloren",
+     "en": "I've lost my passport",
+     "cat": ""
+    },
+    {
+     "t": "Rufen Sie die Polizei",
+     "en": "Call the police",
+     "cat": ""
+    },
+    {
+     "t": "Mir geht es nicht gut",
+     "en": "I feel unwell",
+     "cat": ""
+    },
+    {
+     "t": "Ich habe einen Termin",
+     "en": "I have an appointment",
+     "cat": ""
+    },
+    {
+     "t": "Ich bin Ägypter",
+     "en": "I'm Egyptian",
+     "cat": ""
+    },
+    {
+     "t": "Ich bin wegen der Arbeit hier",
+     "en": "I'm here for work",
+     "cat": ""
+    },
+    {
+     "t": "Ich bin mit meiner Familie hier",
+     "en": "I'm here with my family",
+     "cat": ""
+    },
+    {
+     "t": "In Ordnung",
+     "en": "OK",
+     "cat": ""
+    },
+    {
+     "t": "Tut mir leid",
+     "en": "sorry",
+     "cat": ""
+    }
+   ],
+   "levels": {
+    "a1": "Level one (A1): getting started",
+    "a2": "Level two (A2): speaking at ease"
+   }
+  }
+ }
+}

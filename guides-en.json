@@ -1,0 +1,1551 @@
+{
+ "version": "1",
+ "services": {
+  "de-residence-permit": {
+   "title": "Residence permit (Aufenthaltstitel)",
+   "what": "The permit that lets you stay and work in Germany after you arrive on a visa.",
+   "who": "Any Egyptian coming to work, study, train or run their own business. Egyptians are not exempt from the visa for this purpose.",
+   "authority": "Visa: the German embassy in your country. Permit: the foreigners office (Ausländerbehörde); in Berlin it is the Landesamt für Einwanderung (LEA).",
+   "fees": "National visa: 75 EUR (not refunded if the application is refused). First residence permit: 100 EUR. Extension: 93 EUR (more than 3 months) or 96 EUR (up to 3 months). Change of purpose: 98 EUR. The Berlin page mentions 56 EUR for the spouse of a foreign national when the permit is a sticker, not a card.",
+   "timing": "Visa: several months, depending on the purpose. The permit itself: varies by city; confirm locally.",
+   "varies": "The foreigners office, the paperwork and the appointments differ by city and state. The Berlin figures are for Berlin only.",
+   "stages": [
+    "1. National visa from the embassy before you travel",
+    "2. After arrival: register your address (Anmeldung)",
+    "3. Appointment and permit application at the foreigners office before the visa runs out"
+   ],
+   "steps": [
+    "Check the basic conditions: enough income to live on, a valid passport, and no entry ban.",
+    "Apply for the national visa at the embassy through the consular services portal or Videx, with the documents listed on the embassy's site.",
+    "Arrange health insurance from day one. Proof of insurance is needed at the latest when you collect the visa.",
+    "After arrival, register your address (see the Anmeldung service) and contact the foreigners office to book an appointment. The visa is usually valid for up to 12 months and you must apply for the permit within that time.",
+    "In Berlin, work permit applications are now online only, through the official site."
+   ],
+   "documents": [
+    "Valid passport",
+    "Employment contract or a job offer, plus the Erklärung zum Beschäftigungsverhältnis form filled in by the employer (per the Berlin page)",
+    "Proof of health insurance",
+    "The full document list differs by purpose and city: ask the foreigners office"
+   ],
+   "unverified": [
+    "The general document list for each purpose",
+    "Processing time at the foreigners office"
+   ]
+  },
+  "de-family-reunification": {
+   "title": "Family reunification (Familiennachzug)",
+   "what": "Bringing your wife, husband or children to live with you in Germany.",
+   "who": "Anyone living in Germany with a permit (Aufenthaltserlaubnis, Blue Card or Niederlassungserlaubnis) who wants to bring family from outside the EU.",
+   "authority": "Visa: the German embassy. Permit after arrival: the foreigners office where you live.",
+   "fees": "Visa: 75 EUR (free for the spouse and children of a German national). Permit: up to 100 EUR.",
+   "timing": "Varies by embassy and by case. Ask the German embassy in Cairo.",
+   "varies": "The language rule depends on your permit type: with a Blue Card or certain specialist permits the law exempts A1, and there are exceptions for illness or disability. make-it-in-germany states there is no language proof for the family of a specialist whose permit is valid. Paperwork differs by city. If your work permit was first issued after 1 March 2024 you may be able to bring your parents (details from the embassy or the foreigners office).",
+   "stages": [
+    "1. Family reunification visa for the spouse from the embassy",
+    "2. Register the address after arrival",
+    "3. Aufenthaltserlaubnis from the foreigners office before the visa runs out"
+   ],
+   "steps": [
+    "The spouse applies for the family reunification visa online through the consular services portal or at the embassy.",
+    "After arrival, register at the registration office (Einwohnermeldeamt).",
+    "Apply for the Aufenthaltserlaubnis before the visa runs out. In Berlin the application is online only (Aufenthaltserlaubnis aus familiären Gründen), and after review you both get an appointment together.",
+    "Once it is issued, the spouse may work without restrictions."
+   ],
+   "documents": [
+    "Passports (colour copies) for both of you",
+    "Marriage certificate with a certified translation and Apostille or Legalisation, depending on the country",
+    "A1 German certificate (Zertifikat A1, Deutsch-Test für Zuwanderer or the Integrationskurs final exam) as a rule",
+    "Proof of income (employment contract and the last 6 months of payslips, or bank statements)",
+    "Proof of housing",
+    "This list comes from the Berlin page and may differ in other cities"
+   ],
+   "unverified": [
+    "Conditions for reuniting children by age: the official page is in the extra links and I have not reviewed its details",
+    "The case of a German spouse: Berlin page 354910, contents not reviewed",
+    "Visa processing time"
+   ]
+  },
+  "de-tax-id": {
+   "title": "Tax ID (Steuer-ID)",
+   "what": "A personal tax number issued to you once and never changed; your employer asks for it.",
+   "who": "Everyone registered in Germany.",
+   "authority": "Bundeszentralamt für Steuern (BZSt). There is no separate application at the start.",
+   "fees": "The official page does not mention a fee, and it is not explicitly confirmed as free. Confirm.",
+   "timing": "It arrives after the registration office sends your data. If 3 months pass, follow up with the BZSt.",
+   "stages": [
+    "1. Register your address (Anmeldung)",
+    "2. The number arrives by post",
+    "3. If it is 3 months late: follow up with the BZSt"
+   ],
+   "steps": [
+    "Do the Anmeldung (see that service). There is no separate application for the number.",
+    "The BZSt posts the number to you after the registration office sends your data. Your name must be on the letterbox.",
+    "If 3 months pass and it has not arrived: send the BZSt a copy of your ID and the Meldebestätigung.",
+    "If the letter is lost: the number stays the same, and you can ask for it to be re-sent through the BZSt portal or by letter. It also appears on the Lohnsteuerbescheinigung or Steuerbescheid."
+   ],
+   "documents": [
+    "Copy of your ID",
+    "Meldebestätigung (for the case where the number is late)"
+   ],
+   "unverified": [
+    "Whether re-sending the number costs a fee",
+    "The tax number for self-employment (Steuernummer) and the tax return (ELSTER): not researched, confirm with the Finanzamt"
+   ]
+  },
+  "de-health-insurance": {
+   "title": "Health insurance (Krankenversicherung)",
+   "what": "Health insurance is compulsory in Germany and covers doctors, hospital and medicines.",
+   "who": "Everyone. Above a certain income threshold (Versicherungspflichtgrenze), or for the self-employed, you may choose private insurance.",
+   "authority": "The health insurer (Krankenkasse) you choose.",
+   "fees": "The contribution depends on income and the type of insurance. I have not checked the current rates.",
+   "timing": "Not stated in the source.",
+   "varies": "The insurer you choose and the contribution both vary.",
+   "stages": [
+    "1. Before you travel: travel insurance covering you from day one",
+    "2. Once you work: regular health insurance (usually through your employer)"
+   ],
+   "steps": [
+    "Before you travel: get travel insurance covering the period from arrival until your regular insurance starts, and ask the embassy about its conditions.",
+    "If you are employed: your employer usually registers you and the contribution is deducted from your salary. Choose a Krankenkasse from the official list.",
+    "You will receive a Gesundheitskarte (eGK) to show at every doctor's visit.",
+    "A spouse who does not work and your children can be insured with you free of charge in the public scheme.",
+    "Health insurance includes Pflegeversicherung (long-term care insurance) automatically."
+   ],
+   "documents": [
+    "The source does not list the documents needed. Ask the Krankenkasse itself."
+   ],
+   "unverified": [
+    "Documents needed to register with the Krankenkasse",
+    "Current contribution rates",
+    "Registration time"
+   ]
+  },
+  "de-driving-licence": {
+   "title": "Converting your driving licence (Führerschein umschreiben)",
+   "what": "Exchanging your foreign licence for a German one.",
+   "who": "Anyone with a licence from a country outside the EU/EEA. The conditions differ between Anlage 11 countries (which have an easing agreement) and other countries (Drittstaat).",
+   "authority": "The driving licence authority (Fahrerlaubnisbehörde). In Berlin: Bürgeramt by appointment, in person.",
+   "fees": "In Berlin: 37.50 EUR without an exam, 45.10 EUR with an exam. Not including medical checks or driving school.",
+   "timing": "Not stated. Confirm.",
+   "varies": "Fees, authority and procedure differ by state. The figures here are for Berlin.",
+   "stages": [
+    "1. Check whether your country is in Anlage 11 or is a Drittstaat",
+    "2. Book an appointment and submit the documents",
+    "3. The exam, depending on the country"
+   ],
+   "steps": [
+    "Check whether the country that issued your licence (Egypt) is in the Anlage 11 list or is a Drittstaat. The list is in the FeV and determines the paperwork and exams.",
+    "In Berlin: book an appointment at any Bürgeramt, attending in person is required, and your Hauptwohnsitz must be in Berlin.",
+    "Submit the documents. For a Drittstaat you must name a driving school (Fahrschule) and a test centre when you apply, and after the exam is approved the centre cannot be changed.",
+    "Take the exam required for your country."
+   ],
+   "documents": [
+    "ID or passport",
+    "Aufenthaltstitel (for non-EU/EEA nationals)",
+    "One printed biometric photo (the office does not print photos)",
+    "The original foreign licence, valid (an international licence is not converted)",
+    "A translation of the licence if it is not in German or English (the authority decides and requests it later if needed)",
+    "First-aid certificate (Drittstaat only)",
+    "Eye test for categories A and B (always for a Drittstaat)"
+   ],
+   "unverified": [
+    "Whether Egypt is an Anlage 11 country or a Drittstaat: not checked; open the Anlage 11 list in the FeV (link inside the Berlin page)",
+    "Fees and procedure outside Berlin",
+    "How long it takes"
+   ]
+  },
+  "de-translation": {
+   "title": "Certified translation and legalisation of documents (beglaubigte Übersetzung)",
+   "what": "An official translation by a court-certified translator, plus legalisation of the Egyptian document so German authorities accept it.",
+   "who": "Anyone submitting a marriage or birth certificate or other documents to German authorities. The Berlin page requires a certified translation and an Apostille or Legalisation, depending on the country.",
+   "authority": "The Egyptian Ministry of Foreign Affairs, then the German embassy in Cairo (Legalisation), then a certified translator.",
+   "fees": "Not confirmed (Ministry, embassy and translator fees). Confirm.",
+   "timing": "Not confirmed.",
+   "varies": "The body requesting the translation may set additional conditions.",
+   "stages": [
+    "1. Vorbeglaubigung from the Egyptian Ministry of Foreign Affairs",
+    "2. Legalisation from the German embassy in Cairo",
+    "3. Translation by a certified translator"
+   ],
+   "steps": [
+    "Get the Vorbeglaubigung from the Egyptian Ministry of Foreign Affairs. It must carry the registration number, date, issuing body and the officer's signature and stamp, and must be no more than one year old.",
+    "The German embassy in Cairo does the Legalisation. It certifies official documents only, not private contracts (unless they were authenticated by a competent Egyptian body).",
+    "Get the translation from a certified translator. The embassy in Cairo publishes a list of certified translators.",
+    "In Germany the translator must be authorised (ermächtigt) by a court. There is a translator database at justiz-dolmetscher.de."
+   ],
+   "documents": [
+    "The original Egyptian document",
+    "Vorbeglaubigung from the Egyptian Ministry of Foreign Affairs"
+   ],
+   "unverified": [
+    "Fees and timing",
+    "The justiz-dolmetscher.de page was not reviewed in depth",
+    "Berlin's Apostille page (320315) covers documents issued by Berlin bodies, not Egyptian documents"
+   ]
+  },
+  "de-anmeldung": {
+   "title": "Address registration (Anmeldung)",
+   "what": "Registering your home address at the registration office. It produces a Meldebestätigung.",
+   "who": "Anyone who has moved into a flat in Germany (the rules here are from the Berlin page).",
+   "authority": "The city's citizens office (Bürgeramt).",
+   "fees": "Free (the Berlin page says keine).",
+   "timing": "The procedure is immediate at the appointment, but appointment availability varies.",
+   "varies": "Appointments and procedure differ by city. Exception: someone living outside Germany and staying in Berlin for 3 months or less does not have to register.",
+   "stages": [
+    "1. Get the Wohnungsgeberbestätigung from the landlord",
+    "2. Book an appointment at the Bürgeramt",
+    "3. Go with the documents and collect the Meldebestätigung"
+   ],
+   "steps": [
+    "Register within 14 days of moving in.",
+    "Book an appointment at the Bürgeramt and attend in person or with a written authorisation. Online is available only to Germans and EU citizens with an eID ID card, so an Egyptian with an eAT residence card registers in person.",
+    "Bring the Anmeldung form filled in and signed, with the documents.",
+    "You get the Meldebestätigung immediately and the address on the eAT is updated there."
+   ],
+   "documents": [
+    "Passport (with the eAT)",
+    "Wohnungsgeberbestätigung from the landlord (the tenancy contract alone is not enough)",
+    "Anmeldung form filled in and signed",
+    "For children: a declaration from both parents",
+    "Civil status certificates for the first registration in Berlin"
+   ],
+   "unverified": [
+    "Procedure in cities other than Berlin",
+    "Waiting time for a Bürgeramt appointment"
+   ]
+  },
+  "de-cv": {
+   "title": "CV and applying for a job",
+   "what": "The documents needed to apply in Germany: a cover letter (Anschreiben), a CV (Lebenslauf) and certificates.",
+   "who": "Anyone looking for work in Germany.",
+   "authority": "No government body. Reference: Make it in Germany and the Bundesagentur für Arbeit.",
+   "fees": "No fee mentioned.",
+   "timing": "Not applicable.",
+   "varies": "Conventions differ by field (the photo, for example).",
+   "stages": [
+    "1. Read the advert",
+    "2. Prepare the letter, CV and certificates",
+    "3. Send as PDF by email or upload to the company site"
+   ],
+   "steps": [
+    "Read the job advert carefully; the end of it usually lists the documents required.",
+    "Applications are usually a PDF by email or an upload on the company site. Post is rare.",
+    "The CV is a table: personal details, experience (newest first), education (newest first), languages with CEFR level such as English: C1, skills and interests.",
+    "Write a letter aimed at this specific job: why this job and this company, and what your strengths are, with examples.",
+    "Add your certificates translated into German or English (leave time for translation). Send scans and keep the originals with you.",
+    "Photo: no longer mandatory but still common in many fields, and it must be professional, not a selfie.",
+    "You can use Europass as a starting point for the CV."
+   ],
+   "documents": [
+    "Cover letter (Anschreiben)",
+    "CV (Lebenslauf)",
+    "Your last two school certificates plus university, training and work references (if available)"
+   ]
+  },
+  "it-residence-permit": {
+   "title": "Residence permit (Permesso di soggiorno), first issue and renewal",
+   "what": "An electronic card issued by the Questore that lets you reside in Italy legally.",
+   "who": "Every foreign national residing in Italy.",
+   "authority": "The Questura (police) in your province. Some types are applied for with a postal kit at a post office (Sportello Amico), through the municipality or a Patronato. Those who entered on a work or family reunification visa apply through the Sportello Unico at the Prefettura.",
+   "fees": "16 EUR revenue stamp, 30 EUR post, 30.46 EUR card production, and a contribution of 40 EUR (more than 3 months up to one year), 50 EUR (more than one year up to two) or 100 EUR (long-term EU resident, managers and specialists). Example receipt: 70.46 EUR for up to one year and 80.46 EUR for up to two years, per the Questura list.",
+   "timing": "Average issue and renewal of the electronic card is 60 days from the application date, and it varies by Questura.",
+   "varies": "The document list and appointments differ by Questura and by permit type.",
+   "stages": [
+    "1. Apply within 8 working days of entry (postal kit, Sportello Unico or Questura depending on the type)",
+    "2. Pay the fees and take the post receipt",
+    "3. Summons to the Questura for fingerprints and photos",
+    "4. Collect the card (60 days on average)",
+    "5. Renewal: at least 60 days before it expires"
+   ],
+   "steps": [
+    "Apply for the permit from the Questore within 8 working days of entering Italy.",
+    "Some types are applied for with the kit at a post office. Others only at the Questura. Those who entered on a work or family reunification visa go to the Sportello Unico at the Prefettura, where the officer fills in the application and you send it by post.",
+    "Pay the fees (see the fees field). You get a post receipt that replaces the old cedolino.",
+    "A summons to the Questura arrives for fingerprints and photos. Bring photos with you.",
+    "For renewal: apply at least 60 days before expiry. The holder of a renewal receipt has the same rights as the permit holder and can work until a refusal notice arrives."
+   ],
+   "documents": [
+    "Passport with the visa (original and copy) and 4 photos",
+    "Application form (the kit)",
+    "16 EUR revenue stamp and the permit payment receipt",
+    "For an employed work permit, for example: the residence contract (first time), a copy of the codice fiscale, a hosting declaration and tenancy contract (first time) or a housing certificate (renewal), a copy of the old permit, UNILAV, income declaration",
+    "The document list differs by permit type and is updated by the Questura: confirm with your Questura"
+   ],
+   "unverified": [
+    "The two Polizia di Stato procedure pages date from 2019. The newer fee table is on portaleimmigrazione.it and I could not find its update date",
+    "The minimum stay that requires a permit (more than 3 months) is not stated explicitly in the sources reviewed",
+    "Long-term EU permit (Carta di soggiorno) procedures are not covered"
+   ]
+  },
+  "it-family-reunification": {
+   "title": "Family reunification (Nulla osta / Ricongiungimento familiare)",
+   "what": "An entry authorisation for family members issued by the Sportello Unico at the Prefettura.",
+   "who": "A foreign national residing legally with a permit valid for at least one year. You can bring: an adult spouse not legally separated, unmarried minor children (with the other parent's consent), adult dependent children in case of total incapacity, or dependent parents under conditions.",
+   "authority": "The Sportello Unico per l'Immigrazione at the Prefettura of your province of residence, then the Italian embassy for the visa.",
+   "fees": "16 EUR revenue stamp for the application. Visa fees: not confirmed, check with the embassy.",
+   "timing": "Not officially fixed. Applications are processed in order. Confirm with the Prefettura.",
+   "varies": "Differs by Prefettura. For example, Florence from March 2026 issues the Nulla osta without a personal summons and asks for originals at the Mod. 209 summons. Paperwork and procedure may differ at another Prefettura.",
+   "stages": [
+    "1. The resident in Italy files the Nulla osta application online with the Prefettura",
+    "2. The family applies for the family reunification visa at the embassy once approved",
+    "3. After arrival: permit application through the Sportello Unico (Mod. 209)"
+   ],
+   "steps": [
+    "The resident in Italy files the Nulla osta application online with the Prefettura in their province of residence.",
+    "Applications are examined in chronological order.",
+    "After the Nulla osta, the family applies for the family reunification visa at the Italian embassy in their country.",
+    "After arrival they apply for the permit through the Sportello Unico within 8 working days (the general arrival rule)."
+   ],
+   "documents": [
+    "16 EUR revenue stamp (one per application)",
+    "Registered tenancy or ownership contract",
+    "Modello S2",
+    "Housing suitability certificate (idoneità alloggiativa) where needed (required if you are bringing two or more children under 14)",
+    "stato di famiglia certificate",
+    "Proof of income. The 2026 threshold, for example: 10,651.68 EUR a year for one person, 14,202.24 for two, 17,752.80 for three (the full table is in the official FAQ)"
+   ],
+   "unverified": [
+    "Family reunification visa procedure and paperwork at the Italian embassy in Cairo",
+    "Visa fees",
+    "Nulla osta processing time",
+    "The official FAQ mentioned quotes Florence: the figures and the table apply in Florence and you must confirm with your own Prefettura"
+   ]
+  },
+  "it-codice-fiscale": {
+   "title": "Tax code (Codice fiscale)",
+   "what": "A 16-character code that identifies you to every government office. Required for residence, health and contracts.",
+   "who": "Every resident in Italy.",
+   "authority": "Agenzia delle Entrate. The code is issued at the Sportello Unico (if you entered on a work or family reunification visa) or at the Questura (if you are applying for a permit).",
+   "fees": "The official page does not mention a fee. Confirm.",
+   "timing": "Not stated.",
+   "stages": [
+    "Case 1: you entered on a work or family reunification visa: the code comes from the Sportello Unico",
+    "Case 2: you are applying for a permit: the code comes from the Questura",
+    "Case 3: you are still in your country: it may come from the Italian diplomatic mission",
+    "Case 4: you have no code: form AA4/8 at the Agenzia delle Entrate"
+   ],
+   "steps": [
+    "If you entered on a work or family reunification visa: the code is given to you at the Sportello Unico.",
+    "If you are applying for a permit: the Questura gives you the code.",
+    "If you are still in your country: you can request it from the Italian diplomatic mission or consulate in your country of residence.",
+    "If you have no code: file form AA4/8, filled in and signed, with the Agenzia delle Entrate by certified email (PEC).",
+    "Official warning: the only valid code is the one from the Agenzia delle Entrate, not one generated by websites or apps."
+   ],
+   "documents": [
+    "Form AA4/8 filled in and signed (for the direct application case)",
+    "ID (the official page lists attachments for Italian/EU citizens only)"
+   ],
+   "unverified": [
+    "Documents needed by a non-EU national for a direct AA4/8 application",
+    "Fees and timing"
+   ]
+  },
+  "it-health-ssn": {
+   "title": "Health service registration and health card (SSN / Tessera sanitaria)",
+   "what": "Registering with the national health service and getting the Tessera Sanitaria (which carries the codice fiscale).",
+   "who": "Residents with a permit (or a renewal) for reasons including: employed work, self-employment, family reasons, international protection, waiting for employment, EU Blue Card and others. The full list is on the ASL page. Students: under conditions.",
+   "authority": "The anagrafe sanitaria office at the Distretto of the ASL for your place of residence.",
+   "fees": "Not mentioned in the source. Check with the ASL.",
+   "timing": "Not stated.",
+   "varies": "The procedure and the office differ by region and ASL. The reference page is the ASL in Friuli.",
+   "stages": [
+    "1. Prepare the permit, codice fiscale and housing certificate",
+    "2. Go to the anagrafe sanitaria office",
+    "3. Receive the tessera sanitaria (limited validity tied to the permit)"
+   ],
+   "steps": [
+    "Go to the anagrafe sanitaria office at the Distretto for your usual place of residence.",
+    "Submit the permit, the codice fiscale and a housing certificate or a written declaration of usual residence.",
+    "You are issued a tessera sanitaria with limited validity. Registration is tied to the permit period and must be renewed with it."
+   ],
+   "documents": [
+    "permesso di soggiorno (or the renewal receipt)",
+    "codice fiscale",
+    "Housing certificate or written declaration of usual residence"
+   ],
+   "unverified": [
+    "The Ministry of Health page (salute.gov.it) did not open for me, so I relied on ASL and regional pages",
+    "The exact documents and the ASL office in your region",
+    "Fees and timing",
+    "Some emergency, maternity and vaccination services are available under the law even without a permit (Emilia-Romagna page)"
+   ]
+  },
+  "it-residency": {
+   "title": "Civil residence registration (Residenza / iscrizione anagrafica)",
+   "what": "Registering your home in the comune's register.",
+   "who": "Any non-EU foreign national living in Italy on a habitual basis.",
+   "authority": "The Ufficio Anagrafe of the comune where you live.",
+   "fees": "The reference page does not mention a fee. Check with the municipality.",
+   "timing": "Submit within 20 days of moving (the late penalty is 100 to 500 EUR). Registration within 2 working days. Verification within 45 days. (These figures are from the Padova municipality.)",
+   "varies": "The procedure differs by municipality. The figures and deadlines quoted are from Padova only.",
+   "stages": [
+    "1. File the dichiarazione di residenza within 20 days of moving",
+    "2. Registration within 2 working days of receiving the application",
+    "3. Verification (a visit) within 45 days"
+   ],
+   "steps": [
+    "Fill in the dichiarazione di residenza form (4 pages) and sign it yourself and with every adult moving with you.",
+    "Submit it to the comune the way it specifies (in person or online, depending on the municipality).",
+    "Wait for the check: municipal police confirm the address, the name on the bell and letterbox, and that you are in the flat. The bell must work.",
+    "If no reply comes within 45 days the application is considered accepted (silenzio assenso)."
+   ],
+   "documents": [
+    "Completed dichiarazione di residenza form (4 pages), signed",
+    "Passport original and copy (the details must match the permit exactly)",
+    "Valid permit original and copy, or a copy of the expired one with the renewal receipt",
+    "Registered tenancy contract or a declaration from the flat owner with a copy of their ID"
+   ],
+   "unverified": [
+    "Comparison across municipalities: Milan and Rome appeared in the search but I did not read them",
+    "Fees"
+   ]
+  },
+  "it-driving-licence": {
+   "title": "Converting your driving licence (Patente)",
+   "what": "Exchanging a foreign licence for an Italian one.",
+   "who": "Anyone with a licence from a country outside the EU/EEA living in Italy.",
+   "authority": "Ufficio Motorizzazione Civile.",
+   "fees": "For conversion from an EU country: 10.20 EUR fee plus a 32 EUR revenue stamp with a PagoPA receipt. The fee for converting from a non-EU country (and the exam cost) has not been checked.",
+   "timing": "Not stated.",
+   "varies": "Each country's details sit in its own exchange agreement. Ask the Motorizzazione.",
+   "stages": [
+    "1. First year of residence: drive on the foreign licence with an international licence or an official Italian translation",
+    "2. After a year: convert (if your country has an agreement with Italy) or take the Italian exam"
+   ],
+   "steps": [
+    "For up to one year from your date of residence you can drive on a valid foreign licence, accompanied by an international licence or an official Italian translation.",
+    "After a year you must convert. That is possible only if the country that issued the licence has a reciprocal agreement with Italy.",
+    "Without an agreement you must obtain an Italian licence by exam.",
+    "Apply on form TT2112 at the Motorizzazione Civile."
+   ],
+   "documents": [
+    "Form TT2112",
+    "Two identical passport photos, one of them authenticated",
+    "The original foreign licence, valid, with a full copy of both sides",
+    "ID original and copy",
+    "codice fiscale original and copy",
+    "Extra documents for non-EU residents: details on the ministry page"
+   ],
+   "unverified": [
+    "Whether the Egyptian licence can be converted: Egypt is not in the list of convertible countries on the ministry page, which most likely means an exam, but that is an inference from the name being absent, not an official statement about Egypt. Confirm with the Motorizzazione before the app says an exam is required",
+    "Conversion fees for non-EU licences and the exam fee",
+    "How long the process takes"
+   ]
+  },
+  "it-translation": {
+   "title": "Translation and legalisation of documents for Italian authorities",
+   "what": "Legalisation of the Egyptian document and a translation conformity certificate for Italian authorities.",
+   "who": "Anyone submitting Egyptian documents (marriage, birth, certificates) to an Italian body.",
+   "authority": "The Egyptian Ministry of Foreign Affairs, then the Italian embassy in Cairo through the VFS centre (Cairo or Alexandria).",
+   "fees": "According to the current consular tariff. The figure is not stated on the page.",
+   "timing": "Not stated.",
+   "varies": "VFS hours change (08:30 to 13:00, Sunday to Thursday, according to the page at the time of review).",
+   "stages": [
+    "1. Legalisation by the Egyptian Ministry of Foreign Affairs",
+    "2. Submission at VFS; the embassy certifies the signature of the Ministry official",
+    "3. Translation conformity certificate"
+   ],
+   "steps": [
+    "The original Egyptian document is first legalised by the Egyptian Ministry of Foreign Affairs.",
+    "Submit it at VFS (Cairo in Mohandessin, or Alexandria). The embassy certifies the signature of the Egyptian Ministry official, not the content of the document.",
+    "Translation conformity certificates: the embassy issues them. The civil registry in Abbaseya issues bilingual certificates with an Italian translation, and the embassy recommends them because they speed things up and reduce the chance of the document being sent back.",
+    "Call VFS (call centre 002 0 233323018) to book an appointment and find out which documents are needed."
+   ],
+   "documents": [
+    "The original document legalised by the Egyptian Ministry of Foreign Affairs"
+   ],
+   "unverified": [
+    "What each Italian body requires to be legalised",
+    "Fees and timing",
+    "Certified translators in Italy were not researched"
+   ]
+  },
+  "it-cv": {
+   "title": "CV and applying for a job",
+   "what": "How to apply for work in Italy and the official tools for building a CV and cover letter.",
+   "who": "Anyone looking for work in Italy.",
+   "authority": "SIISL, job centres (Centri per l'Impiego, which differ by region), licensed employment agencies, or the company directly.",
+   "fees": "Not mentioned.",
+   "timing": "Not applicable.",
+   "varies": "Employment services differ by region.",
+   "stages": [
+    "1. Write the CV and cover letter",
+    "2. Upload them to SIISL or apply to an advert and follow its instructions"
+   ],
+   "steps": [
+    "Write a CV and cover letter with Europass or with AppLI (the Ministry of Labour assistant).",
+    "Upload the CV to SIISL and browse the offers.",
+    "Look for work through job centres and regional portals (which differ by region) or licensed employment agencies.",
+    "Apply directly on the company site (Lavora con noi) and follow the advert's instructions, or send a speculative application."
+   ],
+   "documents": [
+    "CV",
+    "Cover letter or nomination letter"
+   ],
+   "unverified": [
+    "Italian CV conventions (photo and personal details): no official source reviewed, so no rule about the photo is given"
+   ]
+  },
+  "nl-residence-permit": {
+   "title": "Work residence permit (IND)",
+   "what": "The permit that lets you stay and work in the Netherlands. The example here is the highly skilled migrant; other work types have different conditions.",
+   "who": "Any Egyptian coming to work in the Netherlands. The employer files the application, and must be a sponsor recognised by the IND.",
+   "authority": "The Dutch immigration service (IND). The MVV provisional visa interview takes place at the Dutch embassy or consulate.",
+   "fees": "The application fee is 423 EUR for a highly skilled migrant and for work as an employee. The fee is paid automatically by direct debit from the employer. Other types carry different fees (254 EUR for some types, for example); see the official fees page.",
+   "timing": "The IND must decide within 90 days of the application. It can be extended if documents are missing. The actual time may differ.",
+   "varies": "Conditions, the minimum salary and exemptions differ by work type (highly skilled migrant, Blue Card, researcher and so on). This page covers the highly skilled migrant only.",
+   "stages": [
+    "1. Check that the employer is recognised and your salary meets the conditions",
+    "2. The employer applies for the MVV and the residence permit together",
+    "3. The IND decides, then the MVV sticker appointment at the embassy and travel"
+   ],
+   "steps": [
+    "Check that the employer is on the public register of recognised sponsors on the IND site.",
+    "Check the income conditions: the agreed salary must match the market salary, and there is a minimum salary for the permit type.",
+    "The employer applies online or by post and requests the MVV and the permit at the same time. If you are already in the Netherlands, the application must be filed within 3 months of your arrival.",
+    "Foreign documents must be legalised and translated into Dutch, English, French or German.",
+    "The IND decides within 90 days as a legal maximum, extendable if the application is incomplete. You can follow the application in My IND.",
+    "If the decision is positive, book an appointment at the embassy or consulate within 3 months of the decision to have the MVV sticker put in your passport, then travel."
+   ],
+   "documents": [
+    "Valid passport",
+    "Employment contract with a sponsor recognised by the IND",
+    "The required personal documents (such as birth or marriage certificates where needed), legalised and translated",
+    "The employer has the full document checklist on the IND site"
+   ],
+   "unverified": [
+    "The income conditions in figures (minimum salary): not checked; see the income test on the IND site",
+    "The actual waiting time for Egyptians at the Cairo embassy"
+   ]
+  },
+  "nl-family-reunification": {
+   "title": "Family reunification: residence with a partner (IND)",
+   "what": "Bringing your wife, husband or partner to live with you in the Netherlands.",
+   "who": "Someone with Dutch nationality or a valid Dutch residence permit. Both partners must be 21 or over (18 if you married before living in the Netherlands).",
+   "authority": "The IND. After the decision, the Dutch embassy or consulate issues the MVV sticker.",
+   "fees": "254 EUR for a partner (first application or extension). A child under 18 with a parent: 85 EUR. (Where income is insufficient and in certain cases this changes; see the fees page.)",
+   "timing": "The legal decision is within 90 days, and can be extended.",
+   "varies": "The conditions for children, parents and special cases (such as a permit for a specific purpose that does not allow family reunification) differ. If you hold a permit for integration purposes you must have lived in the Netherlands for a year before bringing your partner, unless the interests of your minor children require otherwise.",
+   "stages": [
+    "1. The integration exam abroad (if required)",
+    "2. File the MVV and the residence permit together",
+    "3. IND decision, then the MVV sticker and travel",
+    "4. Register your address after arrival and take the TB test if required"
+   ],
+   "steps": [
+    "Check the conditions: valid passports, a documented relationship, living together at the same address registered with the municipality, and sufficient income (there is an income test on the IND site).",
+    "The foreign partner must pass the integration exam abroad before the MVV, unless exempt. See the exam page for exemption details.",
+    "The person in the Netherlands declares themselves as sponsor in the application.",
+    "Everyone over 12 fills in and attaches an Antecedents Certificate.",
+    "Apply online or by post on the IND form. The MVV and the permit are requested together. The partner can also apply at the embassy.",
+    "The IND decides within 90 days as a legal maximum. The decision arrives by letter.",
+    "After a positive decision: the MVV sticker appointment at the embassy within 3 months. After arrival, take the tuberculosis (TB) test unless exempt."
+   ],
+   "documents": [
+    "Passports",
+    "Proof of the relationship (a marriage certificate, for example) as the IND requires, legalised and translated",
+    "Antecedents Certificate for everyone over 12",
+    "Proof of income according to the income test",
+    "The exact list is on the application page and changes with the case"
+   ],
+   "unverified": [
+    "The required income figure: check the official income test",
+    "Details of the integration exam abroad for Egyptians: the exam page was not reviewed"
+   ]
+  },
+  "nl-tax-id": {
+   "title": "Citizen service number and tax number (BSN)",
+   "what": "The BSN is the personal number you use with the government, the tax office, health insurance and employers.",
+   "who": "Anyone who will live in the Netherlands for more than 4 months.",
+   "authority": "The municipality (Gemeente) where you live. For stays under 4 months: an RNI desk in certain municipalities.",
+   "fees": "Not mentioned in the sources I reviewed.",
+   "timing": "Register within 5 days of arrival. A BSN request on the tax office form is processed in 4 to 8 weeks.",
+   "varies": "Each municipality has its own appointment booking and slightly different paperwork. Your stay must be legal (residence permit) and your identity verified.",
+   "stages": [
+    "1. Find housing and have an address",
+    "2. Register with the municipality within 5 days of arrival",
+    "3. You receive the BSN"
+   ],
+   "steps": [
+    "If you will live in the Netherlands for more than 4 months you must register in the BRP population register at the municipality for your permanent address.",
+    "Registration must happen within 5 days of arrival.",
+    "If your partner or children come with you, they must go to the municipality with you.",
+    "You receive the BSN at registration.",
+    "If you will not live in the Netherlands, or will stay less than 4 months, register as a non-resident at an RNI desk to get a BSN there."
+   ],
+   "documents": [
+    "Passports and documents proving your identity",
+    "Proof of address and legal residence as the municipality requires",
+    "The exact documents are set by your municipality's site"
+   ],
+   "unverified": [
+    "Fees and appointment times: they differ by municipality"
+   ]
+  },
+  "nl-health-insurance": {
+   "title": "Health insurance (compulsory)",
+   "what": "Everyone living or working in the Netherlands must take out basic health insurance with a Dutch insurer.",
+   "who": "Any resident or worker in the Netherlands, including children (from 4 months). Children under 18 pay no premium.",
+   "authority": "Dutch health insurers. Registration monitoring: CAK.",
+   "fees": "The basic insurance premium is not mentioned in the sources I reviewed (it differs by insurer). Children under 18 are free. There is a subsidy called zorgtoeslag but its conditions are on the Dienst Toeslagen site.",
+   "timing": "Within 4 months of arrival. Cover runs from the day of arrival if you register within that period.",
+   "varies": "Exception: if your employer is outside the Netherlands, certain rules apply. Ask the SVB.",
+   "stages": [
+    "1. Register with the municipality",
+    "2. Take out basic insurance within 4 months of arrival",
+    "3. Make sure no letters arrive from the CAK"
+   ],
+   "steps": [
+    "Choose a Dutch insurer and register with it. Basic insurance is compulsory; additional cover is optional (dental, for example).",
+    "Take out insurance as soon as possible, and no later than 4 months after arrival.",
+    "You must do this even if you have health insurance in Egypt.",
+    "If you are more than 4 months late there is no retroactive cover. You pay the premium only from the registration date, and treatment before that is not reimbursed.",
+    "If you registered with the municipality and did not take out insurance, the CAK will write to you, and you can be fined if you wait too long."
+   ],
+   "documents": [
+    "BSN",
+    "Identity details",
+    "The insurer will tell you what else"
+   ],
+   "unverified": [
+    "The amount of the fine",
+    "The monthly premium",
+    "Eligibility for zorgtoeslag"
+   ]
+  },
+  "nl-driving-licence": {
+   "title": "Driving licence",
+   "what": "Exchanging a foreign driving licence for a Dutch one, or getting a new licence.",
+   "who": "Residents of the Netherlands. Egypt is not on the list of countries whose licences are exchanged directly.",
+   "authority": "The municipality files the application, the RDW issues the licence, and the CBR handles exams and the health declaration.",
+   "fees": "Fees differ by municipality; no single figure is given.",
+   "timing": "The RDW needs at least 15 working days, then 5 working days for collection.",
+   "varies": "Exchange rules change with the licence country, your nationality and your residence type. If your licence is Egyptian, ask the RDW or your municipality before paying for any lessons.",
+   "stages": [
+    "1. Check whether your licence can be exchanged",
+    "2. If not: theory and practical exams at the CBR",
+    "3. If yes: apply at the municipality"
+   ],
+   "steps": [
+    "Check the RDW country list: Egypt is not on it. If the expat scheme does not apply to you, there is no exchange.",
+    "If exchange is not possible you must pass the theory and practical exams at the CBR and obtain a Dutch licence.",
+    "If exchange applies to you (for example under the highly skilled migrant expat scheme, or a previous Dutch licence): go to the municipality with the documents.",
+    "The municipality sends the application to the RDW. The reply comes within 15 working days, and you then collect the licence from the municipality after 5 working days.",
+    "The foreign licence is taken from you and is not returned."
+   ],
+   "documents": [
+    "Colour passport photo",
+    "The foreign licence (translated by a certified translator if it is not in Latin script)",
+    "A CBR health declaration if your licence is from outside the EU/EFTA",
+    "A Decision on the Evidence Rule from the tax office if you work and hold a licence from outside the EU/EFTA"
+   ],
+   "unverified": [
+    "How long you may drive on an Egyptian licence after taking up residence: not found in the pages I read (the rules stated cover EU/EFTA licences only)",
+    "CBR exam costs"
+   ]
+  },
+  "nl-translation": {
+   "title": "Translating documents",
+   "what": "A certified translation of documents (birth and marriage certificates, diplomas, licences) for use with Dutch authorities.",
+   "who": "Anyone who has to submit Egyptian documents to the IND, a municipality or a court.",
+   "authority": "Sworn translators registered in the Rbtv register (Bureau Wbtv). The IND accepts documents translated into Dutch, English, French or German and legalised.",
+   "fees": "Not mentioned. Translators set their own price.",
+   "timing": "Not stated.",
+   "varies": "Each body has its own conditions; ask before you pay.",
+   "stages": [
+    "1. Find out exactly what the body needs",
+    "2. Find a sworn translator",
+    "3. Legalise the document if required"
+   ],
+   "steps": [
+    "Ask the body you are submitting to: certified or plain translation, and in which language.",
+    "Search the Rbtv register for a sworn Arabic translator (the Bureau Wbtv site has a search tool).",
+    "Legalisation is a separate step from translation. The IND requires foreign documents to be legalised and translated."
+   ],
+   "documents": [
+    "The original document",
+    "The legalisations the body requires"
+   ],
+   "unverified": [
+    "The Egyptian legalisation route in detail (Ministry of Foreign Affairs and embassy)",
+    "Translation prices"
+   ]
+  },
+  "nl-cv": {
+   "title": "CV and applying for a job",
+   "what": "How to build a CV in a recognised European format and apply for work in the Netherlands.",
+   "who": "Anyone looking for work.",
+   "authority": "Europass for the CV, and the employer directly for applications.",
+   "fees": "Free (Europass).",
+   "timing": "Not applicable.",
+   "varies": "Each advert sets what it wants.",
+   "stages": [
+    "1. Create a Europass profile",
+    "2. Print or save the CV",
+    "3. Apply to adverts"
+   ],
+   "steps": [
+    "Create a Europass profile with your education, experience and skills, then build the CV in the layout you prefer.",
+    "Order experience newest first, write in simple clear language, and tailor the CV to each job.",
+    "Check the spelling and use a professional email address.",
+    "Apply through the company site or job platforms and follow each advert's instructions."
+   ],
+   "documents": [
+    "CV",
+    "Cover letter if the advert asks for one"
+   ],
+   "unverified": [
+    "Dutch CV conventions (photo and so on): no official Dutch source reviewed. Europass's photo advice is not a Dutch rule"
+   ]
+  },
+  "fr-residence-permit": {
+   "title": "Work residence permit (Titre de séjour salarié)",
+   "what": "The permit that lets you stay and work in France as an employee. With a CDI you get the salarié card; with a CDD you get travailleur temporaire.",
+   "who": "Any Egyptian with a job in France. Algerians and EU citizens follow other rules.",
+   "authority": "The employer applies for the work authorisation online. Visa: the French visas service. After arrival: the préfecture (or sub-prefecture) for your home area, and OFII for the medical check.",
+   "fees": "Salarié card: 350 EUR (300 EUR tax plus a 50 EUR stamp) in tax stamps. Renewal in some of the cases listed: 250 EUR (200 tax plus 50 stamp). If you apply late without good reason you may also pay 180 EUR (visa de régularisation).",
+   "timing": "If the préfecture has not replied after 4 months this counts as an implicit refusal according to the page, but the same page says there were changes on 30 October 2026 to the reply deadlines and to implicit refusal. Ask the préfecture.",
+   "varies": "Filing procedures differ by préfecture. The page says it is being updated, and other types (Passeport talent, Carte bleue européenne and others) have different conditions.",
+   "stages": [
+    "1. The employer applies for the work authorisation",
+    "2. You apply for the VLS-TS visa once approved",
+    "3. After arrival, validate the visa online and pay the tax",
+    "4. Two months before the visa ends, apply for the card at the préfecture"
+   ],
+   "steps": [
+    "If you are outside France: the employer files the work authorisation application online before you enter.",
+    "If the authorisation is approved, the employer tells you and you then apply for the long-stay VLS-TS visa through the official service.",
+    "You can start work as soon as you arrive in France.",
+    "Within 3 months of arrival you must validate the VLS-TS online and pay the tax (stated on the visa).",
+    "At most two months before the VLS-TS ends, apply for the residence card at the préfecture. If the file is complete you get a receipt (récépissé)."
+   ],
+   "documents": [
+    "Passport (or an alternative identity document as listed on the page)",
+    "A VLS-TS visa close to expiry",
+    "Proof of housing less than 6 months old",
+    "3 photos (or an e-photo code if applying online)",
+    "The work authorisation for the job and proof the contract continues",
+    "Proof of payment of the tax stamps and the OFII medical certificate",
+    "The official page has the full list for your situation"
+   ],
+   "unverified": [
+    "The actual waiting time",
+    "The new implicit-reply rules after 30 October 2026",
+    "Application rules for Egyptians in Cairo (the embassy)"
+   ]
+  },
+  "fr-family-reunification": {
+   "title": "Family reunification (Regroupement familial)",
+   "what": "Bringing your spouse and minor children to live with you in France.",
+   "who": "A resident of France with a valid card, after at least 18 months of residence. The relatives must be outside France (there is one narrow exception).",
+   "authority": "The application is online on the service portal, and OFII follows the file. The French embassy issues the visa after approval.",
+   "fees": "Not mentioned on the main page I reviewed. Check the official portal.",
+   "timing": "Not stated in the source I reviewed.",
+   "varies": "Algerians have special rules. Polygamy: reunification with a second wife is not allowed. The documents change with your situation.",
+   "stages": [
+    "1. Check your conditions and your family's",
+    "2. Collect the documents",
+    "3. File the application",
+    "4. Decision and visa"
+   ],
+   "steps": [
+    "Use the official simulator to find out whether you are eligible.",
+    "Your conditions: a card valid for at least one year (or a multi-year card or résident card), and at least 18 months of residence in France.",
+    "Income: the average gross monthly minimum wage (SMIC) over the last 12 months: 1,897.35 EUR for 2 or 3 people, 2,087.09 EUR for 4 or 5, and 2,276.82 EUR for 6 or more.",
+    "The housing must be suitable, with an area that depends on the zone (for example 22 m² for two people in zones A and Abis, 24 in B1 and B2, and 28 in C).",
+    "Who is covered: the spouse (18 or over and legally married) and children under 18. There is no reunification for parents under this procedure.",
+    "Partial reunification is not allowed as a rule, with a possible exception in favour of children by a reasoned letter.",
+    "Prepare the documents and file the application (online, or by post on the cerfa form)."
+   ],
+   "documents": [
+    "cerfa form if applying by post",
+    "Copy of the residence card",
+    "Marriage certificate and full birth certificates with marginal notes for every family member",
+    "Proof of income for the last 12 months (tax notice, employment contract and payslips)",
+    "Proof of housing",
+    "For children: parental authority documents and the other parent's consent, depending on your situation"
+   ],
+   "unverified": [
+    "Fees",
+    "How long it takes after filing",
+    "Extra documents for Egyptians (legalisation and translation as required)"
+   ]
+  },
+  "fr-tax-id": {
+   "title": "Tax number (Numéro fiscal)",
+   "what": "A 13-digit number used in all your tax dealings, and with which you open your account on impots.gouv.fr.",
+   "who": "Anyone who has to deal with the tax office in France, and as soon as you file your first income declaration.",
+   "authority": "The tax authority Direction générale des Finances publiques, and the SIP tax office for your area.",
+   "fees": "Free (no fee mentioned).",
+   "timing": "Not stated.",
+   "varies": "If you are employed, tax is withheld at source from your salary; that is outside the pages I reviewed.",
+   "stages": [
+    "1. File your first income declaration or contact the SIP",
+    "2. Verify your identity",
+    "3. Create your account on impots.gouv.fr"
+   ],
+   "steps": [
+    "Your tax number is at the top of the first page of your income declaration and on tax notices.",
+    "If you have the number, the access code and your RFR, you can set up your personal space on impots.gouv.fr easily.",
+    "If no letter has arrived from the tax office, you must contact the SIP to verify your identity: at the counter or by post.",
+    "You send your name, date and place of birth, a postal address and a copy of your ID.",
+    "After verification you receive an email that lets you create your account with your tax number and date of birth."
+   ],
+   "documents": [
+    "Full name, date and place of birth",
+    "Postal address",
+    "Copy of ID"
+   ],
+   "unverified": [
+    "How you get the number the first time if you have not yet filed a declaration: the pages say to contact the SIP, and I found no further detail",
+    "The annual declaration deadlines"
+   ]
+  },
+  "fr-health-insurance": {
+   "title": "Health insurance (Assurance maladie / PUMa)",
+   "what": "In France the public health insurance (PUMa) through Assurance maladie covers people who work or live in France stably and legally.",
+   "who": "Anyone working or residing stably and legally. A foreign worker living in France joins the French scheme from the first hour of work with no waiting period, according to the page.",
+   "authority": "Assurance maladie (CPAM) and the ameli.fr site.",
+   "fees": "Work contributions are deducted from your salary. The cost of top-up cover (mutuelle) is not mentioned.",
+   "timing": "Not stated.",
+   "varies": "The page is relatively old (verified April 2024) and the rules may change. Special cases (posted employees, agents, students) have their own rules.",
+   "stages": [
+    "1. Confirm your residence is legal",
+    "2. Open your rights with Assurance maladie",
+    "3. Get the Vitale card"
+   ],
+   "steps": [
+    "If you work in France: you are insured in the French scheme and pay contributions, and you are no longer insured in your home country (the source says this for expatriates who work and live in France).",
+    "If you do not work: you can join PUMa provided you prove legal residence, meaning you submit a residence permit.",
+    "Students have a dedicated site (etudiant-etranger.ameli.fr).",
+    "For registration details and the Vitale card, see ameli or the CPAM."
+   ],
+   "documents": [
+    "Residence permit",
+    "Identity and civil status documents",
+    "Bank details (RIB)",
+    "The exact documents are set by the CPAM"
+   ],
+   "unverified": [
+    "The detailed steps for opening rights as a foreign worker (social security number and Vitale)",
+    "Fees",
+    "mutuelle details"
+   ]
+  },
+  "fr-driving-licence": {
+   "title": "Driving licence",
+   "what": "A foreign licence is valid for only one year from the start of your normal residence in France, after which it must be exchanged if its country is on the list.",
+   "who": "Any resident of France with a licence from a non-EU country.",
+   "authority": "France Titres (ANTS), online.",
+   "fees": "The tax stamp amount is not mentioned on the pages I reviewed.",
+   "timing": "Not stated.",
+   "varies": "Students on a student permit do not have to exchange their licence.",
+   "stages": [
+    "1. Check that your licence can be exchanged",
+    "2. Apply online at ANTS",
+    "3. If it cannot be exchanged: take the exam in France"
+   ],
+   "steps": [
+    "A licence from outside Europe is valid for one year from the start of normal residence in France, after which exchange is compulsory if you want to drive.",
+    "Check the list of countries whose licences can be exchanged. The page says exchange is possible only for certain countries under agreements and reciprocal practice.",
+    "If the country is on the list: apply online at ANTS with the required documents.",
+    "An attestation des droits à conduire issued no more than 6 months ago by the authority that issued the licence.",
+    "If the country is not on the list: exchange is not possible and you need to take the exam in France (the page I reviewed did not explain the exam in detail)."
+   ],
+   "documents": [
+    "Colour copy of the original licence, both sides",
+    "Translation of the licence by a certified translator (if not in French)",
+    "ID and proof of housing less than 6 months old",
+    "Residence permit",
+    "Photo code and digital signature",
+    "attestation des droits à conduire (less than 6 months old), translated",
+    "Electronic tax stamp"
+   ],
+   "unverified": [
+    "Whether the Egyptian licence can be exchanged: I did not find Egypt in the text of the reciprocal list I could read (May 2026 version), but the text I could read is partial. Check the government simulator before relying on this",
+    "The cost of the stamp",
+    "The exam steps if exchange is not possible"
+   ]
+  },
+  "fr-translation": {
+   "title": "Translating documents",
+   "what": "Translation by a certified translator (traducteur agréé) for documents you submit to French authorities, and legalisation (légalisation) of foreign public documents.",
+   "who": "Anyone submitting Egyptian documents to a French body.",
+   "authority": "Certified translators on the lists of the courts of appeal and the Court of Cassation. Legalisation: depends on the issuing country.",
+   "fees": "Not mentioned. Translators set their own price.",
+   "timing": "Not stated.",
+   "varies": "Each body decides whether it needs a certified translation and in what form.",
+   "stages": [
+    "1. Ask the body what it needs",
+    "2. Find a certified translator",
+    "3. Legalise the document if required"
+   ],
+   "steps": [
+    "In France a certified translator is an expert registered with a court of appeal or the Court of Cassation. There is an official search service.",
+    "You can also check the consulate site of the country that issued the document.",
+    "If the translation is done outside France, the translator's signature must be certified by the consulate.",
+    "A foreign public document (such as a birth certificate or diploma) may need legalisation (légalisation) to be submitted in France. There is an official page explaining who legalises what."
+   ],
+   "documents": [
+    "The original document",
+    "The legalisation required"
+   ],
+   "unverified": [
+    "The Egyptian legalisation procedure in detail",
+    "Translation prices"
+   ]
+  },
+  "fr-cv": {
+   "title": "CV and applying for a job",
+   "what": "How to build a CV and apply for work in France.",
+   "who": "Anyone looking for work.",
+   "authority": "Europass for the CV, EURES and France Travail for employment, and applying directly to the company.",
+   "fees": "Free (Europass).",
+   "timing": "Not applicable.",
+   "varies": "Every employer has their own format.",
+   "stages": [
+    "1. Create a Europass profile",
+    "2. Share the CV with EURES if you want",
+    "3. Apply to the adverts"
+   ],
+   "steps": [
+    "Create a Europass profile and a CV and cover letter in Arabic, French or English, depending on the advert.",
+    "France Travail says there is no single correct CV format in Europe, and conventions differ by country.",
+    "You can share your Europass profile with EURES if you want employers in Europe to see it.",
+    "Apply to adverts and follow each advert's instructions."
+   ],
+   "documents": [
+    "CV",
+    "Cover letter"
+   ],
+   "unverified": [
+    "French CV conventions (photo and so on): no official rule reviewed",
+    "Conditions for a foreign national to register with France Travail"
+   ]
+  },
+  "uk-residence-permit": {
+   "title": "Skilled Worker visa",
+   "what": "The visa that lets you come to the UK and work in an eligible job for an employer approved by the Home Office.",
+   "who": "Someone with a confirmed job offer from an approved employer, a Certificate of Sponsorship (CoS), a job on the eligible occupations list, and a minimum salary for the job type.",
+   "authority": "The Home Office, UK Visas and Immigration (UKVI). The application is online.",
+   "fees": "Standard fees run from 819 to 1,865 GBP depending on your case. From outside the UK: 819 GBP for up to 3 years and 1,618 GBP for more than 3 years, per person. Jobs on the immigration salary list cost less (628 or 1,235). Immigration Health Surcharge (IHS): 1,035 GBP a year as a rule, and you must show 1,270 GBP available to cover your costs.",
+   "timing": "Usually 3 weeks from outside the UK and 8 weeks from inside, after you apply, prove your identity and upload the documents.",
+   "varies": "Fees and salary differ by job type and the date of the CoS. There are other work visas.",
+   "stages": [
+    "1. The job offer and the CoS",
+    "2. Online application and identity check",
+    "3. The decision, then arrival"
+   ],
+   "steps": [
+    "You must have a confirmed job offer from an approved employer before applying.",
+    "The employer gives you the CoS reference number.",
+    "You must usually prove your English (speaking, reading, writing and understanding) when you apply.",
+    "Apply online up to 3 months before the first day of work stated on the CoS.",
+    "Prove your identity and upload the documents. You may need an appointment for this.",
+    "The decision usually comes within 3 weeks from outside the UK and 8 weeks from inside. You can pay for a faster decision where available."
+   ],
+   "documents": [
+    "CoS number",
+    "Proof of English",
+    "Passport",
+    "Job title, annual salary and occupation code",
+    "Employer name and sponsor licence number",
+    "Possible extras: proof of savings (1,270 GBP), TB test results, and a criminal record certificate for certain jobs",
+    "A certified translation of any document not in English or Welsh"
+   ],
+   "unverified": [
+    "The minimum salary in figures",
+    "The English level conditions in detail",
+    "The actual waiting time in Cairo"
+   ]
+  },
+  "uk-family-reunification": {
+   "title": "Family visa: partner or spouse",
+   "what": "Living with your wife, husband or partner in the UK for more than 6 months.",
+   "who": "Both of you 18 or over, and the partner in the UK must be a British or Irish citizen, or settled (such as ILR), or have pre-settled status or a protection status, among the cases listed on the page.",
+   "authority": "The Home Office, UKVI. The application is online.",
+   "fees": "2,064 GBP to apply from outside the UK, per person. Health surcharge for an adult: 2,587.50 GBP (two and a half years), 3,105 GBP (two years and nine months) or 5,175 GBP (5 years).",
+   "timing": "Not stated on the page I reviewed. Length granted: up to two years and nine months before extension.",
+   "varies": "Conditions differ if your partner has protection status or a disability, or if you are applying as a parent or child. This page is for partners.",
+   "stages": [
+    "1. Check the partner, relationship and income conditions",
+    "2. Collect the evidence",
+    "3. Apply online"
+   ],
+   "steps": [
+    "Check that your partner is British, Irish, settled or in one of the cases listed on the page.",
+    "Prove the relationship: a marriage recognised in the UK, or having lived together for at least two years, or engagement with a plan to marry in the UK within 6 months of arrival, or a two-year relationship without living together for acceptable reasons.",
+    "Prove your English and the income conditions: usually your combined income must be at least 29,000 GBP a year (there are exceptions).",
+    "Relationship evidence must come from a government body, bank, landlord, utility or doctor and be less than 4 years old.",
+    "Apply online and prepare all your details and documents. Any document not in English or Welsh needs a certified translation."
+   ],
+   "documents": [
+    "All your names, date of birth and passport",
+    "Copies of previous passport pages",
+    "Details of any previous immigration applications and any criminal convictions",
+    "TB test results if you are from a country where they are required",
+    "A certified translation of any document not in English",
+    "Proof of English, proof of income and proof of the relationship"
+   ],
+   "unverified": [
+    "Decision time",
+    "The language conditions in detail",
+    "Which evidence from Egypt is accepted"
+   ]
+  },
+  "uk-tax-id": {
+   "title": "National Insurance number",
+   "what": "The number that records your contributions and tax under your name; you need it when you start work.",
+   "who": "Anyone living in the UK with the right to work who is working, looking for work or has an offer.",
+   "authority": "The UK government, applying online on gov.uk.",
+   "fees": "Not mentioned. (See the official service.)",
+   "timing": "Up to 4 weeks.",
+   "varies": "Income tax itself needs other pages, which I did not review.",
+   "stages": [
+    "1. Check whether you already have a number",
+    "2. If not, apply for one",
+    "3. Give it to your employer"
+   ],
+   "steps": [
+    "If you have a BRP or an eVisa you may already have a number: on the back of the BRP or in your UKVI account.",
+    "If you have no number and need to work, apply online. You must be inside the UK.",
+    "You can start work before the number arrives if you can prove your right to work.",
+    "The number takes up to 4 weeks.",
+    "The number stays with you for life."
+   ],
+   "documents": [
+    "Not listed on the pages I reviewed. The application is online and has steps."
+   ],
+   "unverified": [
+    "The documents required for the application",
+    "How to register for income tax with HMRC"
+   ]
+  },
+  "uk-health-insurance": {
+   "title": "Healthcare (Immigration Health Surcharge)",
+   "what": "In the UK you pay a health surcharge (IHS) with your visa application, and it gives you access to the NHS.",
+   "who": "Most visa and residence applicants.",
+   "authority": "UKVI. Payment is part of the visa application.",
+   "fees": "1,035 GBP a year for most people, 776 GBP for students, under-18s and Youth Mobility applicants.",
+   "timing": "Paid at the time of application.",
+   "varies": "Students and children pay less. There are exemptions I did not review.",
+   "stages": [
+    "1. Work out the amount for your visa length",
+    "2. Pay with the application"
+   ],
+   "steps": [
+    "The amount depends on the visa length: 1,035 GBP a year for most people and 776 GBP a year for students and under-18s.",
+    "Applicants from outside the UK for 6 months or less do not pay the surcharge.",
+    "If your visa is more than 6 months and less than a year, you pay a full year.",
+    "If you do not pay or underpay, UKVI emails you and you must pay within 7 working days (outside the UK) or 10 working days (inside), otherwise the application is refused."
+   ],
+   "documents": [
+    "Paid with the application; no specific documents mentioned"
+   ],
+   "unverified": [
+    "How to register with a GP",
+    "What the NHS covers in detail",
+    "Exemption cases"
+   ]
+  },
+  "uk-driving-licence": {
+   "title": "Driving licence",
+   "what": "A licence from outside Europe is valid for up to 12 months from when you take up residence in the UK, after which you need a British licence.",
+   "who": "Residents of Great Britain (England, Scotland and Wales) with a foreign licence. Northern Ireland has a different procedure.",
+   "authority": "DVLA.",
+   "fees": "Not mentioned.",
+   "timing": "Not stated.",
+   "varies": "The list may have changed after the 2021 order. Northern Ireland is not covered.",
+   "stages": [
+    "1. Check whether your country is exchangeable",
+    "2. If not: theory and practical exams"
+   ],
+   "steps": [
+    "Per the Highway Code: holders of non-EU licences living in Great Britain may drive on them for a maximum of 12 months from the start of residence.",
+    "If your licence is from a country designated by law for exchange, you exchange it for a British licence.",
+    "The additional list (2021 order): Andorra, Australia, Barbados, British Virgin Islands, Canadian provinces, Falkland Islands, Faroe Islands, Gibraltar, Guernsey, Hong Kong, Isle of Man, Japan, Jersey, South Korea, Monaco, New Zealand, Singapore, South Africa, Switzerland, Zimbabwe. Egypt is not on that list.",
+    "If it cannot be exchanged you must take the driving tests (steps not described here; see the DVLA site).",
+    "Use the official tool on gov.uk to confirm your case."
+   ],
+   "documents": [
+    "Not listed: the official tool sets them out"
+   ],
+   "unverified": [
+    "Whether the list changed after 2021",
+    "Exam costs and steps",
+    "Whether an Egyptian international licence makes a difference"
+   ]
+  },
+  "uk-translation": {
+   "title": "Translating documents",
+   "what": "Any document not in English or Welsh needs a certified translation for a visa application.",
+   "who": "Anyone submitting Egyptian documents to the UK Home Office.",
+   "authority": "UKVI sets the requirement. The translator must meet certain conditions (which I have not confirmed against an official source).",
+   "fees": "Not mentioned. Translators set the price.",
+   "timing": "Not stated.",
+   "varies": "Each visa type has its own documents page.",
+   "stages": [
+    "1. Identify the documents required",
+    "2. Get a certified translation",
+    "3. Upload them with the application"
+   ],
+   "steps": [
+    "The visa pages say any document not in English or Welsh must have a certified translation.",
+    "Confirm the certified translation requirements in the UKVI guidance before paying a translator.",
+    "Upload the original and the translation as the application instructs."
+   ],
+   "documents": [
+    "The original document",
+    "The certified translation"
+   ],
+   "unverified": [
+    "The exact translator conditions",
+    "Legalisation of Egyptian documents"
+   ]
+  },
+  "uk-cv": {
+   "title": "CV and applying for a job",
+   "what": "A free government tool that builds a CV and lets you download it.",
+   "who": "Anyone looking for work.",
+   "authority": "Work Hub (jobs.service.gov.uk) and applying directly to the company. Actual employment needs the right to work or a visa.",
+   "fees": "Free.",
+   "timing": "Not applicable.",
+   "varies": "Every employer has their own requirements.",
+   "stages": [
+    "1. Build the CV",
+    "2. Apply to adverts",
+    "3. Confirm your right to work or sponsorship"
+   ],
+   "steps": [
+    "Open the Build a CV service on Work Hub.",
+    "Prepare your work history and qualification details.",
+    "You can build and download the CV without an account; uploading or saving needs one.",
+    "Apply to job adverts and follow their instructions.",
+    "If you need a work visa, the employer must be approved (see the visa service)."
+   ],
+   "documents": [
+    "CV"
+   ],
+   "unverified": [
+    "British CV conventions (photo and so on): not checked against an official source"
+   ]
+  },
+  "es-residence-permit": {
+   "title": "Residence and work permit as an employee (Residencia temporal y trabajo por cuenta ajena)",
+   "what": "A permit the employer applies for so you can work in Spain for more than 90 days and less than 5 years.",
+   "who": "Non-EU/EEA/Swiss nationals with a job contract from a Spanish company, where the labour market allows your hiring (a job on the shortage list, or a company showing it could not find a local worker).",
+   "authority": "The foreigners office (Oficina de Extranjería). The employer files the application. After approval: the Spanish consulate for the visa. After arrival: the police for the TIE card.",
+   "fees": "The amounts for form 790 codes 052 and 062 have not been checked on the pages I reviewed. The TIE card fee is 16.08 EUR for the first issue and 19.30 EUR for renewal (per the police page).",
+   "timing": "Decision: up to 3 months from the application. Consulate: one month for the visa.",
+   "varies": "The page says it is guidance only and that the law in force at the time of application applies. Other permits (self-employed, Blue Card) have different conditions.",
+   "stages": [
+    "1. The employer files the application",
+    "2. Approval (up to 3 months)",
+    "3. Visa at the consulate within a month",
+    "4. Entry into Spain and social security registration within 3 months",
+    "5. TIE card from the police within a month of social security registration"
+   ],
+   "steps": [
+    "The employer files the application (form EX-03) electronically on the Mercurio platform, with a contract signed by both sides.",
+    "Conditions: no criminal record in Spain or in the countries where you lived for the last 5 years, and your qualifications recognised where the job requires it.",
+    "The fees (form 790) are paid within 10 working days: the worker pays the first (code 052) and the employer the second (code 062).",
+    "A decision within 3 months. If the administration does not reply it counts as a refusal by administrative silence.",
+    "If approved: you have one month from the employer's notification to request the visa at the consulate and present your passport. The consulate decides within a month.",
+    "Collect the visa within a month. Enter Spain within 3 months of its validity.",
+    "Register with social security within 3 months of entry, and within one month of registering apply for the foreigner identity card (TIE) at the police."
+   ],
+   "documents": [
+    "Full copy of the valid passport",
+    "Your qualification certificates (recognised where needed)",
+    "The signed employment contract",
+    "Company documents (NIF, articles of association and others)",
+    "Police: the TIE documents are set out on the official police link"
+   ],
+   "unverified": [
+    "The amount of the 790 fees, codes 052 and 062",
+    "The current shortage occupation catalogue",
+    "Procedures at the Spanish consulate in Cairo"
+   ]
+  },
+  "es-family-reunification": {
+   "title": "Family reunification (Reagrupación familiar)",
+   "what": "Bringing your family (spouse and minor children) to live with you in Spain.",
+   "who": "A resident of Spain for at least one year who is applying for at least another year of residence (with exceptions).",
+   "authority": "The foreigners office. The visa from the consulate. The TIE card from the police.",
+   "fees": "The amount for form 790 code 052 has not been checked. TIE card: per the police table.",
+   "timing": "Two months for the decision, one month for the visa, one month to enter, one month for the TIE card.",
+   "varies": "The page is guidance. Parents have special conditions. The IPREM amount changes every year.",
+   "stages": [
+    "1. The resident files the application",
+    "2. Decision (two months)",
+    "3. Visa from the consulate",
+    "4. Entry into Spain and TIE application"
+   ],
+   "steps": [
+    "The resident (reagrupante) files the application in person or through a representative, electronically on Mercurio.",
+    "Conditions: stable income of 150% of IPREM per month for two people (the resident and the person joining) plus 50% of IPREM for each additional member, suitable housing, and health insurance for the resident and the family.",
+    "Who qualifies: a spouse (18 or over), or a partner in a similar documented relationship (at least 12 months living together), and children under 18 or with a disability, or under legal representation.",
+    "The fee (790 code 052) is paid within 10 working days of filing.",
+    "A decision within two months; without a reply it counts as a refusal by silence.",
+    "If approved: the family member has two months from notification to request the visa at the consulate, and the consulate replies within a month.",
+    "Collect the visa within a month and enter Spain within a month. Within a month of entry, apply for the TIE card at the police."
+   ],
+   "documents": [
+    "Copy of your residence permit",
+    "Passport for each person (valid for at least 4 months at the visa)",
+    "Marriage certificate and birth certificates",
+    "Employment contract and the last 6 months of payslips",
+    "Proof of housing issued by the competent body",
+    "Proof of health insurance",
+    "The full list is on the ministry page"
+   ],
+   "unverified": [
+    "The current IPREM figure",
+    "The amount of the 790 code 052 fee",
+    "Egyptian civil status documents and their legalisation"
+   ]
+  },
+  "es-tax-id": {
+   "title": "Foreigner number (NIE) and tax number",
+   "what": "A foreigner in Spain is identified by the NIE, which also serves as the tax number. Someone without a NIE who carries out a tax transaction is given a NIF with the letter M by the tax office.",
+   "who": "Any foreigner dealing with the administration or the tax office in Spain.",
+   "authority": "The national police (Policía Nacional) for the NIE. The Agencia Tributaria for the NIF.",
+   "fees": "NIE assignment applied for in person: 9.84 EUR.",
+   "timing": "Not stated.",
+   "varies": "The exact procedure (police office and appointment) differs by city.",
+   "stages": [
+    "1. Work out whether you need a NIE",
+    "2. File form EX-15 and pay the fee",
+    "3. Receive the number"
+   ],
+   "steps": [
+    "If you hold a work residence permit, the TIE card carries your NIE.",
+    "If you need only a NIE: file form EX-15 and pay the fee (the form and code are set out on the police page).",
+    "If you have no NIE and need to carry out a tax transaction, the tax office assigns you a NIF with the letter M."
+   ],
+   "documents": [
+    "Form EX-15 (from the ministry site)",
+    "Passport",
+    "Proof of payment",
+    "More detail on the police site"
+   ],
+   "unverified": [
+    "Appointment steps in your city",
+    "How long the NIE takes"
+   ]
+  },
+  "es-health-insurance": {
+   "title": "Health insurance (public healthcare)",
+   "what": "Public healthcare in Spain (Sistema Nacional de Salud) through social security. A worker enters it by registering with social security.",
+   "who": "A foreigner residing legally and habitually without compulsory cover another way. Workers, pensioners and benefit recipients do not need a separate application.",
+   "authority": "Seguridad Social (INSS), and the health centre (centro de salud) for the health card.",
+   "fees": "Not mentioned on the pages I reviewed.",
+   "timing": "Not stated.",
+   "varies": "Each region has its own health card procedure. In early 2026 a decree was issued on the right to care for people not residing legally (from the Ministry of Health page).",
+   "stages": [
+    "1. Register with social security",
+    "2. Have your right recognised",
+    "3. Health card from the health centre"
+   ],
+   "steps": [
+    "If you work: the employer registers you with social security (alta), and you need no separate application for healthcare.",
+    "If you do not work and have legal residence: request recognition of your right to care through the social security website or an appointment at a social security office.",
+    "After recognition: request the health card (tarjeta sanitaria) at your health centre.",
+    "Health card steps differ by region."
+   ],
+   "documents": [
+    "Identity and residence documents",
+    "The exact documents are set by the body"
+   ],
+   "unverified": [
+    "Application details for a resident who does not work",
+    "Private insurance: not reviewed"
+   ]
+  },
+  "es-driving-licence": {
+   "title": "Driving licence",
+   "what": "A foreign licence is valid for only 6 months from the start of normal residence in Spain. After that it must be exchanged if there is an agreement with your country.",
+   "who": "Residents of Spain with a licence from outside the EU.",
+   "authority": "DGT (traffic authority).",
+   "fees": "Exchanging a motorcycle or car licence from a country with an agreement: 28.87 EUR (II.3). Exchanging heavy vehicle licences: 94.05 EUR (II.1) with tests.",
+   "timing": "Not stated.",
+   "varies": "The fees quoted are for agreement countries. For Egypt there is no exchange according to the list.",
+   "stages": [
+    "1. Check whether there is an agreement",
+    "2. If yes: exchange",
+    "3. If not: a new Spanish licence"
+   ],
+   "steps": [
+    "A foreign licence is valid for a maximum of 6 months from acquiring normal residence in Spain.",
+    "Check the list of countries with an exchange agreement with Spain. Egypt is not on the DGT list I read (Morocco, Algeria and Tunisia are).",
+    "If there is an agreement: A and B licences are exchanged without an exam, and C and D licences need tests depending on the country.",
+    "Without an agreement: you must obtain a new Spanish licence.",
+    "A licence obtained in your country after you became a legal resident in Spain cannot be exchanged."
+   ],
+   "documents": [
+    "The documents are set by the DGT depending on the country"
+   ],
+   "unverified": [
+    "The cost and steps of a new Spanish licence (DGT exams)",
+    "Whether the list changed after its update (26/06/2026)"
+   ]
+  },
+  "es-translation": {
+   "title": "Translating documents",
+   "what": "A sworn translation by a translator appointed by the Ministry of Foreign Affairs (traductor jurado), which has official standing before authorities and courts.",
+   "who": "Anyone submitting Egyptian documents to a Spanish body.",
+   "authority": "The Spanish Ministry of Foreign Affairs: Oficina de Interpretación de Lenguas, which publishes the list of sworn translators.",
+   "fees": "Not mentioned. The translator sets their price.",
+   "timing": "Not stated.",
+   "varies": "The body decides what it needs.",
+   "stages": [
+    "1. Find a sworn Arabic translator",
+    "2. Translate the document",
+    "3. Submit it to the body"
+   ],
+   "steps": [
+    "Search the ministry's published list of sworn translators for an Arabic-Spanish translator.",
+    "The sworn translator certifies the accuracy of the translation with their signature and stamp, and the translation is official.",
+    "Submit the translation with the document to the body that asked for it, and ask whether it also needs Egyptian legalisation."
+   ],
+   "documents": [
+    "The original document"
+   ],
+   "unverified": [
+    "Egyptian legalisation (Apostille or Ministry of Foreign Affairs)",
+    "Translation prices"
+   ]
+  },
+  "es-cv": {
+   "title": "CV and applying for a job",
+   "what": "The official jobs portal Empléate and the Europass CV tool.",
+   "who": "Anyone looking for work.",
+   "authority": "SEPE (the Empléate portal), Europass and EURES.",
+   "fees": "Free.",
+   "timing": "Not applicable.",
+   "varies": "Each offer has its own conditions.",
+   "stages": [
+    "1. Create a Europass profile",
+    "2. Register on Empléate if you want",
+    "3. Apply to adverts"
+   ],
+   "steps": [
+    "Create a Europass profile and a CV and cover letter in Spanish or English, depending on the advert.",
+    "Browse job offers on Empléate.",
+    "Apply and follow each offer's instructions.",
+    "You must be allowed to work (see the residence service)."
+   ],
+   "documents": [
+    "CV",
+    "Cover letter"
+   ],
+   "unverified": [
+    "Spanish CV conventions (photo and so on): not checked against an official source (there is a CV guide from SEPE that I did not open)",
+    "Registering as a foreigner on Empléate"
+   ]
+  },
+  "ca-residence-permit": {
+   "title": "Work permit (employer-specific)",
+   "what": "A permit that lets you work in Canada for a specific employer under the conditions written on the permit (employer, location and job).",
+   "who": "Someone with a job offer from an employer that is not on the non-compliant list. Most jobs need an LMIA (labour market impact assessment); some are exempt.",
+   "authority": "IRCC (Immigration, Refugees and Citizenship Canada). The employer deals with ESDC if an LMIA is needed.",
+   "fees": "Work permit processing fee: 155 CAD per person. For an open work permit: 100 CAD extra. The employer pays the LMIA fee (if needed) or the 230 CAD employer compliance fee.",
+   "timing": "Not stated. See the processing times page.",
+   "varies": "Conditions differ by permit type and programme, and by the visa office in your country. There are LMIA-exempt programmes and other pathways.",
+   "stages": [
+    "1. The employer works out whether an LMIA is needed and applies",
+    "2. They give you the LMIA letter and Annex A",
+    "3. You apply for the permit"
+   ],
+   "steps": [
+    "Get a job offer from an employer that is not on the non-compliant employers list.",
+    "The employer checks whether the job needs an LMIA or is exempt, and applies if it is needed.",
+    "The employer gives you documents such as the LMIA letter and Annex A.",
+    "Apply for the permit from outside Canada on form IMM 1295 with a passport copy and a photo, and also upload the documents in your personal checklist on the portal.",
+    "The visa office you apply through may ask for extra documents depending on your country.",
+    "Do not work, and do not claim to be allowed to work, before the permit is issued."
+   ],
+   "documents": [
+    "Form IMM 1295",
+    "Copy of a valid passport",
+    "A photo to visa specifications",
+    "Employer documents (LMIA and Annex A, or proof of exemption)",
+    "Extra documents depending on the visa office"
+   ],
+   "unverified": [
+    "The current processing time",
+    "Procedures in Egypt, the medical exam and biometrics",
+    "The full biometrics fee"
+   ]
+  },
+  "ca-family-reunification": {
+   "title": "Spousal sponsorship",
+   "what": "Sponsoring your spouse, partner or children to become permanent residents of Canada.",
+   "who": "A spouse (18 or over and in a genuine relationship), a common-law partner you have lived with for 12 continuous months, a conjugal partner (a 12-month exclusive and committed relationship kept apart by circumstances), and dependent children (under 22 and unmarried, or older if financially dependent).",
+   "authority": "IRCC. Both applications (sponsorship and permanent residence) are submitted together online on the PR portal.",
+   "fees": "Sponsoring a spouse or partner: 1,260 CAD (including the right of permanent residence fee), or 660 CAD without it. Dependent child: 180 CAD per child.",
+   "timing": "Not stated. See the processing times page.",
+   "varies": "Children, parents and other relatives go through other programmes.",
+   "stages": [
+    "1. Confirm your relative fits the definition",
+    "2. Declare all family members",
+    "3. Submit the sponsorship and permanent residence applications together"
+   ],
+   "steps": [
+    "Confirm that the spouse, partner or child meets the official page's definition and is not inadmissible.",
+    "You must declare all family members in the application, even those not coming with you.",
+    "There are two applications: sponsorship and permanent residence. The person you sponsor submits them together on the PR portal.",
+    "Prepare the documents from your personal checklist, and any document not in English or French needs a translation with the translator's affidavit (see the translation service)."
+   ],
+   "documents": [
+    "Documents proving the relationship (marriage certificate, proof of living together, or similar)",
+    "A checklist generated by the portal",
+    "Translations with the translator's affidavit"
+   ],
+   "unverified": [
+    "The sponsor's own conditions (citizen or permanent resident, income)",
+    "Processing time",
+    "Egyptian civil status documents and their legalisation"
+   ]
+  },
+  "ca-tax-id": {
+   "title": "Social Insurance Number (SIN)",
+   "what": "A 9-digit number required for work in Canada, for taxes and for government programmes.",
+   "who": "Anyone allowed to work in Canada who will work. A temporary resident's number starts with 9 and expires with your permit.",
+   "authority": "Service Canada.",
+   "fees": "Not mentioned on the pages I reviewed.",
+   "timing": "Not stated.",
+   "varies": "Taxes themselves go through the CRA tax agency (not reviewed).",
+   "stages": [
+    "1. Prepare the work permit and a second ID",
+    "2. Apply online, by post or in person"
+   ],
+   "steps": [
+    "Prepare a valid work permit or study permit, or a visitor record from IRCC. Emails from IRCC are not accepted.",
+    "Prepare a secondary document proving your identity, such as a passport.",
+    "Apply online (fastest), by post, or in person at a Service Canada office.",
+    "If the permit is renewed, update the SIN with the new permit dates."
+   ],
+   "documents": [
+    "Work permit",
+    "Passport or government ID",
+    "A document supporting a name change, if any"
+   ],
+   "unverified": [
+    "How long the number takes",
+    "CRA registration and the tax return"
+   ]
+  },
+  "ca-health-insurance": {
+   "title": "Health insurance (provincial health card)",
+   "what": "Healthcare in Canada is public and tax-funded, but each province has its own plan and card.",
+   "who": "Residents who qualify under each province's rules. The page says citizens and permanent residents can apply, and temporary residents depending on the province.",
+   "authority": "Your province's or territory's ministry of health.",
+   "fees": "Not mentioned. It differs by province.",
+   "timing": "Up to a 3-month wait in some provinces.",
+   "varies": "Each province has a different plan and conditions. The conditions for temporary residents (work permit) differ.",
+   "stages": [
+    "1. Apply for the health card in your province",
+    "2. The waiting period (if any)",
+    "3. Use the card at clinics and hospitals"
+   ],
+   "steps": [
+    "Apply for the health card in your province. Without it you are not billed as an insured resident.",
+    "Some provinces have a wait of up to 3 months before cover starts. Take out private insurance for that period.",
+    "In an emergency go to the nearest hospital, even without a card (with limits depending on immigration status).",
+    "Ask your province's ministry of health about the timing and documents."
+   ],
+   "documents": [
+    "Set by each province's ministry of health"
+   ],
+   "unverified": [
+    "Eligibility for temporary work permit holders in each province",
+    "Private insurance and its cost"
+   ]
+  },
+  "ca-driving-licence": {
+   "title": "Driving licence (Ontario example)",
+   "what": "Driving licences in Canada are issued by the provinces, not the federal government. The examples here are for Ontario.",
+   "who": "A new resident of Ontario with a foreign licence.",
+   "authority": "Ontario's Ministry of Transportation (ServiceOntario / MTO).",
+   "fees": "Not mentioned.",
+   "timing": "60 days to use a foreign licence in Ontario.",
+   "varies": "Each province has different rules and periods. This page covers Ontario only.",
+   "stages": [
+    "1. Check whether your country's licence can be exchanged",
+    "2. If not: Ontario exams"
+   ],
+   "steps": [
+    "A licence from outside Ontario is valid for 60 days after you move. After that you need an Ontario licence.",
+    "Exchange is available for licences from Canadian provinces, US states and certain countries listed on the Ontario page. Egypt is not on that list.",
+    "If your licence cannot be exchanged you must take the tests, and you may get credit for previous driving experience (fast-track), per the Ontario page.",
+    "Other provinces (Quebec, Alberta, British Columbia and so on) have their own rules: check your province's site."
+   ],
+   "documents": [
+    "Set out on the Ontario application page"
+   ],
+   "unverified": [
+    "The rules in other provinces",
+    "Exam steps and cost",
+    "The translation an Egyptian licence needs"
+   ]
+  },
+  "ca-translation": {
+   "title": "Translating documents",
+   "what": "Immigration documents must be in English or French, otherwise you attach a translation and the translator's affidavit.",
+   "who": "Anyone submitting Egyptian documents to IRCC.",
+   "authority": "IRCC.",
+   "fees": "Not mentioned.",
+   "timing": "Not stated.",
+   "varies": "IRCC says 'unless we tell you otherwise'. Follow your application's instructions.",
+   "stages": [
+    "1. Translate the document",
+    "2. The translator makes an affidavit",
+    "3. Get a certified copy of the original"
+   ],
+   "steps": [
+    "If the document is not in English or French you must submit it with an English or French translation.",
+    "The translator must make an affidavit swearing the translation is accurate, before a person authorised to administer oaths in their country of residence.",
+    "You also need a certified photocopy of the original."
+   ],
+   "documents": [
+    "The translation",
+    "The translator's affidavit",
+    "A certified copy of the original"
+   ],
+   "unverified": [
+    "Who certifies a copy in Egypt",
+    "The cost of translation",
+    "Whether the translator needs particular accreditation"
+   ]
+  },
+  "ca-cv": {
+   "title": "CV and applying for a job",
+   "what": "The Resume Builder in the government Job Bank builds a CV from a ready template.",
+   "who": "Anyone looking for work in Canada. Actual employment needs a work permit.",
+   "authority": "Job Bank (Government of Canada).",
+   "fees": "Not mentioned on the page.",
+   "timing": "Not applicable.",
+   "varies": "Every employer has their own requirements.",
+   "stages": [
+    "1. Create a Job Bank account",
+    "2. Build the CV",
+    "3. Apply to adverts"
+   ],
+   "steps": [
+    "Create a Job Bank account (Standard or Plus).",
+    "Choose a template and build the CV; you can create more than one.",
+    "You can download and print the CV at any time.",
+    "Apply to adverts and follow their instructions."
+   ],
+   "documents": [
+    "Your work history",
+    "Your qualifications"
+   ],
+   "unverified": [
+    "Canadian CV conventions (photo and so on)",
+    "Whether the Plus account has a fee"
+   ]
+  }
+ }
+}

@@ -5825,7 +5825,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '99';
+window.GM_BUILD = '100';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7320,7 +7320,7 @@ window.addEventListener('submit', function(e){
 /* المحتوى كله في guides.json: إضافة دولة أو خدمة = إضافة بيانات، بدون أي تعديل في الكود.
    الحقول: title_ar, what_ar, who_ar, authority_ar, stages_ar, steps_ar, documents_ar,
    fees_ar, timing_ar, official_url, extra_urls, varies_ar, unverified_ar */
-const SVC = {data:null, loading:false, failed:false, country:'', open:''};
+const SVC = {data:null, en:null, loading:false, failed:false, country:'', open:''};
 const SVC_MONTHS = {'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
 const SVC_MONTHS_EN = {'01':'January','02':'February','03':'March','04':'April','05':'May','06':'June','07':'July','08':'August','09':'September','10':'October','11':'November','12':'December'};
 function svcCountryName(c){
@@ -7343,6 +7343,12 @@ async function svcLoad(){
     const j = await r.json();
     if(!j || typeof j !== 'object' || !Array.isArray(j.countries)) throw new Error('bad shape');
     SVC.data = j; SVC.failed = false;
+    if(typeof gmEn === 'function' && gmEn()){
+      try {
+        const re = await fetch('guides-en.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
+        if(re.ok){ const je = await re.json(); SVC.en = (je && je.services) ? je.services : null; }
+      } catch(e2){ SVC.en = null; }
+    }
   } catch(e){
     SVC.failed = true;
   } finally {
@@ -7367,6 +7373,17 @@ function svcCurrent(){
   return c;
 }
 function svcTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+/* النسخة الإنجليزية من الدليل: guides-en.json مفهرسة بـ id الخدمة */
+function svcEn(s){ const id = svcTxt(s && s.id); return (SVC.en && id && SVC.en[id]) ? SVC.en[id] : null; }
+function svcD(){ return (typeof gmEn === 'function' && gmEn()) ? 'ltr' : 'rtl'; }
+function svcF(s, f){
+  const e = svcEn(s);
+  if(e && typeof gmEn === 'function' && gmEn()){
+    const v = e[f];
+    if(Array.isArray(v) ? v.length : svcTxt(v)) return v;
+  }
+  return s ? s[f + '_ar'] : '';
+}
 function svcArr(v){
   if(!Array.isArray(v)) return [];
   return v.map(function(x){ return svcTxt(x); }).filter(function(x){ return x; });
@@ -7374,18 +7391,18 @@ function svcArr(v){
 function svcStripNum(t){ return String(t).replace(/^\s*\d+\s*[.)\-]\s*/, ''); }
 function svcHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
 function svcCard(title, body){ return body ? '<div class="card"><h3>' + escapeHtml(title) + '</h3>' + body + '</div>' : ''; }
-function svcPara(v){ const t = svcTxt(v); return t ? '<p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
+function svcPara(v){ const t = svcTxt(v); return t ? '<p dir="' + svcD() + '" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
 function svcSteps(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ol class="svc-steps" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ol>' : '';
+  return xs.length ? '<ol class="svc-steps" dir="' + svcD() + '" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ol>' : '';
 }
 function svcStages(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ul class="svc-stages" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ul>' : '';
+  return xs.length ? '<ul class="svc-stages" dir="' + svcD() + '" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(svcStripNum(x)) + '</li>'; }).join('') + '</ul>' : '';
 }
 function svcDocs(arr){
   const xs = svcArr(arr);
-  return xs.length ? '<ul class="svc-docs" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+  return xs.length ? '<ul class="svc-docs" dir="' + svcD() + '" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
 }
 /* عدّ عربي صحيح: 1 خطوة، 2 خطوتان، 3-10 خطوات، 11+ خطوة */
 function arCount(n, one, two, few, many){
@@ -7404,8 +7421,8 @@ function svcStepLabel(n){
 /* نص عربي من المحتوى: يتعرض زي ما هو، والترجمة الآلية بتتخطاه */
 function svcAr(html){ return '<span dir="rtl" data-no-i18n>' + html + '</span>'; }
 function svcStepCount(s){
-  let n = svcArr(s.steps_ar).length;
-  if(!n) n = svcArr(s.stages_ar).length;
+  let n = svcArr(svcF(s,'steps')).length;
+  if(!n) n = svcArr(svcF(s,'stages')).length;
   return n;
 }
 function svcDetail(c, s){
@@ -7420,24 +7437,24 @@ function svcDetail(c, s){
         return '<li><a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer"><span dir="ltr" style="unicode-bidi:isolate">' + escapeHtml(svcHost(u) || u) + '</span> ↗</a></li>';
       }).join('') + '</ul>'
     : '';
-  const unver = svcArr(s.unverified_ar);
-  const fees = svcTxt(s.fees_ar), timing = svcTxt(s.timing_ar);
-  const feeBody = (fees ? '<p style="margin:0 0 4px"><strong>' + T2('الرسوم','Fees') + '</strong></p><p dir="rtl" data-no-i18n style="margin:0 0 12px">' + escapeHtml(fees) + '</p>' : '')
-    + (timing ? '<p style="margin:0 0 4px"><strong>' + T2('المدة','Timing') + '</strong></p><p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(timing) + '</p>' : '');
+  const unver = svcArr(svcF(s,'unverified'));
+  const fees = svcTxt(svcF(s,'fees')), timing = svcTxt(svcF(s,'timing'));
+  const feeBody = (fees ? '<p style="margin:0 0 4px"><strong>' + T2('الرسوم','Fees') + '</strong></p><p dir="' + svcD() + '" data-no-i18n style="margin:0 0 12px">' + escapeHtml(fees) + '</p>' : '')
+    + (timing ? '<p style="margin:0 0 4px"><strong>' + T2('المدة','Timing') + '</strong></p><p dir="' + svcD() + '" data-no-i18n style="margin:0">' + escapeHtml(timing) + '</p>' : '');
   return '<div class="container">'
     + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_svcBack">‹ ' + T2('كل الخدمات','All services') + '</button>'
-    + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.title_ar)) + '</h1>'
+    + '<h1 style="margin-top:12px" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'title'))) + '</h1>'
     + '<div class="svc-meta"><span class="badge">' + escapeHtml(svcCountryName(c)) + '</span>'
     + (rev ? '<span class="svc-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</span>' : '') + '</div>'
-    + svcCard(T2('ما هي الخدمة','What it is'), svcPara(s.what_ar))
-    + svcCard(T2('مين يحتاجها','Who needs it'), svcPara(s.who_ar))
-    + svcCard(T2('الجهة المسؤولة','Responsible authority'), svcPara(s.authority_ar))
-    + svcCard(T2('المراحل','Stages'), svcStages(s.stages_ar))
-    + svcCard(T2('الخطوات','Steps'), svcSteps(s.steps_ar))
-    + svcCard(T2('المستندات المطلوبة','Documents needed'), svcDocs(s.documents_ar))
+    + svcCard(T2('ما هي الخدمة','What it is'), svcPara(svcF(s,'what')))
+    + svcCard(T2('مين يحتاجها','Who needs it'), svcPara(svcF(s,'who')))
+    + svcCard(T2('الجهة المسؤولة','Responsible authority'), svcPara(svcF(s,'authority')))
+    + svcCard(T2('المراحل','Stages'), svcStages(svcF(s,'stages')))
+    + svcCard(T2('الخطوات','Steps'), svcSteps(svcF(s,'steps')))
+    + svcCard(T2('المستندات المطلوبة','Documents needed'), svcDocs(svcF(s,'documents')))
     + svcCard(T2('الرسوم والمدة','Fees and timing'), feeBody)
-    + (svcTxt(s.varies_ar) ? '<div class="card svc-note"><h3>' + T2('يختلف حسب المدينة','Varies by city') + '</h3><p style="margin:0">' + escapeHtml(svcTxt(s.varies_ar)) + '</p></div>' : '')
-    + (unver.length ? '<div class="card svc-check"><h3>' + T2('لازم تتأكد','Check this yourself') + '</h3><ul class="svc-stages">' + unver.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '')
+    + (svcTxt(svcF(s,'varies')) ? '<div class="card svc-note"><h3>' + T2('يختلف حسب المدينة','Varies by city') + '</h3><p dir="' + svcD() + '" data-no-i18n style="margin:0">' + escapeHtml(svcTxt(svcF(s,'varies'))) + '</p></div>' : '')
+    + (unver.length ? '<div class="card svc-check"><h3>' + T2('لازم تتأكد','Check this yourself') + '</h3><ul class="svc-stages" dir="' + svcD() + '" data-no-i18n>' + unver.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul></div>' : '')
     + official + extraHtml
     + '</div>';
 }
@@ -7461,12 +7478,12 @@ EXT.views.svc = function(){
   const open = openId ? (cur.services || []).filter(function(s){ return s && svcTxt(s.id) === openId; })[0] : null;
   if(open) return svcDetail(cur, open);
   const rev = svcReviewedLabel(SVC.data && SVC.data.reviewed);
-  const items = (cur.services || []).filter(function(s){ return s && svcTxt(s.title_ar); }).map(function(s){
+  const items = (cur.services || []).filter(function(s){ return s && svcTxt(svcF(s,'title')); }).map(function(s){
     const n = svcStepCount(s);
     return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
       + '<span class="svc-ico" aria-hidden="true">' + ic(svcIconName(svcTxt(s.id))) + '</span>'
-      + '<div class="svc-item-h"><strong dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.title_ar)) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
-      + (svcTxt(s.who_ar) ? '<p class="svc-item-who" dir="rtl" data-no-i18n>' + escapeHtml(svcTxt(s.who_ar).slice(0, 130)) + '</p>' : '')
+      + '<div class="svc-item-h"><strong dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'title'))) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
+      + (svcTxt(svcF(s,'who')) ? '<p class="svc-item-who" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'who')).slice(0, 130)) + '</p>' : '')
       + (rev ? '<p class="svc-item-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</p>' : '')
       + '</button>';
   }).join('');
@@ -7489,11 +7506,26 @@ EXT.actions.x_svcRetry = function(){ SVC.data = null; SVC.failed = false; render
    الحقول: courses[].code/name_ar/speech/levels[].code,title_ar,units[].id,title_ar,goal_ar,
    vocab[].target,ar,roman | sentences[].target,ar | exercises[].q,options[],answer,explain_ar
    + phrasebook[].target,ar,category_ar */
-const LNG = {data:null, loading:false, failed:false, course:'', unit:'', screen:'list', quiz:null, flip:{}};
+const LNG = {data:null, en:null, loading:false, failed:false, course:'', unit:'', screen:'list', quiz:null, flip:{}};
 const LNG_KEY = 'gm_lang_progress_v1';
 const LNG_COUNTRY = {'إيطاليا':'IT','ايطاليا':'IT','ITALY':'IT','ألمانيا':'DE','المانيا':'DE','GERMANY':'DE'};
 function lngTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
 function lngArr(v){ return Array.isArray(v) ? v : []; }
+/* النسخة الإنجليزية من محتوى اللغة: language-en.json مفهرسة بكود اللغة وid الوحدة */
+function lngDir(){ return (typeof gmEn === 'function' && gmEn()) ? 'ltr' : 'rtl'; }
+function lngEnLang(){
+  if(typeof gmEn !== 'function' || !gmEn() || !LNG.en || !LNG.en.langs) return null;
+  return LNG.en.langs[String(LNG.course || '').toLowerCase()] || null;
+}
+function lngEnUnit(u){
+  const L = lngEnLang(); const id = lngUnitId(u);
+  return (L && L.units && L.units[id]) || null;
+}
+function lngLbl(ar, en){ return (typeof gmEn === 'function' && gmEn() && lngTxt(en)) ? lngTxt(en) : lngTxt(ar); }
+function lngLvlName(l){
+  const L = lngEnLang(); const k = lngTxt(l && (l.code || l.id));
+  return lngLbl(lngTxt(l && l.title_ar), (L && L.levels) ? L.levels[k] : '');
+}
 function lngProgress(){ try { return JSON.parse(localStorage.getItem(LNG_KEY) || '{}') || {}; } catch(e){ return {}; } }
 function lngSetProgress(id, rec){ const p = lngProgress(); p[id] = rec; try { localStorage.setItem(LNG_KEY, JSON.stringify(p)); } catch(e){} }
 function lngCourses(){
@@ -7535,23 +7567,29 @@ function lngFindUnit(c, id){
   return null;
 }
 function lngVocab(u){
-  return lngArr(u && u.vocab).map(function(v){
-    return {target: lngTxt(v.t || v.target || v.word || v.it || v.de), ar: lngTxt(v.ar || v.meaning_ar || v.translation_ar), roman: lngTxt(v.p || v.roman || v.pron_ar)};
+  const eu = lngEnUnit(u), evs = eu ? lngArr(eu.vocab) : [];
+  return lngArr(u && u.vocab).map(function(v, i){
+    const ev = evs[i] || null;
+    return {target: lngTxt(v.t || v.target || v.word || v.it || v.de), ar: lngLbl(lngTxt(v.ar || v.meaning_ar || v.translation_ar), ev && ev.en), roman: eu ? '' : lngTxt(v.p || v.roman || v.pron_ar)};
   }).filter(function(v){ return v.target; });
 }
 function lngSentences(u){
-  return lngArr(u && u.sentences).map(function(s){
-    return {target: lngTxt(s.t || s.target || s.text || s.sentence), ar: lngTxt(s.ar || s.translation_ar)};
+  const eu = lngEnUnit(u), ess = eu ? lngArr(eu.sentences) : [];
+  return lngArr(u && u.sentences).map(function(s, i){
+    const es = ess[i] || null;
+    return {target: lngTxt(s.t || s.target || s.text || s.sentence), ar: lngLbl(lngTxt(s.ar || s.translation_ar), es && es.en)};
   }).filter(function(s){ return s.target; });
 }
 function lngExercises(u){
-  return lngArr(u && u.exercises).map(function(ex){
+  const eu = lngEnUnit(u), exs = eu ? lngArr(eu.exercises) : [];
+  return lngArr(u && u.exercises).map(function(ex, xi){
+    const ee = exs[xi] || null;
     const opts = lngArr(ex.options || ex.choices).map(lngTxt).filter(Boolean);
     let ans = ex.answer;
     if(typeof ans === 'string'){ const k = opts.indexOf(lngTxt(ans)); ans = k >= 0 ? k : 0; }
     ans = Number(ans);
     if(!isFinite(ans) || ans < 0 || ans >= opts.length) ans = 0;
-    return {q: lngTxt(ex.q || ex.prompt || ex.question_ar || ex.q_ar), options: opts, answer: ans, explain: lngTxt(ex.explain_ar || ex.explanation_ar)};
+    return {q: lngLbl(lngTxt(ex.q || ex.prompt || ex.question_ar || ex.q_ar), ee && ee.q), options: opts, answer: ans, explain: lngLbl(lngTxt(ex.explain_ar || ex.explanation_ar), ee && ee.explain)};
   }).filter(function(ex){ return ex.q && ex.options.length >= 2; });
 }
 /* الصوت: ملفات صوتية جاهزة (audio/<لغة>/<hash>.mp3، أصوات Piper بترخيص CC0) هي الأساس لأنها بتشتغل على أي جهاز.
@@ -7642,6 +7680,12 @@ async function lngLoad(){
     const j = await r.json();
     if(!j || typeof j !== 'object' || (!Array.isArray(j.languages) && !Array.isArray(j.courses))) throw new Error('bad shape');
     LNG.data = j; LNG.failed = false;
+    if(typeof gmEn === 'function' && gmEn()){
+      try {
+        const re = await fetch('language-en.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
+        if(re.ok){ const je = await re.json(); LNG.en = (je && je.langs) ? je : null; }
+      } catch(e2){ LNG.en = null; }
+    }
   } catch(e){
     LNG.failed = true;
   } finally {
@@ -7673,12 +7717,12 @@ function lngList(){
       const exs = lngExercises(u).length;
       const ico = lngTxt(u.icon);
       return '<button type="button" class="lng-unit' + (rec.done ? ' done' : '') + '" data-action="x_lngUnit" data-id="' + escapeHtml(id) + '">'
-        + '<span class="lng-unit-t" dir="rtl" data-no-i18n>' + (ico ? '<span class="lng-unit-ico" aria-hidden="true">' + (lngIcoName(ico) ? ic(lngIcoName(ico)) : escapeHtml(ico)) + '</span> ' : '') + escapeHtml((ui + 1) + '. ' + (lngTxt(u.title_ar) || T2('وحدة','Unit'))) + '</span>'
+        + '<span class="lng-unit-t" dir="' + lngDir() + '" data-no-i18n>' + (ico ? '<span class="lng-unit-ico" aria-hidden="true">' + (lngIcoName(ico) ? ic(lngIcoName(ico)) : escapeHtml(ico)) + '</span> ' : '') + escapeHtml((ui + 1) + '. ' + (lngLbl(lngTxt(u.title_ar), (lngEnUnit(u) || {}).title) || T2('وحدة','Unit'))) + '</span>'
         + '<span class="lng-unit-m">' + escapeHtml(lngWordCount(lngVocab(u).length)) + '</span>'
         + '<span class="lng-unit-badge">' + (rec.done ? '<span dir="ltr">' + escapeHtml((rec.score || 0) + '/' + (rec.total || exs)) + '</span>' : escapeHtml(lngQCount(exs))) + '</span>'
         + '</button>';
     }).join('');
-    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml((lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase()) + '</span><strong' + ((gmEn() && lngTxt(l.title_en)) ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml((gmEn() && lngTxt(l.title_en)) ? lngTxt(l.title_en) : (lngTxt(l.title_ar) || lngTxt(l.code) || '')) + '</strong></div>' + rows + '</div>';
+    return '<div class="lng-level"><div class="lng-level-h"><span class="badge">' + escapeHtml((lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase()) + '</span><strong dir="' + lngDir() + '" data-no-i18n>' + escapeHtml(lngLvlName(l) || lngTxt(l.code) || '') + '</strong></div>' + rows + '</div>';
   }).join('');
   return '<div class="container">'
     + '<h1>' + T2('تعلّم اللغة','Learn the language') + '</h1>'
@@ -7712,7 +7756,7 @@ function lngUnitScreen(c, found){
   }).join('');
   const sentRows = sents.map(function(s){
     return '<div class="lng-sent"><div class="lng-sent-t" dir="ltr">' + escapeHtml(s.target) + '</div>'
-      + (s.ar ? '<div class="lng-sent-a" dir="rtl" data-no-i18n>' + escapeHtml(s.ar) + '</div>' : '')
+      + (s.ar ? '<div class="lng-sent-a" dir="' + lngDir() + '" data-no-i18n>' + escapeHtml(s.ar) + '</div>' : '')
       + lngSpkBtn(s.target, speech) + '</div>';
   }).join('');
   let quizHtml = '';
@@ -7751,9 +7795,9 @@ function lngUnitScreen(c, found){
   }
   return '<div class="container">'
     + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('كل الوحدات','All units') + '</button>'
-    + '<h1 style="margin-top:12px" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.title_ar) || T2('وحدة','Unit')) + '</h1>'
+    + '<h1 style="margin-top:12px" dir="' + lngDir() + '" data-no-i18n>' + escapeHtml(lngLbl(lngTxt(u.title_ar), (lngEnUnit(u) || {}).title) || T2('وحدة','Unit')) + '</h1>'
     + '<div class="lng-meta"><span class="badge">' + escapeHtml(lngName(c)) + '</span><span class="badge">' + escapeHtml((lngTxt(lvl.code) || lngTxt(lvl.id) || '').toUpperCase()) + '</span></div>'
-    + (lngTxt(u.goal_ar) ? '<p class="muted" dir="rtl" data-no-i18n>' + escapeHtml(lngTxt(u.goal_ar)) + '</p>' : '')
+    + (lngLbl(lngTxt(u.goal_ar), (lngEnUnit(u) || {}).goal) ? '<p class="muted" dir="' + lngDir() + '" data-no-i18n>' + escapeHtml(lngLbl(lngTxt(u.goal_ar), (lngEnUnit(u) || {}).goal)) + '</p>' : '')
     + '<div class="card"><h3>' + T2('الكلمات','Words') + '</h3><div class="lng-cards">' + (cards || '<p class="muted">—</p>') + '</div>'
     + '<p class="lng-hint">' + T2('دوس على الكارت تشوف المعنى، ودوس على 🔊 تسمع النطق.','Tap a card for the meaning, tap the speaker to hear it.') + '</p></div>'
     + (sents.length ? '<div class="card"><h3>' + T2('جمل من الحياة','Sentences') + '</h3>' + sentRows + '</div>' : '')
@@ -7764,8 +7808,10 @@ function lngPhraseScreen(c){
   const speech = lngSpeech(c);
   const ccode = lngCode(c);
   const src = lngArr(c && c.phrasebook).length ? lngArr(c.phrasebook) : lngArr(LNG.data && LNG.data.phrasebook);
-  const list = src.map(function(p){
-    return {target: lngTxt(p.t || p.target || p.text), ar: lngTxt(p.ar || p.meaning_ar), pron: lngTxt(p.p || p.roman), cat: lngTxt(p.category_ar), lang: lngTxt(p.lang || p.code || p.course).toUpperCase()};
+  const epb = lngArr((lngEnLang() || {}).phrasebook);
+  const list = src.map(function(p, pi){
+    const ep = epb[pi] || {};
+    return {target: lngTxt(p.t || p.target || p.text), ar: lngLbl(lngTxt(p.ar || p.meaning_ar), ep.en), pron: epb.length ? '' : lngTxt(p.p || p.roman), cat: lngLbl(lngTxt(p.category_ar), ep.cat), lang: lngTxt(p.lang || p.code || p.course).toUpperCase()};
   }).filter(function(p){ return p.target && (!p.lang || p.lang === ccode); });
   if(!list.length){
     return '<div class="container"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('رجوع','Back') + '</button>'
@@ -7779,7 +7825,7 @@ function lngPhraseScreen(c){
         + (p.ar ? '<div class="lng-phr-a" dir="rtl" data-no-i18n>' + escapeHtml(p.ar) + '</div>' : '')
         + (p.pron ? '<div class="lng-phr-p" dir="rtl" data-no-i18n>' + escapeHtml(p.pron) + '</div>' : '') + lngSpkBtn(p.target, speech) + '</div>';
     }).join('');
-    return '<div class="card"><h3 dir="rtl" data-no-i18n>' + escapeHtml(k) + '</h3>' + rows + '</div>';
+    return '<div class="card"><h3 dir="' + lngDir() + '" data-no-i18n>' + escapeHtml(k) + '</h3>' + rows + '</div>';
   }).join('');
   return '<div class="container"><button type="button" class="btn btn-ghost btn-sm" data-action="x_lngBack">‹ ' + T2('رجوع','Back') + '</button>'
     + '<h1 style="margin-top:12px">' + T2('عبارات النجاة','Survival phrases') + '</h1>'
