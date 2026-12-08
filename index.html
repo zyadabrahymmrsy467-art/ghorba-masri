@@ -1797,6 +1797,7 @@ function renderHome(){
     </div>
     ${housingFirst ? housingHtml + jobsHtml : jobsHtml + housingHtml}
     <div class="section-header"><h2>أخبار بلدي</h2><button type="button" data-view="news">عرض الكل</button></div>
+    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines come from Arabic-language news sources and are shown in Arabic.</p>' : ''}
     ${regionNews.length ? regionNews.map(n => (n.url || n.link) && typeof newsItemCard === 'function' ? newsItemCard(n) : newsCard(n)).join('') : '<div class="empty">لا توجد أخبار لمنطقتك حاليًا.</div>'}
   </div>`;
 }
@@ -3906,6 +3907,7 @@ function renderNews(){
   return `
   <div class="container">
     <h1>أخبار بلدي</h1>
+    ${gmEn() ? '<p class="muted small" data-no-i18n>Headlines come from Arabic-language news sources and are shown in Arabic, untranslated.</p>' : ''}
     <div class="demo-banner">الأخبار الحية تُجلب من مصادر خارجية عبر خدمة RSS وقد تتأخر أو تتعطل. اضغط «فتح المصدر» لقراءة الخبر كاملًا عند الناشر.</div>
     <div class="tabs">${tabs.map(t => '<button type="button" class="' + (tab === t[0] ? 'active' : '') + '" data-action="setNewsTab" data-tab="' + t[0] + '">' + t[1] + '</button>').join('')}</div>
     ${tab !== 'egypt' ? `<label class="field-box" style="display:block"><span class="muted small">دولة المصريين بالخارج</span>
@@ -5825,7 +5827,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '100';
+window.GM_BUILD = '101';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7389,6 +7391,16 @@ function svcArr(v){
   return v.map(function(x){ return svcTxt(x); }).filter(function(x){ return x; });
 }
 function svcStripNum(t){ return String(t).replace(/^\s*\d+\s*[.)\-]\s*/, ''); }
+/* قص عند آخر كلمة كاملة + علامة حذف، بدل قطع الجملة في نص الكلمة */
+function svcCut(t, n){
+  const x = svcTxt(t);
+  if(x.length <= n) return x;
+  let cut = x.slice(0, n);
+  const sp = cut.lastIndexOf(' ');
+  if(sp > n * 0.55) cut = cut.slice(0, sp);
+  cut = cut.replace(/[\s,.;:،؛\-–—]+$/, '');
+  return cut + '…';
+}
 function svcHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
 function svcCard(title, body){ return body ? '<div class="card"><h3>' + escapeHtml(title) + '</h3>' + body + '</div>' : ''; }
 function svcPara(v){ const t = svcTxt(v); return t ? '<p dir="' + svcD() + '" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : ''; }
@@ -7483,7 +7495,7 @@ EXT.views.svc = function(){
     return '<button type="button" class="svc-item" data-action="x_svcOpen" data-id="' + escapeHtml(svcTxt(s.id)) + '">'
       + '<span class="svc-ico" aria-hidden="true">' + ic(svcIconName(svcTxt(s.id))) + '</span>'
       + '<div class="svc-item-h"><strong dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'title'))) + '</strong>' + (n ? '<span class="badge">' + svcStepLabel(n) + '</span>' : '') + '</div>'
-      + (svcTxt(svcF(s,'who')) ? '<p class="svc-item-who" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcTxt(svcF(s,'who')).slice(0, 130)) + '</p>' : '')
+      + (svcTxt(svcF(s,'who')) ? '<p class="svc-item-who" dir="' + svcD() + '" data-no-i18n>' + escapeHtml(svcCut(svcF(s,'who'), 130)) + '</p>' : '')
       + (rev ? '<p class="svc-item-rev">' + T2('آخر مراجعة: ','Last reviewed: ') + escapeHtml(rev) + '</p>' : '')
       + '</button>';
   }).join('');
