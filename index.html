@@ -5839,7 +5839,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '105';
+window.GM_BUILD = '106';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6260,7 +6260,7 @@ function nbRec(){
   r.items = r.items || {}; r.off = r.off || {}; r.first = r.first || {};
   /* الإشعارات المحفوظة بتتبني بنص اللغة اللي كانت شغالة وقت إنشائها؛ لو المستخدم غيّر اللغة نعيد بناءها باللغة الجديدة */
   const lg = gmEn() ? 'en' : 'ar';
-  if(r.lang !== lg){ r.items = {}; r.lang = lg; try { saveExt(r); } catch(e){} }
+  if(r.lang !== lg){ r.items = {}; r.seen = {}; r.lang = lg; try { saveExt(r); } catch(e){} }
   return r;
 }
 function nbSave(){ try { if(NB.rec) saveExt(NB.rec); } catch(e){} }
