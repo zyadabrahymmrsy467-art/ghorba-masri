@@ -3033,7 +3033,19 @@ const FAQS = [
   ['كيف أحذف حسابي؟','من المزيد ← حسابي ← "حذف حسابي وكل محتواي". يُحذف الحساب وكل ما نشرته نهائيًا.'],
   ['كيف أتواصل معكم؟','من نموذج "تواصل معنا" أسفل هذه الصفحة. رسالتك تصل فعلًا إلى فريق التطبيق.']
 ];
-const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
+/* English FAQ text, same order as FAQS, so the English UI shows full answers instead of a half-translated mix */
+const FAQS_EN = [
+  ['Is the content in the app real?','Yes. Housing and community posts come from real users with registered accounts. Some jobs are posted by users and some are imported from well-known job sites, with the source name and a link to the original ad shown. News are live headlines from news sites. There is no fake content. If a section has no content yet it stays empty until someone posts.'],
+  ['Where is my data stored?','Posts, listings and your account are on the app server (Supabase). Documents, expenses, tasks, saved items and prayer settings are stored on your device only.'],
+  ['How do I save a job, a housing listing or a news item?','Tap Save on the card and you will find it later in Saved. You can remove it from there.'],
+  ['How do I search across every section?','From any page tap the search icon at the top, or from Home or from More. Search covers jobs, housing, community, news, service guides, expat tips, language learning, the country guide and emergency numbers. You can set the country, city or type from Advanced filters.'],
+  ['How does the assistant answer?','The assistant is an AI assistant (Google Gemini) that answers your questions about residence, work, housing and emergency numbers. It can be wrong, and it is not legal or official advice, so check with the embassy and government bodies. Your question is sent to the service to be answered, so do not include personal data such as your national ID or passport number. It has a daily question limit per user.'],
+  ['Is the country guide information official?','Emergency numbers are taken from official government sites and the source of each number is shown. The rest of the tips is general guidance only; always check the embassy and government sources before any decision.'],
+  ['How do I use the app offline?','After the first open the app opens without a connection and shows the last saved copy. Posting and live news need a connection. You can also add the app to your home screen.'],
+  ['How do I delete my account?','From More → My account → "Delete my account and all my content". The account and everything you posted are deleted permanently.'],
+  ['How do I contact you?','From the "Contact us" form at the bottom of this page. Your message really reaches the app team.']
+];
+function faqAt(i){ const e = FAQS_EN[i] || []; return [T2(FAQS[i][0], e[0] || FAQS[i][0]), T2(FAQS[i][1], e[1] || FAQS[i][1])]; }
 const SEARCH_PAGES = [
  ['jobs','الوظائف','وظائف شغل عمل توظيف'],['housing','السكن','سكن ايجار شقة اوضة'],['cities','المجتمع','مجتمع مدينة منشورات اسئلة'],
  ['news','أخبار بلدي','اخبار'],['assistant','اسأل غربة مصري','مساعد سؤال شات'],['country','دليل الدولة','دولة ارقام طوارئ سفارة قنصلية'],
@@ -3150,7 +3162,7 @@ function showWorldPostForm(){
 }
 
 const F30_DATE='2026-12-02';
-const F30_STEPS=[['permit','الإقامة والتأشيرة','اعرف نوع الإقامة أو التأشيرة المناسب لوضعك (عمل، دراسة، أسرة) وقدّم في الموعد المحدد.'],['bank','فتح حساب بنكي','افتح حساب بنكي محلي. غالبًا تحتاج جواز السفر وإثبات إقامة أو عنوان، والشروط تختلف من بنك لآخر.'],['health','التأمين الصحي','رتّب تأمينك الصحي أو سجّل في نظام الصحة الحكومي حسب وضعك.'],['address','تسجيل العنوان / الهوية المحلية','سجّل أو حدّث عنوانك أو بيانات هويتك لدى الجهة المحلية إن كان ذلك مطلوبًا في دولتك.'],['transport','المواصلات','اعرف وسائل المواصلات والاشتراكات المتاحة في مدينتك.']];
+const F30_STEPS=[['permit','الإقامة والتأشيرة','اعرف نوع الإقامة أو التأشيرة المناسب لوضعك (عمل، دراسة، أسرة) وقدّم في الموعد المحدد.','Residence permit and visa'],['bank','فتح حساب بنكي','افتح حساب بنكي محلي. غالبًا تحتاج جواز السفر وإثبات إقامة أو عنوان، والشروط تختلف من بنك لآخر.','Open a bank account'],['health','التأمين الصحي','رتّب تأمينك الصحي أو سجّل في نظام الصحة الحكومي حسب وضعك.','Health insurance'],['address','تسجيل العنوان / الهوية المحلية','سجّل أو حدّث عنوانك أو بيانات هويتك لدى الجهة المحلية إن كان ذلك مطلوبًا في دولتك.','Register your address / local ID'],['transport','المواصلات','اعرف وسائل المواصلات والاشتراكات المتاحة في مدينتك.','Transport']];
 const F30_DATA={"ألمانيا": {"permit": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/visa-residence/types"}, "bank": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/finances-insurance/bank-account"}, "health": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/finances-insurance/health-insurance"}, "address": {"t": "gov", "n": "بوابة الحكومة الاتحادية Make it in Germany", "u": "https://www.make-it-in-germany.com/en/living-in-germany/arrival/registration"}, "transport": {"t": "op", "n": "السكك الحديدية الألمانية Deutsche Bahn", "u": "https://www.bahn.de/en"}}, "المملكة المتحدة": {"permit": {"t": "gov", "n": "GOV.UK", "u": "https://www.gov.uk/browse/visas-immigration"}, "health": {"t": "gov", "n": "هيئة الصحة الوطنية NHS", "u": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"}, "transport": {"t": "op", "n": "هيئة مواصلات لندن TfL", "u": "https://tfl.gov.uk/fares/"}}, "فرنسا": {"permit": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.fr/particuliers/vosdroits/N110"}, "bank": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2413"}, "health": {"t": "gov", "n": "التأمين الصحي الفرنسي ameli", "u": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-france"}, "address": {"t": "gov", "n": "الخدمة العامة Service-Public", "u": "https://www.service-public.fr/particuliers/vosdroits/N31"}, "transport": {"t": "op", "n": "هيئة مواصلات باريس RATP", "u": "https://www.ratp.fr/en"}}, "إيطاليا": {"permit": {"t": "gov", "n": "بوابة الهجرة الإيطالية", "u": "https://www.portaleimmigrazione.it/"}, "bank": {"t": "gov", "n": "بنك إيطاليا (المركزي)", "u": "https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/conosci-il-conto-di-base-averlo-un-tuo-diritto/"}, "health": {"t": "gov", "n": "وزارة الصحة الإيطالية", "u": "https://www.salute.gov.it/portale/temi/p2_6.jsp?lingua=english&id=1224&area=Servizi_per_cittadini_stranieri"}, "transport": {"t": "op", "n": "القطارات الإيطالية Trenitalia", "u": "https://www.trenitalia.com/en.html"}}, "إسبانيا": {"permit": {"t": "gov", "n": "وزارة الإدماج والهجرة", "u": "https://inclusion.gob.es/web/migraciones/vivir-en-espana"}, "bank": {"t": "gov", "n": "بنك إسبانيا (المركزي)", "u": "https://clientebancario.bde.es/pcb/en/"}, "health": {"t": "gov", "n": "وزارة الصحة الإسبانية", "u": "https://www.sanidad.gob.es/en/"}, "transport": {"t": "op", "n": "القطارات الإسبانية Renfe", "u": "https://www.renfe.com/es/en"}}, "هولندا": {"permit": {"t": "gov", "n": "دائرة الهجرة والتجنيس IND", "u": "https://ind.nl/en"}, "health": {"t": "gov", "n": "حكومة هولندا", "u": "https://www.government.nl/topics/health-insurance"}, "address": {"t": "gov", "n": "حكومة هولندا", "u": "https://www.government.nl/documents/question-and-answer/when-should-i-register-with-the-personal-records-database-as-a-resident"}, "transport": {"t": "op", "n": "القطارات الهولندية NS", "u": "https://www.ns.nl/en"}}, "كندا": {"permit": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card.html"}, "bank": {"t": "gov", "n": "حكومة كندا (وكالة حماية المستهلك المالي)", "u": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"}, "health": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/health-care.html"}, "address": {"t": "gov", "n": "حكومة كندا (ماذا تفعل بعد الوصول)", "u": "https://www.canada.ca/content/dam/ircc/documents/pdf/english/corporate/publications-manuals/welcome_to_canada_important_things_to_do_after_you_arrive_e.pdf"}, "transport": {"t": "gov", "n": "حكومة كندا", "u": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/transportation.html"}}, "الولايات المتحدة": {"permit": {"t": "gov", "n": "USCIS", "u": "https://www.uscis.gov/green-card"}, "bank": {"t": "gov", "n": "مكتب حماية المستهلك المالي CFPB", "u": "https://www.consumerfinance.gov/consumer-tools/bank-accounts/"}, "health": {"t": "gov", "n": "HealthCare.gov", "u": "https://www.healthcare.gov/immigrants/"}, "address": {"t": "gov", "n": "هيئة البريد الأمريكية USPS", "u": "https://www.usps.com/manage/forward.htm"}, "transport": {"t": "gov", "n": "USA.gov", "u": "https://www.usa.gov/non-citizen-driving"}}, "أستراليا": {"permit": {"t": "gov", "n": "وزارة الداخلية الأسترالية", "u": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing"}, "health": {"t": "gov", "n": "Services Australia", "u": "https://www.servicesaustralia.gov.au/medicare"}, "address": {"t": "gov", "n": "Services Australia", "u": "https://www.servicesaustralia.gov.au/changing-your-address-if-youre-moving-house"}}, "تركيا": {"permit": {"t": "gov", "n": "رئاسة إدارة الهجرة التركية", "u": "https://en.goc.gov.tr/about-residence-permit-applications"}, "health": {"t": "gov", "n": "مؤسسة الضمان الاجتماعي SGK", "u": "https://www.sgk.gov.tr/"}, "address": {"t": "gov", "n": "مديرية النفوس والمواطنة NVI", "u": "https://www.nvi.gov.tr/"}}, "الإمارات": {"permit": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/visa-and-emirates-id"}, "bank": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/finance-and-investment/banking-in-uae"}, "health": {"t": "gov", "n": "البوابة الرسمية u.ae", "u": "https://u.ae/en/information-and-services/health-and-fitness/healthcare-access-and-insurance/getting-a-health-insurance"}, "address": {"t": "gov", "n": "البوابة الرسمية u.ae (الهوية الإماراتية)", "u": "https://u.ae/en/information-and-services/visa-and-emirates-id/emirates-id"}, "transport": {"t": "op", "n": "هيئة الطرق والمواصلات RTA (بطاقة نول)", "u": "https://www.rta.ae/wps/portal/rta/ae/public-transport/About-Nol-Card"}}, "السعودية": {"permit": {"t": "gov", "n": "منصة أبشر", "u": "https://www.absher.sa/"}, "bank": {"t": "gov", "n": "البنك المركزي السعودي", "u": "https://www.sama.gov.sa/en-US/Pages/default.aspx"}, "address": {"t": "gov", "n": "المنصة الوطنية الموحدة", "u": "https://my.gov.sa/en"}}, "قطر": {"permit": {"t": "gov", "n": "وزارة الداخلية القطرية", "u": "https://portal.moi.gov.qa/wps/portal/MOINEW/"}, "health": {"t": "gov", "n": "وزارة الصحة العامة القطرية", "u": "https://www.moph.gov.qa/english/Pages/default.aspx"}, "address": {"t": "gov", "n": "بوابة حكومي", "u": "https://hukoomi.gov.qa/en"}}, "الكويت": {"bank": {"t": "gov", "n": "بنك الكويت المركزي", "u": "https://www.cbk.gov.kw/en"}}, "النمسا": {"permit": {"t": "gov", "n": "بوابة الهجرة النمساوية", "u": "https://www.migration.gv.at/en/"}, "health": {"t": "gov", "n": "بوابة الصحة النمساوية", "u": "https://www.gesundheit.gv.at/"}, "address": {"t": "gov", "n": "البوابة الحكومية النمساوية", "u": "https://www.oesterreich.gv.at/en"}, "transport": {"t": "op", "n": "السكك الحديدية النمساوية ÖBB", "u": "https://www.oebb.at/en/"}}, "السويد": {"permit": {"t": "gov", "n": "مصلحة الهجرة السويدية", "u": "https://www.migrationsverket.se/en"}, "address": {"t": "gov", "n": "مصلحة الضرائب السويدية Skatteverket", "u": "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/movingtosweden.4.7be5268414bea064694c40c.html"}, "transport": {"t": "op", "n": "السكك الحديدية السويدية SJ", "u": "https://www.sj.se/en"}}};
 
 function renderFirst30(){
@@ -3383,7 +3395,7 @@ function gsBuild(){
   } catch(e){}
   /* 8) الأسئلة الشائعة */
   try {
-    FAQS.forEach(function(f, i){ add('faq', 'faq-' + i, f[0], f[1], '', '', {v:'support'}); });
+    FAQS.forEach(function(f, i){ const q = faqAt(i); add('faq', 'faq-' + i, q[0], q[1], '', '', {v:'support'}); });
   } catch(e){}
   /* 9) قوائم الإجراءات على الجهاز */
   try {
@@ -3677,7 +3689,7 @@ function renderSupport(){
   <div class="container">
     <h1>الدعم والمساعدة</h1>
     <div class="section-header"><h2>أسئلة شائعة</h2></div>
-    <div class="faq">${FAQS.map(f => '<details><summary>' + escapeHtml(f[0]) + '</summary><p>' + escapeHtml(f[1]) + '</p></details>').join('')}</div>
+    <div class="faq">${FAQS.map((f, i) => { const q = faqAt(i); return '<details><summary>' + escapeHtml(q[0]) + '</summary><p>' + escapeHtml(q[1]) + '</p></details>'; }).join('')}</div>
     <div class="section-header"><h2>تواصل معنا</h2></div>
     <div class="demo-banner">رسالتك تُرسل إلى فريق التطبيق. لا نردّ إلا إذا تركت وسيلة تواصل.</div>
     <form class="field-box" data-form="support">
@@ -4918,11 +4930,11 @@ EXT.actions.x_compass = function(){ if(_compassOn) stopCompass(); else startComp
 const DOC_TYPES = ['إقامة','جواز سفر','عقد عمل','فيزا / تأشيرة','رخصة قيادة','تأمين','بطاقة هوية','أخرى'];
 function docInfo(d){
   const n = daysLeft(d.expiry);
-  if(isNaN(n)) return {n:NaN, cls:'', label:'تاريخ غير صالح', text:''};
-  if(n < 0) return {n:n, cls:'x-exp', label:'منتهي', text:'انتهى منذ ' + (-n) + ' يوم'};
-  if(n === 0) return {n:n, cls:'x-exp', label:'ينتهي اليوم', text:'ينتهي اليوم'};
-  if(n <= 30) return {n:n, cls:'x-soon', label:'ينتهي قريبًا', text:'متبقي ' + n + ' يوم'};
-  return {n:n, cls:'x-ok', label:'ساري', text:'متبقي ' + n + ' يوم'};
+  if(isNaN(n)) return {n:NaN, cls:'', label:'تاريخ غير صالح', labelEn:'Invalid date', text:'', textEn:''};
+  if(n < 0) return {n:n, cls:'x-exp', label:'منتهي', labelEn:'Expired', text:'انتهى منذ ' + (-n) + ' يوم', textEn:'Expired ' + (-n) + ' days ago'};
+  if(n === 0) return {n:n, cls:'x-exp', label:'ينتهي اليوم', labelEn:'Expires today', text:'ينتهي اليوم', textEn:'Expires today'};
+  if(n <= 30) return {n:n, cls:'x-soon', label:'ينتهي قريبًا', labelEn:'Expires soon', text:'متبقي ' + n + ' يوم', textEn:n + ' days left'};
+  return {n:n, cls:'x-ok', label:'ساري', labelEn:'Valid', text:'متبقي ' + n + ' يوم', textEn:n + ' days left'};
 }
 function sortedDocs(){ return X.docs.slice().sort((a,b) => { const x = docInfo(a).n, y = docInfo(b).n; return (isNaN(x)?1e9:x) - (isNaN(y)?1e9:y); }); }
 function urgentDocs(){ return sortedDocs().filter(d => { const n = docInfo(d).n; return !isNaN(n) && n <= 30; }); }
@@ -5827,7 +5839,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '103';
+window.GM_BUILD = '104';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6250,6 +6262,8 @@ function nbRec(){
 }
 function nbSave(){ try { if(NB.rec) saveExt(NB.rec); } catch(e){} }
 function nbProfileCountry(){ return (data.profile && data.profile.country) || ''; }
+/* اسم الدولة بالإنجليزي في الإشعارات وقت الواجهة إنجليزي (القاموس هو اللي بيترجم أسماء الدول) */
+function nbCountryName(c){ try { return (gmEn() && window.GM_tr) ? window.GM_tr(c) : c; } catch(e){ return c; } }
 /* وقت النشر هو اللي يحدد إن الإعلان جديد: imported_jobs بتتحدث fetched_at مع كل سحب، فلو حسبناها تبقى كل الوظائف "جديدة" كل 6 ساعات */
 function nbTsOf(x){
   if(!x) return 0;
@@ -6292,8 +6306,8 @@ function nbDocs(){
       const i = docInfo(d);
       if(isNaN(i.n) || i.n > 30) return;
       out.push({id:'doc-' + d.id + '-' + (d.expiry || ''), kind:'doc', at:Date.now(),
-        title:(d.name || d.type || 'مستند') + ' — ' + (i.n < 0 ? 'منتهي' : i.label),
-        text:(i.text || '') + (d.type ? ' · ' + d.type : '') + (d.expiry ? ' · ينتهي ' + fmtDate(d.expiry) : ''),
+        title:T2((d.name || d.type || 'مستند') + ' — ' + (i.n < 0 ? 'منتهي' : i.label), (d.name || d.type || 'Document') + ' — ' + (i.n < 0 ? 'Expired' : i.labelEn)),
+        text:(i.text ? T2(i.text, i.textEn) : '') + (d.type ? ' · ' + d.type : '') + (d.expiry ? T2(' · ينتهي ', ' · expires ') + fmtDate(d.expiry) : ''),
         view:'docs'});
     });
   } catch(e){}
@@ -6307,7 +6321,7 @@ function nbIv(){
       const ms = Date.parse(a.interview_at) - Date.now();
       if(!(ms > 0 && ms < 7 * 864e5)) return;
       out.push({id:'iv-' + a.id + '-' + a.interview_at, kind:'iv', at:Date.now(),
-        title:'مقابلة: ' + a.title + (a.company ? ' — ' + a.company : ''),
+        title:T2('مقابلة: ', 'Interview: ') + a.title + (a.company ? ' — ' + a.company : ''),
         text:apFmtDT(a.interview_at), view:'apps'});
     });
   } catch(e){}
@@ -6323,8 +6337,9 @@ function nbF30(){
     if(!rem.length) return out;
     const doneN = F30_STEPS.length - rem.length;
     out.push({id:'f30-' + c, kind:'f30', sig:rem.map(function(s){ return s[0]; }).join(','), at:Date.now(),
-      title:'أول 30 يوم في ' + c + ' — فاضل ' + rem.length + (rem.length === 1 ? ' خطوة' : ' خطوات'),
-      text:(doneN ? 'خلصت ' + doneN + '. ' : '') + 'لسه: ' + rem.map(function(s){ return s[1]; }).join('، '),
+      title:T2('أول 30 يوم في ' + c + ' — فاضل ' + rem.length + (rem.length === 1 ? ' خطوة' : ' خطوات'),
+        'First 30 days in ' + nbCountryName(c) + ' — ' + rem.length + (rem.length === 1 ? ' step left' : ' steps left')),
+      text:(doneN ? T2('خلصت ' + doneN + '. ', doneN + ' done. ') : '') + T2('لسه: ', 'Left: ') + rem.map(function(s){ return T2(s[1], s[3] || s[1]); }).join(T2('، ', ', ')),
       view:'first30'});
   } catch(e){}
   return out;
@@ -6337,7 +6352,8 @@ function nbLists(){
       const done = items.filter(function(i){ return i.done; }).length;
       if(!done || done >= items.length) return;
       out.push({id:'ck-' + l.id, kind:'list', sig:done + '/' + items.length, at:Date.now(),
-        title:'قائمة: ' + (l.title || ''), text:'خلصت ' + done + ' من ' + items.length + ' — فاضل ' + (items.length - done),
+        title:T2('قائمة: ', 'Checklist: ') + (l.title || ''),
+        text:T2('خلصت ' + done + ' من ' + items.length + ' — فاضل ' + (items.length - done), done + ' of ' + items.length + ' done — ' + (items.length - done) + ' left'),
         view:'checklists'});
     });
   } catch(e){}
@@ -6459,7 +6475,7 @@ function nbSsLabel(s){
   if(s.scope && s.scope !== 'all'){ try { parts.push(gsScopeLabel(s.scope)); } catch(e){} }
   if(s.country) parts.push(s.country);
   if(s.city) parts.push(s.city);
-  return parts.join(' · ') || 'بحث محفوظ';
+  return parts.join(' · ') || T2('بحث محفوظ', 'saved search');
 }
 function nbSsKey(s){ return nbHash([s.q || '', s.scope || 'all', s.country || '', s.city || ''].join('~')); }
 function nbSavedSearches(){
@@ -6489,8 +6505,9 @@ function nbSavedSearches(){
         hits.push({id:x.id, ts:x.ts, it:x});
       });
       if(nbSummary('ss', key, nbTrack('ss|' + key, hits), {
-        title:function(n){ return 'بحثك المحفوظ «' + nbSsLabel(s) + '» فيه ' + nbPl(n, 'نتيجة جديدة', 'نتيجتان جديدتان', 'نتائج جديدة', 'نتيجة جديدة'); },
-        text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.sub ? ' — ' + newest.it.sub : '')) + (first ? ' · من آخر 24 ساعة' : ''); },
+        title:function(n){ return T2('بحثك المحفوظ «' + nbSsLabel(s) + '» فيه ' + nbPl(n, 'نتيجة جديدة', 'نتيجتان جديدتان', 'نتائج جديدة', 'نتيجة جديدة'),
+          'Your saved search "' + nbSsLabel(s) + '" has ' + (n === 1 ? '1 new result' : n + ' new results')); },
+        text:function(n, f, newest, first){ return T2('أحدثها: ', 'Latest: ') + ((newest.it.title || '') + (newest.it.sub ? ' — ' + newest.it.sub : '')) + (first ? T2(' · من آخر 24 ساعة', ' · from the last 24 hours') : ''); },
         view:'search',
         adv:{q:s.q || '', scope:s.scope || 'all', country:s.country || '', city:s.city || '', savedOnly:false}
       })) changed = true;
@@ -6515,8 +6532,9 @@ function nbDerive(){
       .filter(function(j){ return j && j.country === c && !j.mine; })
       .map(function(j){ return {id:j.id, ts:nbTsOf(j), it:j}; });
     if(nbSummary('jobs', c, nbTrack('jobs|' + c, jobs), {
-      title:function(n){ return nbPl(n, 'وظيفة جديدة', 'وظيفتان جديدتان', 'وظائف جديدة', 'وظيفة جديدة') + ' في ' + c; },
-      text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.company ? ' — ' + newest.it.company : '') + (newest.it.city ? ' · ' + newest.it.city : '')) + (first ? ' · نزلت في آخر 24 ساعة' : ''); },
+      title:function(n){ return T2(nbPl(n, 'وظيفة جديدة', 'وظيفتان جديدتان', 'وظائف جديدة', 'وظيفة جديدة') + ' في ' + c,
+        (n === 1 ? '1 new job in ' : n + ' new jobs in ') + nbCountryName(c)); },
+      text:function(n, f, newest, first){ return T2('أحدثها: ', 'Latest: ') + ((newest.it.title || '') + (newest.it.company ? ' — ' + newest.it.company : '') + (newest.it.city ? ' · ' + newest.it.city : '')) + (first ? T2(' · نزلت في آخر 24 ساعة', ' · posted in the last 24 hours') : ''); },
       view:'jobs'
     })) changed = true;
   }
@@ -6525,8 +6543,9 @@ function nbDerive(){
       .filter(function(h){ return h && h.country === c && !h.mine; })
       .map(function(h){ return {id:h.id, ts:nbTsOf(h), it:h}; });
     if(nbSummary('housing', c, nbTrack('housing|' + c, hou), {
-      title:function(n){ return nbPl(n, 'إعلان سكن جديد', 'إعلانان للسكن', 'إعلانات سكن جديدة', 'إعلان سكن جديد') + ' في ' + c; },
-      text:function(n, f, newest, first){ return 'أحدثها: ' + ((newest.it.title || '') + (newest.it.city ? ' · ' + newest.it.city : '') + (newest.it.price ? ' · ' + newest.it.price : '')) + (first ? ' · نُشرت في آخر 24 ساعة' : ''); },
+      title:function(n){ return T2(nbPl(n, 'إعلان سكن جديد', 'إعلانان للسكن', 'إعلانات سكن جديدة', 'إعلان سكن جديد') + ' في ' + c,
+        (n === 1 ? '1 new housing listing in ' : n + ' new housing listings in ') + nbCountryName(c)); },
+      text:function(n, f, newest, first){ return T2('أحدثها: ', 'Latest: ') + ((newest.it.title || '') + (newest.it.city ? ' · ' + newest.it.city : '') + (newest.it.price ? ' · ' + newest.it.price : '')) + (first ? T2(' · نُشرت في آخر 24 ساعة', ' · published in the last 24 hours') : ''); },
       view:'housing'
     })) changed = true;
   }
