@@ -1830,7 +1830,7 @@ function housingCardBrief(h){
   return `
   <div class="card job-card">
     ${h.photos && h.photos.length ? '<img class="gm-phcard" loading="lazy" decoding="async" alt="" src="' + escapeHtml(gmPhotoUrl(h.photos[0])) + '">' : ''}
-    <div class="job-title"><span data-no-i18n>${escapeHtml(h.title)}</span> ${isRemote ? '<span class="badge badge-remote">من الخادم</span>' : ''}</div>
+    <div class="job-title"><span data-no-i18n>${escapeHtml(h.title)}</span> ${h.shared ? '<span class="badge badge-remote">' + T2('إعلان عضو','Member\'s listing') + '</span>' : ''}</div>
     <div class="job-meta">
       <span>${ic('pin')} ${escapeHtml(h.country)} - ${escapeHtml(h.city)}</span>
       <span>${ic('coins')} ${escapeHtml(h.price || 'غير محدد')}</span>
@@ -5874,7 +5874,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '116';
+window.GM_BUILD = '117';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6852,6 +6852,45 @@ function cache(k,ttl){ try{ var o=JSON.parse(sessionStorage.getItem(k)); if(o &&
 function put(k,v){ try{ sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v})); }catch(e){} }
 var EXTRA = {};
 function housingCountry(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; return f.country || cur().country || ''; }
+/* Italian city pages on the two portals, each checked to open that city's rental search rather than a homepage */
+var IT_CITIES = [['ميلانو','milano'],['روما','roma'],['تورينو','torino'],['بولونيا','bologna'],['فلورنسا','firenze'],['نابولي','napoli'],['بريشيا','brescia'],['بادوفا','padova'],['فيرونا','verona'],['جنوة','genova'],['مودينا','modena'],['ريدجو إميليا','reggio-emilia']];
+function itUrl(slug, site){
+  return site === 'idealista'
+    ? 'https://www.idealista.it/affitto-case/' + slug + '-' + slug + '/'
+    : 'https://www.immobiliare.it/affitto-case/' + slug + '/';
+}
+function itCityBlock(){
+  return '<div class="card"><h3 style="margin-top:0">' + T3('بحث مباشر في المدن الإيطالية','Direct search in Italian cities') + '</h3>'
+    + '<p class="muted small">' + T3('اختار المدينة، واللينك يفتح على إيجار المدينة نفسها عند الموقع، مش الصفحة الرئيسية.', 'Pick a city and the link opens that city\'s rentals on the site itself, not its homepage.') + '</p>'
+    + '<select id="itCityPick">' + IT_CITIES.map(function(x, i){ return '<option value="' + x[1] + '"' + (i === 0 ? ' selected' : '') + '>' + esc(x[0]) + '</option>'; }).join('') + '</select>'
+    + '<div class="row" style="margin-top:8px">'
+    + '<a class="btn btn-primary btn-sm" id="itLinkImm" href="' + itUrl('milano') + '" target="_blank" rel="noopener noreferrer">Immobiliare.it ↗</a>'
+    + '<a class="btn btn-ghost btn-sm" id="itLinkIde" href="' + itUrl('milano', 'idealista') + '" target="_blank" rel="noopener noreferrer">Idealista ↗</a>'
+    + '</div></div>';
+}
+function postCardHtml(){
+  var lines = [
+    T3('المدينة والمنطقة','the city and the area'),
+    T3('الإيجار في الشهر وبأي عملة','the rent per month and the currency'),
+    T3('عدد الأوض ومساحة المكان','how many rooms and the size'),
+    T3('مفروشة ولا لأ، ومعاك مين في الشقة','furnished or not, and who else lives there'),
+    T3('ميعاد الاستلام، وطريقة تواصل (واتساب أو تليفون)','when it is free, and how to reach you (WhatsApp or phone)')
+  ];
+  return '<div class="card" style="border:2px solid var(--accent,#0f766e)">'
+    + '<h3 style="margin-top:0">' + T3('عندك أوضة أو شقة للإيجار في إيطاليا؟','Got a room or flat to rent in Italy?') + '</h3>'
+    + '<p style="margin:4px 0 8px">' + T3('انشرها هنا، والمصريين في إيطاليا هما اللي هيشوفوها. اكتب:','Post it here and Egyptians in Italy will see it. Write:') + '</p>'
+    + '<ul style="margin:0 0 10px;padding-inline-start:18px">' + lines.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>'
+    + '<button type="button" class="btn btn-primary" data-action="openAddHousing">' + T3('انشر إعلانك','Post your listing') + '</button>'
+    + '<p class="muted small" style="margin:8px 0 0">' + T3('الإعلان بيظهر باسمك لكل مستخدمي التطبيق، وتقدر تحذفه في أي وقت. أي إعلان يتبلّغ عنه 5 أشخاص بيختفي.','Your listing shows with your name to all app users, and you can delete it any time. A listing reported by 5 people is hidden.') + '</p>'
+    + '</div>';
+}
+document.addEventListener('change', function(e){
+  if(!e.target || e.target.id !== 'itCityPick') return;
+  var s = e.target.value, a = document.getElementById('itLinkImm'), b = document.getElementById('itLinkIde');
+  if(a) a.href = itUrl(s);
+  if(b) b.href = itUrl(s, 'idealista');
+});
+
 function housingCity(){ var f=(typeof state!=='undefined' && state.housingFilter)||{}; if(f.city) return f.city; if(f.country) return ''; return ''; }
 
 function housingBlock(){
@@ -6867,6 +6906,7 @@ function housingBlock(){
       : 'I have no live housing listings for this country, so what is here is links to known property sites, not listings inside the app. The listings appear on those sites directly, and the app does not copy or edit them.'
   ) + '</div>';
   if(info && info.de){ h += '<div id="deLive"><div class="empty">جارٍ جلب إعلانات الإيجار الحية من Immolibero...</div></div>'; setTimeout(loadDE,0); }
+  if(c === 'إيطاليا') h += itCityBlock();
   var links = (info && info.p) ? info.p.slice() : [];
   var q = encodeURIComponent('شقق للإيجار ' + (city?city+' ':'') + c);
   h += '<div class="card">';
@@ -7132,6 +7172,8 @@ window.renderHousing = renderHousing = function(){
   res = hasAds ? res.replace('<h2>النتائج (', '<h2>إعلانات الأعضاء (') : '<p class="muted small" style="margin:4px 0 12px">لا توجد إعلانات من أعضاء بعد' + ((f.country||f.city||f.q||f.kind||f.maxPrice) ? ' بهذه التصفية' : '') + '. المصادر الحقيقية بالأسفل، وتقدر تضيف إعلانك من «تصفية وبحث».</p>';
   var blk = f.country ? housingBlock() : housingAll();
   var add = '<div class="row" style="margin:0 0 12px"><button type="button" class="btn btn-ghost btn-sm" data-action="openAddHousing">إضافة إعلان</button></div>';
+  /* Italy: a member's own room is the one listing we may show inside the app, so the posting flow comes first */
+  if(f.country === 'إيطاليا') return head + pre + postCardHtml() + mid + res + blk + h.slice(end);
   return head + mid + res + add + blk + pre + h.slice(end);
 };
 var rj = window.renderJobs;
