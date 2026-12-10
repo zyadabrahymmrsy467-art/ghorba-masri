@@ -5839,7 +5839,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '107';
+window.GM_BUILD = '108';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7181,6 +7181,12 @@ window.addEventListener('submit', function(e){
   };
 })();
 </script>
+<style id="gmUpdCss">
+#gmUpd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:99990;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);background:#0f766e;color:#fff;border:0;border-radius:999px;padding:9px 10px 9px 16px;font:inherit;font-size:13.5px;line-height:1.3;box-shadow:0 6px 22px rgba(0,0,0,.28);cursor:pointer}
+#gmUpd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gmUpd b{background:rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-weight:700;white-space:nowrap}
+#gmUpd:disabled{opacity:.75}
+</style>
 <script>
 
 /* ===== Web Push (real notifications while the app is closed) + home sign-in banner + update bar ===== */
@@ -7915,25 +7921,70 @@ EXT.actions.x_lngNext = function(){
   window.scrollTo(0,0);
 };
 
-if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  var hadCtl = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', function(){
-    if(!hadCtl){ hadCtl = true; return; }
+/* ===== إشعار بوجود نسخة جديدة من التطبيق =====
+   بيقارن رقم النسخة اللي على السيرفر بالنسخة اللي شغالة دلوقتي، ويوري شريط صغير
+   في اللغة الحالية. الضغط عليه بيجيب النسخة الجديدة ويعيد التحميل. مفيش نافذة بتمنع الاستخدام،
+   ومش بيظهر على أول زيارة (مفيش حاجة أحدث) ولا بيكرر نفسه في نفس الدقيقة. */
+(function(){
+  var U = {cur:String(window.GM_BUILD || ''), busy:false, last:0, reg:null, hadCtl:false};
+  function en(){ try { return localStorage.getItem('gm_lang') === 'en'; } catch(e){ return false; } }
+  function hide(){ var el = document.getElementById('gmUpd'); if(el && el.parentNode) el.parentNode.removeChild(el); }
+  function show(){
     if(document.getElementById('gmUpd')) return;
-    var en = localStorage.getItem('gm_lang') === 'en';
-    var b = document.createElement('div'); b.id = 'gmUpd'; b.setAttribute('data-no-i18n', '1');
-    b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:76px;z-index:100000;background:#0f766e;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 18px #0005;font:inherit';
-    b.innerHTML = '<span>' + (en ? 'A new version is ready' : 'فيه نسخة جديدة من التطبيق') + '</span><button type="button" style="background:#fff;color:#0f766e;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700" onclick="location.reload()">' + (en ? 'Update' : 'تحديث') + '</button>';
+    var e = en();
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'gmUpd'; b.setAttribute('data-no-i18n', '1'); b.setAttribute('dir', e ? 'ltr' : 'rtl');
+    b.innerHTML = '<span>' + (e ? 'A new version of the app is ready' : 'فيه نسخة جديدة من التطبيق') + '</span><b>' + (e ? 'Update' : 'تحديث') + '</b>';
+    b.addEventListener('click', apply);
     document.body.appendChild(b);
-  });
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').then(function(reg){
-      try { reg.update(); } catch(e){}
-      document.addEventListener('visibilitychange', function(){ if(!document.hidden){ try { reg.update(); } catch(e){} } });
-    }).catch(function(){});
-  });
-}
-</script>
+  }
+  function apply(){
+    var b = document.getElementById('gmUpd'), e = en();
+    if(b){ b.disabled = true; var s = b.querySelector('span'); if(s) s.textContent = e ? 'Updating…' : 'جاري التحديث…'; }
+    try { sessionStorage.setItem('gm_upd_at', String(Date.now())); } catch(err){}
+    var done = false;
+    function go(){ if(done) return; done = true; location.replace(location.pathname + '?u=' + Date.now()); }
+    try {
+      if(navigator.serviceWorker){ navigator.serviceWorker.addEventListener('controllerchange', function(){ setTimeout(go, 150); }); }
+      if(U.reg){ try { U.reg.update(); } catch(err){} }
+    } catch(err){}
+    setTimeout(go, 6000);
+  }
+  function check(){
+    if(U.busy || navigator.onLine === false) return;
+    if(U.last && (Date.now() - U.last) < 120000) return;
+    U.busy = true; U.last = Date.now();
+    fetch('index.html?u=' + Date.now(), {cache:'no-store'}).then(function(r){ return (r && r.ok) ? r.text() : ''; }).then(function(t){
+      U.busy = false;
+      var m = /GM_BUILD\s*=\s*'(\d+)'/.exec(t || ''), rb = m ? m[1] : '';
+      if(!rb || !U.cur || !(Number(rb) > Number(U.cur))){ hide(); return; }
+      var tapped = 0; try { tapped = Number(sessionStorage.getItem('gm_upd_at') || 0); } catch(err){}
+      if(tapped && (Date.now() - tapped) < 150000) return;   /* جرّب يحدّث بنفسه حالًا: منزعجهوش تاني على طول */
+      show();
+    }).catch(function(){ U.busy = false; });
+  }
+  window.GM_UPD = {check:check, apply:apply, current:function(){ return U.cur; }};
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+    U.hadCtl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!U.hadCtl){ U.hadCtl = true; return; }   /* أول تثبيت للـSW: مفيش تحديث */
+      setTimeout(check, 600);
+    });
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').then(function(reg){
+        U.reg = reg;
+        try { reg.update(); } catch(err){}
+        document.addEventListener('visibilitychange', function(){
+          if(document.hidden) return;
+          try { reg.update(); } catch(err){}
+          check();
+        });
+      }).catch(function(){});
+    });
+  }
+  setTimeout(check, 12000);
+  setInterval(check, 30 * 60 * 1000);
+})();</script>
 <style id="gmIosCss">
 #gmIos{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:99990;background:var(--card,#fff);color:var(--text,#12212b);border:1px solid var(--border,#d5dde2);border-radius:18px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:14px 16px 16px;font-family:inherit}
 #gmIos[hidden]{display:none}
