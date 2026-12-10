@@ -5839,7 +5839,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '109';
+window.GM_BUILD = '110';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7954,14 +7954,16 @@ EXT.actions.x_lngNext = function(){
     if(U.busy || navigator.onLine === false) return;
     if(U.last && (Date.now() - U.last) < 120000) return;
     U.busy = true; U.last = Date.now();
+    /* لو الطلب اتعلّق (شبكة بطيئة أو الـSW بيثبّت نفسه) منقفلش الفحص للأبد */
+    var guard = setTimeout(function(){ U.busy = false; }, 15000);
     fetch('index.html?u=' + Date.now(), {cache:'no-store'}).then(function(r){ return (r && r.ok) ? r.text() : ''; }).then(function(t){
-      U.busy = false;
+      clearTimeout(guard); U.busy = false;
       var m = /GM_BUILD\s*=\s*'(\d+)'/.exec(t || ''), rb = m ? m[1] : '';
       if(!rb || !U.cur || !(Number(rb) > Number(U.cur))){ hide(); return; }
       var tapped = 0; try { tapped = Number(sessionStorage.getItem('gm_upd_at') || 0); } catch(err){}
       if(tapped && (Date.now() - tapped) < 150000) return;   /* جرّب يحدّث بنفسه حالًا: منزعجهوش تاني على طول */
       show();
-    }).catch(function(){ U.busy = false; });
+    }).catch(function(){ clearTimeout(guard); U.busy = false; });
   }
   window.GM_UPD = {check:check, apply:apply, current:function(){ return U.cur; }};
   if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
