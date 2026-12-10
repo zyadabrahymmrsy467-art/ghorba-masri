@@ -1689,7 +1689,7 @@ function renderOnboarding(){
     </div>
     ${authBlock}
     <div class="card">
-      <p class="muted">أدخل بياناتك. يمكنك تغييرها لاحقًا. بياناتك تُحفظ على جهازك.</p>
+      <p class="muted">اكتب بياناتك. تقدر تغيّرها بعدين. بياناتك محفوظة على جهازك.</p>
       <form data-form="onboard">
         <label class="field"><span>الاسم أو الاسم المستعار *</span><input name="name" required maxlength="60" value="${escapeHtml(sname)}"></label>
         <label class="field"><span>الدولة الحالية *</span>
@@ -3214,6 +3214,8 @@ function renderCountry(){
 }
 
 /* ---- المحفوظات ---- */
+/* the five kinds of thing the app can save; the Saved screen and its tabs are built from these keys */
+const SAVE_TYPES = {job:'وظيفة', housing:'سكن', news:'خبر', post:'منشور', world:'من العالم'};
 function savedEntries(){
   const out = [];
   data.saved.forEach(s => {
@@ -5227,9 +5229,9 @@ EXT.actions.x_sPrivacy = function(){
   showModal('<h2>ملاحظة الخصوصية</h2><div style="line-height:1.9;font-size:14px">' +
    '<p>نحفظ بريدك الإلكتروني وكلمة مرور مشفّرة والاسم الذي تختاره، لأجل تسجيل الدخول فقط. لا نبيع بياناتك ولا نرسل لك إعلانات.' + (EMAILS_ON ? ' نرسل فقط رسائل تأكيد البريد وإعادة تعيين كلمة المرور.' : '') + '</p>' +
    '<p>الأسئلة والإجابات وإعلانات الوظائف والسكن التي تنشرها والاسم الظاهر معها <b>يراها كل من يفتح التطبيق</b>. لا تكتب رقم هاتفك أو عنوانك أو بيانات مستنداتك إلا إذا قبلت ظهورها للجميع.</p>' +
-   '<p>لا تتم مراجعة المنشورات أو الإعلانات قبل ظهورها. يمكنك حذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، والإبلاغ عن أي محتوى مسيء، والمحتوى الذي يبلّغ عنه 5 مستخدمين يختفي تلقائيًا.</p>' +
+   '<p>المنشورات والإعلانات بتظهر من غير مراجعة قبل النشر. تقدر تحذف منشوراتك وإجاباتك وإعلاناتك في أي وقت، وتبلّغ عن أي محتوى مسيء، وأي محتوى يبلّغ عنه 5 مستخدمين بيختفي تلقائيًا.</p>' +
    '<p>في قسم «المساعد» سؤالك يُرسَل إلى خدمة ذكاء اصطناعي (Google Gemini) عشان يترد عليه، وممكن جوجل تستخدمه لتحسين خدماتها على الخطة المجانية. لا ترسل فيه رقمك القومي أو بياناتك البنكية.</p>' +
-   '<p>التطبيق تجريبي. تستطيع حذف حسابك وكل ما نشرته في أي وقت من صفحة «حسابي».</p><p><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية الكاملة</a> · <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a></p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
+   '<p>التطبيق لسه بيتطوّر. تقدر تحذف حسابك وكل اللي نشرته في أي وقت من صفحة «حسابي».</p><p><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية الكاملة</a> · <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a></p></div><div class="row"><button class="btn btn-primary" type="button" data-action="closeModal">حسنًا</button></div>');
 };
 async function shAuthDone(r, fallbackName){
   if(!(r.ok && r.json && r.json.access_token)){ toast(sbErr(r), 'warn'); return; }
@@ -5874,7 +5876,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '118';
+window.GM_BUILD = '119';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
