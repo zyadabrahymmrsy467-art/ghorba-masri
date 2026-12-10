@@ -1766,9 +1766,9 @@ function renderHome(){
   let regionNews = getRegionNews().slice(0,3);
   if(!regionNews.length) regionNews = homeLiveNews();
   const jobsHtml = `<div class="section-header"><h2>${p.lookingForJob ? 'وظائف مقترحة لك' : 'وظائف'}</h2><button type="button" data-view="jobs">عرض الكل</button></div>
-    ${jobs.length ? jobs.map(jobCardBrief).join('') : '<div class="empty">لا توجد وظائف مقترحة حاليًا. استعرض قسم الوظائف.</div>'}`;
+    ${jobs.length ? jobs.map(jobCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.jobsLoading || !EXT.sb.SL.jobsAt)) ? 'جارٍ تحميل الوظائف...' : 'لا توجد وظائف مقترحة حاليًا. استعرض قسم الوظائف.') + '</div>'}`;
   const housingHtml = `<div class="section-header"><h2>${p.lookingForHousing ? 'سكن مقترح لك' : 'سكن'}</h2><button type="button" data-view="housing">عرض الكل</button></div>
-    ${housing.length ? housing.map(housingCardBrief).join('') : '<div class="empty">لا يوجد سكن مقترح حاليًا. استعرض قسم السكن.</div>'}`;
+    ${housing.length ? housing.map(housingCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.housingLoading || !EXT.sb.SL.housingAt)) ? 'جارٍ تحميل السكن...' : 'لا يوجد سكن مقترح حاليًا. استعرض قسم السكن.') + '</div>'}`;
   const housingFirst = p.lookingForHousing && !p.lookingForJob;
   return `
   <div class="container">
@@ -1927,7 +1927,7 @@ function jobsSourcesNote(f){
   if(okSrc.length){
     const grp = {}; okSrc.forEach(x => { (grp[x.source_name] = grp[x.source_name] || []); if(grp[x.source_name].indexOf(x.country) === -1) grp[x.source_name].push(x.country); });
     const names = Object.keys(grp).map(n => n + ' (' + (grp[n].length > 3 ? grp[n].length + ' دولة' : grp[n].join('، ')) + ')');
-    const last = Math.max.apply(null, okSrc.map(x => Date.parse(x.last_ok) || 0));
+    const last = Math.max(Math.max.apply(null, okSrc.map(x => Date.parse(x.last_ok) || 0)), SL.liveJobsAt || 0);
     h += '<p class="muted small">وظائف مستوردة من مصادر خارجية: ' + names.map(escapeHtml).join('، ') + '. كل إعلان مستورد عليه اسم مصدره ورابط الإعلان الأصلي، والتقديم يتم على موقع المصدر. آخر تحديث ' + escapeHtml(timeAgo(last)) + '.' + (grp['Adzuna'] ? ' وظائف Adzuna من <a href="https://www.adzuna.com" target="_blank" rel="noopener noreferrer">Adzuna</a>.' : '') + '</p>';
   }
   if(bad.length) h += '<p class="muted small">تعذّر آخر تحديث من: ' + bad.map(x => escapeHtml(x.source_name + ' (' + x.country + ')')).slice(0, 6).join('، ') + '. تظهر آخر نسخة محفوظة.</p>';
@@ -5874,7 +5874,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '117';
+window.GM_BUILD = '118';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6785,10 +6785,10 @@ var C = {
  'قطر':{en:'Qatar',tag:'qatar',p:[P('Property Finder قطر - شقق للإيجار','https://www.propertyfinder.qa/en/rent/apartments-for-rent.html'),P('Bayut قطر',BAYUT.qa)]},
  'البحرين':{en:'Bahrain',tag:'bahrain',p:[P('Property Finder البحرين - شقق للإيجار','https://www.propertyfinder.bh/en/rent/apartments-for-rent.html'),P('Bayut البحرين',BAYUT.bh)]},
  'عمان':{en:'Oman',tag:'oman',p:[P('السوق المفتوح عمان - شقق للإيجار','https://om.opensooq.com/en/property/apartments-for-rent'),P('Bayut عمان',BAYUT.om)]},
- 'الأردن':{en:'Jordan',tag:'jordan',p:[OPEN]},
- 'لبنان':{en:'Lebanon',p:[OPEN]},'سوريا':{en:'Syria',p:[OPEN]},'العراق':{en:'Iraq',p:[OPEN]},'فلسطين':{en:'Palestine',p:[OPEN]},
- 'اليمن':{en:'Yemen',p:[OPEN]},'السودان':{en:'Sudan',p:[OPEN]},'ليبيا':{en:'Libya',p:[OPEN]},'تونس':{en:'Tunisia',p:[OPEN]},
- 'الجزائر':{en:'Algeria',p:[OPEN]},'المغرب':{en:'Morocco',p:[OPEN]},
+ 'الأردن':{en:'Jordan',tag:'jordan',p:[P('OpenSooq الأردن','https://jo.opensooq.com')]},
+ 'لبنان':{en:'Lebanon',p:[P('OLX لبنان','https://www.olx.com.lb'),P('Dubizzle لبنان','https://www.dubizzle.com.lb')]},'سوريا':{en:'Syria',p:[]},'العراق':{en:'Iraq',p:[P('OpenSooq العراق','https://iq.opensooq.com')]},'فلسطين':{en:'Palestine',p:[P('Shobiddak','https://www.shobiddak.com')]},
+ 'اليمن':{en:'Yemen',p:[]},'السودان':{en:'Sudan',p:[]},'ليبيا':{en:'Libya',p:[P('OpenSooq ليبيا','https://ly.opensooq.com')]},'تونس':{en:'Tunisia',p:[P('Mubawab تونس','https://www.mubawab.tn'),P('Tayara','https://www.tayara.tn')]},
+ 'الجزائر':{en:'Algeria',p:[P('Ouedkniss','https://www.ouedkniss.com')]},'المغرب':{en:'Morocco',p:[P('Mubawab المغرب','https://www.mubawab.ma'),P('Avito المغرب','https://www.avito.ma')]},
  'موريتانيا':{en:'Mauritania',p:[P('Khidme - عقارات للإيجار','https://www.khidme.com/categories/4')]},
  'الصومال':{en:'Somalia',p:[P('SomBuyandRent','https://www.sombuyandrent.com/')]},
  'جيبوتي':{en:'Djibouti',p:[P('Dahaboo - منازل وشقق للإيجار','https://www.dahaboo.com/location-maisons-appartements-9/?t=1')]},
@@ -6804,7 +6804,7 @@ var C = {
  'هولندا':{en:'Netherlands',tag:'netherlands',p:[P('Funda','https://www.funda.nl'),P('Pararius','https://www.pararius.com')]},
  'بلجيكا':{en:'Belgium',tag:'belgium',p:[P('Immoweb','https://www.immoweb.be')]},
  'سويسرا':{en:'Switzerland',tag:'switzerland',p:[P('Homegate','https://www.homegate.ch')]},
- 'النمسا':{en:'Austria',tag:'austria',p:[P('Willhaben','https://www.willhaben.at')]},
+ 'النمسا':{en:'Austria',tag:'austria',p:[P('Willhaben - إيجار','https://www.willhaben.at/iad/immobilien')]},
  'السويد':{en:'Sweden',tag:'sweden',p:[P('Qasa (بلوكيت سابقًا)','https://www.qasa.se')]},
  'النرويج':{en:'Norway',tag:'norway',p:[P('Finn.no','https://www.finn.no/realestate')]},
  'الدنمارك':{en:'Denmark',tag:'denmark',p:[P('Boligportal','https://www.boligportal.dk')]},
@@ -6832,12 +6832,12 @@ var C = {
  'باكستان':{en:'Pakistan',p:[P('Zameen.com','https://www.zameen.com/')]},
  'بنغلاديش':{en:'Bangladesh',p:[P('Bproperty','https://www.bproperty.com/')]},
  'إندونيسيا':{en:'Indonesia',p:[P('Rumah123 - للإيجار','https://www.rumah123.com/sewa/')]},
- 'سنغافورة':{en:'Singapore',tag:'singapore',p:[P('PropertyGuru','https://www.propertyguru.com.sg')]},
+ 'سنغافورة':{en:'Singapore',tag:'singapore',p:[P('PropertyGuru - للإيجار','https://www.propertyguru.com.sg/property-for-rent')]},
  'ماليزيا':{en:'Malaysia',tag:'malaysia',p:[P('iProperty','https://www.iproperty.com.my')]},
  'تايلاند':{en:'Thailand',p:[P('DDproperty - للإيجار','https://www.ddproperty.com/en/property-for-rent')]},
  'الفلبين':{en:'Philippines',p:[P('Lamudi - للإيجار','https://www.lamudi.com.ph/rent/')]},
  'فيتنام':{en:'Vietnam',p:[P('Batdongsan - للإيجار','https://batdongsan.com.vn/nha-dat-cho-thue')]},
- 'جنوب أفريقيا':{en:'South Africa',p:[P('Property24 - للإيجار','https://www.property24.com/to-rent')]},
+ 'جنوب أفريقيا':{en:'South Africa',p:[P('Private Property - للإيجار','https://www.privateproperty.co.za')]},
  'نيجيريا':{en:'Nigeria',p:[P('PropertyPro - للإيجار','https://www.propertypro.ng/property-for-rent')]},
  'كينيا':{en:'Kenya',p:[P('BuyRentKenya - شقق للإيجار','https://www.buyrentkenya.com/flats-apartments-for-rent')]},
  'إثيوبيا':{en:'Ethiopia',p:[P('Jiji إثيوبيا - منازل وشقق للإيجار','https://www.jiji.com.et/houses-apartments-for-rent')]},
