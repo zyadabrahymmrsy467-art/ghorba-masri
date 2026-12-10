@@ -3834,7 +3834,22 @@ async function fetchFeed(f){
     return true;
   } finally { clearTimeout(timer); }
 }
+/* The repo refreshes live/news.json every day on its own; read that snapshot once a day and show it even if a feed stops answering. */
+async function loadServerNews(force){
+  const d = new Date().toISOString().slice(0, 10);
+  if(!force && window.GM_LIVE_NEWS && window.GM_LIVE_NEWS.d === d) return;
+  try {
+    const r = await fetch('live/news.json?h=' + Math.floor(Date.now() / 3600000), {cache:'no-store'});
+    if(!r.ok) return;
+    const j = await r.json();
+    if(Array.isArray(j.items) && j.items.length){
+      window.GM_LIVE_NEWS = {d:d, at:Date.parse(j.generated_at) || 0, items:j.items};
+      if(state.view === 'news' || state.view === 'home') render();
+    }
+  } catch(e){}
+}
 async function loadLiveNews(force){
+  loadServerNews(force);
   if(live.loading) return;
   const feeds = feedsForView().filter(f => force || !live.cache[f.key] || Date.now() - live.cache[f.key].at > LIVE_TTL);
   if(!feeds.length) return;
@@ -3862,6 +3877,11 @@ function visibleNews(){
   };
   const liveItems = [];
   feedsForView().forEach(f => { const e = live.cache[f.key]; if(e) e.items.forEach(i => liveItems.push(i)); });
+  /* the daily snapshot the repo's refresh job writes: real items from the sources, refreshed without anyone opening the app */
+  try {
+    const srv = (window.GM_LIVE_NEWS && window.GM_LIVE_NEWS.items) || [];
+    srv.forEach(n => liveItems.push({id:'srv-' + (n.link || n.title), kind:'news', scope:'egypt', country:'', gov:'', title:n.title, content:n.summary || '', source:n.source, ts:n.ts || 0, link:n.link, live:true, srv:true}));
+  } catch(e){}
   const seen = {};
   const liveF = liveItems.filter(keep).filter(i => { if(seen[i.title]) return false; seen[i.title] = 1; return true; });
   const stored = data.news.filter(keep);
@@ -3891,9 +3911,11 @@ function newsStatusHtml(){
   const times = feeds.map(f => live.cache[f.key] && live.cache[f.key].at).filter(Boolean);
   const last = times.length ? Math.min.apply(null, times) : 0;
   let st;
+  const srvAt = (window.GM_LIVE_NEWS && window.GM_LIVE_NEWS.at) || 0;
   if(live.loading) st = 'جارٍ التحديث...';
   else if(last) st = 'آخر تحديث: ' + escapeHtml(timeAgo(last));
   else st = 'لم يتم التحديث بعد';
+  if(srvAt && (!last || srvAt > last)) st = 'تحديث يومي من المصادر: ' + escapeHtml(timeAgo(srvAt));
   return `<span>${st}${live.error ? ' <span class="st-err">— ' + escapeHtml(live.error) + '</span>' : ''}</span>
     <button class="btn btn-ghost btn-sm" type="button" data-action="refreshNews"${live.loading ? ' disabled' : ''}>تحديث الآن</button>`;
 }
@@ -5324,6 +5346,19 @@ async function slLoad(kind){
         const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
         if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
         if(rs.ok && Array.isArray(rs.json)) SL.status = rs.json;
+        /* the daily snapshot the repo's refresh job writes, so the list keeps getting new jobs even if the shared table stops updating */
+        try {
+          const lr = await fetch('live/jobs.json?h=' + Math.floor(Date.now() / 3600000), {cache:'no-store'});
+          if(lr.ok){
+            const lj = await lr.json();
+            SL.liveJobsAt = Date.parse(lj.generated_at) || 0;
+            if(Array.isArray(lj.items)){
+              const have = {};
+              imp.forEach(j => { if(j.url) have[j.url] = 1; });
+              imp = imp.concat(lj.items.filter(j => j.url && !have[j.url]).map(slMapImp));
+            }
+          }
+        } catch(e){}
       } catch(e){ SL.impFailed = true; }
     }
     SL[kind] = r.json.map(slMap).concat(imp).sort((a, b) => b.createdAt - a.createdAt);
@@ -5839,7 +5874,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '113';
+window.GM_BUILD = '114';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
