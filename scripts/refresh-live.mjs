@@ -164,6 +164,60 @@ async function news(){
   return { generated_at: iso, sources, items: uniq.slice(0, 80) };
 }
 
+
+/* ---------- housing ----------
+   Immolibero publishes a documented, keyless, read-only API for third-party websites and apps
+   (https://immolibero.de/schnittstellen): 120 requests a minute, and you may show title, place, price and
+   the other facts WITH a link to the listing, but you may not copy, store or show their photos.
+   So this keeps only those facts, never an image address, and every item links to its own page. */
+function immoliberoPage(list){
+  return (list || [])
+    .filter(l => l && l.property_category !== 'commercial' && l.expose_url)
+    .map(l => ({
+      id: l.id,
+      title: decode(l.title || ''),
+      url: l.expose_url,
+      rooms: l.rooms == null ? null : l.rooms,
+      area: l.living_area_sqm == null ? null : l.living_area_sqm,
+      category: l.property_category || '',
+      published_at: l.published_at || '',
+      address: {
+        city: (l.address && l.address.city) || '',
+        district: (l.address && l.address.district) || '',
+        postal_code: (l.address && l.address.postal_code) || ''
+      },
+      price: l.price ? {
+        amount_cents: l.price.amount_cents == null ? null : l.price.amount_cents,
+        currency: l.price.currency || 'EUR',
+        unit: l.price.unit || 'month',
+        on_request: !!l.price.on_request,
+        label: l.price.label || ''
+      } : null
+    }));
+}
+async function housing(){
+  const sources = [];
+  let items = [], total = 0;
+  try {
+    const first = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=50&page=1');
+    total = (first.meta && first.meta.total) || 0;
+    items = immoliberoPage(first.data);
+    const pages = Math.min((first.meta && first.meta.last_page) || 1, 2);
+    for(let pg = 2; pg <= pages; pg++){
+      try {
+        const nxt = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=50&page=' + pg);
+        items = items.concat(immoliberoPage(nxt.data));
+      } catch(e){ sources.push({ name: 'Immolibero page ' + pg, ok: false, error: String(e.message || e) }); }
+    }
+    sources.push({ name: 'Immolibero (Germany)', url: 'https://immolibero.de/schnittstellen', ok: items.length > 0, count: items.length, note: 'public API, keyless; facts only, no photos' });
+  } catch(e){
+    sources.push({ name: 'Immolibero (Germany)', ok: false, error: String(e.message || e) });
+  }
+  const seen = {}, uniq = [];
+  for(const h of items){ if(seen[h.url]) continue; seen[h.url] = 1; uniq.push(h); }
+  return { generated_at: iso, total_rentals_there: total, countries: ['ألمانيا'], sources, items: uniq };
+}
+
 /* ---------- write ---------- */
 async function write(file, data){
   await fs.mkdir('live', { recursive: true });
@@ -174,7 +228,9 @@ async function write(file, data){
 }
 const j = await jobs();
 const n = await news();
+const h = await housing();
 /* If every source failed, keep the previous file rather than wiping the app's content. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
 if(okCount(j) > 0) await write('live/jobs.json', j); else console.log('jobs: every source failed, keeping the previous file');
 if(okCount(n) > 0) await write('live/news.json', n); else console.log('news: every source failed, keeping the previous file');
+if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');

@@ -31,6 +31,8 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/jobs.json`: `generated_at` is minutes old, `items` > 100, and the country list includes
      مصر، السعودية، الإمارات، ألمانيا، فرنسا، إيطاليا، بلجيكا، الولايات المتحدة، أستراليا and عن بعد;
    - `live/news.json`: `generated_at` minutes old, `items` > 20;
+   - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
+     (see the housing rule below);
    - every `sources[].ok` you expected is true, or you can say which source failed and why.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
    that file; report the failure with the `error` strings from `sources[]`.
@@ -51,6 +53,30 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 | Jobs | Arbeitnow | Germany, keyless. |
 | Jobs | Remotive | Remote, keyless. |
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
+| Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |
+
+## Housing: why only Germany has live listings
+
+Checked in December 2026, one country at a time. Only one source passed:
+
+- **Germany, Immolibero.** They publish the interface themselves, for third-party websites and apps, with no
+  key and no registration: `GET /api/v1/listings`. Their rules, taken from that page: at most 120 requests a
+  minute, read only, and you may show the title, place, price and the other facts **with a link to the
+  listing**. You may not copy, store or show their photos, not even by pointing an `<img>` at their address.
+  That is why `live/housing.json` holds facts only and no image field at all. Do not add one.
+- **Italy:** no public listings interface. immobiliare.it disallows its search and listing-search pages in
+  robots.txt, idealista grants its API only by request and its terms require written permission for
+  scraping, subito.it answers automated requests with Access Denied. Nothing usable.
+- **France, Belgium, Spain, US, Australia, Saudi Arabia, UAE, Egypt:** the portals (SeLoger, leboncoin,
+  Immoweb, Idealista, Zillow, realestate.com.au, Bayut, Property Finder, Aqarmap, OpenSooq) publish no free
+  interface for third-party apps. FlatBay's API is for its own white-label customers. HousingFeed advertises
+  a free keyless US API but its endpoint answered "sample temporarily unavailable" when tested. Microburbs is
+  paid per call.
+
+So the housing section shows portal links for every country and live listings only for Germany. The app says
+that in words: for a country without a live feed the banner states there are no live listings and that the
+links open the property sites themselves. If a country ever gets a real feed, add it to `housing()` in
+`scripts/refresh-live.mjs` the same way and update that banner condition.
 
 ## How the app reads them (build 114 and later)
 
@@ -58,6 +84,9 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
   news list with their own source name, date and link. The list still refreshes from the feeds directly;
   the snapshot is what keeps it populated when a feed stops answering.
 - Jobs: `slLoad('jobs')` appends `live/jobs.json` to the jobs list, drops duplicates by URL, newest first.
+- Housing: `loadDE()` still calls Immolibero directly on every visit; if that call fails, it falls back to
+  `live/housing.json` and says which run the saved copy is from. Build 116 added that fallback and the
+  wording for countries with no live feed.
 
 ## Honest behaviour, do not "fix" it
 

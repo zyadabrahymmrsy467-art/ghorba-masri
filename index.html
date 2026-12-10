@@ -5874,7 +5874,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '115';
+window.GM_BUILD = '116';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6857,7 +6857,15 @@ function housingCity(){ var f=(typeof state!=='undefined' && state.housingFilter
 function housingBlock(){
   var c = housingCountry(), city = housingCity(), info = C[c];
   var h = '<div class="section-header"><h2>مصادر سكن حقيقية' + (c?' في '+esc(c):'') + '</h2></div>';
-  h += '<div class="demo-banner">هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها، وتفاصيل الأسعار والتوفر تأكدها من الموقع نفسه.</div>';
+  var hasLive = !!(info && info.de);
+  h += '<div class="demo-banner">' + T3(
+    hasLive
+      ? 'هذه روابط لمواقع عقارية معروفة، والإعلانات تظهر عندهم مباشرة. التطبيق لا ينسخ إعلاناتهم ولا يعدّلها، وتفاصيل الأسعار والتوفر تأكدها من الموقع نفسه.'
+      : 'لا توجد عندي إعلانات سكن حية لهذه الدولة، فما هنا روابط لمواقع عقارية معروفة وليست إعلانات داخل التطبيق. الإعلانات تظهر عندهم مباشرة، والتطبيق لا ينسخها ولا يعدّلها.',
+    hasLive
+      ? 'These are links to known property sites, and the listings appear on those sites directly. The app does not copy or edit their listings; check prices and availability on the site itself.'
+      : 'I have no live housing listings for this country, so what is here is links to known property sites, not listings inside the app. The listings appear on those sites directly, and the app does not copy or edit them.'
+  ) + '</div>';
   if(info && info.de){ h += '<div id="deLive"><div class="empty">جارٍ جلب إعلانات الإيجار الحية من Immolibero...</div></div>'; setTimeout(loadDE,0); }
   var links = (info && info.p) ? info.p.slice() : [];
   var q = encodeURIComponent('شقق للإيجار ' + (city?city+' ':'') + c);
@@ -6873,7 +6881,7 @@ function loadDE(){
   var city = housingCity();
   var url = 'https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12' + (city?'&q='+encodeURIComponent(city):'');
   var ck = 'de:'+url, hit = cache(ck, 900000);
-  function show(items,total){
+  function show(items,total,note){
     var b = document.getElementById('deLive'); if(!b) return;
     items = items.filter(function(l){ return l.property_category !== 'commercial'; });
     try { var hf = (state.housingFilter || {}), mp = parseFloat(hf.maxPrice);
@@ -6882,7 +6890,7 @@ function loadDE(){
         items = items.filter(function(l){ return l.price && !l.price.on_request && l.price.amount_cents != null && l.price.amount_cents / 100 <= mp; });
       } } catch(e){}
     if(!items.length){ b.innerHTML = '<div class="empty">لا توجد إعلانات إيجار حاليًا في Immolibero' + (city?' لمدينة '+esc(city):'') + '. جرّب المواقع بالأسفل.</div>'; return; }
-    b.innerHTML = '<div class="section-header"><h3>' + T3('إعلانات إيجار حية في ألمانيا', 'Live rental listings in Germany') + '</h3></div><p class="muted small">' + T3('المصدر: Immolibero (واجهة مفتوحة). أحدث ' + items.length + ' إعلان سكني من ' + total + ' إعلان إيجار عندهم (يشمل المحلات والمكاتب). الصور وبقية التفاصيل في صفحة الإعلان عندهم.', 'Source: Immolibero (open API). Latest ' + items.length + ' residential listings, out of ' + total + ' rentals there (which include shops and offices). Photos and full details are on their listing page.') + '</p>' +
+    b.innerHTML = '<div class="section-header"><h3>' + T3('إعلانات إيجار حية في ألمانيا', 'Live rental listings in Germany') + '</h3></div><p class="muted small">' + T3('المصدر: Immolibero (واجهة مفتوحة). أحدث ' + items.length + ' إعلان سكني من ' + total + ' إعلان إيجار عندهم (يشمل المحلات والمكاتب). الصور وبقية التفاصيل في صفحة الإعلان عندهم.', 'Source: Immolibero (open API). Latest ' + items.length + ' residential listings, out of ' + total + ' rentals there (which include shops and offices). Photos and full details are on their listing page.') + '</p>' + (note ? '<p class="muted small">' + note + '</p>' : '') +
       items.map(function(l){
         var pr = l.price && !l.price.on_request && l.price.amount_cents!=null ? '<bdi>' + esc((l.price.amount_cents/100).toLocaleString('en') + ' ' + (l.price.currency||'EUR')) + '</bdi>' + (l.price.unit==='month'?esc(T3(' / شهر',' / month')):'') : esc(T3('السعر عند الطلب','Price on request'));
         var a = l.address||{}; var meta = [a.city,a.district].filter(Boolean).join(' - ');
@@ -6896,7 +6904,18 @@ function loadDE(){
   if(hit){ show(hit.items,hit.total); return; }
   fetch(url,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
     var v={items:j.data||[],total:(j.meta&&j.meta.total)||(j.data||[]).length}; put(ck,v); show(v.items,v.total);
-  }).catch(function(){ var b=document.getElementById('deLive'); if(b) b.innerHTML='<div class="empty">تعذّر الاتصال بـ Immolibero الآن. جرّب المواقع بالأسفل.</div>'; });
+  }).catch(function(){
+    /* the daily run keeps a copy of the newest listings, so a blocked or offline visit still shows real ones */
+    fetch('live/housing.json?h='+Math.floor(Date.now()/3600000),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      if(!j || !j.items || !j.items.length) throw 0;
+      var at = Date.parse(j.generated_at) || 0;
+      var when = at ? new Date(at).toLocaleDateString() : '';
+      show(j.items.map(function(l){
+        return {title:l.title, expose_url:l.url, rooms:l.rooms, living_area_sqm:l.area, property_category:l.category,
+                address:l.address, price:l.price && {amount_cents:l.price.amount_cents, currency:l.price.currency, unit:l.price.unit, on_request:l.price.on_request}};
+      }), j.total_rentals_there || j.items.length, T3('هذه نسخة محفوظة من تشغيل ' + when + '، لأن الاتصال المباشر بـ Immolibero لم ينجح الآن.', 'This is the saved copy from the run on ' + when + ', because the direct Immolibero call did not go through just now.'));
+    }).catch(function(){ var b=document.getElementById('deLive'); if(b) b.innerHTML='<div class="empty">تعذّر الاتصال بـ Immolibero الآن. جرّب المواقع بالأسفل.</div>'; });
+  });
 }
 
 var seCountry = null;
