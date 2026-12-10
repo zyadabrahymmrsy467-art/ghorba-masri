@@ -3915,7 +3915,7 @@ function newsStatusHtml(){
   if(live.loading) st = 'جارٍ التحديث...';
   else if(last) st = 'آخر تحديث: ' + escapeHtml(timeAgo(last));
   else st = 'لم يتم التحديث بعد';
-  if(srvAt && (!last || srvAt > last)) st = 'تحديث يومي من المصادر: ' + escapeHtml(timeAgo(srvAt));
+  if(srvAt && (!last || srvAt > last)) st = 'آخر تحديث: ' + escapeHtml(timeAgo(srvAt));
   return `<span>${st}${live.error ? ' <span class="st-err">— ' + escapeHtml(live.error) + '</span>' : ''}</span>
     <button class="btn btn-ghost btn-sm" type="button" data-action="refreshNews"${live.loading ? ' disabled' : ''}>تحديث الآن</button>`;
 }
@@ -5874,7 +5874,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '114';
+window.GM_BUILD = '115';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
