@@ -59,6 +59,59 @@ function remotive(list){
     fetched_at: iso
   })).filter(j => j.title && j.url);
 }
+/* Jooble: one free key per country (100 requests/day each). Keys come from the environment, never from this file:
+   JOOBLE_KEYS='{"eg":"...","sa":"..."}' or JOOBLE_KEYS_FILE=/path/to/keys.json. Countries with no key are skipped. */
+/* Jooble needs a non-empty keyword: an empty search is rejected with HTTP 400. One broad word per country is enough,
+   it returns the newest listings for that country and the app shows them newest first. */
+const JOOBLE_COUNTRIES = {
+  eg: ['مصر', 'وظائف'], sa: ['السعودية', 'وظائف'], ae: ['الإمارات', 'وظائف'], de: ['ألمانيا', 'jobs'],
+  fr: ['فرنسا', 'emploi'], it: ['إيطاليا', 'lavoro'], be: ['بلجيكا', 'jobs'], us: ['الولايات المتحدة', 'jobs'],
+  au: ['أستراليا', 'jobs']
+};
+async function joobleKeys(){
+  try {
+    if(process.env.JOOBLE_KEYS_FILE) return JSON.parse(await fs.readFile(process.env.JOOBLE_KEYS_FILE, 'utf8'));
+    if(process.env.JOOBLE_KEYS) return JSON.parse(process.env.JOOBLE_KEYS);
+  } catch(e){ console.log('jooble: could not read the keys -', String(e.message || e)); }
+  return {};
+}
+async function jooble(keys){
+  const out = [], sources = [];
+  for(const cc of Object.keys(JOOBLE_COUNTRIES)){
+    const key = keys[cc];
+    if(!key){ sources.push({ name: 'Jooble ' + cc.toUpperCase(), ok: false, error: 'no key configured' }); continue; }
+    try {
+      const r = await fetch('https://' + cc + '.jooble.org/api/' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, UA),
+        body: JSON.stringify({ keywords: JOOBLE_COUNTRIES[cc][1], location: '', page: '1' })
+      });
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      const items = (j.jobs || []).slice(0, 30).map(x => {
+        const t = Date.parse(String(x.updated || '').replace(' ', 'T'));
+        return {
+          id: 'jo-' + cc + '-' + (x.id || String(x.link || '').slice(-24)),
+          source_name: 'Jooble',
+          country: JOOBLE_COUNTRIES[cc][0],
+          city: decode(x.location || ''),
+          title: decode(x.title || ''),
+          company: decode(x.company || ''),
+          job_type: decode(x.type || ''),
+          salary: decode(x.salary || '').slice(0, 60),
+          remote: /remote|عن بعد/i.test(String(x.location || '')),
+          url: x.link || '',
+          posted_at: isNaN(t) ? iso : new Date(t).toISOString(),
+          fetched_at: iso
+        };
+      }).filter(x => x.title && x.url);
+      out.push(...items);
+      sources.push({ name: 'Jooble ' + cc.toUpperCase(), ok: true, count: items.length });
+    } catch(e){ sources.push({ name: 'Jooble ' + cc.toUpperCase(), ok: false, error: String(e.message || e) }); }
+  }
+  return { out, sources };
+}
+
 async function jobs(){
   const out = [], sources = [];
   for(const [name, fn] of [
@@ -68,10 +121,13 @@ async function jobs(){
     try { const items = await fn(); out.push(...items); sources.push({ name, ok: true, count: items.length }); }
     catch(e){ sources.push({ name, ok: false, error: String(e.message || e) }); }
   }
+  const jo = await jooble(await joobleKeys());
+  out.push(...jo.out);
+  sources.push(...jo.sources);
   const seen = {}, uniq = [];
   for(const j of out){ if(seen[j.url]) continue; seen[j.url] = 1; uniq.push(j); }
   uniq.sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at));
-  return { generated_at: iso, sources, items: uniq.slice(0, 200) };
+  return { generated_at: iso, sources, items: uniq.slice(0, 600) };
 }
 
 /* ---------- news ---------- */

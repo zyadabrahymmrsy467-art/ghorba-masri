@@ -1,0 +1,52 @@
+# Daily refresh: the runbook for whoever runs it
+
+The app's news and jobs stay fresh without a redeploy. A run fetches real items from the sources,
+writes them into `live/`, and commits. The site serves those files and the app reads them at runtime.
+
+## What one run must do
+
+1. Pull first. `git pull --rebase` in the repo clone. Never rewrite history, never force push.
+2. Put the nine Jooble keys where the script can read them. One file, outside the repo, mode 600:
+   `tools vault write-file --name "Jooble key <CC>" --key password --return-channel whatsapp --json`
+   for CC in `EG SA AE DE FR IT BE US AU`, then build `{"eg":"...","sa":"...", ...}` as JSON.
+   Never write a key into the repo, a commit, a log or a report.
+3. Run it: `JOOBLE_KEYS_FILE=/path/to/keys.json node scripts/refresh-live.mjs`
+   Plain Node 20, no dependencies. It writes `live/jobs.json` and `live/news.json`.
+4. Verify before committing (all four):
+   - exit code 0, and the log line shows sources ok for both files;
+   - `live/jobs.json`: `generated_at` is minutes old, `items` > 100, and the country list includes
+     مصر، السعودية، الإمارات، ألمانيا، فرنسا، إيطاليا، بلجيكا، الولايات المتحدة، أستراليا and عن بعد;
+   - `live/news.json`: `generated_at` minutes old, `items` > 20;
+   - every `sources[].ok` you expected is true, or you can say which source failed and why.
+5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
+   that file; report the failure with the `error` strings from `sources[]`.
+6. Commit only `live/` (and `scripts/` or `REFRESH.md` if they changed): `live: refresh <UTC date>`, push to `main`.
+7. Delete the temporary key file.
+8. Wait about 45 s, then confirm the live site serves the new snapshot:
+   `curl -s https://zyadabrahymmrsy467-art.github.io/ghorba-masri/live/jobs.json | jq -r .generated_at`
+   must equal the new timestamp. Do the same for `live/news.json`.
+
+A data refresh does not need a build bump. `window.GM_BUILD` and the `sw.js` cache name are bumped only
+when `index.html`, `sw.js` or another app file changes, so devices pick up the new app code.
+
+## Sources
+
+| What | Source | Notes |
+|---|---|---|
+| News | اليوم السابع (section 65 and 203), Egypt Independent, Daily News Egypt | RSS. Arabic and English as published, never translated. |
+| Jobs | Arbeitnow | Germany, keyless. |
+| Jobs | Remotive | Remote, keyless. |
+| Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
+
+## How the app reads them (build 114 and later)
+
+- News: `loadServerNews()` fetches `live/news.json` once an hour, and the items are shown in the Egypt
+  news list with their own source name, date and link. The list still refreshes from the feeds directly;
+  the snapshot is what keeps it populated when a feed stops answering.
+- Jobs: `slLoad('jobs')` appends `live/jobs.json` to the jobs list, drops duplicates by URL, newest first.
+
+## Honest behaviour, do not "fix" it
+
+Every item keeps its real source name, link and original date. Nothing is relabelled as new, nothing is
+invented, and an empty result stays empty. If a run cannot get fresh items, the app shows older items with
+their real dates rather than pretending. `sources[]` inside each JSON file records what worked on that run.
