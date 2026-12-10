@@ -3,6 +3,20 @@
 The app's news and jobs stay fresh without a redeploy. A run fetches real items from the sources,
 writes them into `live/`, and commits. The site serves those files and the app reads them at runtime.
 
+## Before the first run
+
+Nothing needs to survive between runs except this repo, so start from a clean clone if there is not one:
+
+```
+git clone https://github.com/zyadabrahymmrsy467-art/ghorba-masri.git /tmp/ghorba
+```
+
+Pushing needs the GitHub token, which is a vault login named `GitHub token ghorba`:
+`tools vault write-file --name "GitHub token ghorba" --key password --return-channel whatsapp --json`
+returns a path; read the value from that file inside the push command, never print it, and delete the file
+after the push. The token can push code and `live/` files, but it cannot push `.github/workflows/*`
+(no `workflow` scope), which is why the schedule does not live in GitHub Actions.
+
 ## What one run must do
 
 1. Pull first. `git pull --rebase` in the repo clone. Never rewrite history, never force push.
