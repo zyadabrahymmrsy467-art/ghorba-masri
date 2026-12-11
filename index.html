@@ -1759,6 +1759,12 @@ function renderQuickStart(){
 }
 function renderOnboarding(){ return state.obFull ? renderFullOnboarding() : renderQuickStart(); }
 
+/* the name shown on screen: the default placeholder follows the interface language */
+function gmDisplayName(p){
+  const n = p && p.name ? String(p.name).trim() : '';
+  if(!n || n === 'صاحب الغربة' || n === 'Friend') return T2('صاحب الغربة','Friend');
+  return n;
+}
 /* ===== The first-step card: the user's own focus, in order, with real destinations ===== */
 function goalCard(p){
   const en = gmEn();
@@ -1806,7 +1812,8 @@ function goalCard(p){
 function gmItemUrl(type, id){ return location.origin + location.pathname + '?i=' + type + ':' + encodeURIComponent(id); }
 async function gmShareLink(url, title){
   const text = (title || '') + (gmEn() ? ' - Ghorba Masri' : ' - غربة مصري');
-  if(navigator.share){
+  const touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if(navigator.share && touch){
     try { await navigator.share({title:text, text:text, url:url}); return; } catch(e){ if(e && e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(url); toast(T2('اتنسخ اللينك، ابعته لأي حد.','Link copied. Send it to anyone.'), 'success'); }
@@ -1951,10 +1958,10 @@ function renderHome(){
     <div class="hero">
       <div class="hero-row">
         <div class="hero-id">
-          <h1>أهلاً ${escapeHtml(p.name)}</h1>
+          <h1>أهلاً ${escapeHtml(gmDisplayName(p))}</h1>
           <p class="muted">${escapeHtml(p.country)} — ${escapeHtml(p.city)}${p.homeGovernorate ? ' | الأصل: ' + escapeHtml(p.homeGovernorate) : ''}</p>
         </div>
-        <div class="hero-ava" aria-hidden="true">${escapeHtml(String(p.name || 'غ').trim().charAt(0) || 'غ')}</div>
+        <div class="hero-ava" aria-hidden="true">${escapeHtml(String(gmDisplayName(p) || 'غ').trim().charAt(0) || 'غ')}</div>
       </div>
       <button class="btn btn-ghost btn-sm" data-view="profile" type="button">تغيير الموقع أو البيانات</button>
     </div>
@@ -2652,7 +2659,7 @@ function renderProfile(){
   <div class="container">
     <h1>الملف الشخصي</h1>
     <div class="card">
-      <div class="kv"><span class="k"><strong>الاسم:</strong></span><span class="v" dir="auto">${escapeHtml(p.name)}</span></div>
+      <div class="kv"><span class="k"><strong>الاسم:</strong></span><span class="v" dir="auto">${escapeHtml(gmDisplayName(p))}</span></div>
       <div class="kv"><span class="k"><strong>الدولة:</strong></span><span class="v" dir="auto">${escapeHtml(p.country)}</span></div>
       <div class="kv"><span class="k"><strong>المدينة:</strong></span><span class="v" dir="auto">${escapeHtml(p.city)}</span></div>
       <div class="kv"><span class="k"><strong>المحافظة:</strong></span><span class="v" dir="auto">${p.homeGovernorate ? escapeHtml(p.homeGovernorate) : '—'}</span></div>
@@ -6160,7 +6167,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '122';
+window.GM_BUILD = '123';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
