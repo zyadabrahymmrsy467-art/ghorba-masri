@@ -2257,7 +2257,6 @@ function renderHousing(){
     <h1>السكن</h1>
     <div class="demo-banner">${banner}</div>
     ${EXT.sb.shAuthBar()}
-    ${quickChips('housing', f)}
     <form class="card" data-form="housingFilter">
       <label class="field"><span>بحث</span><input name="q" value="${escapeHtml(f.q)}" placeholder="كلمة بحث" autocomplete="off"></label>
       <div class="row" style="gap:8px">
@@ -6167,7 +6166,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '123';
+window.GM_BUILD = '124';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7460,7 +7459,7 @@ window.renderHousing = renderHousing = function(){
   if(r < 0) return h;
   var head = h.slice(0, j), mid = h.slice(j, r), res = h.slice(r, end);
   var fi = mid.indexOf('<form class="card" data-form="housingFilter">'), pre = fi > 0 ? mid.slice(0, fi) : '';
-  mid = collapseForm(fi > 0 ? pickify(mid.slice(fi), 'housingFilter') : mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)');
+  mid = collapseForm(fi > 0 ? pickify(mid.slice(fi), 'housingFilter') : mid, 'housingFilter', 'تصفية وبحث (الدولة، المدينة، النوع، السعر)') + quickChips('housing', f);
   var hasAds = res.indexOf('class="empty"') < 0;
   res = hasAds ? res.replace('<h2>النتائج (', '<h2>إعلانات الأعضاء (') : '<p class="muted small" style="margin:4px 0 12px">لا توجد إعلانات من أعضاء بعد' + ((f.country||f.city||f.q||f.kind||f.maxPrice) ? ' بهذه التصفية' : '') + '. المصادر الحقيقية بالأسفل، وتقدر تضيف إعلانك من «تصفية وبحث».</p>';
   var blk = f.country ? housingBlock() : housingAll();
