@@ -4942,14 +4942,13 @@ document.addEventListener('change', async (e) => {
 
   window.GMSYNC = {now: syncNow, soon: soon, stores: STORES};
 
-  /* pull as soon as an account appears (sign-in, restore of a stored session) */
-  var _save = sbSaveSession;
-  sbSaveSession = function(s){
-    _save(s);
-    try { if(s && s.user_id) localStorage.removeItem('gm_signin_nudge'); } catch(e){}
-    var u = s && s.user_id || null;
-    if(u !== lastUser){ lastUser = u; if(u) soon(400); }
-  };
+  /* pull as soon as an account appears (sign-in now, or a session restored on the next open) */
+  function watchUser(){
+    var s = sess(), u = (s && s.user_id) || null;
+    if(u !== lastUser){ lastUser = u; if(u){ try { localStorage.removeItem('gm_signin_nudge'); } catch(e){} soon(300); } }
+  }
+  watchUser();
+  setInterval(watchUser, 4000);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) soon(1200); });
   window.addEventListener('online', function(){ soon(1200); });
   setTimeout(function(){ if(sess()) soon(1500); }, 4000);
@@ -6285,7 +6284,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '125';
+window.GM_BUILD = '126';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
