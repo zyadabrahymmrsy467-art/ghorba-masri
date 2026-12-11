@@ -1774,12 +1774,12 @@ function goalCard(p){
   const label = {work:J('شغل','Work'), housing:J('سكن','Housing'), papers:J('أوراق','Papers'), community:J('ناس ومجتمع','People')}[g] || '';
   let steps = [];
   if(g === 'work') steps = [
-    {v:'jobs', t:J('وظائف في ' + c, 'Jobs in ' + c), s:J('إعلانات محدّثة كل يوم من مصادر حقيقية','Fresh ads every day from real sources')},
+    {act:'goalGo', kind:'jobs', t:J('وظائف في ' + c, 'Jobs in ' + c), s:J('إعلانات محدّثة كل يوم من مصادر حقيقية','Fresh ads every day from real sources')},
     {v:'country', t:J('أوراق الشغل والتصاريح','Work papers and permits'), s:J('الخطوات والجهة والورق المطلوب','The steps, the office, the paperwork')},
     {act:'x_watchCity', t:J('نبّهني على شغل جديد في ' + (city || 'مدينتي'), 'Notify me about new work in ' + (city || 'my city')), s:J('إشعار على الموبايل أول ما ينزل جديد','A phone alert when something new lands')}
   ];
   else if(g === 'housing') steps = [
-    {v:'housing', t:J('سكن في ' + c,'Housing in ' + c), s:J('إعلانات الأعضاء ومصادر الإيجار في بلدك','Member posts and rental sources in your country')},
+    {act:'goalGo', kind:'housing', t:J('سكن في ' + c,'Housing in ' + c), s:J('إعلانات الأعضاء ومصادر الإيجار في بلدك','Member posts and rental sources in your country')},
     {v:'map', t:J('أماكن المصريين على الخريطة','Egyptian places on the map'), s:J('مساجد ومحلات وأماكن الناس بتتجمع فيها','Mosques, shops and the places people gather')},
     {act:'x_watchCity', t:J('نبّهني على سكن جديد في ' + (city || 'مدينتي'), 'Notify me about new housing in ' + (city || 'my city')), s:J('إشعار على الموبايل أول ما ينزل جديد','A phone alert when something new lands')}
   ];
@@ -1797,7 +1797,7 @@ function goalCard(p){
     '<div class="section-header" style="margin:0 0 6px"><h3 class="ob-q" style="margin:0">' + J('خطوتك الأولى','Your first step') + '</h3><button type="button" data-action="x_goalPick">' + J('تغيير','Change') + '</button></div>' +
     '<p class="muted small" style="margin:0 0 10px">' + J('أهم حاجة عندك دلوقتي: ','Your focus right now: ') + '<b>' + label + '</b></p>' +
     '<div class="goal-steps">' + steps.map(function(st, i){
-      const attr = st.v ? 'data-view="' + st.v + '"' : 'data-action="' + st.act + '"';
+      const attr = st.v ? 'data-view="' + st.v + '"' : ('data-action="' + st.act + '"' + (st.kind ? ' data-kind="' + st.kind + '"' : ''));
       return '<button class="goal-step" type="button" ' + attr + '><span class="goal-n">' + (i + 1) + '</span><span class="goal-t"><b>' + escapeHtml(st.t) + '</b><small>' + escapeHtml(st.s) + '</small></span></button>';
     }).join('') + '</div></div>';
 }
@@ -1832,11 +1832,11 @@ async function gmOpenDeepLink(){
       if(type === 'job' && id.indexOf('imp-') === 0){
         const r = await EXT.sb.sbFetch('/rest/v1/imported_jobs?id=eq.' + encodeURIComponent(id.slice(4)) + '&select=id,source_name,country,city,title,company,job_type,salary,remote,url,posted_at,fetched_at&limit=1');
         const row = r.ok && Array.isArray(r.json) ? r.json[0] : null;
-        if(row){ item = slMapImp(row); const l = EXT.sb.slList('jobs'); if(l && !l.find(function(x){ return x.id === item.id; })) l.unshift(item); }
+        if(row && window.slMapImp){ item = window.slMapImp(row); const l = EXT.sb.slList('jobs'); if(l && !l.find(function(x){ return x.id === item.id; })) l.unshift(item); }
       } else if(type === 'housing'){
-        const r = await EXT.sb.sbFetch('/rest/v1/housing?id=eq.' + encodeURIComponent(id) + '&select=*&limit=1');
+        const r = await EXT.sb.sbFetch('/rest/v1/housing?id=eq.' + encodeURIComponent(id) + '&select=' + encodeURIComponent(SL_COLS.housing) + '&limit=1');
         const row = r.ok && Array.isArray(r.json) ? r.json[0] : null;
-        if(row){ item = slMap(row); const l = EXT.sb.slList('housing'); if(l && !l.find(function(x){ return x.id === item.id; })) l.unshift(item); }
+        if(row && window.slMap){ item = window.slMap(row); const l = EXT.sb.slList('housing'); if(l && !l.find(function(x){ return x.id === item.id; })) l.unshift(item); }
       }
     } catch(e){}
   }
@@ -4276,6 +4276,13 @@ async function handleAction(action, el){
       toast(T2('تمام، هنبّهك على الموبايل أول ما ينزل جديد في ' + p.city, 'Done. We will alert you when something new lands in ' + p.city), 'success');
       break;
     }
+    case 'goalGo': {
+      const p = data.profile || {};
+      if(el.kind === 'housing'){ state.housingFilter = Object.assign({}, state.housingFilter, {country:p.country || '', city:''}); }
+      else { state.jobFilter = Object.assign({}, state.jobFilter, {country:p.country || '', city:''}); state.jobLimit = 40; }
+      navigate(el.kind === 'housing' ? 'housing' : 'jobs');
+      break;
+    }
     case 'quickFilter': {
       const p = data.profile || {};
       if(el.kind === 'jobs'){
@@ -5588,6 +5595,7 @@ function slMapImp(x){
     kind:'', price:'', description:x.description || '', contact:'', createdAt:Date.parse(x.posted_at || x.fetched_at) || Date.now(), fetchedAt:Date.parse(x.fetched_at) || 0, user_id:null,
     author:'', mine:false, shared:true, isDemo:false, imported:true, company:x.company || '', url:x.url, remote:!!x.remote, source:x.source_name};
 }
+window.slMap = slMap; window.slMapImp = slMapImp;
 async function slLoad(kind){
   if(SL[kind + 'Loading']) return;
   SL[kind + 'Loading'] = true;
@@ -6152,7 +6160,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '121';
+window.GM_BUILD = '122';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
