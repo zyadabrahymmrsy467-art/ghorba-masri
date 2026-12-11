@@ -1038,10 +1038,11 @@ body:has(.asst-screen){padding-bottom:0}
 <script data-goatcounter="https://ghorba.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 <script>
 (function(){
+  var tries = 0;
   function hit(){
     try {
-      if(!window.goatcounter || !window.goatcounter.count) return;
-      if(/GhorbaApp\//.test(navigator.userAgent)) window.goatcounter.count({path:'app-open', title:'App open', event:true});
+      if(!window.goatcounter || !window.goatcounter.count){ if(tries++ < 15) setTimeout(hit, 600); return; }
+      if(/GhorbaApp\//.test(navigator.userAgent)) window.goatcounter.count({path:'/app-open', title:'App open', event:true});
       else window.goatcounter.count();
     } catch(e){}
   }
@@ -6299,7 +6300,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '127';
+window.GM_BUILD = '128';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
