@@ -1965,6 +1965,7 @@ function renderHome(){
       </div>
       <button class="btn btn-ghost btn-sm" data-view="profile" type="button">تغيير الموقع أو البيانات</button>
     </div>
+    ${gmSigninNudge()}
     ${goalCard(p)}
     ${window.EXT ? EXT.homeTop() : ''}
     <form class="search-box" data-form="homeSearch">
@@ -4303,6 +4304,11 @@ async function handleAction(action, el){
       }
       render(); break;
     }
+    case 'x_nudgeLater': {
+      const n = parseInt(localStorage.getItem('gm_signin_nudge') || '0', 10) || 0;
+      try { localStorage.setItem('gm_signin_nudge', String(n + 1)); } catch(e){}
+      render(); break;
+    }
     case 'x_shareItem': await gmShare(el.type, el.id, el.title); break;
     case 'x_shareUrl': await gmShareLink(el.url, el.title); break;
     case 'closeModal': closeModal(); break;
@@ -4852,6 +4858,119 @@ document.addEventListener('change', async (e) => {
     catch(err){ console.error(err); }
   }
 });
+
+
+/* ===== Account sync: the user's own work follows them to any device, silently ===== */
+(function(){
+  var STORES = ['saved','tasks','checklists','expenses','settings','profile'];
+  var META = 'ghorba_sync', TOMB = 'gm_sync_tomb', STAMP = '_u';
+  var rawPut = storePut, rawDel = storeDelete;
+  var busy = false, again = false, timer = null, lastUser = null, lastAt = 0;
+
+  function tombAll(){ try { return JSON.parse(localStorage.getItem(TOMB) || '{}') || {}; } catch(e){ return {}; } }
+  function tombSave(t){ try { localStorage.setItem(TOMB, JSON.stringify(t)); } catch(e){} }
+  function uOf(x){ if(!x) return 0; return x[STAMP] || Date.parse(x.updatedAt || x.updated_at || '') || x.createdAt || 0; }
+  function sess(){ try { return (window.EXT && EXT.sb && EXT.sb.SH) ? EXT.sb.SH.session : null; } catch(e){ return null; } }
+  function call(path, opt, tk){ try { return EXT.sb.sbFetch(path, opt, tk); } catch(e){ return Promise.resolve({ok:false}); } }
+
+  /* every local write of a synced store gets a timestamp and queues a push */
+  storePut = function(store, value){
+    try { if(STORES.indexOf(store) !== -1 && value && typeof value === 'object'){ if(!value[STAMP]) value[STAMP] = Date.now(); } } catch(e){}
+    return rawPut(store, value).then(function(v){ if(STORES.indexOf(store) !== -1) soon(); return v; });
+  };
+  storeDelete = function(store, key){
+    return rawDel(store, key).then(function(r){
+      if(STORES.indexOf(store) !== -1){ var t = tombAll(); (t[store] = t[store] || {})[key] = Date.now(); tombSave(t); soon(); }
+      return r;
+    });
+  };
+
+  function soon(ms){
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){ timer = null; syncNow().catch(function(){}); }, ms || 2500);
+  }
+
+  async function syncNow(){
+    var s = sess(); if(!s || !s.user_id) return false;
+    if(busy){ again = true; return false; }
+    busy = true;
+    try {
+      var tk = await EXT.sb.sbToken(); if(!tk) return false;
+      var ur = await call('/auth/v1/user', {}, tk);
+      var remote = (ur && ur.ok && ur.json && ur.json.user_metadata && ur.json.user_metadata[META]) || null;
+      if(!remote || typeof remote !== 'object') remote = {v:1, stores:{}};
+      if(!remote.stores || typeof remote.stores !== 'object') remote.stores = {};
+      var tb = tombAll(), out = {v:1, at:Date.now(), stores:{}}, toWrite = [], toDel = [];
+      for(var i = 0; i < STORES.length; i++){
+        var st = STORES[i];
+        var local = await storeGetAll(st);
+        var lm = {}; (local || []).forEach(function(x){ if(x && x.id) lm[x.id] = x; });
+        var lt = tb[st] || {}, rm = remote.stores[st] || {}, ids = {};
+        Object.keys(lm).forEach(function(k){ ids[k] = 1; });
+        Object.keys(lt).forEach(function(k){ ids[k] = 1; });
+        Object.keys(rm).forEach(function(k){ ids[k] = 1; });
+        var o = {};
+        Object.keys(ids).forEach(function(id){
+          var l = lm[id], lu = uOf(l), ltu = lt[id] || 0;
+          var localDel = ltu > lu, localU = Math.max(lu, ltu);
+          var r = rm[id], ru = r ? (r.u || 0) : 0;
+          if(r && ru > localU){
+            /* the account holds the newer version of this item: take it */
+            if(r.x){ toDel.push([st, id]); tb[st] = tb[st] || {}; tb[st][id] = ru; }
+            else if(r.d){ toWrite.push([st, r.d]); if(tb[st]) delete tb[st][id]; }
+            o[id] = r;
+          } else if(localDel){
+            o[id] = {u: ltu, x: 1};
+          } else if(l){
+            o[id] = {u: localU || Date.now(), d: l};
+          }
+        });
+        out.stores[st] = o;
+      }
+      for(var w = 0; w < toWrite.length; w++){ await rawPut(toWrite[w][0], toWrite[w][1]); }
+      for(var d = 0; d < toDel.length; d++){ await rawDel(toDel[d][0], toDel[d][1]); }
+      tombSave(tb);
+      var payload = JSON.stringify(out);
+      if(payload.length > 380000) return false;
+      await call('/auth/v1/user', {method:'PUT', body:{data:{[META]: out}}}, tk);
+      lastAt = Date.now();
+      if(toWrite.length || toDel.length){ try { render(); } catch(e){} }
+      return true;
+    } catch(e){ return false; }
+    finally { busy = false; if(again){ again = false; soon(1500); } }
+  }
+
+  window.GMSYNC = {now: syncNow, soon: soon, stores: STORES};
+
+  /* pull as soon as an account appears (sign-in, restore of a stored session) */
+  var _save = sbSaveSession;
+  sbSaveSession = function(s){
+    _save(s);
+    try { if(s && s.user_id) localStorage.removeItem('gm_signin_nudge'); } catch(e){}
+    var u = s && s.user_id || null;
+    if(u !== lastUser){ lastUser = u; if(u) soon(400); }
+  };
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) soon(1200); });
+  window.addEventListener('online', function(){ soon(1200); });
+  setTimeout(function(){ if(sess()) soon(1500); }, 4000);
+})();
+
+/* one-time sign-in card inside the bundled app, so saved work comes back after the upgrade */
+function gmSigninNudge(){
+  try {
+    if(!/GhorbaApp\//.test(navigator.userAgent)) return '';
+    if(window.EXT && EXT.sb && EXT.sb.SH && EXT.sb.SH.session) return '';
+    var n = parseInt(localStorage.getItem('gm_signin_nudge') || '', 10);
+    if(!isNaN(n) && n >= 2) return '';
+    var en = gmEn();
+    return '<div class="card" style="border-inline-start:4px solid var(--primary)">' +
+      '<b>' + (en ? 'Sign in so your saved items come back as they were' : 'سجل دخول عشان حاجاتك المحفوظة ترجع زي ما كانت') + '</b>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<button class="btn btn-primary btn-sm" type="button" data-action="x_sAuth" data-mode="login">' + (en ? 'Sign in' : 'تسجيل الدخول') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-action="x_nudgeLater">' + (en ? 'Later' : 'بعدين') + '</button>' +
+      '</div></div>';
+  } catch(e){ return ''; }
+}
 
 init().catch(err => {
   console.error(err);
@@ -6166,7 +6285,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '124';
+window.GM_BUILD = '125';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
