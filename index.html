@@ -2659,7 +2659,7 @@ function renderMore(){
   /* شبكة بلاطات من عمودين، مقسّمة لمجموعات. كل بلاطة: أيقونة كبيرة + اسم. */
   const tile = (v, icon, ar, en) => '<button type="button" class="more-tile" data-view="' + v + '"><span class="more-ico" data-ic="' + icon + '"></span><span class="more-lbl">' + T2(ar, en) + '</span></button>';
   let admin = '';
-  try { admCheck(); if(SH.session && ADM.uid === SH.session.user_id && ADM.is) admin = tile('admin', 'a-settings', 'لوحة الإدارة', 'Admin dashboard'); } catch(e){}
+  try { if(window.GM_ADM_CHECK) window.GM_ADM_CHECK(); if(window.GM_ISADM && window.GM_ISADM()) admin = tile('admin', 'a-settings', 'لوحة الإدارة', 'Admin dashboard'); } catch(e){}
   const group = (ar, en, tiles) => '<div class="section-header"><h2>' + T2(ar, en) + '</h2></div><div class="more-grid">' + tiles + '</div>';
   return `
   <div class="container">
@@ -6284,6 +6284,8 @@ async function admCheck(){
   ADM.checking = false;
   if(state.view === 'more' || state.view === 'admin') render();
 }
+/* the admin block lives inside this closure, so expose the check for the More grid (rendered outside it) */
+window.GM_ADM_CHECK = function(){ return admCheck(); };
 async function admLoad(tab){
   ADM.loading = true; ADM.err = null;
   try {
@@ -6341,7 +6343,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '130';
+window.GM_BUILD = '131';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
