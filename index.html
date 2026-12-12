@@ -1981,6 +1981,7 @@ function renderHome(){
       </div>
       <button class="btn btn-ghost btn-sm" data-view="profile" type="button">تغيير الموقع أو البيانات</button>
     </div>
+    ${gmSyncNudge()}
     ${gmSigninNudge()}
     ${goalCard(p)}
     ${window.EXT ? EXT.homeTop() : ''}
@@ -4320,6 +4321,11 @@ async function handleAction(action, el){
       }
       render(); break;
     }
+    case 'x_syncNudgeLater': {
+      const n = parseInt(localStorage.getItem('gm_sync_nudge') || '0', 10) || 0;
+      try { localStorage.setItem('gm_sync_nudge', String(n + 1)); } catch(e){}
+      render(); break;
+    }
     case 'x_nudgeLater': {
       const n = parseInt(localStorage.getItem('gm_signin_nudge') || '0', 10) || 0;
       try { localStorage.setItem('gm_signin_nudge', String(n + 1)); } catch(e){}
@@ -4961,15 +4967,48 @@ document.addEventListener('change', async (e) => {
   /* pull as soon as an account appears (sign-in now, or a session restored on the next open) */
   function watchUser(){
     var s = sess(), u = (s && s.user_id) || null;
-    if(u !== lastUser){ lastUser = u; if(u){ try { localStorage.removeItem('gm_signin_nudge'); } catch(e){} soon(300); } }
+    if(u !== lastUser){ lastUser = u; if(u){ try { localStorage.removeItem('gm_signin_nudge'); localStorage.removeItem('gm_sync_nudge'); } catch(e){} soon(300); } }
   }
   watchUser();
   setInterval(watchUser, 4000);
+  setTimeout(function(){ if(typeof gmCountLocalWork === 'function'){ var was = GM_LOCAL_WORK; gmCountLocalWork().then(function(n){ if(n !== was){ try { if(!state || state.view === 'home') render(); } catch(e){} } }); } }, 2500);
   document.addEventListener('visibilitychange', function(){ if(!document.hidden) soon(1200); });
   window.addEventListener('online', function(){ soon(1200); });
   setTimeout(function(){ if(sess()) soon(1500); }, 4000);
 })();
 
+/* browser-side card: a guest with real work on this device is offered an account before the upgrade,
+   because the bundled app keeps its own storage and cannot read this browser's */
+var GM_LOCAL_WORK = 0;
+async function gmCountLocalWork(){
+  var n = 0;
+  try {
+    var names = ['saved','tasks','expenses','checklists'];
+    for(var i = 0; i < names.length; i++){ var a = await storeGetAll(names[i]); n += (a || []).length; }
+  } catch(e){}
+  GM_LOCAL_WORK = n;
+  return n;
+}
+function gmSyncNudge(){
+  try {
+    if(/GhorbaApp\//.test(navigator.userAgent)) return '';
+    if(window.EXT && EXT.sb && EXT.sb.SH && EXT.sb.SH.session) return '';
+    if(!GM_LOCAL_WORK) return '';
+    /* one prompt at a time: the older sign-in banner already covers the user until they dismiss it */
+    var ab = parseInt(localStorage.getItem('gm_authbanner') || '0', 10);
+    if(!(ab && Date.now() - ab < 7 * 864e5)) return '';
+    var n = parseInt(localStorage.getItem('gm_sync_nudge') || '', 10);
+    if(!isNaN(n) && n >= 2) return '';
+    var en = gmEn();
+    return '<div class="card" style="border-inline-start:4px solid var(--primary)">' +
+      '<b>' + (en ? 'Your saved items live on this phone only' : 'حاجاتك المحفوظة على التليفون ده بس') + '</b>' +
+      '<p class="muted small" style="margin:6px 0 0">' + (en ? 'Sign in once and they are kept in your account, so they stay with you if you change phones.' : 'سجل دخول مرة واحدة وتتحفظ في حسابك، وتفضل معاك لو غيّرت التليفون.') + '</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<button class="btn btn-primary btn-sm" type="button" data-action="x_sAuth" data-mode="login">' + (en ? 'Sign in' : 'تسجيل الدخول') + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-action="x_syncNudgeLater">' + (en ? 'Later' : 'بعدين') + '</button>' +
+      '</div></div>';
+  } catch(e){ return ''; }
+}
 /* one-time sign-in card inside the bundled app, so saved work comes back after the upgrade */
 function gmSigninNudge(){
   try {
@@ -6300,7 +6339,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '128';
+window.GM_BUILD = '129';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
