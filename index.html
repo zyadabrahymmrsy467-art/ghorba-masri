@@ -4950,6 +4950,8 @@ document.addEventListener('change', async (e) => {
         out.stores[st] = o;
       }
       for(var w = 0; w < toWrite.length; w++){ await rawPut(toWrite[w][0], toWrite[w][1]); }
+      /* a fresh install that signs in gets its profile back instead of meeting the welcome questions again */
+      if(!data.profile){ try { var pr = await storeGet('profile','main'); if(pr){ data.profile = pr; } } catch(e){} }
       for(var d = 0; d < toDel.length; d++){ await rawDel(toDel[d][0], toDel[d][1]); }
       tombSave(tb);
       var payload = JSON.stringify(out);
@@ -6339,7 +6341,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '129';
+window.GM_BUILD = '130';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
