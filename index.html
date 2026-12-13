@@ -337,6 +337,24 @@ html[dir=ltr] .brand{font-size:17px;white-space:nowrap;letter-spacing:0}
 .svc-extra li{margin:0 0 6px}
 .svc-extra a{color:var(--primary);font-size:12.5px;word-break:break-word}
 .svc-extra-lbl{font-size:12px;color:var(--muted);margin:10px 0 0}
+/* ---- دليل البلد ---- */
+.cg-intro{margin:0 0 12px}
+.cg-intro-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cg-intro-h b{font-size:15.5px}
+.cg-tchips{margin:2px 0 14px}
+.cg-topic{margin-bottom:12px}
+.cg-topic-h{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+.cg-topic-h h2{font-size:15.5px;margin:0;line-height:1.4}
+.cg-topic-h .ic{width:22px;height:22px;color:var(--primary);flex:0 0 auto}
+.cg-topic p{line-height:1.85}
+.cg-watch{margin:12px 0 0}
+.cg-src{margin:14px 0 0;padding-top:11px;border-top:1px solid var(--border)}
+.cg-src-h{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.cg-src-a{display:block;margin:0 0 8px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);background:var(--soft);color:var(--text);text-decoration:none}
+.cg-src-a:active{background:var(--primary-soft)}
+.cg-src-n{display:block;font-size:12.5px;line-height:1.6;font-weight:700}
+.cg-src-u{display:block;font-size:11.5px;color:var(--primary);margin-top:3px;word-break:break-word}
+.cg-src-d{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 /* ---- تعلّم اللغة ---- */
 .lng-prog{background:var(--card)}
 .lng-prog-h{display:flex;justify-content:space-between;align-items:center;font-size:14px}
@@ -2664,7 +2682,7 @@ function renderMore(){
   return `
   <div class="container">
     <h1>${T2('المزيد','More')}</h1>
-    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
+    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('cg','a-world','دليل البلد','Country guide') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
     ${group('أدواتي', 'My tools', tile('inbox','a-notif','الإشعارات','Notifications') + tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
     ${group('حسابي', 'Account', tile('profile','a-user','الملف الشخصي','Profile') + tile('account','a-user','حسابي','My account') + tile('support','a-support','الدعم والمساعدة','Support and help') + tile('settings','a-settings','الإعدادات والخصوصية','Settings and privacy') + admin)}
   </div>`;
@@ -3430,6 +3448,7 @@ function renderCountry(){
       <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="guideHousing" data-c="${escapeHtml(c)}">سكن في ${escapeHtml(c)}</button>
     </div>
+    <div class="card" style="margin-top:12px"><b>${T2('دليل أعمق للبلد','A deeper guide')}</b><p class="muted small" style="margin:6px 0 10px">${T2('الإقامة والتأشيرة وتحويل الفلوس وأول شهر، بمصادر رسمية.','Residence, visa, sending money and the first month, from official sources.')}</p><button class="btn btn-primary btn-sm" type="button" data-view="cg">${T2('افتح دليل البلد','Open the country guide')}</button></div>
   </div>`;
 }
 
@@ -3482,12 +3501,12 @@ function renderSaved(){
 }
 
 /* ---- بحث شامل: فهرس محتوى التطبيق (وظائف، سكن، أدلة، نصائح، لغة، دليل الدولة، أخبار…) ---- */
-const GS_TYPES = {page:'قسم', job:'وظيفة', housing:'سكن', post:'منشور', news:'خبر', world:'من العالم', svc:'دليل خدمة', tip:'نصيحة', lang:'تعلّم اللغة', country:'دليل الدولة', first30:'أول 30 يوم', scam:'احذر النصب', faq:'سؤال شائع', checklist:'قائمة'};
-const GS_TYPES_EN = {page:'Section', job:'Job', housing:'Housing', post:'Post', news:'News', world:'World', svc:'Service guide', tip:'Tip', lang:'Language', country:'Country guide', first30:'First 30 days', scam:'Scam warning', faq:'FAQ', checklist:'Checklist'};
+const GS_TYPES = {page:'قسم', job:'وظيفة', housing:'سكن', post:'منشور', news:'خبر', world:'من العالم', svc:'دليل خدمة', cg:'دليل البلد', tip:'نصيحة', lang:'تعلّم اللغة', country:'دليل الدولة', first30:'أول 30 يوم', scam:'احذر النصب', faq:'سؤال شائع', checklist:'قائمة'};
+const GS_TYPES_EN = {page:'Section', job:'Job', housing:'Housing', post:'Post', news:'News', world:'World', svc:'Service guide', cg:'Country guide', tip:'Tip', lang:'Language', country:'Country guide', first30:'First 30 days', scam:'Scam warning', faq:'FAQ', checklist:'Checklist'};
 function gsTypeName(t){ return T2(GS_TYPES[t] || '', GS_TYPES_EN[t] || GS_TYPES[t] || ''); }
-const GS_ORDER = ['page','svc','country','first30','tip','scam','lang','faq','checklist','job','housing','post','news','world'];
+const GS_ORDER = ['page','svc','cg','country','first30','tip','scam','lang','faq','checklist','job','housing','post','news','world'];
 const GS_SCOPES = [['all','الكل','All'],['job','وظائف','Jobs'],['housing','سكن','Housing'],['post','المجتمع','Community'],['news','أخبار','News'],['world','من العالم','World'],['guide','الأدلة','Guides'],['tip','نصائح','Tips'],['lang','اللغة','Language'],['page','أقسام التطبيق','App sections']];
-const GS_SCOPE_TYPES = {guide:['svc','country','first30','scam','faq']};
+const GS_SCOPE_TYPES = {guide:['svc','cg','country','first30','scam','faq']};
 const GS_PER = 5;
 const GS = {sig:'', items:null};
 const GS_QUICK = [['إقامة','Residence'],['سكن','Housing'],['وظائف','Jobs'],['طوارئ','Emergency'],['نصائح','Tips'],['إيطالي','Italian']];
@@ -3512,10 +3531,11 @@ function gsTs(x){
 }
 function gsLists(){ try { return (window.GM_LISTS ? window.GM_LISTS() : []) || []; } catch(e){ return []; } }
 function gsContentPending(){
-  try { return (!SVC.data && !SVC.failed) || (!TIPS.data && !TIPS.failed) || (!LNG.data && !LNG.failed); } catch(e){ return false; }
+  try { return (!SVC.data && !SVC.failed) || (!CG.data && !CG.failed) || (!TIPS.data && !TIPS.failed) || (!LNG.data && !LNG.failed); } catch(e){ return false; }
 }
 function gsLoadContent(){
   try { if(!SVC.data && !SVC.failed && !SVC.loading) svcLoad(); } catch(e){}
+  try { if(!CG.data && !CG.failed && !CG.loading) cgLoad(); } catch(e){}
   try { if(!TIPS.data && !TIPS.failed && !TIPS.loading) tipsLoad(); } catch(e){}
   try { if(!LNG.data && !LNG.failed && !LNG.loading) lngLoad(); } catch(e){}
 }
@@ -3525,6 +3545,7 @@ function gsSignature(){
   return [data.jobs.length, data.housing.length, data.posts.length, data.news.length, data.world.length,
     shared('jobs'), shared('housing'),
     SVC.data ? ((SVC.data.countries || []).length) : 0,
+    CG.data ? ((CG.data.countries || []).length) : 0,
     TIPS.data ? ((TIPS.data.sections || []).length) : 0,
     LNG.data ? 1 : 0,
     gsLists().length].join('|');
@@ -3547,6 +3568,16 @@ function gsBuild(){
           .concat(svcArr(s.stages_ar), svcArr(s.steps_ar), svcArr(s.documents_ar), [svcTxt(s.fees_ar), svcTxt(s.timing_ar)])
           .filter(Boolean).join(' ');
         add('svc', svcTxt(s.id) || title, cn ? cn + ' — ' + title : title, body, cn, '', {v:'svc', c:svcTxt(c.code), id:svcTxt(s.id)});
+      });
+    });
+  } catch(e){}
+  /* 2b) دليل البلد: الإقامة والتأشيرة والفلوس وأول شهر */
+  try {
+    cgCountries().forEach(function(c){
+      const cn = cgTxt(c.name_ar);
+      cgTopics(c).forEach(function(t){
+        const body = [cgTxt(t.lead_ar)].concat(cgArr(t.points_ar), cgArr(t.steps_ar), cgArr(t.watch_ar)).filter(Boolean).join(' ');
+        add('cg', cgTxt(t.id), cn + ' — ' + cgTxt(t.title_ar), body, cn, '', {v:'cg', c:cgTxt(c.code), id:cgTxt(t.id)});
       });
     });
   } catch(e){}
@@ -3763,6 +3794,7 @@ function gsOpen(el){
       else { LNG.unit = ''; LNG.screen = 'list'; }
       navigate('lang'); return;
     }
+    if(v === 'cg'){ CG.country = el.c || ''; CG.topic = el.id || 'all'; navigate('cg'); return; }
     if(v === 'country'){ state.guideCountry = el.c || ''; navigate('country'); return; }
     if(v === 'first30'){ state.f30Country = el.c || ''; navigate('first30'); return; }
     if(v === 'scams'){ if(el.c) state.scamCountry = el.c; navigate('scams'); return; }
@@ -5048,7 +5080,7 @@ const EXT = window.EXT = {views:{}, forms:{}, actions:{}, changes:{}};
 const X = {docs:[], cposts:[], lists:[], prefs:{}, cities:{custom:[]}, notif:{enabled:false, last:{}}};
 window.GM_LISTS = function(){ return (X && X.lists) ? X.lists : []; };
 EXT.X = X;
-EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc','lang'];
+EXT.moreViews = ['prayer','docs','checklists','account','apps','scams','admin','services','svc','lang','cg'];
 const esc = escapeHtml;
 
 /* ---------- storage ---------- */
@@ -6343,7 +6375,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '131';
+window.GM_BUILD = '132';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -8106,6 +8138,141 @@ EXT.actions.x_svcCountry = function(el){ SVC.country = el.c || ''; SVC.open = ''
 EXT.actions.x_svcOpen = function(el){ SVC.open = el.id || ''; render(); window.scrollTo(0,0); };
 EXT.actions.x_svcBack = function(){ SVC.open = ''; render(); window.scrollTo(0,0); };
 EXT.actions.x_svcRetry = function(){ SVC.data = null; SVC.failed = false; render(); };
+/* ===================== دليل البلد: الإقامة والتأشيرة والفلوس وأول شهر ===================== */
+/* المحتوى كله في country-guide.json: إضافة دولة = إضافة بيانات، بدون تعديل الكود.
+   كل معلومة معاها مصدرها الرسمي (رابط https) وتاريخ الصفحة لو مكتوب عليها.
+   مفيش رقم أو مدة أو رسم من غير مصدر: اللي مش متأكد منه بيتشال بدل ما يتقدر. */
+const CG = {data:null, loading:false, failed:false, country:'', topic:'all'};
+function cgTxt(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+function cgArr(v){ return Array.isArray(v) ? v.map(cgTxt).filter(function(x){ return x; }) : []; }
+function cgEn(){ try { return (typeof gmEn === 'function') && gmEn(); } catch(e){ return false; } }
+/* 2026-12-13 -> ١٣ ديسمبر ٢٠٢٦ (وبالإنجليزي لو اللغة إنجليزي) */
+function cgDate(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if(!m) return '';
+  const en = cgEn();
+  const tbl = en ? ((typeof SVC_MONTHS_EN !== 'undefined') ? SVC_MONTHS_EN : null) : ((typeof SVC_MONTHS !== 'undefined') ? SVC_MONTHS : null);
+  const mm = (tbl && tbl[m[2]]) ? tbl[m[2]] : m[2];
+  return Number(m[3]) + ' ' + mm + ' ' + m[1];
+}
+async function cgLoad(){
+  if(CG.loading) return;
+  CG.loading = true;
+  try {
+    const r = await fetch('country-guide.json?v=' + (window.GM_BUILD || '90'), {cache:'no-cache'});
+    if(!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json();
+    if(!j || typeof j !== 'object' || !Array.isArray(j.countries)) throw new Error('bad shape');
+    CG.data = j; CG.failed = false;
+  } catch(e){
+    CG.failed = true;
+  } finally {
+    CG.loading = false;
+    if(state.view === 'cg') render();
+    try { if(state.view === 'search') gsRefresh(); } catch(e){}
+  }
+}
+function cgCountries(){
+  const cs = (CG.data && Array.isArray(CG.data.countries)) ? CG.data.countries : [];
+  return cs.filter(function(c){ return c && cgTxt(c.code) && cgTxt(c.name_ar) && cgArr(c.topics).length; });
+}
+function cgTopics(c){ return c ? (Array.isArray(c.topics) ? c.topics.filter(function(t){ return t && cgTxt(t.id) && cgTxt(t.title_ar); }) : []) : []; }
+function cgCurrent(){
+  const cs = cgCountries();
+  if(!cs.length) return null;
+  let c = cs.filter(function(x){ return x.code === CG.country; })[0];
+  if(!c){
+    const home = (data.profile && data.profile.country) || '';
+    c = cs.filter(function(x){ return x.name_ar === home; })[0] || cs[0];
+  }
+  CG.country = c.code;
+  return c;
+}
+function cgCountryName(c){
+  const ar = cgTxt(c && c.name_ar);
+  if(!cgEn()) return ar;
+  try { const n = new Intl.DisplayNames(['en'], {type:'region'}).of(cgTxt(c && c.code).toUpperCase()); return n || ar; } catch(e){ return ar; }
+}
+function cgHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
+function cgP(v){
+  const t = cgTxt(v);
+  return t ? '<p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : '';
+}
+function cgList(items, cls){
+  const xs = cgArr(items);
+  return xs.length ? '<ul class="' + cls + '" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+}
+function cgSteps(items){
+  const xs = cgArr(items);
+  return xs.length ? '<ol class="svc-steps" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(String(x).replace(/^\s*\d+\s*[.)\-]\s*/, '')) + '</li>'; }).join('') + '</ol>' : '';
+}
+function cgSources(t){
+  const xs = (t && Array.isArray(t.sources)) ? t.sources.filter(function(s){ return s && /^https:\/\//i.test(cgTxt(s.url)); }) : [];
+  if(!xs.length) return '';
+  return '<div class="cg-src"><p class="cg-src-h">' + T2('المصدر الرسمي', 'Official source') + '</p>'
+    + xs.map(function(s){
+        const d = cgDate(s.date);
+        return '<a class="cg-src-a" href="' + escapeHtml(cgTxt(s.url)) + '" target="_blank" rel="noopener noreferrer">'
+          + '<span class="cg-src-n" dir="rtl" data-no-i18n>' + escapeHtml(cgTxt(s.name_ar) || cgHost(s.url)) + '</span>'
+          + '<span class="cg-src-u"><span dir="ltr" style="unicode-bidi:isolate">' + escapeHtml(cgHost(s.url)) + '</span> ↗</span>'
+          + (d ? '<span class="cg-src-d">' + T2('الصفحة آخر تحديث: ', 'Page last updated: ') + escapeHtml(d) + '</span>' : '')
+          + '</a>';
+      }).join('') + '</div>';
+}
+function cgTopicCard(t){
+  return '<div class="card cg-topic">'
+    + '<div class="cg-topic-h">' + ic(cgTxt(t.icon) || 'docs') + '<h2>' + T2(cgTxt(t.title_ar), cgTxt(t.title_en) || cgTxt(t.title_ar)) + '</h2></div>'
+    + cgP(t.lead_ar)
+    + cgList(t.points_ar, 'svc-stages')
+    + cgSteps(t.steps_ar)
+    + (cgArr(t.watch_ar).length ? '<div class="card svc-note cg-watch"><h3>' + T2('خد بالك', 'Watch out') + '</h3>' + cgList(t.watch_ar, 'svc-stages') + '</div>' : '')
+    + cgSources(t)
+    + '</div>';
+}
+EXT.views.cg = function(){
+  if(!CG.data && !CG.failed){
+    if(!CG.loading) cgLoad();
+    return '<div class="container"><h1>' + T2('دليل البلد', 'Country guide') + '</h1><div class="empty">' + T2('جارٍ تحميل الدليل…', 'Loading the guide…') + '</div></div>';
+  }
+  if(CG.failed){
+    return '<div class="container"><h1>' + T2('دليل البلد', 'Country guide') + '</h1>'
+      + '<div class="empty">' + T2('تعذّر تحميل الدليل. اتأكد من الاتصال وجرّب تاني.', 'Could not load the guide. Check your connection and try again.')
+      + '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" data-action="x_cgRetry">' + T2('إعادة المحاولة', 'Try again') + '</button></div></div></div>';
+  }
+  const cs = cgCountries();
+  const cur = cgCurrent();
+  if(!cur){
+    return '<div class="container"><h1>' + T2('دليل البلد', 'Country guide') + '</h1>'
+      + '<div class="empty">' + T2('مفيش دول منشورة لسه.', 'No countries published yet.') + '</div></div>';
+  }
+  const topics = cgTopics(cur);
+  const shown = (CG.topic && CG.topic !== 'all') ? topics.filter(function(t){ return cgTxt(t.id) === CG.topic; }) : topics;
+  const notice = cgEn() ? cgTxt(CG.data.notice_en) : cgTxt(CG.data.notice_ar);
+  const rev = cgDate(cur.reviewed || CG.data.reviewed);
+  const head = '<h1>' + T2('دليل البلد', 'Country guide') + '</h1>'
+    + '<p class="muted">' + T2('اختار الدولة، وهتلاقي الإقامة والتأشيرة وتحويل الفلوس وأول شهر في مكان واحد، وكل معلومة بمصدرها الرسمي.', 'Pick a country: residence, visa, sending money and your first month in one place, each fact with its official source.') + '</p>'
+    + (notice ? ('<div class="demo-banner"' + (cgEn() ? '' : ' dir="rtl" data-no-i18n') + '>' + escapeHtml(notice) + '</div>') : '');
+  const countryChips = '<div class="chips wrap">' + cs.map(function(c){
+      return '<button type="button" class="' + (c.code === cur.code ? 'active' : '') + '" data-action="x_cgCountry" data-c="' + escapeHtml(cgTxt(c.code)) + '">' + escapeHtml(cgCountryName(c)) + '</button>';
+    }).join('') + '</div>';
+  const topicChips = '<div class="chips wrap cg-tchips">'
+    + '<button type="button" class="' + (CG.topic === 'all' ? 'active' : '') + '" data-action="x_cgTopic" data-t="all">' + T2('الكل', 'All') + '</button>'
+    + topics.map(function(t){
+        return '<button type="button" class="' + (CG.topic === cgTxt(t.id) ? 'active' : '') + '" data-action="x_cgTopic" data-t="' + escapeHtml(cgTxt(t.id)) + '">' + T2(cgTxt(t.title_ar), cgTxt(t.title_en) || cgTxt(t.title_ar)) + '</button>';
+      }).join('') + '</div>';
+  const intro = '<div class="card cg-intro"><div class="cg-intro-h"><b>' + escapeHtml(cgCountryName(cur)) + '</b>'
+    + (rev ? '<span class="svc-rev">' + T2('آخر تحديث: ', 'Last updated: ') + escapeHtml(rev) + '</span>' : '') + '</div>'
+    + (cgTxt(cur.intro_ar) ? '<p dir="rtl" data-no-i18n style="margin:8px 0 0">' + escapeHtml(cgTxt(cur.intro_ar)) + '</p>' : '') + '</div>';
+  const enNote = cgEn() ? '<p class="muted small" dir="ltr" style="text-align:start">' + T2('', 'The guide text is in Arabic for now. The official links are in the country\'s own language.') + '</p>' : '';
+  return '<div class="container">' + head + countryChips + intro + topicChips + enNote
+    + (shown.length ? shown.map(cgTopicCard).join('') : '<div class="empty">' + T2('مفيش محتوى للقسم ده.', 'Nothing here yet.') + '</div>')
+    + '<p class="muted small">' + T2('الدليل بيغطي ' + cs.length + ' دول دلوقتي، والباقي بيتضاف بعد مراجعة مصادره الرسمية.', 'The guide covers ' + cs.length + ' countries so far; the rest are added after their official sources are reviewed.') + '</p>'
+    + '</div>';
+};
+EXT.actions.x_cgCountry = function(el){ CG.country = el.c || ''; CG.topic = 'all'; render(); window.scrollTo(0,0); };
+EXT.actions.x_cgTopic = function(el){ CG.topic = el.t || 'all'; render(); };
+EXT.actions.x_cgRetry = function(){ CG.data = null; CG.failed = false; render(); };
+
 /* ===================== تعلّم اللغة ===================== */
 /* المحتوى كله في language-content.json: إضافة لغة أو وحدة = إضافة بيانات، بدون تعديل الكود.
    الحقول: courses[].code/name_ar/speech/levels[].code,title_ar,units[].id,title_ar,goal_ar,

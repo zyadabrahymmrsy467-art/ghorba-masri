@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-13",
+  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
+  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
+  "countries": [
+    {
+      "code": "DE",
+      "name_ar": "ألمانيا",
+      "name_en": "Germany",
+      "reviewed": "2026-12-13",
+      "intro_ar": "ألمانيا أكبر سوق شغل في التطبيق. الأوراق هنا بتتقسم لمحطتين: فيزا من السفارة قبل السفر، وتصريح إقامة من مكتب الأجانب بعد الوصول.",
+      "topics": [
+        {
+          "id": "residence",
+          "icon": "idcard",
+          "title_ar": "الإقامة",
+          "title_en": "Residence",
+          "lead_ar": "الإقامة في ألمانيا اسمها تصريح إقامة (Aufenthaltstitel)، وبتطلع من مكتب الأجانب (Ausländerbehörde) في المدينة اللي بتسكن فيها، بعد ما تدخل بفيزا.",
+          "points_ar": [
+            "الطرق الأساسية للشغل: الكارت الأزرق الأوروبي (EU Blue Card) لأصحاب المؤهلات العالية، وتأشيرة العمالة المؤهلة (لازم مؤهل معترف بيه في ألمانيا + عرض شغل)، وتأشيرة الباحثين، وتأشيرة أصحاب الخبرة الكبيرة.",
+            "لو معندكش عرض شغل: كارت الفرص (Chancenkarte) بتدخل بيه تدور على شغل جوه ألمانيا، وبيتصدر أول مرة لمدة سنة على الأكثر.",
+            "الكارت الأزرق بيتصدر ٤ سنين. لو عقدك أقل من كده، بيتصدر لمدة العقد + ٣ شهور. لازم عقد أو عرض شغل ٦ شهور على الأقل، والتجديد ممكن لو الشروط لسه متوفرة.",
+            "أول ١٢ شهر في الكارت الأزرق، مكتب الأجانب يقدر يعترض على تغيير صاحب العمل وياخد لحد ٣٠ يوم يراجع.",
+            "الإقامة الدائمة (Niederlassungserlaubnis): لأصحاب الكارت الأزرق بعد ٢٧ شهر شغل بيه، أو ٢١ شهر لو ألمانيتك كويسة.",
+            "رسوم طلب الإقامة الدائمة لحد حوالي ١٥٠ يورو، وبتتدفع وقت التقديم، والمبلغ النهائي بيحدده مكتب الأجانب."
+          ],
+          "watch_ar": [
+            "كل مدينة ليها مواعيدها وورقها، فخد الموعد بدري.",
+            "الفيزا والتأشيرة بتخلص، وطلب التجديد لازم يتقدم قبل الانتهاء، مش بعده."
+          ],
+          "sources": [
+            {"name_ar": "Make it in Germany — أنواع التأشيرات والإقامة (بوابة الحكومة الاتحادية)", "url": "https://www.make-it-in-germany.com/en/visa-residence/types"},
+            {"name_ar": "BAMF — الكارت الأزرق الأوروبي", "url": "https://www.bamf.de/DE/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Migrathek/BlaueKarteEU/blauekarteeu-node.html", "date": "2023-11-18"},
+            {"name_ar": "Service Berlin — الإقامة الدائمة لحاملي الكارت الأزرق", "url": "https://service.berlin.de/dienstleistung/326556/"},
+            {"name_ar": "Make it in Germany — الإقامة الدائمة", "url": "https://www.make-it-in-germany.com/en/arriving-living/long-term/settlement-permit"}
+          ]
+        },
+        {
+          "id": "visa",
+          "icon": "docs",
+          "title_ar": "التأشيرة",
+          "title_en": "Visa",
+          "lead_ar": "اللي رايح يشتغل محتاج فيزا وطنية (لإقامة أطول من ٩٠ يوم) من السفارة الألمانية في بلده، مش فيزا شنغن.",
+          "points_ar": [
+            "رسوم الفيزا الوطنية ٧٥ يورو، والشنغن ٩٠ يورو، والرسوم مش بترجع لو الطلب اترفض.",
+            "معالجة الفيزا الوطنية بتاخد شهور في بعض الأغراض، فالمواعيد والتذاكر تتظبط بعد الموافقة.",
+            "كارت الفرص (Chancenkarte): إما مؤهل معترف بيه في ألمانيا، أو ٦ نقاط على الأقل في نظام النقاط (لغة ألمانية أو إنجليزي، السن، خبرة، إقامة سابقة في ألمانيا، شريك مؤهل).",
+            "لازم تثبت إنك تقدر تعيش نفسك: حساب مغلق بمبلغ ١٠٩١ يورو صافي في الشهر (مبلغ ٢٠٢٦)، أو تعهد بالتزام.",
+            "وأنت على كارت الفرص، مسموح تشتغل شغل جانبي لحد ٢٠ ساعة في الأسبوع، وتجربة شغل عند صاحب عمل لمدة أسبوعين على الأكثر.",
+            "من مصر: السفارة الألمانية في القاهرة بتطلب المستندات من نسختين، والأوراق العربية مترجمة لألماني من مترجم معتمد عندهم، وصورة شخصية بالمواصفات البيومترية، ونموذج الطلب والإقرار موقعين.",
+            "بعد الوصول، طلب تصريح الإقامة بيتقدم قبل ما الفيزا تخلص."
+          ],
+          "watch_ar": [
+            "قايمة الورق بتتحدث، والقايمة النهائية هي اللي على صفحة السفارة الألمانية في القاهرة.",
+            "أي بيانات غلط أو مستندات مزورة معناها رفض، وممكن تتسجل في قاعدة بيانات شنغن."
+          ],
+          "sources": [
+            {"name_ar": "وزارة الخارجية الألمانية — التأشيرات والرسوم ومدة المعالجة", "url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870", "date": "2026-06-16"},
+            {"name_ar": "Make it in Germany — كارت الفرص (بالألماني، بالنقاط والمبلغ)", "url": "https://www.make-it-in-germany.com/de/visum-anerkennung/chancenkarte/jobsuche"},
+            {"name_ar": "Make it in Germany — كارت الفرص", "url": "https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card"},
+            {"name_ar": "السفارة الألمانية في القاهرة — المستندات المطلوبة (بالعربي)", "url": "https://kairo.diplo.de/eg-ar/service/05-visaeinreise/1587302-1587302"}
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "banknote",
+          "title_ar": "تحويل الفلوس",
+          "title_en": "Sending money",
+          "lead_ar": "ألمانيا جوه منطقة اليورو، ففيه قواعد أوروبية بتحميك في التحويلات الأوروبية وبتوريك تكلفة تحويل العملة.",
+          "points_ar": [
+            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
+            "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
+            "قبل أي تحويل أو دفع بكارت بعملة تانية، البنك لازم يقولك نسبة هامش تحويل العملة كام في المية فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
+            "البنوك في ألمانيا بتحط رسوم مختلفة على الحساب وعلى التحويلات بره أوروبا، فقارن قبل ما تفتح حساب.",
+            "الطريقة العملية: اسأل عن المبلغ اللي هيوصل للمستلم بالجنيه، مش عن العمولة بس."
+          ],
+          "watch_ar": [
+            "الحماية الأوروبية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
+          ],
+          "sources": [
+            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"},
+            {"name_ar": "Make it in Germany — فتح حساب بنكي ورسوم التحويل بره أوروبا", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/"}
+          ]
+        },
+        {
+          "id": "first",
+          "icon": "checklist",
+          "title_ar": "أول شهر",
+          "title_en": "First month",
+          "lead_ar": "أول أسبوعين في ألمانيا فيهم ٣ حاجات ملهاش بديل: تسجيل العنوان، التأمين الصحي، والحساب البنكي.",
+          "steps_ar": [
+            "سجّل عنوانك (Anmeldung) في مكتب البلدية خلال أسبوعين من وصولك. شهادة التسجيل دي بتتطلب في كل حاجة بعد كده.",
+            "افتح حساب بنكي: باسبور ساري + تصريح إقامة + شهادة التسجيل + قسيمة راتب حسب نوع الحساب.",
+            "أمّن نفسك صحيًا من أول يوم: تأمين سفر من بلدك للفترة لحد ما شغلك يبدأ، وبعدها التأمين القانوني بيتخصم من الراتب.",
+            "رقمك الضريبي (Steuer-ID) ١١ رقم وثابت مدى الحياة وبيوصلك بالبريد. لو ضاع، بتطلبه من مكتب الضرائب المركزي (BZSt) بنموذج، وبيتبعت بالبريد بس.",
+            "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، فخد معاك باسبورك أو إقامتك."
+          ],
+          "watch_ar": [
+            "تدبير سكن في المدن الكبيرة بياخد وقت، والسكن المؤقت (شقة مفروشة أو هوستل) غالبًا مش بيتسجل عنوان، فدوّر على عقد إيجار قبل ميعاد التسجيل."
+          ],
+          "sources": [
+            {"name_ar": "Make it in Germany — السكن وتسجيل العنوان خلال أسبوعين", "url": "https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration"},
+            {"name_ar": "Make it in Germany — الحساب البنكي", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/"},
+            {"name_ar": "Make it in Germany — التأمين الصحي", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/health-insurance"},
+            {"name_ar": "BZSt — الرقم الضريبي (Steuer-ID)", "url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html"},
+            {"name_ar": "Bundesnetzagentur — تسجيل خطوط الموبايل المدفوعة مقدمًا", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/OeffentlicheSicherheit/IdentverfahrenPrepaid/artikel.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AU",
+      "name_ar": "أستراليا",
+      "name_en": "Australia",
+      "reviewed": "2026-12-13",
+      "intro_ar": "أستراليا نظام نقاط وتوظيف من صاحب عمل، والفرق بين إقامة مؤقتة ودائمة هو أهم حاجة تفهمها من الأول.",
+      "topics": [
+        {
+          "id": "visa",
+          "icon": "docs",
+          "title_ar": "التأشيرة",
+          "title_en": "Visa",
+          "lead_ar": "الفيزات اللي بتهم اللي رايح يشتغل في أستراليا، وكل واحدة ليها شرط مختلف.",
+          "points_ar": [
+            "482 Skills in Demand: فيزا مؤقتة برعاية صاحب عمل، لازم صاحب عمل معتمد وترشيح ليك، ومدتها لحد ٤ سنين (٥ لحاملي باسبور هونج كونج) ومفيش حد أقصى للسن. فيها ٣ مسارات: Core Skills، Specialist Skills، وLabour agreement.",
+            "189 Skilled Independent: إقامة دائمة من أول يوم، بنظام نقاط، من غير راعي ولا ترشيح ولاية. لازم تعمل Expression of Interest وتوصلك دعوة قبل ما تقدم.",
+            "190 Skilled Nominated: إقامة دائمة بترشيح من حكومة ولاية أو إقليم.",
+            "491 Skilled Work Regional: فيزا مؤقتة لمناطق إقليمية محددة، وطريقها للإقامة الدائمة فيزا 191.",
+            "417 Working Holiday: من ١٨ لـ٣٠ سنة (٣٥ لبعض الجنسيات)، باسبور من دولة مؤهلة، ومن غير أطفال معالين. متوسط المعالجة حوالي ٣ شهور."
+          ],
+          "watch_ar": [
+            "متجزمش تذاكر ولا تسب شغلك قبل ما الفيزا تتوافق. الوزارة بتقول كده بنفسها على صفحة 417."
+          ],
+          "sources": [
+            {"name_ar": "وزارة الداخلية الأسترالية — فيزا 482", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482", "date": "2026-11-02"},
+            {"name_ar": "Smart Move Australia (حكومي) — مسارات فيزا 482", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa"},
+            {"name_ar": "Smart Move Australia — فيزا 189", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-independent-visa"},
+            {"name_ar": "Smart Move Australia — فيزا 190", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-nominated-visa"},
+            {"name_ar": "Smart Move Australia — فيزا 491", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa"},
+            {"name_ar": "وزارة الداخلية — فيزا 417 وركينج هوليدي", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417", "date": "2024-12-09"}
+          ]
+        },
+        {
+          "id": "residence",
+          "icon": "idcard",
+          "title_ar": "الإقامة",
+          "title_en": "Residence",
+          "lead_ar": "في أستراليا الفرق المهم بين إقامة مؤقتة وإقامة دائمة، وحق السفر مش دايمًا بيفضل معاك.",
+          "points_ar": [
+            "الإقامة الدائمة نفسها مش بتخلص، بس حق السفر بيها (travel facility) ليه مدة.",
+            "لو خرجت من أستراليا بعد ما حق السفر خلص، مش هتقدر ترجع كمقيم دائم إلا بفيزا Resident Return (155/157).",
+            "الـRRV بيدي حق سفر لحد ٥ سنين حسب حالتك، وتقدر تدخل وتخرج براحتك طول ما هو ساري. اللي في أستراليا مش محتاج يقدم عليها إلا لو عايز يسافر ويرجع.",
+            "482 مؤقتة، وطريقها للإقامة الدائمة بيكون عن طريق صاحب العمل (186) لو الشروط اتوفرت.",
+            "491 مؤقتة، وبعد ٣ سنين إقامة وعمل في المنطقة الإقليمية بتبقى مؤهلة لفيزا 191."
+          ],
+          "watch_ar": [
+            "قوانين الهجرة بتتغير كل سنة، والفيزا اللي تناسبك بتتوقف على سنك ومهنتك ومستوى إنجليزيتك."
+          ],
+          "sources": [
+            {"name_ar": "وزارة الداخلية — فيزا Resident Return 155/157", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/resident-return-visa-155-157", "date": "2026-11-05"},
+            {"name_ar": "Smart Move Australia — فيزا 491 وطريق 191", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa"},
+            {"name_ar": "Smart Move Australia — فيزا 482", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa"}
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "banknote",
+          "title_ar": "تحويل الفلوس",
+          "title_en": "Sending money",
+          "lead_ar": "مفيش سعر ثابت، واللي بيفرق فعلًا هو المبلغ اللي المستلم بياخده، مش العمولة اللي انت بتدفعها.",
+          "points_ar": [
+            "تقدر تحوّل عن طريق بنك (شبكة SWIFT) أو شركة تحويل أموال.",
+            "قارن بنفس المبلغ لنفس البلد: شركة بعمولة قليلة ممكن تديك سعر صرف أسوأ، فالتحويل يطلع أغلى في الآخر.",
+            "اسأل ٦ أسئلة: سعر الصرف كام وهل مضمون؟ فيه رسوم على المستلم؟ التحويل بياخد دقايق ولا أيام؟ فيه حد أدنى أو أقصى؟ المستلم هيستلم إزاي (حساب، كاش، محفظة موبايل)؟",
+            "مش كل الشركات بتحوّل لكل الدول، فاتأكد الأول.",
+            "فيه مقارنات مجانية: World Bank Remittance Prices Worldwide وSaverAsia."
+          ],
+          "watch_ar": [
+            "استخدم شركة مسجلة ورسمية، وخد بالك من أي عرض بسعر صرف أحسن من السوق بكتير."
+          ],
+          "sources": [
+            {"name_ar": "Moneysmart (هيئة الأوراق المالية الأسترالية ASIC) — التحويل للخارج", "url": "https://moneysmart.gov.au/banking/sending-money-overseas", "date": "2026-12-09"},
+            {"name_ar": "Moneysmart — البنوك والحسابات", "url": "https://moneysmart.gov.au/banking", "date": "2026-11-19"}
+          ]
+        },
+        {
+          "id": "first",
+          "icon": "checklist",
+          "title_ar": "أول شهر",
+          "title_en": "First month",
+          "lead_ar": "أول شهر في أستراليا: حساب بنكي، رقم ضريبي، وتأمين صحي، وسكن.",
+          "steps_ar": [
+            "افتح حساب بنكي في أول ٦ أسابيع من وصولك: الباسبور لوحده كافي كإثبات هوية. بعد ٦ أسابيع لازم إثباتين واحد فيهم بصورة أو توقيع.",
+            "طلع رقم ضريبي (TFN): مجاني، وتقدم أونلاين لو معاك فيزا بحق العمل، وبيوصلك في حدود ٢٨ يوم.",
+            "لو إقامتك دائمة، سجّل في Medicare أونلاين من myGov بالباسبور أو ImmiCard وتفاصيل الفيزا، والكارت بيوصل بالبريد.",
+            "السكن: شوف أكتر من موقع، واحضر المعاينة بنفسك قبل التوقيع، واقرا شروط العقد وحقوقك وواجباتك.",
+            "الصحة والمواصلات والفلوس: وزارة الداخلية عندها صفحات تجميعية رسمية للمواضيع دي."
+          ],
+          "watch_ar": [
+            "قواعد الإيجار والمواصلات بتختلف من ولاية لولاية."
+          ],
+          "sources": [
+            {"name_ar": "وزارة الداخلية — إدارة فلوسك وحساب البنك في أول ٦ أسابيع", "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/managing-your-finances"},
+            {"name_ar": "مكتب الضرائب الأسترالي ATO — الرقم الضريبي للمهاجرين", "url": "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application", "date": "2026-06-22"},
+            {"name_ar": "Services Australia — التسجيل في Medicare للمقيم الدائم", "url": "https://www.servicesaustralia.gov.au/enrolling-medicare-if-youre-australian-permanent-resident?context=60092"},
+            {"name_ar": "وزارة الداخلية — السكن", "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/housing"}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BE",
+      "name_ar": "بلجيكا",
+      "name_en": "Belgium",
+      "reviewed": "2026-12-13",
+      "intro_ar": "الشغل في بلجيكا بيبدأ بتصريح موحد بيدمج تصريح العمل والإقامة، وبيتعمل من صاحب العمل مش منك.",
+      "topics": [
+        {
+          "id": "visa",
+          "icon": "docs",
+          "title_ar": "التأشيرة",
+          "title_en": "Visa",
+          "lead_ar": "الشغل أكتر من ٩٠ يوم = تصريح موحد (Single Permit) بيدمج تصريح العمل والإقامة، وبعدها فيزا D.",
+          "points_ar": [
+            "الطلب بيعمله صاحب العمل البلجيكي من الشباك الواحد (one-stop counter)، والملف بيروح للإقليم اللي فيه مكان شغلك.",
+            "الإقليم ومصلحة الهجرة (Immigration Office) بيدرسوا الطلب مع بعض، ولو اتوافق مصلحة الهجرة بتصدر التصريح الموحد.",
+            "بعد كده بتقدم على فيزا D (إقامة طويلة) من السفارة البلجيكية في بلدك.",
+            "رسوم فيزا الإقامة الطويلة من ١ يوليو ٢٠٢٦ بقت ٢٥٠ يورو.",
+            "من الوثائق اللي السفارات بتطلبها عادة: شهادة طبية (اختبار دم وأشعة صدر للسل)، وفيش وتشبيه موثق، وإثبات دفع الرسوم. القايمة النهائية من سفارة بلجيكا في القاهرة.",
+            "فيه حالات لسه بالنظام القديم (تصريح عمل B) زي الأوبر إير والشغل أقل من ٩٠ يوم."
+          ],
+          "watch_ar": [
+            "الرسوم والشروط اتغيرت أكتر من مرة، راجع صفحة السفارة قبل الدفع.",
+            "مين اللي بيطلب إيه؟ صاحب العمل بيطلب تصريح العمل، وانت بتطلب الفيزا."
+          ],
+          "sources": [
+            {"name_ar": "مصلحة الهجرة البلجيكية IBZ — التصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit"},
+            {"name_ar": "IBZ — الشغل في بلجيكا", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work"},
+            {"name_ar": "السفارة البلجيكية في القاهرة — رسوم فيزا الإقامة الطويلة ٢٥٠ يورو من ١ يوليو ٢٠٢٦", "url": "https://egypt.diplomatie.belgium.be/fr/visa-pour-la-belgique/travailler-en-belgique"},
+            {"name_ar": "وزارة الخارجية البلجيكية — مراحل فيزا العمل (٣ مراحل)", "url": "https://australia.diplomatie.belgium.be/en/travel-belgium/visa-belgium/single-permit-and-work-visa", "date": "2023-06-15"}
+          ]
+        },
+        {
+          "id": "residence",
+          "icon": "idcard",
+          "title_ar": "الإقامة",
+          "title_en": "Residence",
+          "lead_ar": "التصريح الموحد بيخليك تقعد وتشتغل، وبيتجدد من البلدية اللي ساكن فيها.",
+          "points_ar": [
+            "الطلب الأول: صاحب العمل بيطلب تصريح العمل من الإقليم، وانت بتطلب الإقامة من السفارة (فيزا D)، ولو انت أصلًا في بلجيكا بتقدم للبلدية.",
+            "سجّل نفسك في البلدية خلال ٨ أيام عمل من وصولك، وبيتسجل اسمك في السجل الوطني، ولازم يكون ليك عنوان إقامة فعلي.",
+            "التجديد: الطلب بيتقدم للبلدية بين ٦٠ و٣٠ يوم قبل انتهاء الكارت، ومعاه إثبات إنك لسه مستوفي شروط الإقامة.",
+            "التأمين الصحي: في أول طلب ممكن صاحب العمل يتعهد إنه يضمك لصندوق تأمين (mutualité) لما توصل. في التجديد لازم شهادة عضوية من الصندوق أو عقد تأمين خاص.",
+            "تصريح العمل بتطلبه من الإقليم المختص: فلاندرز، بروكسل، والونيا، أو الجالية الألمانية، وكل واحد ليه شروطه."
+          ],
+          "watch_ar": [
+            "شروط كل إقليم مختلفة، والبلديات بتاخد أسابيع، فابدأ بدري."
+          ],
+          "sources": [
+            {"name_ar": "IBZ — التصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit"},
+            {"name_ar": "IBZ — التأمين الصحي للتصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit"},
+            {"name_ar": "IBZ — تمديد وتجديد الإقامة (بين ٦٠ و٣٠ يوم قبل الانتهاء)", "url": "https://dofi.ibz.be/en/themes/faq/extending-visa-or-residence-permit"},
+            {"name_ar": "Belgium.be — الانتقال لبلجيكا والتسجيل في البلدية خلال ٨ أيام", "url": "https://www.belgium.be/en/housing/moving_to_belgium"}
+          ]
+        },
+        {
+          "id": "money",
+          "icon": "banknote",
+          "title_ar": "تحويل الفلوس",
+          "title_en": "Sending money",
+          "lead_ar": "بلجيكا في منطقة اليورو، فقواعد الاتحاد الأوروبي هي اللي بتحمي تحويلاتك، وفيه حق قانوني في حساب بنكي أساسي.",
+          "points_ar": [
+            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
+            "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
+            "قبل أي دفع بعملة تانية، البنك لازم يوضح نسبة هامش تحويل العملة فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
+            "من حقك حساب بنكي أساسي (basic banking service): البنوك ملزمة تفتحلك حساب جاري بالخدمات الأساسية، بس ده مش معناه إنه مجاني.",
+            "البنك المركزي البلجيكي هو المسؤول عن أنظمة الدفع والتسوية في البلد."
+          ],
+          "watch_ar": [
+            "الحماية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
+          ],
+          "sources": [
+            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"},
+            {"name_ar": "وزارة الاقتصاد البلجيكية — حق الحساب البنكي الأساسي", "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service"},
+            {"name_ar": "البنك المركزي البلجيكي — أنظمة الدفع", "url": "https://www.nbb.be/en/payment-systems"}
+          ]
+        },
+        {
+          "id": "first",
+          "icon": "checklist",
+          "title_ar": "أول شهر",
+          "title_en": "First month",
+          "lead_ar": "أول شهر في بلجيكا: تسجيل البلدية، حساب بنكي، صندوق تأمين صحي، وخط موبايل مسجل.",
+          "steps_ar": [
+            "سجّل في البلدية خلال ٨ أيام عمل من وصولك، وخد معاك عقد الإيجار وإثبات العنوان.",
+            "افتح حساب بنكي: من حقك حساب أساسي، وقارن الرسوم بين البنوك.",
+            "انضم لصندوق تأمين صحي (mutualité): مطلوب للتصريح الموحد، وفي التجديد لازم شهادة عضوية.",
+            "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، وممكن يتسجل وقت الشراء أو بعدها من موقع المشغل.",
+            "المواصلات: اشتراك المدينة من شركة النقل المحلية."
+          ],
+          "watch_ar": [
+            "من غير تسجيل في البلدية مفيش أوراق تانية بتكمل، فخليه أول خطوة."
+          ],
+          "sources": [
+            {"name_ar": "Belgium.be — التسجيل في البلدية خلال ٨ أيام", "url": "https://www.belgium.be/en/housing/moving_to_belgium"},
+            {"name_ar": "وزارة الاقتصاد البلجيكية — الحساب البنكي الأساسي", "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service"},
+            {"name_ar": "IBZ — التأمين الصحي للتصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit"},
+            {"name_ar": "BIPT (هيئة الاتصالات البلجيكية) — تسجيل الخطوط المدفوعة مقدمًا", "url": "https://bipt.be/consumers/telephone-internet-tv/consumer-protection/prepaid-cards"}
+          ]
+        }
+      ]
+    }
+  ]
+}
