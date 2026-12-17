@@ -26,6 +26,149 @@ function decode(s){
 }
 function cut(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
 
+/* Validate the complete RSS XML document before extracting items. This rejects, among other things,
+   HTML/script bytes appended after </rss>, which the item regex alone would silently accept. */
+function validateRssXml(xml){
+  let i = xml.charCodeAt(0) === 0xfeff ? 1 : 0, roots = 0, rootName = '';
+  const stack = [], rootChildren = new Set();
+  const fail = message => { throw new Error('invalid RSS XML: ' + message); };
+  const validChar = cp => cp === 0x9 || cp === 0xa || cp === 0xd || (cp >= 0x20 && cp <= 0xd7ff) || (cp >= 0xe000 && cp <= 0xfffd) || (cp >= 0x10000 && cp <= 0x10ffff);
+  const checkCharsAndEntities = value => {
+    for(let p = 0; p < value.length; p++){
+      const cp = value.codePointAt(p);
+      if(!validChar(cp)) fail('invalid XML character');
+      if(cp > 0xffff) p++;
+      if(value[p] === '&'){
+        const semi = value.indexOf(';', p + 1);
+        if(semi < 0) fail('unterminated entity reference');
+        const entity = value.slice(p + 1, semi);
+        if(!/^(amp|lt|gt|apos|quot|#\d+|#x[0-9a-fA-F]+)$/.test(entity)) fail('unknown entity reference');
+        if(entity[0] === '#'){
+          const n = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : parseInt(entity.slice(1), 10);
+          if(!Number.isFinite(n) || !validChar(n)) fail('invalid numeric character reference');
+        }
+        p = semi;
+      }
+    }
+  };
+  const namePattern = /^[A-Za-z_:][A-Za-z0-9_.:-]*/;
+  while(i < xml.length){
+    if(xml[i] !== '<'){
+      const end = xml.indexOf('<', i);
+      const next = end < 0 ? xml.length : end;
+      const text = xml.slice(i, next);
+      if(stack.length === 0 && /[^\t\r\n ]/.test(text)) fail('text outside the document element');
+      if(text.includes(']]>')) fail('CDATA terminator in text');
+      checkCharsAndEntities(text);
+      i = next;
+      continue;
+    }
+    if(xml.startsWith('<!--', i)){
+      const end = xml.indexOf('-->', i + 4);
+      if(end < 0) fail('unterminated comment');
+      if(xml.slice(i + 4, end).includes('--')) fail('double hyphen inside comment');
+      i = end + 3;
+      continue;
+    }
+    if(xml.startsWith('<![CDATA[', i)){
+      if(stack.length === 0) fail('CDATA outside the document element');
+      const end = xml.indexOf(']]>', i + 9);
+      if(end < 0) fail('unterminated CDATA section');
+      const cdata = xml.slice(i + 9, end);
+      for(let p = 0; p < cdata.length; p++){
+        const cp = cdata.codePointAt(p);
+        if(!validChar(cp)) fail('invalid XML character in CDATA');
+        if(cp > 0xffff) p++;
+      }
+      i = end + 3;
+      continue;
+    }
+    if(xml.startsWith('<?', i)){
+      const end = xml.indexOf('?>', i + 2);
+      if(end < 0) fail('unterminated processing instruction');
+      i = end + 2;
+      continue;
+    }
+    if(xml.startsWith('<!DOCTYPE', i)) fail('DOCTYPE is not supported in RSS feeds');
+    if(xml.startsWith('<!', i)) fail('unsupported markup declaration');
+
+    let end = i + 1, quote = '';
+    for(; end < xml.length; end++){
+      const c = xml[end];
+      if(quote){ if(c === quote) quote = ''; }
+      else if(c === '"' || c === "'") quote = c;
+      else if(c === '>') break;
+    }
+    if(end >= xml.length) fail('unterminated tag');
+    let raw = xml.slice(i + 1, end);
+    if(raw[0] === '/'){
+      const closing = raw.slice(1).trim();
+      if(!namePattern.test(closing) || closing.match(namePattern)[0] !== closing) fail('malformed closing tag');
+      const expected = stack.pop();
+      if(expected !== closing) fail('mismatched closing tag');
+    }else{
+      const selfClosing = /\/\s*$/.test(raw);
+      if(selfClosing) raw = raw.replace(/\/\s*$/, '');
+      const match = namePattern.exec(raw);
+      if(!match) fail('malformed opening tag');
+      const name = match[0];
+      let attrs = raw.slice(name.length);
+      const seen = new Set();
+      while(attrs.length){
+        const ws = /^[\t\r\n ]+/.exec(attrs);
+        if(!ws) fail('missing whitespace before attribute');
+        attrs = attrs.slice(ws[0].length);
+        if(!attrs) break;
+        const am = namePattern.exec(attrs);
+        if(!am) fail('malformed attribute name');
+        const attr = am[0];
+        if(seen.has(attr)) fail('duplicate attribute');
+        seen.add(attr);
+        attrs = attrs.slice(attr.length).replace(/^[\t\r\n ]+/, '');
+        if(attrs[0] !== '=') fail('attribute missing equals sign');
+        attrs = attrs.slice(1).replace(/^[\t\r\n ]+/, '');
+        const q = attrs[0];
+        if(q !== '"' && q !== "'") fail('attribute value is not quoted');
+        const close = attrs.indexOf(q, 1);
+        if(close < 0) fail('unterminated attribute value');
+        const value = attrs.slice(1, close);
+        if(value.includes('<')) fail('less-than sign inside attribute');
+        checkCharsAndEntities(value);
+        attrs = attrs.slice(close + 1);
+      }
+      if(stack.length === 0){
+        if(roots++) fail('more than one document element');
+        rootName = name;
+      }else if(stack.length === 1) rootChildren.add(name);
+      if(!selfClosing) stack.push(name);
+    }
+    i = end + 1;
+  }
+  if(stack.length) fail('unclosed element');
+  if(roots !== 1 || rootName !== 'rss') fail('expected one rss document element');
+  if(!rootChildren.has('channel')) fail('rss document has no channel element');
+}
+
+/* Retry news reads only. A transport error or malformed XML gets up to two delayed retries. */
+async function getNewsFeed(f){
+  const delays = [2000, 4000];
+  let lastError;
+  for(let attempt = 1; attempt <= 3; attempt++){
+    try{
+      const xml = await getText(f.url);
+      validateRssXml(xml);
+      return parseRss(xml, f.source);
+    }catch(e){
+      lastError = e;
+      if(attempt === 3) break;
+      const wait = delays[attempt - 1];
+      console.log('  news retry', attempt + 1, '/ 3 for', f.url, 'after', Math.round(wait / 1000), 's:', String(e.message || e));
+      await new Promise(resolve => setTimeout(resolve, wait));
+    }
+  }
+  throw new Error('failed after 3 attempts: ' + String(lastError && (lastError.message || lastError) || 'unknown error'));
+}
+
 /* ---------- jobs ---------- */
 function arbeitnow(list){
   return (list || []).map(j => ({
@@ -155,7 +298,7 @@ function parseRss(xml, source){
 async function news(){
   const out = [], sources = [];
   for(const f of FEEDS){
-    try { const items = parseRss(await getText(f.url), f.source); out.push(...items); sources.push({ name: f.source, url: f.url, ok: true, count: items.length }); }
+    try { const items = await getNewsFeed(f); out.push(...items); sources.push({ name: f.source, url: f.url, ok: true, count: items.length }); }
     catch(e){ sources.push({ name: f.source, url: f.url, ok: false, error: String(e.message || e) }); }
   }
   const seen = {}, uniq = [];
@@ -232,5 +375,7 @@ const h = await housing();
 /* If every source failed, keep the previous file rather than wiping the app's content. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
 if(okCount(j) > 0) await write('live/jobs.json', j); else console.log('jobs: every source failed, keeping the previous file');
-if(okCount(n) > 0) await write('live/news.json', n); else console.log('news: every source failed, keeping the previous file');
+const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
+if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
+else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
 if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
