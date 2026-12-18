@@ -1,6 +1,6 @@
 {
- "version": 2,
- "reviewed": "2026-12-16",
+ "version": 3,
+ "reviewed": "2026-12-18",
  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
  "countries": [
@@ -1455,6 +1455,763 @@
     }
    ],
    "intro_en": "France gives a long-stay visa (VLS-TS) that works as a residence permit, but only if you validate it within three months of arriving; after that it turns into a multi-year residence permit."
+  },
+  {
+   "code": "KW",
+   "name_ar": "الكويت",
+   "name_en": "Kuwait",
+   "reviewed": "2026-12-18",
+   "intro_ar": "الكويت سوق كبير للمصريين، وكل حاجة فيه بتدور على الكفيل: هو اللي بيطلع رخصة العمل من هيئة القوى العاملة، وبعدها الإقامة والتأمين الصحي والبطاقة المدنية.",
+   "intro_en": "Kuwait is a big market for Egyptians, and everything there runs through the sponsor: they obtain the work permit from the Public Authority for Manpower, then the residence permit, the health insurance and the civil ID.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "إقامة العمل في القطاع الأهلي اسمها إقامة المادة ١٨، وبتطلبها وزارة الداخلية بنموذج موقّع من الكفيل، وشرطها رخصة عمل من هيئة القوى العاملة.",
+     "points_ar": [
+      "الخدمة بتغطي الإقامة أول مرة والتجديد والإلغاء، والنقل من مادة ١٨ لحكومي (مادة ١٧) أو لعائلي (مادة ٢٢)، وبتتقدم من تطبيق سهل أو بالحضور للإدارة العامة للجنسية ووثائق السفر في محافظتك.",
+      "أوراق أول مرة: الجواز الأصلي، فيزا الدخول للعمل، شهادة عدم محكومية مصدقة من خارجية بلدك ومن السفارة الكويتية وسارية ٣ شهور من تاريخ إصدارها، شهادة فحص طبي، بيان حالة جنائية، صورتين شخصيتين، ورخصة العمل من هيئة القوى العاملة متأكد منها في النظام الآلي.",
+      "شهادة التأمين الصحي جزء من الأوراق المطلوبة، ووزارة الصحة بتسجل بياناتك في نظام التأمين الصحي وتختم الإشعار، وبعدها بتروح بيه للداخلية عشان ختم الإقامة.",
+      "الرسوم المعلنة على صفحة الخدمة ٢٠ دينار ثابتة زائد رسوم متغيرة حسب الحالة.",
+      "التجديد بيطلب نفس النموذج موقّع من الكفيل، صورتين بخلفية زرقاء ٤×٦ سم، الجواز الأصلي، رخصة العمل، وشهادة التأمين الصحي."
+     ],
+     "watch_ar": [
+      "الإقامة مربوطة برخصة العمل، فأي تأخير في الرخصة من الشركة بيوقف إقامتك انت. تابع تاريخها بنفسك.",
+      "شهادة عدم المحكومية سارية ٣ شهور بس؛ لو خلصت قبل ما تقدم هتعيدها من الأول."
+     ],
+     "sources": [
+      {
+       "name_ar": "بوابة الكويت الرسمية — إقامة العمل مادة ١٨ (وزارة الداخلية)",
+       "url": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOI/WorkResidenceArticle18.aspx",
+       "name_en": "Kuwait Government Online - Article 18 work residence (Ministry of Interior)"
+      },
+      {
+       "name_ar": "بوابة الكويت الرسمية — إصدار بطاقات التأمين الصحي (وزارة الصحة)",
+       "url": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOH/IssuingHealthInsuranceCards.aspx",
+       "name_en": "Kuwait Government Online - issuing health insurance cards (Ministry of Health)"
+      }
+     ],
+     "lead_en": "Work residence in the private sector is called Article 18 residence. The Ministry of Interior issues it on a form signed by the sponsor, and it requires a work permit from the Public Authority for Manpower.",
+     "points_en": [
+      "The service covers first-time residence, renewal and cancellation, and transferring from Article 18 to government (Article 17) or family (Article 22). You apply through the Sahel app or in person at the General Department of Nationality and Travel Documents in your governorate.",
+      "First-time documents: the original passport, the work entry visa, a criminal record certificate authenticated by your country's foreign ministry and the Kuwaiti embassy and valid for 3 months from issue, a medical fitness certificate, a criminal status report, two personal photographs, and the work permit from the Public Authority for Manpower verified in the automated system.",
+      "A health insurance certificate is one of the required documents. The Ministry of Health registers your details in the health insurance system and stamps the notice, which you then take to the Ministry of Interior for the residence stamp.",
+      "The fees stated on the service page are 20 dinars fixed plus variable fees depending on the case.",
+      "Renewal requires the same form signed by the sponsor, two photographs with a blue background 4x6 cm, the original passport, the work permit and the health insurance certificate."
+     ],
+     "watch_en": [
+      "The residence permit is tied to the work permit, so any delay in the permit on the company's side stops your residence. Track its date yourself.",
+      "The criminal record certificate is valid for only 3 months; if it expires before you apply you have to obtain it again."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة العمل للقطاع الأهلي بتطلبها الشركة برخصة عمل من هيئة القوى العاملة، والداخلية بعدها بتصدر إذن الدخول.",
+     "points_ar": [
+      "الأوراق: نموذج طلب التأشيرة، رخصة العمل من هيئة القوى العاملة متأكد منها في النظام الآلي، نسخة تفويض التوقيع، ونسخة من الجواز ساري صلاحيته سنتين على الأقل.",
+      "المعاملة بتتم في الإدارة العامة للجنسية ووثائق السفر، والنموذج ونموذج الفحص الأمني بيتوقعوا من المفوض، مع تعهد الكفيل بصحة البيانات.",
+      "الرسوم ١٠ دنانير ثابتة زائد رسوم متغيرة.",
+      "صلاحية الجواز سنتين شرط في الطلب نفسه؛ جواز أقصر من كده بيتأجل بيه الإجراء."
+     ],
+     "watch_ar": [
+      "متسيبش شغلك في مصر قبل ما التأشيرة تتطبع فعليًا وتشوفها.",
+      "أي غلط في البيانات أو في الفحص الأمني بيرجع الملف من الأول."
+     ],
+     "sources": [
+      {
+       "name_ar": "بوابة الكويت الرسمية — تأشيرة عمل بعقد أهلي (وزارة الداخلية)",
+       "url": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOI/PrivateSectorWorkEntryVisa.aspx",
+       "name_en": "Kuwait Government Online - work entry visa for a private contract (Ministry of Interior)"
+      },
+      {
+       "name_ar": "بوابة الكويت الرسمية — إقامة العمل مادة ١٨ (رخصة العمل شرط)",
+       "url": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOI/WorkResidenceArticle18.aspx",
+       "name_en": "Kuwait Government Online - Article 18 work residence (work permit requirement)"
+      }
+     ],
+     "lead_en": "The private-sector work visa is requested by the company on a work permit from the Public Authority for Manpower, and the Ministry of Interior then issues the entry permit.",
+     "points_en": [
+      "Documents: the visa application form, the work permit from the Public Authority for Manpower verified in the automated system, a copy of the signature authorisation, and a copy of a passport valid for at least two years.",
+      "The transaction is done at the General Department of Nationality and Travel Documents. The form and the security screening form are signed by the authorised person, with the sponsor's undertaking that the details are correct.",
+      "The fees are 10 dinars fixed plus variable fees.",
+      "Two years of passport validity is a condition of the application itself; a shorter passport holds the process up."
+     ],
+     "watch_en": [
+      "Do not leave your job in Egypt before the visa is actually printed and you have seen it.",
+      "Any error in the details or in the security screening sends the file back to the start."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "التحويل من الكويت لمصر لازم يعدي من بنك أو شركة صرافة مرخصة من بنك الكويت المركزي، ومفيش تحويل من جهة مش مرخصة.",
+     "points_ar": [
+      "بنك الكويت المركزي بينشر على موقعه قائمة شركات الصرافة المرخصة بأسمائها وعناوينها وأرقامها، وهي الجهات اللي ليها تقديم خدمات الصرف والتحويل تحت رقابته.",
+      "الترخيص والرقابة على شركات الصرافة من اختصاص البنك المركزي، ولوائح الترخيص منشورة على صفحة التنظيم على موقعه.",
+      "قبل أي تحويل شوف اسم الشركة في القائمة المنشورة، ومتحولش مع شخص أو محفظة مش في القائمة."
+     ],
+     "watch_ar": [
+      "خد إيصال التحويل ورقم العملية واحتفظ بيهم؛ هما اللي بيثبتوا التحويل لو حصلت مشكلة.",
+      "الشركات اللي مش في قائمة المركزي مش تحت رقابته، وفلوسك معاها مش محمية."
+     ],
+     "sources": [
+      {
+       "name_ar": "بنك الكويت المركزي — شركات الصرافة المرخصة",
+       "url": "https://www.cbk.gov.kw/en/supervision/regulated-entities/exchange-companies",
+       "name_en": "Central Bank of Kuwait - licensed exchange companies"
+      },
+      {
+       "name_ar": "بنك الكويت المركزي — قواعد ولوائح ترخيص شركات الصرافة",
+       "url": "https://www.cbk.gov.kw/en/legislation-and-regulation/cbk-regulations-and-instructions/rules-for-licensing-exchange",
+       "name_en": "Central Bank of Kuwait - rules and regulations for licensing exchange companies"
+      }
+     ],
+     "lead_en": "Sending money from Kuwait to Egypt has to go through a bank or an exchange company licensed by the Central Bank of Kuwait, and not through an unlicensed provider.",
+     "points_en": [
+      "The Central Bank of Kuwait publishes the list of licensed exchange companies on its site, with their names, addresses and phone numbers. Those are the entities allowed to provide exchange and transfer services under its supervision.",
+      "Licensing and supervision of exchange companies is the Central Bank's job, and the licensing rules are published on the regulation page of its site.",
+      "Before any transfer, check the company's name against the published list, and do not send money through a person or a wallet that is not on it."
+     ],
+     "watch_en": [
+      "Keep the transfer receipt and the transaction reference; they are what proves the transfer if something goes wrong.",
+      "Companies that are not on the Central Bank list are not supervised by it, and your money with them is not protected."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في الكويت بيتوقف على حاجتين: البطاقة المدنية والتأمين الصحي، ومن غيرهم مفيش إقامة ولا خدمات.",
+     "steps_ar": [
+      "سجّل في الهيئة العامة للمعلومات المدنية أول ما الإقامة تطلع: التسجيل أونلاين من موقع الهيئة أو تطبيق سهل، ورسومه ٥ دنانير.",
+      "التأخير في التسجيل عليه مخالفة ٢٠ دينار تتدفع أونلاين: لو عديت ٣٠ يوم من تاريخ الإقامة (المواد ١٧ و٢٣ و٢٤) أو ٦٠ يوم من تاريخ إذن العمل (المادتين ١٨ و١٩).",
+      "أوراق التسجيل: جواز ساري، صورة شخصية حديثة، عقد إيجار باسم صاحب العلاقة أو الكفيل، فصيلة الدم، ومستخرج الإقامة من الداخلية.",
+      "نزّل تطبيق سهل: عليه خدمات الإقامة والمدنية، ومن أغسطس ٢٠٢٦ فيه خدمة «أرقامي» من هيئة الاتصالات بتعرض كل الخطوط المسجلة باسمك.",
+      "التأمين الصحي بيتحصل إلكترونيًا لكل فئات المقيمين، وإشعار التأمين هو اللي بتروح بيه للداخلية عشان ختم الإقامة."
+     ],
+     "watch_ar": [
+      "عقد الإيجار لازم يكون باسمك أو اسم الكفيل ومطابق للمبنى؛ العقد اللي مش مطابق بيتأجل بيه التسجيل.",
+      "لو الكفيل مش مديك عقد إيجار، اطلبه من أول أسبوع، لأن البطاقة المدنية مش بتطلع من غيره."
+     ],
+     "sources": [
+      {
+       "name_ar": "الهيئة العامة للمعلومات المدنية — تسجيل أول مرة لغير الكويتيين (المواد ١٧/١٨/١٩/٢٣/٢٤)",
+       "url": "https://services.paci.gov.kw/applications-guide/detail/first-time-registration-of-a-non-kuwaiti-(article-17%2F18%2F19%2F23%2F24-)/48",
+       "name_en": "Public Authority for Civil Information - first-time registration of a non-Kuwaiti (articles 17/18/19/23/24)"
+      },
+      {
+       "name_ar": "بوابة الكويت الرسمية — إصدار بطاقات التأمين الصحي",
+       "url": "https://e.gov.kw/sites/kgoenglish/Pages/Services/MOH/IssuingHealthInsuranceCards.aspx",
+       "name_en": "Kuwait Government Online - issuing health insurance cards"
+      },
+      {
+       "name_ar": "وزارة الصحة الكويتية — تحصيل التأمين الصحي إلكترونيًا",
+       "url": "https://www.moh.gov.kw/en/Pages/NewsDetail.aspx?NewsId=30",
+       "name_en": "Kuwait Ministry of Health - collecting health insurance electronically"
+      },
+      {
+       "name_ar": "هيئة الاتصالات وتقنية المعلومات — خدمة «أرقامي» عبر سهل",
+       "url": "https://www.citra.gov.kw/sites/en/Pages/NewsDetails.aspx?NewsID=123",
+       "date": "2026-08-16",
+       "name_en": "CITRA - the My Numbers service through Sahel"
+      }
+     ],
+     "lead_en": "The first month in Kuwait depends on two things: the civil ID and the health insurance. Without them there is no residence and no services.",
+     "steps_en": [
+      "Register with the Public Authority for Civil Information as soon as the residence permit is issued: registration is online through the authority's site or the Sahel app, and costs 5 dinars.",
+      "Late registration carries a 20 dinar fine paid online: it applies if you pass 30 days from the residence issue date (articles 17, 23 and 24) or 60 days from the work permit date (articles 18 and 19).",
+      "Registration documents: a valid passport, a recent personal photograph, a lease contract in the name of the person concerned or the sponsor, blood type, and the residence extract from the Ministry of Interior.",
+      "Install the Sahel app: residence and civil information services are on it, and since August 2026 it carries the My Numbers service from the communications authority, which lists every line registered in your name.",
+      "Health insurance is collected electronically for all categories of expatriates, and the insurance notice is what you take to the Ministry of Interior for the residence stamp."
+     ],
+     "watch_en": [
+      "The lease has to be in your name or the sponsor's name and match the building; a contract that does not match holds the registration up.",
+      "If the sponsor has not given you a lease contract, ask for it in the first week, because the civil ID cannot be issued without it."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "QA",
+   "name_ar": "قطر",
+   "name_en": "Qatar",
+   "reviewed": "2026-12-18",
+   "intro_ar": "في قطر التأشيرة والإقامة ماشيين من صاحب العمل، والراتب بيتدفع على البنك بنظام حماية الأجور، والحد الأدنى للأجور محدد بقانون.",
+   "intro_en": "In Qatar the visa and the residence permit both run through the employer, wages are paid into a bank under the wage protection system, and the minimum wage is set by law.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "إقامة المقيم في قطر اسمها الإقامة (RP) وبتتجدد من وزارة الداخلية، ورسومها السنوية معلنة على صفحة الخدمة.",
+     "points_ar": [
+      "الرسوم: رخصة العمل ١٠٠ ريال في السنة، والإقامة ٣٠٠ ريال في السنة زائد ١٠٠ ريال للبطاقة الشخصية حسب مدة الإقامة.",
+      "تجديد إقامة التابعين والمواليد وغيرهم ٤٠٠ ريال، ولو جددت لمدة ٣ سنين فيه خصم ٢٠٪ من الرسوم.",
+      "الأوراق: نموذج تجديد الإقامة مطبوع وموقّع ومختوم من الكفيل، الجواز الأصلي، ورقم المنشأة أو هوية الكفيل الشخصية.",
+      "الخدمة موجودة في إدارة شؤون الوافدين ومراكز خدمات الداخلية، وكذلك على مطراش ٢ وبوابة الخدمات الإلكترونية.",
+      "إدارة شؤون الوافدين هي اللي بتصدر وتجدد وتنقل وتلغي الإقامات، وبتطلع أرقام وبطاقات الهوية للوافدين، وبتاخد البصمة والعين والصورة."
+     ],
+     "watch_ar": [
+      "الإقامة مرتبطة برخصة العمل، والرسوم بتتدفع مع بعض؛ متعتبرش نفسك خلصت قبل ما تشوف الإقامة نفسها.",
+      "تابع الطلب برقم التأشيرة أو الرقم الشخصي من خدمة استعلام الإقامة على موقع الداخلية بدل ما تستنى مكالمة."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية القطرية — تجديد الإقامة والرسوم",
+       "url": "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence%2Bvisas/egama1",
+       "name_en": "Qatar Ministry of Interior - residence renewal and fees"
+      },
+      {
+       "name_ar": "وزارة الداخلية القطرية — إدارة شؤون الوافدين",
+       "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/departmentcommittees/expatriatesaffairs",
+       "name_en": "Qatar Ministry of Interior - Expatriates Affairs Department"
+      },
+      {
+       "name_ar": "وزارة الداخلية القطرية — استعلام الإقامة",
+       "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/services/inquiries/residencypermits",
+       "name_en": "Qatar Ministry of Interior - residency permits inquiry"
+      }
+     ],
+     "lead_en": "A resident's permit in Qatar is the residence permit (RP), renewed through the Ministry of Interior, and its annual fees are published on the service page.",
+     "points_en": [
+      "Fees: the work permit is QR 100 a year, and residence is QR 300 a year plus QR 100 for the ID card, according to the residence permit's validity.",
+      "Renewing the residence of dependants, newborns and similar cases is QR 400, and renewing for three years carries a 20% discount on the fees.",
+      "Documents: the printed renewal form signed and stamped by the sponsor, the original passport, and the establishment ID or the sponsor's personal ID.",
+      "The service is available at the Expatriates Affairs Department and Ministry of Interior service centres, and also on Metrash 2 and the e-services portal.",
+      "The Expatriates Affairs Department issues, renews, transfers and cancels residence permits, issues ID numbers and ID cards for expatriates, and takes the biometrics: eye print, face image and fingerprint."
+     ],
+     "watch_en": [
+      "The residence permit is tied to the work permit and the two fees are paid together; do not count the job done before you see the permit itself.",
+      "Track the application by visa number or personal ID through the residency inquiry on the ministry's site instead of waiting for a call."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة العمل في قطر صاحب العمل هو اللي بيطلبها، وفي دول معينة التعيين بيمشي من مركز قطر للتأشيرات قبل السفر.",
+     "points_ar": [
+      "قطر فتحت ٢٠ مركز قطر للتأشيرات (QVC) في الهند وسريلانكا وإندونيسيا ونيبال وبنجلاديش وباكستان والفلبين، عشان التعيين والفحص يتم قبل السفر ومش في بلد العامل لوحده.",
+      "الموافقة على تأشيرة العمل أو الزيارة بتتابع برقم الطلب أو رقم التأشيرة، وبتطبع التأشيرة أونلاين من خدمة الاستعلام على بوابة الداخلية.",
+      "بعد الدخول، الإقامة بتربط برخصة العمل، ورسوم رخصة العمل ١٠٠ ريال سنويًا وبتتحسب مع الإقامة وقت التجديد.",
+      "تغيير صاحب العمل مسموح من غير شهادة عدم اعتراض (NOC) من الكفيل القديم، وتصريح الخروج للمقيمين اتلغى."
+     ],
+     "watch_ar": [
+      "الفحص الطبي والبصمة جزء من إجراءات التأشيرة في المراكز المعتمدة، فمتتعاملش مع مركز مش معتمد.",
+      "متسيبش شغلك في مصر قبل ما التأشيرة تتطبع فعليًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "المكتب الإعلامي الحكومي القطري — إصلاحات سوق العمل ومراكز قطر للتأشيرات",
+       "url": "https://www.gco.gov.qa/en/media-centre/in-focus/labour-reform/",
+       "name_en": "Qatar Government Communications Office - labour reform and the Qatar Visa Centres"
+      },
+      {
+       "name_ar": "وزارة الداخلية القطرية — خدمات التأشيرات والاستعلام والطباعة",
+       "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/services/inquiries/visaservices",
+       "name_en": "Qatar Ministry of Interior - visa services, inquiry and printing"
+      },
+      {
+       "name_ar": "وزارة الداخلية القطرية — تجديد الإقامة والرسوم",
+       "url": "https://portal.moi.gov.qa/wps/wcm/connect/wcmlib-internet-en/sa-departmentcommittee/generaladministrationofnationalitybordersandexpatriateaffairs/services/residence%2Bvisas/egama1",
+       "name_en": "Qatar Ministry of Interior - residence renewal and fees"
+      }
+     ],
+     "lead_en": "The work visa in Qatar is requested by the employer, and for some countries recruitment goes through a Qatar Visa Centre before travel.",
+     "points_en": [
+      "Qatar opened 20 Qatar Visa Centres in India, Sri Lanka, Indonesia, Nepal, Bangladesh, Pakistan and the Philippines so recruitment and medical checks happen before travel rather than in the worker's country alone.",
+      "Approval of a work or visit visa can be tracked by application number or visa number, and the visa can be printed online through the inquiry service on the Ministry of Interior portal.",
+      "After entry, the residence permit is tied to the work permit: the work permit costs QR 100 a year and is counted with the residence fee at renewal.",
+      "Changing employer is allowed without a no-objection certificate (NOC) from the previous sponsor, and the exit permit for residents was abolished."
+     ],
+     "watch_en": [
+      "The medical examination and biometrics are part of the visa process at approved centres, so do not deal with a centre that is not approved.",
+      "Do not leave your job in Egypt before the visa is actually printed."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "الراتب في قطر مش كاش: القانون بيلزم صاحب العمل يحوله على حسابك في مؤسسة مالية داخل الدولة عن طريق نظام حماية الأجور.",
+     "points_ar": [
+      "قرار وزير العمل رقم ٥٠ لسنة ٢٠٢٦: صاحب العمل ملزم يحول أجر العامل على حسابه في مؤسسة مالية في الدولة خلال ٧ أيام من تاريخ الاستحقاق عن طريق نظام حماية الأجور (WPS).",
+      "الأجر الشهري أو السنوي مستحق أول يوم في كل شهر ميلادي، وأجور باقي العمال مستحقة أول يوم كل أسبوعين.",
+      "الحد الأدنى للأجور من قانون ١٧ لسنة ٢٠٢٠: ١٠٠٠ ريال أجر أساسي، و٥٠٠ ريال سكن، و٣٠٠ ريال أكل، إلا لو صاحب العمل بيوفر السكن والأكل.",
+      "أنظمة الدفع في قطر، ومنها نظام حماية الأجور والتحويل الفوري «فوران»، بتشغلها بنوك مرخصة تحت رقابة مصرف قطر المركزي."
+     ],
+     "watch_ar": [
+      "لو راتبك بيتدفع كاش أو بيتأخر، ده مخالف لنظام حماية الأجور وتقدر تشتكي لوزارة العمل.",
+      "سيبك من أي حد بيقولك حوّل من محفظة مش مرخصة؛ متحطش فلوسك في قناة مش تحت رقابة."
+     ],
+     "sources": [
+      {
+       "name_ar": "الجريدة الرسمية القطرية — قرار وزير العمل رقم ٥٠ لسنة ٢٠٢٦ (نظام حماية الأجور)",
+       "url": "https://officialgazette.gov.qa/legislations/684b65be-c62d-5a1b-be37-7c10945d6d29",
+       "date": "2026-09-01",
+       "name_en": "Qatar Official Gazette - Minister of Labour Decision No. 50 of 2026 (wage protection system)"
+      },
+      {
+       "name_ar": "الديوان الأميري — قانون رقم ١٧ لسنة ٢٠٢٠ بشأن الحد الأدنى للأجور",
+       "url": "https://www.diwan.gov.qa/en/briefing-room/legislations/2020/august/30/lg01",
+       "name_en": "Amiri Diwan - Law No. 17 of 2020 on setting the minimum wage"
+      },
+      {
+       "name_ar": "المكتب الإعلامي الحكومي — بيان الحد الأدنى للأجور وإلغاء شهادة عدم الاعتراض",
+       "url": "https://www.gco.gov.qa/en/media-centre/top-news/adlsa-statement-minimum-wage-noc/",
+       "date": "2020-08-30",
+       "name_en": "Government Communications Office - statement on the minimum wage and removing the NOC"
+      },
+      {
+       "name_ar": "مصرف قطر المركزي — أنظمة الدفع",
+       "url": "https://www.qcb.gov.qa/en/Pages/Retail-payment-systems.aspx",
+       "name_en": "Qatar Central Bank - retail payment systems"
+      }
+     ],
+     "lead_en": "Your salary in Qatar is not paid in cash: the law requires the employer to transfer it to your account at a financial institution in the country through the wage protection system.",
+     "points_en": [
+      "Minister of Labour Decision No. 50 of 2026: the employer must transfer the worker's wage to their account at a financial institution in the country within 7 days of the due date, through the wage protection system (WPS).",
+      "A monthly or annual wage is due on the first day of each calendar month, and the wages of other workers are due on the first day of every two weeks.",
+      "The minimum wage under Law No. 17 of 2020 is QR 1,000 basic wage, QR 500 for accommodation and QR 300 for food, unless the employer provides accommodation and food.",
+      "Qatar's payment systems, including the wage protection system and the Fawran instant transfer, are run by licensed banks under the supervision of the Qatar Central Bank."
+     ],
+     "watch_en": [
+      "If your wage is paid in cash or late, that breaks the wage protection system and you can complain to the Ministry of Labour.",
+      "Ignore anyone telling you to send money through an unlicensed wallet; do not put your money in an unsupervised channel."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في قطر بيتوقف على البطاقة الصحية: من غيرها العلاج الحكومي مش مدعوم، وهي بتطلع من تطبيق واحد.",
+     "steps_ar": [
+      "نزّل تطبيق نرعاكم، ودخل بالرقم الشخصي (QID) وكلمة السر على نظام التوثيق الوطني، واختار خدمة تسجيل بطاقة صحية جديدة.",
+      "الأوراق: صورة من الرقم الشخصي، وعقد إيجار أو فاتورة كهرماء.",
+      "الرسوم ١٠٠ ريال للمقيمين و٥٠ ريال للعمالة اليدوية.",
+      "التجديد فوري في أي مستشفى من مستشفيات مؤسسة حمد، أو أونلاين من بوابة حكومة قطر بالرقم الشخصي.",
+      "لو ضاعت البطاقة: ١٠٠ ريال بديل لغير القطريين لو سارية، و٢٠٠ ريال لو منتهية."
+     ],
+     "watch_ar": [
+      "من غير عقد إيجار أو فاتورة كهرماء باسمك الطلب بيترفض، فجهز واحد منهم في أول أسبوع.",
+      "متقدمش طلب تاني لنفس الشخص وهو تحت التنفيذ؛ لازم تلغي الطلب الأول الأول."
+     ],
+     "sources": [
+      {
+       "name_ar": "مؤسسة حمد الطبية — استخراج البطاقة الصحية",
+       "url": "https://hamad.qa/EN/Patient-Information/How-To-Get-A-Health-Card/Pages/default.aspx",
+       "name_en": "Hamad Medical Corporation - how to get a health card"
+      },
+      {
+       "name_ar": "وزارة الداخلية القطرية — إدارة شؤون الوافدين (الرقم الشخصي والبطاقة)",
+       "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/departmentcommittees/expatriatesaffairs",
+       "name_en": "Qatar Ministry of Interior - Expatriates Affairs Department (ID number and card)"
+      }
+     ],
+     "lead_en": "The first month in Qatar depends on the health card: without it, government treatment is not subsidised, and it comes out of a single app.",
+     "steps_en": [
+      "Install the Nar'aakom app, log in with your QID number and password through the National Authentication System, and choose the service for registering a new health card.",
+      "Documents: a copy of the QID, and a rental contract or a KAHRAMAA bill.",
+      "The fees are QR 100 for residents and QR 50 for manual workers.",
+      "Renewal is immediate at any Hamad Medical Corporation hospital, or online through the Government of Qatar portal using your QID number.",
+      "If the card is lost: QR 100 for a replacement for non-Qataris while it is valid, and QR 200 if it has expired."
+     ],
+     "watch_en": [
+      "Without a rental contract or a KAHRAMAA bill in your name the application is refused, so get one of them in the first week.",
+      "Do not file a second application for the same person while one is in progress; the first one has to be cancelled first."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "NL",
+   "name_ar": "هولندا",
+   "name_en": "Netherlands",
+   "reviewed": "2026-12-18",
+   "intro_ar": "في هولندا صاحب العمل هو اللي بيقدم على التصريح، وأول حاجة بعد الوصول هي تسجيل العنوان ورقم BSN والتأمين الصحي.",
+   "intro_en": "In the Netherlands the employer files the permit application, and the first things after arrival are registering your address, getting a BSN and taking out health insurance.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "تصريح الإقامة للعمل المأجور في هولندا اسمه التصريح الموحد (GVVA)، وبيجمع تصريح الإقامة وتصريح العمل في ورق واحد.",
+     "points_ar": [
+      "صاحب العمل بيقدم على تصريح العمل (TWV) عند هيئة التأمينات UWV، والطلب على الإقامة بيتقدم لـIND، والاتنين في نفس الوقت.",
+      "الرسوم ٤٢٣ يورو للطلب الأول أو تغيير الغرض من الإقامة أو التجديد، وشاملة التصريح الموحد.",
+      "IND لازم تاخد قرار في ٩٠ يوم، ومدة القرار ممكن تتمدد لو الملف ناقص أو محتاج استفسار.",
+      "شروط صاحب العمل: مسجل في غرفة التجارة، أعلن الوظيفة عند UWV الأول، بيدفع راتب عادي حسب اتفاقية العمل الجماعية، وبيرتب سكن مناسب.",
+      "لو التصريح الموحد مش متاح لحالتك، فيه تصريح إقامة للعمل المأجور لوحده، وبرضه محتاج TWV من UWV."
+     ],
+     "watch_ar": [
+      "الوظيفة لازم تكون متسجلة عند UWV قبل الطلب، ولو صاحب العمل مش مسجل أو مش معتمد الطلب بيتأخر.",
+      "رسوم الـ٤٢٣ يورو مش بترجع لو القرار سلبي."
+     ],
+     "sources": [
+      {
+       "name_ar": "دائرة الهجرة الهولندية IND — التصريح الموحد (GVVA)",
+       "url": "https://ind.nl/en/residence-permits/work/single-permit-gvva",
+       "date": "2026-10-27",
+       "name_en": "IND - single permit (GVVA)"
+      },
+      {
+       "name_ar": "دائرة الهجرة الهولندية IND — الإقامة للعمل المأجور (الرسوم ومدة القرار)",
+       "url": "https://ind.nl/en/residence-permits/work/paid-employment-residence-permit-only",
+       "date": "2026-08-04",
+       "name_en": "IND - paid employment: residence permit only (fees and decision period)"
+      },
+      {
+       "name_ar": "دائرة الهجرة الهولندية IND — الرسوم",
+       "url": "https://ind.nl/en/fees-costs-of-an-application",
+       "name_en": "IND - fees: costs of an application"
+      }
+     ],
+     "lead_en": "The residence permit for paid employment in the Netherlands is the single permit (GVVA), which combines the residence permit and the work permit in one document.",
+     "points_en": [
+      "The employer applies for the work permit (TWV) at the Employee Insurance Agency UWV, and the residence application goes to the IND, both at the same time.",
+      "The fee is 423 euros for a first application, a change of purpose of stay or an extension, including the single permit.",
+      "The IND must decide within 90 days, the decision period, and it can be extended if the file is incomplete or needs checking.",
+      "Requirements on the employer: registered with the Chamber of Commerce, the vacancy was registered at UWV first, a normal salary under the applicable collective labour agreement, and proper housing arranged.",
+      "If the single permit is not available for your situation, there is a residence permit for paid employment on its own, which still needs a TWV from UWV."
+     ],
+     "watch_en": [
+      "The vacancy has to be registered at UWV before the application, and if the employer is not registered or not recognised the application is delayed.",
+      "The 423 euro fee is not refunded if the decision is negative."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "لو رايح هولندا أكتر من ٩٠ يوم، محتاج تصريح إقامة مؤقت (MVV) بيتلزق في الباسبور قبل السفر.",
+     "points_ar": [
+      "الـMVV تأشيرة دخول (نوع D) للي هيقعد أكتر من ٩٠ يوم، وبتتحط في الباسبور وبتاخدك لهولندا عشان تستلم الإقامة.",
+      "صالح لكل دول شنغن، وبيدخل بيه أكتر من مرة طول ما هو ساري.",
+      "بيطلب من معظم الجنسيات، وفيه إعفاءات لأمريكا وكندا وبريطانيا واليابان وكوريا الجنوبية وأستراليا ونيوزيلندا وموناكو والفاتيكان وسويسرا ودول الاتحاد الأوروبي.",
+      "لازم تزور السفارة أو القنصلية خلال ٣ شهور من قرار IND؛ لو عدت المدة بتقدم من الأول وتدفع الرسوم تاني.",
+      "الباسبور لازم يكون ساري ٦ شهور على الأقل وقت لزق التأشيرة، والـMVV نفسه ساري ٩٠ يوم."
+     ],
+     "watch_ar": [
+      "IND مش بتنصح تقعد في هولندا أثناء إجراءات الـMVV؛ لو محتاج، بلّغهم بالسبب قبل ما تروح.",
+      "متحجزش طيران قبل ما التأشيرة تتلزق في الباسبور."
+     ],
+     "sources": [
+      {
+       "name_ar": "دائرة الهجرة الهولندية IND — التصريح المؤقت للإقامة (MVV)",
+       "url": "https://ind.nl/en/provisional-residence-permit-mvv",
+       "date": "2026-07-22",
+       "name_en": "IND - provisional residence permit (MVV)"
+      },
+      {
+       "name_ar": "دائرة الهجرة الهولندية IND — الإقامة للعمل المأجور (موعد السفارة وصلاحية الباسبور)",
+       "url": "https://ind.nl/en/residence-permits/work/paid-employment-residence-permit-only",
+       "date": "2026-08-04",
+       "name_en": "IND - paid employment: residence permit only (embassy appointment and passport validity)"
+      }
+     ],
+     "lead_en": "If you are going to the Netherlands for more than 90 days, you need a provisional residence permit (MVV) stuck in your passport before you travel.",
+     "points_en": [
+      "The MVV is an entry visa (type D) for stays over 90 days. It is a sticker in your passport that lets you travel to the Netherlands and collect the residence permit.",
+      "It is valid for all Schengen countries, and it allows more than one entry while it is valid.",
+      "Most nationalities need it, with exemptions including the United States, Canada, the United Kingdom, Japan, South Korea, Australia, New Zealand, Monaco, the Vatican, Switzerland and EU member states.",
+      "You have to visit the embassy or consulate within 3 months of the IND's decision; past that, you start again and pay the fees again.",
+      "Your passport must be valid for at least another 6 months when the sticker is placed, and the MVV itself is valid for 90 days."
+     ],
+     "watch_en": [
+      "The IND does not recommend staying in the Netherlands during the MVV procedure; if you must, report the reason before you travel.",
+      "Do not book flights before the visa is actually in your passport."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "تحويل الفلوس من هولندا خدمة مالية محتاجة ترخيص، ومش أي شركة ليها حق تقدمها.",
+     "points_ar": [
+      "تحويل الأموال (money remittance) واحد من خدمات الدفع اللي محتاجة ترخيص من البنك المركزي الهولندي DNB حسب توجيه خدمات الدفع الأوروبي PSD2.",
+      "DNB بينشر سجل مزودي خدمات الدفع، وتقدر تدور فيه على اسم الشركة قبل أي تحويل.",
+      "الشركة اللي بتاخد فلوسك عشان تحولها لازم تكون في السجل؛ اللي براه مش مرخصة."
+     ],
+     "watch_ar": [
+      "قبل أي تحويل كبير لمصر، شوف اسم الشركة في سجل DNB.",
+      "خد إيصال ورقم مرجعي لكل تحويل واحتفظ بيهم."
+     ],
+     "sources": [
+      {
+       "name_ar": "البنك المركزي الهولندي DNB — خدمات الدفع اللي محتاجة ترخيص (تحويل الأموال)",
+       "url": "https://www.dnb.nl/en/sector-information/open-book-supervision/open-book-supervision-sectors/payment-institutions/licensing-requirement-for-payment-service-providers-overview/payment-services-requiring-authorisation/",
+       "date": "2022-03-17",
+       "name_en": "DNB - payment services requiring authorisation (money remittance)"
+      },
+      {
+       "name_ar": "البنك المركزي الهولندي DNB — سجل مزودي خدمات الدفع",
+       "url": "https://www.dnb.nl/en/public-register/register-of-payment-service-providers/",
+       "name_en": "DNB - register of payment service providers"
+      }
+     ],
+     "lead_en": "Sending money from the Netherlands is a licensed financial service, and not every company is allowed to offer it.",
+     "points_en": [
+      "Money remittance is one of the payment services that needs a licence from the Dutch central bank DNB under the European Payment Services Directive, PSD2.",
+      "DNB publishes the register of payment service providers, and you can search it for a company's name before any transfer.",
+      "The company that takes your money to send it has to be in that register; anything outside it is unlicensed."
+     ],
+     "watch_en": [
+      "Before any large transfer to Egypt, check the company's name in the DNB register.",
+      "Keep a receipt and a reference number for every transfer."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول أسبوعين في هولندا: تسجيل العنوان في البلدية ورقم BSN، وبعدهم التأمين الصحي وDigiD.",
+     "steps_ar": [
+      "سجّل في قاعدة البيانات الشخصية (BRP) في البلدية خلال ٥ أيام من وصولك لو هتقعد أكتر من ٤ شهور، والبلدية بتديك رقم BSN في نفس التسجيل.",
+      "لو هتقعد أقل من ٤ شهور، بتسجل في قاعدة غير المقيمين (RNI) بعنوانك بره هولندا، وبتاخد BSN برضه.",
+      "التأمين الصحي الأساسي إلزامي قانونيًا لأي حد بيعيش أو بيشتغل في هولندا.",
+      "DigiD هو اللي بتدخل بيه على الخدمات الحكومية أونلاين، وبيتطلب BSN وعنوان مسجل في البلدية وموبايل، وبيوصلك كود التفعيل بالبريد في ٣ أيام عمل.",
+      "BSN هو رقمك في الضرايب والرعاية الصحية والشغل وكل تعامل حكومي."
+     ],
+     "watch_ar": [
+      "من غير تسجيل عنوان مفيش BSN، ومن غير BSN مفيش تأمين صحي ولا راتب مظبوط.",
+      "لو عنوانك مؤقت، البلدية بتسجل بعنوان بريدي؛ العنوان لازم يكون حقيقي ومش صندوق بريد."
+     ],
+     "sources": [
+      {
+       "name_ar": "الحكومة الهولندية — التسجيل في قاعدة البيانات الشخصية خلال ٥ أيام",
+       "url": "https://www.government.nl/documents/question-and-answer/when-should-i-register-with-the-personal-records-database-as-a-resident",
+       "name_en": "Government.nl - when to register with the Personal Records Database"
+      },
+      {
+       "name_ar": "الحكومة الهولندية — رقم المواطن (BSN)",
+       "url": "https://www.government.nl/topics/personal-data/citizen-service-number-bsn",
+       "name_en": "Government.nl - citizen service number (BSN)"
+      },
+      {
+       "name_ar": "الحكومة الهولندية — التأمين الصحي إلزامي",
+       "url": "https://www.government.nl/topics/health-insurance",
+       "name_en": "Government.nl - health insurance is compulsory"
+      },
+      {
+       "name_ar": "DigiD — التقديم والتفعيل",
+       "url": "https://www.digid.nl/en/apply-and-activate/apply-digid",
+       "name_en": "DigiD - apply for and activate a DigiD"
+      }
+     ],
+     "lead_en": "The first two weeks in the Netherlands: register your address with the municipality and get a BSN, then health insurance and a DigiD.",
+     "steps_en": [
+      "Register in the Personal Records Database (BRP) at the municipality within 5 days of arriving if you will stay more than 4 months, and the municipality gives you a BSN in the same registration.",
+      "If you are staying less than 4 months, you register in the Non-residents Records Database (RNI) with your address abroad, and you still get a BSN.",
+      "Basic health insurance is a legal obligation for anyone who lives or works in the Netherlands.",
+      "DigiD is how you log in to government services online. It needs a BSN, a registered address with a municipality and a mobile phone, and the activation code arrives by post within 3 working days.",
+      "The BSN is your number for tax, healthcare, work and every government contact."
+     ],
+     "watch_en": [
+      "Without a registered address there is no BSN, and without a BSN there is no health insurance and no clean salary.",
+      "If your address is temporary, the municipality can register you at a postal address, but it has to be a real address and not a PO box."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "SE",
+   "name_ar": "السويد",
+   "name_en": "Sweden",
+   "reviewed": "2026-12-18",
+   "intro_ar": "في السويد تصريح العمل هو البوابة، ومن يونيو ٢٠٢٦ بقى فيه شرط راتب أعلى بكتير، والضريبة بتتخصم من أول راتب.",
+   "intro_en": "In Sweden the work permit is the gate, a much higher salary requirement has applied since June 2026, and tax is deducted from the first salary.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "تصريح العمل في السويد بيتقدم من صاحب العمل، وأهم شرط فيه دلوقتي هو الراتب.",
+     "points_ar": [
+      "من ١ يونيو ٢٠٢٦ لازم الراتب يكون ٩٠٪ من متوسط الراتب في السويد وقت الطلب، والحد الحالي ٣٤٤٧٠ كرونة شهريًا.",
+      "الراتب كمان لازم يكون متوافق مع الاتفاقيات الجماعية أو العرف في المهنة، فممكن تحتاج أكتر من ٩٠٪.",
+      "شروط تانية: باسبور ساري، عقد عمل موقّع منك ومن صاحب العمل، وتأمين صحي وحياة وإصابات عمل ومعاش ياخدهم صاحب العمل قبل أول يوم شغل.",
+      "لو العقد سنة أو أقل، لازم يكون معاك أو مقدم على تأمين صحي شامل يغطي كل فترة الإقامة، بما فيه الإعادة الطبية.",
+      "التصريح بيتدى لحد سنتين بحد أقصى، ومش أطول من العقد ولا من صلاحية الباسبور.",
+      "الرسوم ٢٢٠٠ كرونة للعامل، و١٥٠٠ للمرافق البالغ، و٧٥٠ للطفل."
+     ],
+     "watch_ar": [
+      "القرار اللي بيتاخد بعد ١ يونيو ٢٠٢٦ بيطبق عليه الشرط الجديد حتى لو قدمت قبله.",
+      "مهن معينة معفية وبتنزل لـ٧٥٪ من المتوسط، لكن لازم تتأكد إن مهنتك في القائمة وقت الطلب."
+     ],
+     "sources": [
+      {
+       "name_ar": "مصلحة الهجرة السويدية — التقديم على تصريح عمل (الشروط والرسوم والمدة)",
+       "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+       "name_en": "Swedish Migration Agency - apply for a work permit (requirements, fees, duration)"
+      },
+      {
+       "name_ar": "مصلحة الهجرة السويدية — شرط الراتب ٩٠٪ من المتوسط",
+       "url": "https://www.migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html",
+       "name_en": "Swedish Migration Agency - salary requirements for a work permit"
+      },
+      {
+       "name_ar": "مصلحة الهجرة السويدية — القواعد الجديدة سارية من ١ يونيو ٢٠٢٦",
+       "url": "https://www.migrationsverket.se/en/news/2026-06-01-new-rules-for-work-permits-now-apply.html",
+       "date": "2026-06-01",
+       "name_en": "Swedish Migration Agency - new rules for work permits apply from 1 June 2026"
+      }
+     ],
+     "lead_en": "The work permit in Sweden is applied for by the employer, and the requirement that matters most now is the salary.",
+     "points_en": [
+      "Since 1 June 2026 the salary must be at least 90% of the median salary in Sweden at the time of application, and the current level is SEK 34,470 a month.",
+      "The salary must also be in line with collective agreements or common practice in the profession, so it may need to be more than 90%.",
+      "Other requirements: a valid passport, an employment contract signed by you and the employer, and health, life, industrial injury and occupational pension insurance taken out by the employer before you start.",
+      "If the contract is for one year or less, you must have, or have applied for, comprehensive health insurance covering the whole stay, including medical repatriation.",
+      "The permit is granted for a maximum of two years, and never longer than the contract or the passport's validity.",
+      "The fees are SEK 2,200 for the worker, SEK 1,500 for an adult family member and SEK 750 for a child."
+     ],
+     "watch_en": [
+      "A decision taken on or after 1 June 2026 is covered by the new requirement even if you applied before that date.",
+      "Some professions are exempt and the level drops to 75% of the median, but you have to check your profession is on the list when you apply."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "زيارة السويد لحد ٩٠ يوم بتاخد تأشيرة شنغن، والشغل ليه تصريح عمل مش تأشيرة.",
+     "points_ar": [
+      "تأشيرة شنغن للسويد بتسمح بالإقامة لحد ٩٠ يوم في أي ١٨٠ يوم.",
+      "الرسوم ٩٠ يورو من ١٢ سنة وطالع، و٤٥ يورو من ٦ لـ١١ سنة، ومجاني لحد ٥ سنين.",
+      "الطلب بيتم قبل ٦ شهور كحد أقصى من السفر، والقرار عادة في ١٥ يوم.",
+      "تأمين سفر طبي بقيمة ٣٠٠٠٠ يورو على الأقل وصالح في كل دول شنغن.",
+      "تأشيرة متعددة الدخول ممكن تكون صالحة لحد ٥ سنين، وكل إقامة لحد ٩٠ يوم."
+     ],
+     "watch_ar": [
+      "الفيزا مش تصريح عمل؛ لو هتشتغل لازم تصريح عمل من مصلحة الهجرة.",
+      "الرسوم مش بترجع لو الطلب اترفض."
+     ],
+     "sources": [
+      {
+       "name_ar": "مصلحة الهجرة السويدية — تأشيرة شنغن للزيارة لحد ٩٠ يوم",
+       "url": "https://www.migrationsverket.se/en/you-want-to-apply/visiting-sweden/visiting-sweden-for-up-to-90-days-entry-visa.html",
+       "name_en": "Swedish Migration Agency - Schengen visa for visits up to 90 days"
+      },
+      {
+       "name_ar": "مصلحة الهجرة السويدية — تصريح العمل مطلوب للشغل",
+       "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+       "name_en": "Swedish Migration Agency - a work permit is needed to work"
+      }
+     ],
+     "lead_en": "A visit to Sweden of up to 90 days takes a Schengen visa, while work needs a work permit, not a visa.",
+     "points_en": [
+      "A Schengen visa for Sweden allows a stay of up to 90 days in any 180-day period.",
+      "The fee is 90 euros from age 12, 45 euros from 6 to 11, and free up to age 5.",
+      "You apply no more than six months before the trip, and a decision usually takes 15 days.",
+      "Travel medical insurance of at least 30,000 euros, valid in all Schengen countries.",
+      "A multiple-entry visa can be valid for up to five years, with each stay up to 90 days."
+     ],
+     "watch_en": [
+      "A visa is not a work permit; if you are going to work you need a work permit from the Migration Agency.",
+      "The fee is not refunded if the application is refused."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "في السويد الضريبة بتتخصم من الراتب من أول شهر، وتحويل الفلوس لازم يكون مع شركة مرخصة.",
+     "points_ar": [
+      "لو هتقعد ٦ شهور أو أكتر في السويد بتبقى مقيم ضريبيًا، وصاحب العمل بيخصم ضريبة حسب قرار الضريبة الأولية (A-skatt).",
+      "لو إقامتك أقل من كده، بيتحسب ضريبة SINK بنسبة ٢٢.٥٪ على الراتب، ومش بتقدم إقرار ضريبي.",
+      "عشان الضريبة تتخصم صح، لازم تسجل عند مصلحة الضرايب Skatteverket، وبتطلب رقم تنسيق (samordningsnummer) في نفس الزيارة مع تحقق الهوية.",
+      "قبل أي تحويل فلوس، شوف الشركة في سجل هيئة الرقابة المالية (Finansinspektionen)، وشوف قائمة التحذير من الشركات النصابة."
+     ],
+     "watch_ar": [
+      "متستناش آخر السنة عشان تسجل؛ التسجيل بدري بيخلي الضريبة تتخصم صح من أول راتب.",
+      "الشركات اللي مش في سجل الهيئة ومش مرخصة متبعتش معاها فلوس."
+     ],
+     "sources": [
+      {
+       "name_ar": "مصلحة الضرايب السويدية — جديد في السويد وهتشتغل فيها (A-skatt وSINK ورقم التنسيق)",
+       "url": "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/newinswedenandwillbeemployedhere.4.2cf1b5cd163796a5c8bb087.html",
+       "name_en": "Skatteverket - new in Sweden and will be employed here (A-tax, SINK, coordination number)"
+      },
+      {
+       "name_ar": "هيئة الرقابة المالية السويدية — سجلات الشركات وقائمة التحذير",
+       "url": "https://www.fi.se/en/our-registers/",
+       "name_en": "Finansinspektionen - company registers and warning list"
+      }
+     ],
+     "lead_en": "In Sweden tax is deducted from the first salary, and sending money has to go through a licensed company.",
+     "points_en": [
+      "If you stay in Sweden for six months or more you are a tax resident, and the employer deducts tax according to a preliminary tax decision (A-tax).",
+      "For a shorter stay, SINK tax of 22.5% applies to the salary, and you do not file a tax return.",
+      "For the tax to be deducted correctly you register with the Swedish Tax Agency, and you apply for a coordination number in the same visit with an identity check.",
+      "Before sending money, check the company in the Finansinspektionen register and on its warning list of fraudulent firms."
+     ],
+     "watch_en": [
+      "Do not wait until the end of the year to register; registering early means tax is deducted correctly from the first salary.",
+      "Do not send money with a company that is not in the authority's register and not licensed."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في السويد بيدور على ٣ حاجات: رقم التنسيق، والضريبة، والتأمين.",
+     "steps_ar": [
+      "احجز ميعاد في مركز خدمة مصلحة الضرايب بأسرع وقت وقدم على رقم التنسيق (أو الرقم الشخصي)، وبتعمل تحقق الهوية في نفس الزيارة.",
+      "سجّل للضريبة الأولية (A-skatt) في نفس الزيارة، وتقدر تبدأ شغل قبل ما القرار يطلع.",
+      "صاحب العمل ملزم يبلّغ مصلحة الضرايب إنه وظّف حد من بره الاتحاد الأوروبي أو سويسرا.",
+      "لو هتقعد في السويد ١٢ شهر أو أكتر، غالبًا هتتسجل في سجل السكان.",
+      "التأمينات (صحي، حياة، إصابات عمل، معاش) مسؤولية صاحب العمل قبل أول يوم شغل."
+     ],
+     "watch_ar": [
+      "من غير رقم تنسيق مفيش حساب بنكي سهل ولا ضريبة مظبوطة، فخد الميعاد في أول أسبوع.",
+      "لو العقد سنة أو أقل، التأمين الصحي الشامل عليك انت، فجهزه قبل السفر."
+     ],
+     "sources": [
+      {
+       "name_ar": "مصلحة الضرايب السويدية — التسجيل ورقم التنسيق والضريبة",
+       "url": "https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska/individualsandemployees/newinswedenandwillbeemployedhere.4.2cf1b5cd163796a5c8bb087.html",
+       "name_en": "Skatteverket - registration, coordination number and tax"
+      },
+      {
+       "name_ar": "مصلحة الهجرة السويدية — تأمينات صاحب العمل والتأمين الصحي",
+       "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+       "name_en": "Swedish Migration Agency - employer insurance and health insurance"
+      }
+     ],
+     "lead_en": "The first month in Sweden comes down to three things: the coordination number, tax, and insurance.",
+     "steps_en": [
+      "Book an appointment at a Swedish Tax Agency service centre as soon as possible and apply for a coordination number (or a personal identity number), with the identity check in the same visit.",
+      "Register for preliminary A-tax in the same visit, and you can start work before the decision comes.",
+      "The employer is obliged to report to the Tax Agency that it has hired someone from outside the EU or Switzerland.",
+      "If you will stay in Sweden for 12 months or more, you will usually be registered in the population register.",
+      "Health, life, industrial injury and pension insurance are the employer's responsibility before your first day."
+     ],
+     "watch_en": [
+      "Without a coordination number there is no easy bank account and no correct tax, so take the appointment in the first week.",
+      "If the contract is for a year or less, comprehensive health insurance is on you, so arrange it before you travel."
+     ]
+    }
+   ]
   }
  ]
 }
