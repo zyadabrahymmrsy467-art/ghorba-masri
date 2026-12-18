@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "reviewed": "2026-12-18",
  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
@@ -2209,6 +2209,815 @@
      "watch_en": [
       "Without a coordination number there is no easy bank account and no correct tax, so take the appointment in the first week.",
       "If the contract is for a year or less, comprehensive health insurance is on you, so arrange it before you travel."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "TR",
+   "name_ar": "تركيا",
+   "name_en": "Turkey",
+   "reviewed": "2026-12-18",
+   "intro_ar": "تركيا قريبة من مصر والرحلة مش محتاجة طيران طويل، والشغل فيها كله بيدور على تصريح عمل من وزارة العمل والضمان الاجتماعي: هو اللي بيقوم مقام الإقامة، ومن غيره مفيش شغل قانوني.",
+   "intro_en": "Turkey is close to Egypt and the trip does not need a long flight. Work there all runs through a work permit from the Ministry of Labour and Social Security: it stands in for a residence permit, and without it there is no legal work.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "تصريح العمل في تركيا بيقوم مقام الإقامة طول ما هو ساري، فمش هتطلع إقامة منفصلة. اللي مش معاه تصريح عمل وناوي يقعد أكتر من ٩٠ يوم بيقدم على إقامة من نظام e-ikamet.",
+     "points_ar": [
+      "تصريح العمل أو الإعفاء منه الصادر من وزارة العمل والضمان الاجتماعي بيحل محل الإقامة طول مدة سريانه، وتاريخ انتهائه هو نفس تاريخ انتهاء حق الإقامة (المادة ٢٧ من قانون الأجانب رقم ٦٤٥٨).",
+      "أول ما تدخل بتصريح عمل، لازم تسجل عنوانك في نظام تسجيل العناوين في مديرية الهجرة في ولايتك خلال ٢٠ يوم عمل من تاريخ الدخول.",
+      "اللي هيقعد أكتر من مدة الفيزا أو أكتر من ٩٠ يوم بيقدم على إقامة من نظام e-ikamet قبل ما المدة تخلص، وبيروح الموعد في مديرية الهجرة في الولاية اللي هيسكن فيها؛ واللي مبيحضرش الموعد من غير عذر بيتعامل كأنه مقدمش.",
+      "تجديد الإقامة بيبدأ من ٦٠ يوم قبل انتهائها وبيخلص قبل ما تنتهي، واللي بيعدي تاريخ الانتهاء بيتعامل معاملة الطلب الأول.",
+      "من شروط الإقامة قصيرة المدة: تأمين صحي ساري، عنوان إقامة داخل تركيا، وأوراق بتوضح سبب الإقامة.",
+      "الرسوم: بدل وثيقة الإقامة ٩٦٤ ليرة تركية لعام ٢٠٢٦ وبيتدفع لكل الجنسيات من غير استثناء، ورسوم الإقامة نفسها بتتحدد حسب الجنسية في جدول منشور على نفس صفحة الهجرة، وبتتحصل في مكاتب الضرايب أو بنك معتمد."
+     ],
+     "watch_ar": [
+      "أي حد بيطلب منك فلوس في حساب شخصي أو حساب شركة عشان «يخلص الإقامة» ده نصب: موقع الهجرة بيقول صريح إن مفيش دفع في حسابات أشخاص، وإن المواقع اللي بتطلع في الإعلانات ومش تابعة للهجرة بتاخد بيانات الناس وبتنصب عليهم.",
+      "لو التصريح انتهى ومجددتوش ولا طلعت إقامة تانية، بتتحسب مخالفة إقامة حتى لو كنت شغال."
+     ],
+     "sources": [
+      {
+       "name_ar": "الهجرة — أسئلة شائعة عن تصريح العمل والإقامة",
+       "url": "https://www.goc.gov.tr/calisma-izni-sss",
+       "name_en": "Migration Management - work permit FAQ"
+      },
+      {
+       "name_ar": "الهجرة — معلومات عامة عن الإقامة",
+       "url": "https://www.goc.gov.tr/ikamet-genel-bilgiler/",
+       "name_en": "Migration Management - general information on residence"
+      },
+      {
+       "name_ar": "الهجرة — تنبيه عن طلبات الإقامة والمواقع غير الرسمية",
+       "url": "https://www.goc.gov.tr/ikamet-izni-basvurulari-hakkinda",
+       "date": "2019-12-30",
+       "name_en": "Migration Management - notice on residence applications and unofficial sites"
+      },
+      {
+       "name_ar": "الهجرة — بدل وثيقة الإقامة ورسومها لعام ٢٠٢٦",
+       "url": "https://www.goc.gov.tr/belge-bedeli-ve-harc-miktari",
+       "name_en": "Migration Management - residence document fee and fees for 2026"
+      }
+     ],
+     "lead_en": "A work permit in Turkey stands in for a residence permit for as long as it is valid, so you do not apply for a separate one. Anyone without a work permit who plans to stay more than 90 days applies for a residence permit through the e-ikamet system.",
+     "points_en": [
+      "A work permit, or an exemption from one, issued by the Ministry of Labour and Social Security replaces a residence permit for as long as it is valid, and the day it ends is the day the right to reside ends (Article 27 of the Foreigners Law No. 6458).",
+      "As soon as you enter on a work permit you must register your address in the address registration system at the migration directorate of your province within 20 working days of entry.",
+      "Anyone staying longer than the visa allows, or longer than 90 days, applies for a residence permit through e-ikamet before that time runs out and attends the appointment at the migration directorate in the province where they will live; missing the appointment without a valid excuse counts as never having applied.",
+      "A residence permit extension can be filed from 60 days before it expires and must be completed before it does; an application made after the expiry is treated as a first application.",
+      "Short-term residence requires valid health insurance, an address in Turkey, and documents showing the reason for the stay.",
+      "Fees: the residence permit document fee is 964 Turkish lira for 2026 and applies to every nationality with no exemption, while the residence fee itself is set by nationality in a table published on the same migration page, and is collected at tax offices or an approved bank."
+     ],
+     "watch_en": [
+      "Anyone asking you to pay into a personal or company account to \"sort out your residence\" is a scam: the migration site says plainly that there is no payment into personal accounts, and that sites appearing in adverts which are not the directorate take people's data and defraud them.",
+      "If the permit expires and you neither renew it nor obtain another residence permit, it counts as a residence violation even while you are working."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة الشغل مش من موقع e-Visa: e-Visa للسياحة والتجارة بس. الشغل بيتقدم من السفارة التركية في بلدك، وصاحب العمل بيكمل باقي الأوراق في وزارة العمل.",
+     "points_ar": [
+      "e-Visa مخصصة للسياحة والتجارة؛ أي سفر للشغل أو الدراسة بيتطلب تأشيرة من السفارات والقنصليات التركية.",
+      "الطلب: انت بتقدم في السفارة بجوازك ونموذج الطلب وخطاب من صاحب العمل، وصاحب العمل بيقدم باقي الأوراق لوزارة العمل والضمان الاجتماعي خلال ١٠ أيام عمل من تقديمك.",
+      "اللي جوه تركيا بإقامة سارية ٦ شهور على الأقل بيقدم على تصريح العمل من الداخل من نظام e-İzin؛ واللي بره بيقدم من السفارة في بلد جنسيته وبياخد رقم مرجعي ١٦ رقم بيكمل بيه الطلب.",
+      "تصريح العمل أول مرة بيتصدر سنة، وأول تجديد لحد سنتين، والتجديدات بعدها لحد ٣ سنين مع نفس صاحب العمل؛ والشغل مع صاحب عمل تاني بيتعامل معاملة أول طلب.",
+      "وزارة الخارجية بتنصح بجواز ساري ٦ شهور على الأقل من تاريخ الدخول."
+     ],
+     "watch_ar": [
+      "متسيبش شغلك في مصر قبل ما التأشيرة تطلع فعليًا وتشوفها.",
+      "التجديد لازم يتقدم قبل انتهاء التصريح؛ اللي بيعدي التاريخ بيتعامل كأنه أول مرة."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الخارجية التركية — معلومات التأشيرات للأجانب",
+       "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+       "name_en": "Turkish Ministry of Foreign Affairs - visa information for foreigners"
+      },
+      {
+       "name_ar": "وزارة العمل التركية — أنواع طلبات تصريح العمل",
+       "url": "https://calismaizni.csgb.gov.tr/en/work-permit/application-types/",
+       "name_en": "Turkish Ministry of Labour - work permit application types"
+      },
+      {
+       "name_ar": "الهجرة — أسئلة شائعة عن تصريح العمل",
+       "url": "https://www.goc.gov.tr/calisma-izni-sss",
+       "name_en": "Migration Management - work permit FAQ"
+      }
+     ],
+     "lead_en": "A work visa does not come from the e-Visa site: e-Visa covers tourism and business only. Work is applied for at the Turkish embassy in your country, and the employer completes the rest of the file at the Ministry of Labour.",
+     "points_en": [
+      "The e-Visa is for tourism and business only; any travel for work or study needs a visa from a Turkish embassy or consulate.",
+      "How to apply: you apply at the embassy with your passport, the application form and a letter from your employer, and the employer submits the remaining documents to the Ministry of Labour and Social Security within 10 working days of your application.",
+      "Anyone already in Turkey with a residence permit valid for at least 6 months applies for the work permit from inside through the e-İzin system; anyone outside applies at the embassy in their country of nationality and receives a 16-digit reference number to complete the application.",
+      "A first work permit is issued for one year, the first extension for up to two years, and later extensions for up to three years with the same employer; work for a different employer is treated as a first application.",
+      "The Ministry of Foreign Affairs advises a passport valid for at least 6 months from the date of arrival."
+     ],
+     "watch_en": [
+      "Do not leave your job in Egypt before the visa is actually issued and you have seen it.",
+      "The renewal has to be filed before the permit expires; once the date passes it is treated as a first application."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "التحويل من تركيا لمصر بيعدي من بنك أو مؤسسة مرخصة، والكاش اللي بتسافره له حدود لازم تعلنها في الجمارك.",
+     "points_ar": [
+      "خروج الكاش: لازم تعلن في الجمارك لو معاك أكتر من ٢٥ ألف ليرة تركية أو ١٠ آلاف يورو (أو ما يعادلها) وانت خارج من تركيا؛ واللي مش بيعلن بيتحفظ على الفلوس وبتتحسب عليه غرامة إدارية.",
+      "فلوس معينة زي الديون الشخصية والهدايا والميراث مش مسموح تخرج كاش؛ لازم تعدي عن طريق البنك.",
+      "دخول وخروج النقد منظم بقانون حماية قيمة الليرة رقم ١٥٦٧ وقانون منع غسل الأموال رقم ٥٥٤٩، والجمارك هي المسؤولة عن متابعة النقد ومنع تحويله بطرق غير قانونية.",
+      "خد إيصال التحويل ورقم العملية واحتفظ بيهم لحد ما الفلوس توصل."
+     ],
+     "watch_ar": [
+      "لو هتسافر بفلوس كاش، الإقرار في الجمارك بيحميك؛ اللي مش بيعلن بيتحفظ على فلوسه.",
+      "متحولش مع شخص أو شبكة مش مرخصة؛ مفيش جهة رسمية تتحاسب لو الفلوس ضاعت."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة التجارة — تعميم الرقابة على النقد ٢٠٢٤/٠١",
+       "url": "https://ticaret.gov.tr/data/65966a8013b876fb4cb76a9d/Nakit%20Kontrolleri%20Genelgesi%20ve%20ekleri.pdf",
+       "name_en": "Turkish Ministry of Trade - cash controls circular 2024/01"
+      },
+      {
+       "name_ar": "دليل الجمارك — النقد والمصوغات",
+       "url": "https://gumrukrehberi.gov.tr/kategori/bireysel-slemler/nakit-ve-ziynet-esyasi-rehberi",
+       "name_en": "Turkish Customs Guide - cash and valuables"
+      }
+     ],
+     "lead_en": "Sending money from Turkey to Egypt goes through a bank or a licensed institution, and the cash you carry has limits you must declare at customs.",
+     "points_en": [
+      "Taking cash out: you must declare at customs if you carry more than 25,000 Turkish lira, or 10,000 euros or the equivalent, when leaving Turkey; undeclared cash is held and an administrative fine is applied.",
+      "Certain funds, such as personal debts, gifts and inheritances, cannot leave as cash and must go through the banking system.",
+      "Cash entering and leaving is governed by Law No. 1567 on protecting the value of the Turkish currency and Law No. 5549 on preventing money laundering, and customs is responsible for tracking cash and stopping illegal transfers.",
+      "Keep the transfer receipt and the transaction reference until the money arrives."
+     ],
+     "watch_en": [
+      "If you travel with cash, declaring it at customs protects you; undeclared money is held.",
+      "Do not send money through an unlicensed person or network; no official body is accountable if it is lost."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في تركيا: رقم ضريبي أونلاين، تسجيل عنوان، وتأمين اجتماعي بيعمله صاحب العمل قبل ما تبدأ بيوم.",
+     "steps_ar": [
+      "اطلع رقم ضريبي من بوابة الضرايب الرقمية (ivd.gib.gov.tr): املأ الفورم وحط صورة صفحة جوازك، ومحتاجش تروح مصلحة الضرايب.",
+      "سجل عنوانك في نظام تسجيل العناوين في مديرية الهجرة في ولايتك خلال ٢٠ يوم عمل من الدخول لو داخل بتصريح عمل.",
+      "صاحب العمل لازم يقدم إشعار بدء التأمين قبل بداية شغلك بيوم على الأقل؛ وللأجانب المهلة ٣٠ يوم من تاريخ بداية تصريح العمل.",
+      "افتح حساب بنكي بالليرة أو بالعملة الأجنبية؛ الراتب بييجي عليه والتأمين الصحي بيتحسب من الشغل.",
+      "سجل في بوابة e-Devlet (turkiye.gov.tr) عشان تطلع خدمات حكومية وورق رسمي أونلاين."
+     ],
+     "watch_ar": [
+      "إشعار التأمين مسؤولية صاحب العمل، بس تابع إنه اتعمل: من غيره مفيش تأمين صحي ولا مدة تأمين بتتحسب.",
+      "تسجيل العنوان مش رفاهية؛ التأخير فيه بيأثر على الإقامة وعلى الخدمات."
+     ],
+     "sources": [
+      {
+       "name_ar": "مديرية الهجرة في إسطنبول — رقم الضريبة للأجانب",
+       "url": "https://istanbul.goc.gov.tr/yabancilarin-vergi-kimlik-numarasi-temini-hakkinda",
+       "date": "2020-11-25",
+       "name_en": "Istanbul Migration Directorate - tax number for foreigners"
+      },
+      {
+       "name_ar": "بوابة الضرايب الرقمية — طلب رقم ضريبي للأجانب",
+       "url": "https://dijital.gib.gov.tr/foreigners/kimlikNoBasvuru",
+       "name_en": "Digital Tax Office - potential tax number for foreigners"
+      },
+      {
+       "name_ar": "الضمان الاجتماعي — التزامات صاحب العمل",
+       "url": "https://www.sgk.gov.tr/Content/Post/d9d838d8-6585-40f5-bbcc-47bd43c59bb4/Isverenin-Yukumlulukleri-2022-05-15-06-17-29",
+       "name_en": "Social Security Institution - employer obligations"
+      },
+      {
+       "name_ar": "الهجرة — أسئلة شائعة عن تصريح العمل",
+       "url": "https://www.goc.gov.tr/calisma-izni-sss",
+       "name_en": "Migration Management - work permit FAQ"
+      }
+     ],
+     "lead_en": "The first month in Turkey: a tax number online, an address registration, and social insurance filed by your employer at least a day before you start.",
+     "steps_en": [
+      "Get a tax number from the digital tax portal (ivd.gib.gov.tr): fill in the form and upload a photo of your passport page, and you do not need to visit a tax office.",
+      "Register your address in the address registration system at the migration directorate of your province within 20 working days of entry if you entered on a work permit.",
+      "Your employer must file the start-of-insurance notification at least one day before you begin work; for foreign nationals the deadline is 30 days from the work permit start date.",
+      "Open a bank account in lira or foreign currency; your salary is paid into it and health insurance comes through the job.",
+      "Register on the e-Devlet portal (turkiye.gov.tr) to reach government services and official documents online."
+     ],
+     "watch_en": [
+      "The insurance notification is the employer's duty, but follow it up: without it there is no health cover and no insurance period counted.",
+      "The address registration is not optional; delay affects your residence and your access to services."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "JO",
+   "name_ar": "الأردن",
+   "name_en": "Jordan",
+   "reviewed": "2026-12-18",
+   "intro_ar": "الأردن قريب واللغة عربي، وكل حاجة فيه بتدور على تصريح عمل من وزارة العمل: هو اللي بيفتح تأشيرة العمل، وبعده الإقامة والضمان الاجتماعي.",
+   "intro_en": "Jordan is close by and the language is Arabic, and everything there runs through a work permit from the Ministry of Labour: it opens the work visa, and after it come the residence permit and social security.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "إقامة العمل في الأردن بتطلع من وزارة الداخلية بعد تصريح العمل، والطلب بيقدمه صاحب العمل من الخدمات الإلكترونية مش انت.",
+     "points_ar": [
+      "الخدمة إلكترونية لأصحاب العمل والأفراد والشركات اللي بتشتغل جوه الأردن: إصدار وتجديد إقامة بقصد العمل للأجانب، والموافقة بتيجي إلكترونيًا.",
+      "الأوراق: صورة جواز ساري ٦ شهور على الأقل، صورة الإقامة السابقة لو تجديد، صورة تصريح العمل، صورة موافقة وزارة العمل على التصريح، ورخصة المهن لو الطلب من شركة أو مؤسسة.",
+      "مدة الإنجاز: ٥ أيام عمل للطلب العاجل، و١٤ يوم عمل للطلب العادي.",
+      "الرسوم: ٢ دينار للمستدعى له في الطلب العادي؛ و١٠٠ دينار للطلب العاجل لحد ٥ عمال، و١٥ دينار على كل عامل إضافي.",
+      "الموافقة على الإقامة سارية ٦ شهور من تاريخ الموافقة، فلو اتأخرت في استخدامها بتخلص وتعيد الطلب.",
+      "التجديد بيحتاج تصريح عمل ساري وموافقة وزارة العمل، وبنفس الأوراق."
+     ],
+     "watch_ar": [
+      "الإقامة مربوطة بتصريح العمل؛ لو التصريح وقف أو انتهى، الإقامة بتقع معاه.",
+      "الطلب بيقدمه صاحب العمل؛ لو هو مش مقدم، الإقامة مش هتطلع لوحدها."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية الأردنية — بطاقة خدمة إقامة بقصد العمل",
+       "url": "https://moi.gov.jo/EBV4.0/Root_Storage/AR/EB_List_Page/%D8%A5%D9%82%D8%A7%D9%85%D8%A9_%D8%A8%D9%82%D8%B5%D8%AF_%D8%A7%D9%84%D8%B9%D9%85%D9%84-2.pdf",
+       "name_en": "Jordanian Ministry of Interior - work residence service card"
+      },
+      {
+       "name_ar": "وزارة الداخلية — خدمات الإقامة الإلكترونية",
+       "url": "https://www.moi.gov.jo/EN/Pages/Residence_Permits_E_Applications",
+       "name_en": "Ministry of Interior - residence permits e-applications"
+      }
+     ],
+     "lead_en": "Work residence in Jordan is issued by the Ministry of Interior after the work permit, and the application is filed by the employer through the e-services, not by you.",
+     "points_en": [
+      "The service is electronic, for employers, individuals and companies operating inside Jordan: issuing and renewing work residence for foreigners, with the approval coming back electronically.",
+      "Documents: a copy of a passport valid for at least 6 months, a copy of the previous residence permit for a renewal, a copy of the work permit, a copy of the Ministry of Labour approval of the permit, and a valid professional licence if the applicant is a company or establishment.",
+      "Processing time: 5 working days for an urgent application and 14 working days for a normal one.",
+      "Fees: 2 dinars per person in a normal application; 100 dinars for an urgent application covering up to 5 workers, plus 15 dinars for each additional worker.",
+      "The residence approval is valid for 6 months from the date of approval, so if you delay using it, it expires and you apply again.",
+      "A renewal needs a valid work permit and the Ministry of Labour approval, with the same documents."
+     ],
+     "watch_en": [
+      "Residence is tied to the work permit; if the permit stops or expires, the residence falls with it.",
+      "The employer files the application; if they do not, the residence will not be issued on its own."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة العمل بيعملها صاحب العمل من وزارة الداخلية، وشرطها إنك تكون بره الأردن وقت الطلب.",
+     "points_ar": [
+      "الخدمة لأصحاب العمل والأفراد والشركات اللي بتشتغل من جوه الأردن، وبيتقدموا بطلب إصدار أو تجديد تأشيرة عمل وبياخدوا الموافقة إلكترونيًا.",
+      "الشرط الأساسي: العامل المستدعى له يكون خارج الأردن.",
+      "الأوراق: صورة جواز ساري ٦ شهور على الأقل، صورة كتاب استقدام العمل من وزارة العمل، ورخصة المهن لو مقدم الطلب شركة أو مؤسسة.",
+      "مصر مش في قائمة الجنسيات المقيدة اللي محتاجة موافقة مسبقة على موقع وزارة الداخلية، فالطلب بيمشي في المسار العادي.",
+      "الرسوم: ٢ دينار بدل خدمة لكل مستدعى له في الطلب الإلكتروني، وضمان مالي ١٠٠٠ دينار على كل مستدعى له."
+     ],
+     "watch_ar": [
+      "التأشيرة بتطلع بعد موافقة وزارة العمل على الاستقدام؛ من غير كتاب الاستقدام مفيش طلب.",
+      "لو انت جوه الأردن مش هتقدر تقدم على تأشيرة عمل من الخدمة دي؛ الخدمة للطلبات من بره."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية — تأشيرة بقصد العمل",
+       "url": "https://moi.gov.jo/AR/Pages/%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9_%D8%A8%D9%82%D8%B5%D8%AF_%D8%A7%D9%84%D8%B9%D9%85%D9%84",
+       "name_en": "Ministry of Interior - work visa"
+      },
+      {
+       "name_ar": "وزارة الداخلية — الجنسيات المقيدة وغير المقيدة",
+       "url": "https://www.moi.gov.jo/En/Pages/Restricted_and_Non_Restricted_Countries_Nationalities",
+       "name_en": "Ministry of Interior - restricted and non-restricted nationalities"
+      },
+      {
+       "name_ar": "وزارة الداخلية — الخدمات الإلكترونية للتأشيرات والإقامة",
+       "url": "https://moi.gov.jo/En/Pages/E_Applications_for_Visa_and_Residence_Permits",
+       "name_en": "Ministry of Interior - e-applications for visas and residence permits"
+      }
+     ],
+     "lead_en": "The work visa is filed by the employer through the Ministry of Interior, and its condition is that you are outside Jordan when it is submitted.",
+     "points_en": [
+      "The service is for employers, individuals and companies operating from inside Jordan; they apply to issue or renew a work visa and receive the approval electronically.",
+      "The main condition: the invited worker must be outside Jordan.",
+      "Documents: a copy of a passport valid for at least 6 months, a copy of the recruitment letter from the Ministry of Labour, and a valid professional licence if the applicant is a company or establishment.",
+      "Egypt is not on the restricted nationalities list that needs prior approval on the Ministry of Interior site, so the application follows the normal route.",
+      "Fees: 2 dinars service fee per invited person in the electronic application, and a financial guarantee of 1,000 dinars per invited person."
+     ],
+     "watch_en": [
+      "The visa is issued after the Ministry of Labour approves the recruitment; without the recruitment letter there is no application.",
+      "If you are inside Jordan you cannot apply for a work visa through this service; it is for applications from outside."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "التحويل من الأردن لمصر لازم يعدي من بنك أو شركة صرافة مرخصة من البنك المركزي الأردني.",
+     "points_ar": [
+      "شركات الصرافة بترخّص وتتفتش من البنك المركزي تحت قانون الصرافة رقم ٤٤ لسنة ٢٠١٥، وبتخضع لتعليمات مكافحة غسل الأموال وتمويل الإرهاب.",
+      "المركزي بيراقب الشركات من بره (تقارير مالية وحسابات) ومن جوه (زيارات تفتيش)، وبيوافق على فتح خطوط تعامل بالعملات الأجنبية وحسابات ليها بره الأردن.",
+      "شوف اسم الشركة في دليل القطاع المالي على موقع البنك المركزي قبل أي تحويل.",
+      "خد إيصال التحويل ورقم العملية واحتفظ بيهم لحد ما الفلوس توصل."
+     ],
+     "watch_ar": [
+      "الشركة اللي مش في دليل القطاع المالي مش مرخصة، ومفيش جهة رسمية تتحاسب لو الفلوس ضاعت.",
+      "أي حد بيوعدك بسعر أعلى من السوق بره الشركات المرخصة غالبًا نصب."
+     ],
+     "sources": [
+      {
+       "name_ar": "البنك المركزي الأردني — الرقابة على قطاع الصرافة",
+       "url": "https://cbj.gov.jo/En/Pages/Money_Exchange_Sector_Supervision",
+       "name_en": "Central Bank of Jordan - money exchange sector supervision"
+      },
+      {
+       "name_ar": "البنك المركزي الأردني — دليل القطاع المالي",
+       "url": "https://www.cbj.gov.jo/EN/Pages/Financial_Sector_Directory",
+       "name_en": "Central Bank of Jordan - financial sector directory"
+      }
+     ],
+     "lead_en": "Sending money from Jordan to Egypt has to go through a bank or a money exchange company licensed by the Central Bank of Jordan.",
+     "points_en": [
+      "Money exchange companies are licensed and inspected by the Central Bank under the Money Exchange Law No. 44 of 2015, and are subject to anti-money-laundering and counter-terrorism-financing instructions.",
+      "The Central Bank supervises them off-site, through financial statements and reports, and on-site through inspections, and it approves their foreign currency dealing lines and accounts abroad.",
+      "Check the company name in the financial sector directory on the Central Bank site before any transfer.",
+      "Keep the transfer receipt and the transaction reference until the money arrives."
+     ],
+     "watch_en": [
+      "A company that is not in the financial sector directory is not licensed, and no official body is accountable if the money is lost.",
+      "Anyone offering a rate well above the market outside licensed companies is usually a scam."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في الأردن: تصريح عمل، ضمان اجتماعي، وإقامة، بالترتيب ده.",
+     "steps_ar": [
+      "تصريح العمل: بيتقدم من صاحب العمل عند وزارة العمل. الرسوم ٣٥٠ دينار في السنة لكل عامل في كل القطاعات، و٥٠ دينار زيادة بتتحصل من صاحب العمل مع كل إصدار أو تجديد.",
+      "الضمان الاجتماعي: صاحب العمل بيسجلك وبيورد الاشتراكات خلال أول ١٥ يوم من الشهر اللي بعد استحقاقها، وأقل أجر خاضع للاشتراك هو الحد الأدنى للأجور.",
+      "الإقامة: بعد ما التصريح يطلع، صاحب العمل بيقدم إقامة بقصد العمل من وزارة الداخلية: ٢ دينار عادي أو ١٠٠ دينار عاجل، والموافقة سارية ٦ شهور.",
+      "افتح حساب بنكي بالأردن لاستلام الراتب.",
+      "خلي نسخة من تصريح العمل والإقامة على تليفونك، وخلي الأصل معاك."
+     ],
+     "watch_ar": [
+      "الرسوم بتتحصل على إصدار أو تجديد التصريح، والـ٥٠ دينار بتتحصل من صاحب العمل تحديدًا؛ لو حد طلب منك تدفعها، اتأكد الأول.",
+      "مهلة الإقامة ٦ شهور من الموافقة، ومهلة الضمان ١٥ يوم من الشهر اللي بعد الاستحقاق؛ التأخير بيتراكم."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة العمل — نظام رسوم تصاريح العمل لغير الأردنيين",
+       "url": "https://mol.gov.jo/ebv4.0/root_storage/en/eb_list_page/regulation_no._142_of_2019_regulation_of_work_permit_fees_for_non-jordanians_for_the_year_2019_and_its_amendments.pdf",
+       "name_en": "Ministry of Labour - work permit fees regulation for non-Jordanians"
+      },
+      {
+       "name_ar": "وزارة العمل — دليل مبادئ إصدار تصاريح العمل",
+       "url": "https://www.mol.gov.jo/EBV4.0/Root_Storage/EN/EB_Info_Page/Comprehensive_Guide_for_issuing_work_permits_16-11-2026.pdf",
+       "date": "2026-11-16",
+       "name_en": "Ministry of Labour - comprehensive guide for issuing work permits"
+      },
+      {
+       "name_ar": "الضمان الاجتماعي — نظام التغطية التأمينية",
+       "url": "https://www.ssc.gov.jo/wp-content/uploads/2022/05/Insurance-Coverage-Bylaw.pdf",
+       "name_en": "Social Security Corporation - insurance coverage bylaw"
+      },
+      {
+       "name_ar": "وزارة الداخلية — بطاقة خدمة إقامة بقصد العمل",
+       "url": "https://moi.gov.jo/EBV4.0/Root_Storage/AR/EB_List_Page/%D8%A5%D9%82%D8%A7%D9%85%D8%A9_%D8%A8%D9%82%D8%B5%D8%AF_%D8%A7%D9%84%D8%B9%D9%85%D9%84-2.pdf",
+       "name_en": "Ministry of Interior - work residence service card"
+      }
+     ],
+     "lead_en": "The first month in Jordan: work permit, social security, then residence, in that order.",
+     "steps_en": [
+      "Work permit: the employer applies at the Ministry of Labour. The fee is 350 dinars a year per worker in all sectors, plus 50 dinars collected from the employer with each issue or renewal.",
+      "Social security: the employer registers you and pays the contributions within the first 15 days of the month after they fall due, and the lowest wage contributions are calculated on is the minimum wage.",
+      "Residence: once the permit is out, the employer applies for work residence at the Ministry of Interior: 2 dinars for a normal application or 100 dinars for an urgent one, and the approval is valid for 6 months.",
+      "Open a bank account in Jordan to receive your salary.",
+      "Keep a copy of the work permit and the residence permit on your phone, and the originals with you."
+     ],
+     "watch_en": [
+      "The fees are collected on issuing or renewing the permit, and the 50 dinars are collected from the employer specifically; if someone asks you to pay them, check first.",
+      "The residence approval runs 6 months from approval, and the social security deadline is 15 days into the following month; delays accumulate."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "CA",
+   "name_ar": "كندا",
+   "name_en": "Canada",
+   "reviewed": "2026-12-18",
+   "intro_ar": "كندا بلد هجرة بنظام نقاط مش بعقد شغل بس: الدخول للشغل بفيزا وتصريح عمل، والإقامة الدائمة بتيجي من Express Entry أو ترشيح مقاطعة.",
+   "intro_en": "Canada is an immigration country built on a points system, not just a job offer: getting in to work means a visa and a work permit, and permanent residence comes through Express Entry or a provincial nomination.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "الإقامة الدائمة في كندا مش محتاجة صاحب عمل؛ بتيجي من نظام Express Entry أو ترشيح المقاطعات، وبعد الموافقة بتاخد كارت إقامة دائمة.",
+     "points_ar": [
+      "Express Entry بيدير ٣ برامج: Canadian Experience Class، وFederal Skilled Worker، وFederal Skilled Trades.",
+      "الطريقة: بتعمل بروفايل وتدخل الـpool، والنظام بيختار أعلى النقاط (CRS) في جولات دعوة، ولو اتدعيت بتقدم الطلب كامل.",
+      "لو الموافقة جت وانت بره كندا، بتاخد تأكيد الإقامة الدائمة (COPR) وتأشيرة إقامة لو جنسيتك محتاجة فيزا؛ ولو جوه كندا بتاخد e-COPR على حسابك في بوابة الإقامة.",
+      "COPR أو e-COPR بيتستخدموا في الخدمات الحكومية لحد ما كارت الإقامة يوصل.",
+      "كارت الإقامة هو إثبات حالتك، ولازم يكون معاك مع الباسبور لو رجعت لكندا بطيارة أو باص أو قطار؛ ولو مسافر من غيره بتقدم على وثيقة سفر للإقامة الدائمة (PRTD).",
+      "الإقامة الدائمة بتديك حق الشغل والدراسة في أي مكان في كندا، وتأمين صحي حسب المقاطعة، وحق التقديم على الجنسية.",
+      "الرسوم: ١٥٩٠ دولار كندي للطلب شامل رسوم حق الإقامة الدائمة، أو ٩٩٠ من غيرها، و٢٧٠ لكل طفل."
+     ],
+     "watch_ar": [
+      "النقاط المطلوبة بتتغير من جولة لجولة؛ تابع صفحة الجولات الرسمية قبل ما تحسب إنك هتتدعى.",
+      "كارت الإقامة مش بيتبعت بره كندا؛ لو مسافر من غيره لازم وثيقة سفر خاصة."
+     ],
+     "sources": [
+      {
+       "name_ar": "الهجرة الكندية — Express Entry",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html",
+       "name_en": "IRCC - Express Entry"
+      },
+      {
+       "name_ar": "الهجرة الكندية — جولات الدعوة",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html",
+       "name_en": "IRCC - Express Entry rounds of invitations"
+      },
+      {
+       "name_ar": "الهجرة الكندية — فهم حالة الإقامة الدائمة",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/status.html",
+       "name_en": "IRCC - understand permanent resident status"
+      },
+      {
+       "name_ar": "الهجرة الكندية — كارت الإقامة الدائمة",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card.html",
+       "name_en": "IRCC - permanent resident cards and status"
+      },
+      {
+       "name_ar": "الهجرة الكندية — قائمة الرسوم",
+       "url": "https://www.ircc.canada.ca/english/information/fees/fees.asp",
+       "name_en": "IRCC - fee list"
+      }
+     ],
+     "lead_en": "Permanent residence in Canada does not need an employer; it comes through Express Entry or a provincial nomination, and after approval you get a permanent resident card.",
+     "points_en": [
+      "Express Entry manages 3 programs: the Canadian Experience Class, the Federal Skilled Worker Program and the Federal Skilled Trades Program.",
+      "How it works: you create a profile and enter the pool, the system invites the highest scores (CRS) in rounds of invitations, and if you are invited you submit the full application.",
+      "If the approval comes while you are outside Canada you receive a Confirmation of Permanent Residence (COPR) and a permanent resident visa if your nationality needs one; if you are inside Canada you get an e-COPR in your Permanent Residence Portal account.",
+      "The COPR or e-COPR can be used for government services until the PR card arrives.",
+      "The PR card proves your status and must be with your passport when you return to Canada by plane, bus or train; if you travel without one you apply for a permanent resident travel document (PRTD).",
+      "Permanent residence gives you the right to live, work and study anywhere in Canada, health coverage through your province, and the right to apply for citizenship.",
+      "Fees: 1,590 Canadian dollars for the application including the right of permanent residence fee, or 990 without it, and 270 per dependent child."
+     ],
+     "watch_en": [
+      "The score needed changes from round to round; follow the official rounds page before assuming you will be invited.",
+      "The PR card is not sent outside Canada; if you travel without one you need a travel document."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "فيزا الزيارة وتصريح العمل بيتقدموا أونلاين، والبصمات شرط لمعظم الناس.",
+     "points_ar": [
+      "فيزا الزيارة ١٠٠ دولار كندي للفرد، و٥٠٠ كحد أقصى لعيلة ٥ أفراد أو أكتر بتقدم في نفس الوقت والمكان.",
+      "تصريح العمل ١٥٥ دولار للفرد، و١٠٠ دولار زيادة لصاحب تصريح العمل المفتوح.",
+      "البصمات (بصمات وصورة) ٨٥ دولار للفرد وبحد أقصى ١٧٠ للعيلة؛ مطلوبة للزيارة والعمل والإقامة، ومش مطلوبة لأقل من ١٤ سنة أو ٨٠ سنة أو أكتر.",
+      "الباسبور لازم يكون ساري ٦ شهور على الأقل من تاريخ السفر.",
+      "تصريح العمل المرتبط بصاحب عمل محدد بيحتاج عرض شغل من صاحب عمل مش في قائمة غير الملتزمين، وأغلب الوظائف بتحتاج تقييم أثر على سوق العمل (LMIA) أو إعفاء منه، وصاحب العمل بيعمل الخطوة دي قبلك.",
+      "الطلب أونلاين، وبعد التقديم بتاخد قائمة أوراق مخصصة لحالتك في البوابة."
+     ],
+     "watch_ar": [
+      "متحسبش إن التصريح هيطلع في أسبوع؛ تابع زمن المعالجة الرسمي لحالتك.",
+      "متحاولش تشتغل قبل ما التصريح يطلع؛ ده بيأثر على أي طلب جاي."
+     ],
+     "sources": [
+      {
+       "name_ar": "الهجرة الكندية — طلب فيزا الزيارة",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+       "name_en": "IRCC - how to apply for a visitor visa"
+      },
+      {
+       "name_ar": "الهجرة الكندية — البصمات",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics.html",
+       "name_en": "IRCC - biometrics"
+      },
+      {
+       "name_ar": "الهجرة الكندية — قائمة الرسوم",
+       "url": "https://www.ircc.canada.ca/english/information/fees/fees.asp",
+       "name_en": "IRCC - fee list"
+      },
+      {
+       "name_ar": "الهجرة الكندية — تصريح العمل المرتبط بصاحب عمل",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/employer-specific.html",
+       "name_en": "IRCC - employer-specific work permits"
+      },
+      {
+       "name_ar": "الهجرة الكندية — دليل طلب تصريح عمل من خارج كندا",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5487-applying-work-permit-outside-canada.html",
+       "name_en": "IRCC - guide 5487, work permit from outside Canada"
+      }
+     ],
+     "lead_en": "The visitor visa and the work permit are applied for online, and biometrics are required for most people.",
+     "points_en": [
+      "A visitor visa costs 100 Canadian dollars per person, with a maximum of 500 for a family of 5 or more applying at the same time and place.",
+      "A work permit costs 155 dollars per person, plus 100 dollars for an open work permit holder.",
+      "Biometrics (fingerprints and a photo) cost 85 dollars per person with a family maximum of 170; they are required for visitor visas, work permits and permanent residence, and are not required for children under 14 or people 80 and over.",
+      "The passport must be valid for at least 6 months from the date you plan to travel.",
+      "An employer-specific work permit needs a job offer from an employer not on the non-compliant list, and most jobs need a labour market impact assessment (LMIA) or an exemption from one; your employer takes that step before you apply.",
+      "The application is online, and after you apply you get a document checklist tailored to your case in the portal."
+     ],
+     "watch_en": [
+      "Do not assume the permit will be issued in a week; follow the official processing time for your case.",
+      "Do not work before the permit is issued; it affects any future application."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "كندا مفيهاش حد أقصى لتحويل الفلوس للخارج، بس المؤسسات المالية مطلوب منها تبلغ FINTRAC عن التحويلات الدولية من ١٠ آلاف دولار كندي وطالع.",
+     "points_ar": [
+      "التحويلات الإلكترونية الدولية اللي بتبلغ ١٠ آلاف دولار كندي أو أكتر في عملية واحدة لازم البنوك والمؤسسات المالية وشركات تحويل الفلوس تبلغها لـFINTRAC.",
+      "التقرير مسؤولية المؤسسة مش انت، بس ممكن يطلبو منك بيانات عن مصدر الفلوس أو عن المستلم.",
+      "FINTRAC هو مركز تحليل التقارير المالية في كندا، والتقرير بيتبعت على التحويلات اللي بتتبعت أو بتتستقبل من بره كندا.",
+      "خد إيصال كل تحويل ورقم العملية واحتفظ بيهم لحد ما الفلوس توصل."
+     ],
+     "watch_ar": [
+      "متحولش مبالغ كبيرة مقسمة على تحويلات صغيرة عشان تتجنب التقرير؛ التقسيم نفسه بيثير الشك.",
+      "الشركة اللي مش مسجلة كشركة خدمات مالية مش تحت رقابة FINTRAC."
+     ],
+     "sources": [
+      {
+       "name_ar": "FINTRAC — الإبلاغ عن التحويلات الإلكترونية الدولية",
+       "url": "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/eft-dt/eft-dt-eng",
+       "name_en": "FINTRAC - reporting electronic funds transfers"
+      }
+     ],
+     "lead_en": "Canada has no cap on sending money abroad, but financial institutions are required to report international transfers of 10,000 Canadian dollars or more to FINTRAC.",
+     "points_en": [
+      "International electronic transfers of 10,000 Canadian dollars or more in a single transaction must be reported to FINTRAC by banks, financial entities and money services businesses.",
+      "The report is the institution's duty, not yours, but they may ask you for information about where the money came from or who is receiving it.",
+      "FINTRAC is Canada's financial intelligence unit, and reports cover transfers sent to, or received from, outside Canada.",
+      "Keep the receipt and reference number for every transfer until the money arrives."
+     ],
+     "watch_en": [
+      "Do not split large amounts into small transfers to avoid a report; splitting is itself a red flag.",
+      "A company that is not registered as a money services business is not supervised by FINTRAC."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في كندا: رقم تأمين اجتماعي (SIN)، تأمين صحي المقاطعة، وحساب بنكي.",
+     "steps_ar": [
+      "اطلع رقم التأمين الاجتماعي (SIN) من Service Canada: رقم ٩ أرقام لازم للشغل والبرامج الحكومية، وللمقيم المؤقت بيبدأ بـ٩ وبينتهي مع أوراق إقامتك.",
+      "كارت SIN البلاستيك مابقاش بيتصدر؛ لو الكارت ضاع بتطلب Confirmation of SIN وتوصلك بالبريد أو رقميًا.",
+      "التأمين الصحي: كندا نظام عام بضرايب، والمواطنين والمقيمين الدائمين بيقدروا يقدموا على التأمين العام، وكل مقاطعة بتديره بشروطها.",
+      "افتح حساب بنكي لاستلام الراتب.",
+      "احتفظ بـCOPR أو e-COPR لحد ما كارت الإقامة يوصل، لأنه بيثبت حالتك في الخدمات."
+     ],
+     "watch_ar": [
+      "الـSIN رقم سري؛ مفيش جهة رسمية بتطلبه على التليفون أو الواتساب.",
+      "التأمين الصحي حسب المقاطعة، وممكن يكون فيه فترة انتظار؛ اسأل مكتب المقاطعة."
+     ],
+     "sources": [
+      {
+       "name_ar": "Service Canada — رقم التأمين الاجتماعي",
+       "url": "https://www.canada.ca/en/employment-social-development/services/sin.html",
+       "name_en": "Service Canada - Social Insurance Number"
+      },
+      {
+       "name_ar": "الهجرة الكندية — الرعاية الصحية في كندا",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/health-care.html",
+       "name_en": "IRCC - learn about health care in Canada"
+      },
+      {
+       "name_ar": "الهجرة الكندية — فهم حالة الإقامة الدائمة",
+       "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/status.html",
+       "name_en": "IRCC - understand permanent resident status"
+      }
+     ],
+     "lead_en": "The first month in Canada: a Social Insurance Number (SIN), provincial health coverage, and a bank account.",
+     "steps_en": [
+      "Get a Social Insurance Number (SIN) from Service Canada: a 9-digit number needed to work and for government programs, and for a temporary resident it starts with 9 and expires with your immigration documents.",
+      "Plastic SIN cards are no longer issued; if yours is lost you request a Confirmation of SIN, which arrives by post or digitally.",
+      "Health care: Canada has a public system funded by taxes, Canadian citizens and permanent residents can apply for public health insurance, and each province runs it under its own rules.",
+      "Open a bank account to receive your salary.",
+      "Keep your COPR or e-COPR until the PR card arrives, because it proves your status for services."
+     ],
+     "watch_en": [
+      "The SIN is private; no official body asks for it by phone or on WhatsApp.",
+      "Health coverage depends on the province and may involve a waiting period; ask the provincial office."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "GB",
+   "name_ar": "بريطانيا",
+   "name_en": "United Kingdom",
+   "reviewed": "2026-12-18",
+   "intro_ar": "بريطانيا كلها إلكترونية: الفيزا على حساب UKVI، والإقامة سجل رقمي (eVisa) مش كارت. الشغل بفيزا Skilled Worker من صاحب عمل معتمد.",
+   "intro_en": "The UK is all digital: your visa lives in a UKVI account, and your status is an eVisa rather than a card. Work is through a Skilled Worker visa from an approved employer.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "إقامة الشغل في بريطانيا اسمها Skilled Worker، وبتطلب صاحب عمل معتمد من الداخلية وشهادة رعاية (CoS) بالوظيفة.",
+     "points_ar": [
+      "الشروط: صاحب عمل معتمد من الداخلية، شهادة رعاية فيها الوظيفة، وظيفة من قائمة الوظائف المؤهلة، وراتب على الأقل ٤١٧٠٠ جنيه في السنة أو «going rate» للوظيفة، أيهما أعلى.",
+      "لازم عرض شغل مؤكد قبل الطلب، وإثبات إنجليزي (قراءة وكتابة وتحدث وفهم).",
+      "الفيزا بتدوم لحد ٥ سنين، وبعد ٥ سنين تقدر تقدم على الإقامة الدائمة (ILR) لو استوفيت باقي الشروط.",
+      "حالتك بقت eVisa: سجل رقمي على حساب UKVI، ومفيش كارت بلاستيك؛ وثائق الإقامة القديمة بتستخدم في حالات محدودة بس.",
+      "تغيير الشغل أو صاحب العمل بيحتاج تحديث الفيزا، مش مجرد إبلاغ.",
+      "لو شغلك في الصحة أو الرعاية الاجتماعية، فيه فيزا Health and Care Worker أرخص ومفيش عليها التأمين الصحي السنوي."
+     ],
+     "watch_ar": [
+      "شهادة الرعاية هي اللي بتحدد الوظيفة ومدة الفيزا؛ راجعها قبل التقديم.",
+      "راتب أقل من الحد الأدنى للوظيفة معناه رفض، حتى لو صاحب العمل موافق."
+     ],
+     "sources": [
+      {
+       "name_ar": "GOV.UK — فيزا العمالة الماهرة",
+       "url": "https://www.gov.uk/skilled-worker-visa",
+       "name_en": "GOV.UK - Skilled Worker visa"
+      },
+      {
+       "name_ar": "GOV.UK — شروط الوظيفة والراتب",
+       "url": "https://www.gov.uk/skilled-worker-visa/your-job",
+       "name_en": "GOV.UK - Skilled Worker visa: your job"
+      },
+      {
+       "name_ar": "GOV.UK — eVisa وحساب UKVI",
+       "url": "https://www.gov.uk/evisa",
+       "name_en": "GOV.UK - eVisas: what an eVisa is"
+      }
+     ],
+     "lead_en": "Work residence in the UK is the Skilled Worker route, and it needs an employer approved by the Home Office and a certificate of sponsorship (CoS) for the job.",
+     "points_en": [
+      "Requirements: an employer approved by the Home Office, a certificate of sponsorship for the job, a job on the eligible occupations list, and pay of at least 41,700 pounds a year or the going rate for the job, whichever is higher.",
+      "You need a confirmed job offer before applying, and proof of English (speaking, reading, writing and understanding).",
+      "The visa can last up to 5 years, and after 5 years you may apply for indefinite leave to remain (ILR) if you meet the rest of the requirements.",
+      "Your status is now an eVisa: a digital record in a UKVI account, with no plastic card; older immigration documents are still usable in limited situations.",
+      "Changing job or employer needs an update to your visa, not just a notification.",
+      "If you work in health or adult social care, the Health and Care Worker visa is cheaper and carries no annual health surcharge."
+     ],
+     "watch_en": [
+      "The certificate of sponsorship sets the job and the visa length; check it before you apply.",
+      "Pay below the minimum for the job means refusal, even if the employer agrees."
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة Skilled Worker بتتقدم أونلاين من بره بريطانيا، وبتدفع الفيزا والتأمين الصحي مع بعض.",
+     "points_ar": [
+      "بتقدم قبل بداية شغلك بـ٣ شهور كحد أقصى، والتاريخ ده مكتوب في شهادة الرعاية.",
+      "الرسوم من بره بريطانيا: ٨١٩ جنيه لحد ٣ سنين، و١٦١٨ جنيه لأكتر من ٣ سنين، للفرد؛ ولو الوظيفة في قائمة الرواتب (immigration salary list) الرسوم ٦٢٨ أو ١٢٣٥.",
+      "التأمين الصحي (IHS) ١٠٣٥ جنيه في السنة، وبيتدفع مع الطلب.",
+      "لازم يبقى معاك ١٢٧٠ جنيه في حسابك لمدة ٢٨ يوم متتالية، وآخر يوم منها خلال ٣١ يوم من التقديم، إلا لو صاحب العمل كاتب في شهادة الرعاية إنه بيغطي مصاريفك.",
+      "القرار عادة ٣ أسابيع لو بتقدم من بره بريطانيا، و٨ أسابيع لو من جوه، وفيه خدمة أسرع بفلوس.",
+      "بعد الموافقة بتعمل حساب UKVI وتشوف الـeVisa؛ الربط ممكن ياخد لحد ٢٤ ساعة، ومفيش فلوس على فتح الحساب."
+     ],
+     "watch_ar": [
+      "الرسوم والتأمين الصحي بيتدفعوا لكل فرد في العيلة، مش للشخص الأساسي بس.",
+      "الـ١٢٧٠ جنيه لازم تكون موجودة ٢٨ يوم، مش يوم التقديم بس."
+     ],
+     "sources": [
+      {
+       "name_ar": "GOV.UK — فيزا العمالة الماهرة: التكلفة",
+       "url": "https://www.gov.uk/skilled-worker-visa/how-much-it-costs",
+       "name_en": "GOV.UK - Skilled Worker visa: how much it costs"
+      },
+      {
+       "name_ar": "GOV.UK — فيزا العمالة الماهرة",
+       "url": "https://www.gov.uk/skilled-worker-visa",
+       "name_en": "GOV.UK - Skilled Worker visa"
+      },
+      {
+       "name_ar": "GOV.UK — فتح حساب UKVI",
+       "url": "https://www.gov.uk/evisa/set-up-ukvi-account",
+       "name_en": "GOV.UK - set up a UKVI account"
+      }
+     ],
+     "lead_en": "The Skilled Worker visa is applied for online from outside the UK, and you pay the visa fee and the health surcharge together.",
+     "points_en": [
+      "You can apply up to 3 months before your job start date, which is the date on your certificate of sponsorship.",
+      "Fees from outside the UK: 819 pounds for up to 3 years and 1,618 pounds for more than 3 years, per person; if the job is on the immigration salary list the fee is 628 or 1,235.",
+      "The immigration health surcharge is 1,035 pounds per year and is paid with the application.",
+      "You must have 1,270 pounds in your account for 28 days in a row, with day 28 within 31 days of applying, unless your employer certifies maintenance on the certificate of sponsorship.",
+      "A decision usually takes 3 weeks from outside the UK and 8 weeks from inside, and a faster service is available for a fee.",
+      "After approval you set up a UKVI account to view your eVisa; linking can take up to 24 hours and setting up the account is free."
+     ],
+     "watch_en": [
+      "The fee and the health surcharge are paid for every family member, not just the main applicant.",
+      "The 1,270 pounds must be held for 28 days, not just on the day you apply."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "بريطانيا مفيهاش قيود على تحويل الفلوس للخارج، بس شركات التحويل لازم تكون مرخصة من هيئة الرقابة المالية FCA.",
+     "points_ar": [
+      "أي شركة تحويل مش بنك لازم تكون مرخصة أو مسجلة عند FCA (مؤسسة دفع أو نقود إلكترونية)، وتقدر تشوفها في السجل الرسمي للخدمات المالية.",
+      "بعض الشركات بتشتغل باسم تجاري مختلف عن الاسم المرخص، فدور على اسم الشركة اللي في آخر الموقع أو في الشروط والأحكام.",
+      "الضريبة: المقيم في بريطانيا بيدفع ضريبة على دخله في بريطانيا وخارجها، وغير المقيم على دخله في بريطانيا بس.",
+      "الإقامة الضريبية بتتحسب بعدد الأيام في السنة الضريبية (٦ أبريل لحد ٥ أبريل): ١٨٣ يوم أو أكتر في بريطانيا في السنة = مقيم.",
+      "خد إيصال التحويل ورقم العملية واحتفظ بيهم."
+     ],
+     "watch_ar": [
+      "الشركة اللي مش في سجل FCA مش مرخصة، ومفيش حماية رسمية لفلوسك.",
+      "لو الشركة بتقولك حوّل على حساب شخصي، ده علم أحمر."
+     ],
+     "sources": [
+      {
+       "name_ar": "FCA — استخدام مزودي خدمات الدفع",
+       "url": "https://www.fca.org.uk/consumers/using-payment-service-providers",
+       "date": "2026-01-08",
+       "name_en": "FCA - using payment service providers"
+      },
+      {
+       "name_ar": "GOV.UK — ضريبة الدخل الأجنبي والإقامة الضريبية",
+       "url": "https://www.gov.uk/tax-foreign-income/residence",
+       "name_en": "GOV.UK - tax on foreign income: UK residence and tax"
+      }
+     ],
+     "lead_en": "The UK has no controls on sending money abroad, but money transfer firms must be authorised by the Financial Conduct Authority (FCA).",
+     "points_en": [
+      "Any non-bank transfer firm must be authorised or registered with the FCA (as a payment institution or an e-money institution), and you can check it in the Financial Services Register.",
+      "Some firms trade under a different name from the one they are authorised under, so look for the company name at the bottom of the site or in the terms and conditions.",
+      "Tax: a UK resident pays UK tax on income from the UK and abroad, while a non-resident pays UK tax on UK income only.",
+      "UK tax residence is worked out by days in the tax year (6 April to 5 April): 183 days or more in the UK in the year makes you resident.",
+      "Keep the transfer receipt and the transaction reference."
+     ],
+     "watch_en": [
+      "A firm that is not in the FCA register is not authorised, and there is no official protection for your money.",
+      "If a firm asks you to send money to a personal account, that is a red flag."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في بريطانيا: رقم تأمين وطني (NI)، تسجيل عند دكتور، وحساب بنكي.",
+     "steps_ar": [
+      "اطلب رقم التأمين الوطني (NI) وانت جوه بريطانيا؛ تقدر تبدأ شغل قبله لو عندك إثبات حق العمل، والرقم بياخد لحد ٤ أسابيع.",
+      "لو عندك eVisa أو BRP، رقم NI ممكن يكون على ظهر الـBRP أو في حساب UKVI.",
+      "سجل عند دكتور عائلة (GP): التسجيل مجاني وأونلاين في معظم العيادات في إنجلترا، بتدخل الكود البريدي وتختار عيادة، والتسجيل بياخد حوالي ١٥ دقيقة للفرد، والرد عادة خلال ٥ أيام.",
+      "إثبات حق العمل أو الإيجار بيبقى بكود مشاركة (share code) من حساب UKVI.",
+      "افتح حساب بنكي لاستلام الراتب، وجهز إثبات هوية وإثبات عنوان."
+     ],
+     "watch_ar": [
+      "التسجيل عند الدكتور مفيش عليه فلوس في إنجلترا؛ اللي بيطلب فلوس للتسجيل بياخد منك على الفاضي.",
+      "احتفظ بحساب UKVI شغال؛ من غيره مفيش إثبات حالة ولا كود مشاركة."
+     ],
+     "sources": [
+      {
+       "name_ar": "GOV.UK — التقديم على رقم التأمين الوطني",
+       "url": "https://www.gov.uk/national-insurance-number",
+       "name_en": "GOV.UK - apply for a National Insurance number"
+      },
+      {
+       "name_ar": "NHS — التسجيل عند دكتور عائلة",
+       "url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+       "name_en": "NHS - register with a GP surgery"
+      },
+      {
+       "name_ar": "GOV.UK — عرض الـeVisa والحصول على كود مشاركة",
+       "url": "https://www.gov.uk/evisa/view-evisa-get-share-code-prove-immigration-status",
+       "name_en": "GOV.UK - view your eVisa and get a share code"
+      }
+     ],
+     "lead_en": "The first month in the UK: a National Insurance number, a GP registration, and a bank account.",
+     "steps_en": [
+      "Apply for a National Insurance number (NI) while you are in the UK; you can start work before it arrives if you can prove your right to work, and the number takes up to 4 weeks.",
+      "If you have an eVisa or a BRP, your NI number may be on the back of the BRP or in your UKVI account.",
+      "Register with a GP surgery: registration is free and online at most surgeries in England, you enter your postcode and pick a surgery, it takes about 15 minutes per person, and you are usually told within 5 days.",
+      "Proof of your right to work or rent is a share code from your UKVI account.",
+      "Open a bank account to receive your salary, with proof of identity and proof of address ready."
+     ],
+     "watch_en": [
+      "GP registration is free in England; anyone charging you to register is taking your money for nothing.",
+      "Keep your UKVI account active; without it there is no proof of status and no share code."
      ]
     }
    ]
