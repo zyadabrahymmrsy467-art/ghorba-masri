@@ -2217,7 +2217,7 @@ function renderJobs(){
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
-      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
+      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال. <button class="btn btn-ghost btn-sm" type="button" data-action="x_slRetry" data-kind="jobs">' + T2('جرّب تاني', 'Try again') + '</button>');
   return `
   <div class="container">
     <h1>الوظائف</h1>
@@ -2311,7 +2311,7 @@ function renderHousing(){
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
     : (shared
       ? 'لا يوجد اتصال الآن. تعرض آخر نسخة محفوظة على جهازك، والنشر غير متاح حتى يعود الاتصال.'
-      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال.');
+      : 'تعذّر الاتصال بالخادم المشترك. لا توجد إعلانات لعرضها الآن، وأي إعلان تضيفه سيبقى على جهازك فقط حتى يعود الاتصال. <button class="btn btn-ghost btn-sm" type="button" data-action="x_slRetry" data-kind="housing">' + T2('جرّب تاني', 'Try again') + '</button>');
   return `
   <div class="container">
     <h1>السكن</h1>
@@ -5814,6 +5814,18 @@ EXT.actions.x_sReport = async function(el){
   toast('تم إرسال البلاغ، شكرًا لك', 'success');
 };
 /* ---- إعلانات الوظائف والسكن المشتركة (Supabase) ---- */
+EXT.actions.x_slRetry = function(el){
+  /* a failed shared-data fetch leaves the section empty until the connection returns; let the user ask again now */
+  try{
+    const k = (el && el.kind === 'housing') ? 'housing' : 'jobs';
+    EXT.sb.SL[k + 'Failed'] = false;
+    EXT.sb.SL[k + 'Loading'] = false;
+    EXT.sb.SL[k] = null;
+    EXT.sb.slRefresh(k);
+    toast(T2('بنحاول تاني…','Trying again…'), 'success');
+    render();
+  }catch(e){}
+};
 const SL = {jobs:null, housing:null, jobsAt:0, housingAt:0, jobsFailed:false, housingFailed:false, jobsFailAt:0, housingFailAt:0, jobsLoading:false, housingLoading:false};
 const SL_COLS = {
   jobs:'id,title,country,city,area,field,job_type,salary,hours,description,contact,lat,lon,created_at,user_id,profiles(display_name)',
@@ -6399,7 +6411,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '137';
+window.GM_BUILD = '138';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
