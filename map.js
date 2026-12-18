@@ -63,9 +63,23 @@ function fetchJson(url, opts, ms){
   opts = opts || {}; opts.signal = ctl.signal;
   return fetch(url, opts).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('http ' + r.status); return r.json(); }, function(e){ clearTimeout(t); throw e; });
 }
-function nominatim(q, limit){
+function nominatim(q, limit, box){
   var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=' + (limit || 6) + '&accept-language=' + (en() ? 'en' : 'ar') + '&q=' + encodeURIComponent(q);
+  /* bounded=1 keeps the answer inside the area the user is looking at, instead of mosques in Iran for a Berlin user */
+  if(box && box.length === 4) u += '&viewbox=' + box.join(',') + '&bounded=1';
   return fetchJson(u, {headers:{Accept:'application/json'}}, 15000);
+}
+/* the area a search should stay inside: what the map shows, or the user's own city when the map is still far out */
+function searchBox(){
+  try{
+    if(S.map && S.map.getZoom() >= 11){
+      var b = S.map.getBounds();
+      return [b.getWest().toFixed(4), b.getNorth().toFixed(4), b.getEast().toFixed(4), b.getSouth().toFixed(4)];
+    }
+  }catch(e){}
+  var pc = profileCity();
+  if(pc){ var c = geoCache()[pc.key]; if(c && c[0] != null) return [(+c[1] - 0.25).toFixed(4), (+c[0] + 0.25).toFixed(4), (+c[1] + 0.25).toFixed(4), (+c[0] - 0.25).toFixed(4)]; }
+  return null;
 }
 
 /* ---------- الطبقات والتلاشي ---------- */
@@ -181,15 +195,47 @@ function drawPick(){
 }
 
 /* ---------- البحث عن مدينة/منطقة ---------- */
+var CAT_WORDS = [
+  {id:'mosque', re:/مسجد|جامع|mosque|masjid/i},
+  {id:'halal', re:/حلال|halal/i},
+  {id:'egyptian', re:/مصري|مصرية|egyptian/i},
+  {id:'restaurant', re:/مطعم|مطاعم|كافيه|قهوة|restaurant|cafe/i},
+  {id:'doctor', re:/دكتور|طبيب|اطباء|أطباء|مستشفى|doctor|clinic|hospital/i},
+  {id:'pharmacy', re:/صيدلية|صيدليات|pharmacy/i},
+  {id:'embassy', re:/سفارة|قنصلية|embassy|consulate/i},
+  {id:'service', re:/بنك|بريد|شرطة|bank|post office|police/i}
+];
+function catFromQuery(q){
+  for(var i = 0; i < CAT_WORDS.length; i++){ if(CAT_WORDS[i].re.test(q)) return CAT_WORDS[i].id; }
+  return null;
+}
 G.search = function(q){
   q = (q || '').trim(); if(q.length < 2 || S.searchBusy) return;
+  var cat = catFromQuery(q);
+  if(cat){
+    /* "مسجد" is a category, not a place name: look for mosques around here instead of geocoding the word */
+    var c = OSM_CATS.filter(function(x){ return x.id === cat; })[0];
+    if(c){
+      S.sel = {}; S.sel[cat] = true; S.results = []; S.searchBusy = false;
+      S.osmMsg = L('بندوّر عن ' + c.ar + ' في المنطقة اللي انت فيها...', 'Looking for ' + c.en + ' in your area...');
+      refreshPanel(); G.searchHere(); return;
+    }
+  }
   if(Date.now() - S.lastSearchAt < 1100) return;
   S.lastSearchAt = Date.now(); S.searchBusy = true; S.results = []; S.resultsMsg = L('جاري البحث...', 'Searching...'); refreshPanel();
-  nominatim(q, 6).then(function(r){
-    S.searchBusy = false; S.results = (r || []).map(function(x){ return {name:x.display_name, lat:+x.lat, lon:+x.lon, bb:x.boundingbox ? x.boundingbox.map(Number) : null}; });
-    S.resultsMsg = S.results.length ? '' : L('ما لقيناش نتائج. جرّب كتابة اسم تاني أو بالإنجليزية.', 'No results. Try another spelling or English.');
-    refreshPanel();
-  }).catch(function(){ S.searchBusy = false; S.resultsMsg = L('تعذّر البحث الآن (الاتصال أو الخدمة). جرّب بعد قليل.', 'Search failed (connection or service). Try again shortly.'); refreshPanel(); });
+  var box = searchBox();
+  var map1 = function(r){ return (r || []).map(function(x){ return {name:x.display_name, lat:+x.lat, lon:+x.lon, bb:x.boundingbox ? x.boundingbox.map(Number) : null}; }); };
+  nominatim(q, 6, box).then(function(r){
+    var got = map1(r);
+    if(got.length || !box){ S.searchBusy = false; S.results = got; S.resultsMsg = got.length ? '' : L('ما لقيناش نتائج. جرّب كتابة اسم تاني أو بالإنجليزية.', 'No results. Try another spelling or English.'); refreshPanel(); return null; }
+    /* nothing inside the area: say so, and only then look wider */
+    S.resultsMsg = L('مفيش نتيجة جوه المنطقة اللي انت فيها. بنجرّب برّاها...', 'Nothing inside your area. Looking further afield...'); refreshPanel();
+    return nominatim(q, 6).then(function(r2){
+      S.searchBusy = false; S.results = map1(r2);
+      S.resultsMsg = S.results.length ? L('النتايج دي من برّه المنطقة اللي انت فيها.', 'These results are outside your area.') : L('ما لقيناش نتائج. جرّب كتابة اسم تاني أو بالإنجليزية.', 'No results. Try another spelling or English.');
+      refreshPanel();
+    });
+  }).catch(function(){ S.searchBusy = false; S.resultsMsg = L('تعذّر البحث الآن (الاتصال أو الخدمة). جرّب بعد شريط.', 'Search failed (connection or service). Try again shortly.'); refreshPanel(); });
 };
 G.pickResult = function(i){
   var r = S.results[i]; if(!r || !S.map) return;
@@ -292,13 +338,47 @@ function matchCat(id, t){
   if(id === 'service') return /^(bank|post_office|police|townhall)$/.test(a);
   return false;
 }
+function scrollCardIntoView(){
+  try{ var el = document.getElementById('gmMapCard'); if(el && el.scrollIntoView) el.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){}
+}
+function osmLabel(p){
+  if(p.name) return p.name;
+  /* no name in OSM for this place: say what it is rather than invent one */
+  return L('مكان بدون اسم (' + (p.cat ? p.cat.ar : '') + ')', 'Unnamed place (' + (p.cat ? p.cat.en : '') + ')');
+}
+function renderOsmList(){
+  var el = document.getElementById('gmOsmList'); if(!el) return;
+  if(!S.osm.length){ el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  var c = S.map ? S.map.getCenter() : null;
+  var rows = S.osm.map(function(p, i){
+    var d = '';
+    if(c && window.L){ try{ d = (window.L.latLng(p.lat, p.lon).distanceTo(c) / 1000).toFixed(1) + ' ' + L('كم', 'km'); }catch(e){} }
+    return '<button type="button" class="gm-osm-row" data-action="x_mpOsmRow" data-id="' + i + '">'
+      + '<i class="gm-dot" style="background:' + (p.cat ? p.cat.color : '#0f766e') + '"></i>'
+      + '<span class="gm-osm-name">' + esc(osmLabel(p)) + '</span>'
+      + (d ? '<span class="gm-osm-dist">' + esc(d) + '</span>' : '')
+      + '</button>';
+  }).join('');
+  el.innerHTML = '<div class="gm-osm-h">' + esc(L('الأماكن اللي لقيناها (' + S.osm.length + ')', 'Places found (' + S.osm.length + ')')) + '</div>' + rows;
+}
 function drawOsm(){
   var g = S.layers.osm; if(!g) return; g.clearLayers();
-  S.osm.forEach(function(p){
+  S.osm.forEach(function(p, i){
     var m = window.L.marker([p.lat, p.lon], {icon:mkIcon(p.cat.color, false, ''), keyboard:true, title:p.name || ''});
-    m.on('click', function(){ S.card = {t:'osm', p:p}; refreshCard(); });
+    /* the name and address have to be readable where the user tapped, not only in a card further down the page */
+    var t = p.tags || {};
+    var addr = [t['addr:street'] && (t['addr:street'] + (t['addr:housenumber'] ? ' ' + t['addr:housenumber'] : '')), t['addr:postcode'], t['addr:city']].filter(Boolean).join(', ');
+    var nm = p.name || L('(بدون اسم في OpenStreetMap)', '(unnamed in OpenStreetMap)');
+    var pop = '<div dir="' + (en() ? 'ltr' : 'rtl') + '" style="min-width:150px"><b>' + esc(nm) + '</b>'
+      + (addr ? '<div class="small" style="margin-top:2px">' + esc(addr) + '</div>' : '')
+      + '<div class="small" style="margin-top:4px"><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/directions?to=' + p.lat + ',' + p.lon + '">' + esc(L('الاتجاهات', 'Directions')) + '</a></div></div>';
+    m.bindPopup(pop, {closeButton:true, autoPan:true, maxWidth:240});
+    m.on('click', function(){ S.card = {t:'osm', p:p}; refreshCard(); m.openPopup(); scrollCardIntoView(); });
+    p._m = m;
     m.addTo(g);
   });
+  renderOsmList();
 }
 
 /* ---------- وظائف وسكن على مستوى المدينة (من بيانات التطبيق الحقيقية) ---------- */
@@ -417,13 +497,14 @@ function cardHtml(){
   return h + '</div>';
 }
 function refreshCard(){ var el = document.getElementById('gmMapCard'); if(el) el.innerHTML = cardHtml(); }
-function refreshPanel(){ var el = document.getElementById('gmMapPanel'); if(!el) return; var inp = el.querySelector('input[name=q]'), v = inp ? inp.value : ''; el.innerHTML = panelHtml(); var i2 = el.querySelector('input[name=q]'); if(i2 && v) i2.value = v; }
+function refreshPanel(){ try{ renderOsmList(); }catch(e){} var el = document.getElementById('gmMapPanel'); if(!el) return; var inp = el.querySelector('input[name=q]'), v = inp ? inp.value : ''; el.innerHTML = panelHtml(); var i2 = el.querySelector('input[name=q]'); if(i2 && v) i2.value = v; }
 
 G.view = function(){
   G.ensure().catch(function(){});
   return '<div class="container gm-wrap"><h1>' + (typeof ic === 'function' ? ic('pin', 'ic-h') : '') + esc(L('الخريطة', 'Map')) + '</h1>' +
     '<div id="gmMapPanel">' + panelHtml() + '</div>' +
     '<div id="gmMapSlot" class="gm-slot"></div>' +
+    '<div id="gmOsmList" class="gm-osm-list" hidden></div>' +
     '<div id="gmZoomHint" class="muted small" hidden style="margin:4px 2px">' + esc(L('قرّب الخريطة لمستوى مدينة عشان نبحث عن الأماكن القريبة.', 'Zoom in to city level to search nearby places.')) + '</div>' +
     '<div id="gmMapCard">' + cardHtml() + '</div>' +
     '<div class="row" style="margin:8px 0"><button type="button" class="btn btn-primary btn-sm" data-action="x_mpAdd">+ ' + esc(L('أضف مكان', 'Add a place')) + '</button></div>' +
@@ -499,6 +580,20 @@ function reg(){
   A.x_mpRetry = function(){ S.libFailed = false; G._p = null; render(); };
   A.x_mpReload = function(){ S.app = null; loadApp(true); };
   A.x_mpOsmRetry = function(){ S.osmFailed = false; S.osmMsg = ''; G.searchHere(); };
+  A.x_mpOsmRow = function(el){
+    var i = parseInt(el && el.id, 10); var p = S.osm[i]; if(!p || !S.map) return;
+    var pid = p.id;
+    S.card = {t:'osm', p:p}; refreshCard();
+    S.map.setView([p.lat, p.lon], Math.max(S.map.getZoom(), 16));
+    /* moving the map re-runs the (cached) search and redraws the pins, so open the popup after that redraw */
+    setTimeout(function(){
+      try{
+        var q = (S.osm || []).filter(function(x){ return x.id === pid; })[0];
+        if(q && q._m) q._m.openPopup();
+        var slot = document.getElementById('gmMapSlot'); if(slot && slot.scrollIntoView) slot.scrollIntoView({block:'center', behavior:'smooth'});
+      }catch(e){}
+    }, 1400);
+  };
   A.x_mpOsmMap = function(){
     try{
       var c = S.map.getCenter();
