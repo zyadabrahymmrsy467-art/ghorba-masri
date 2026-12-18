@@ -6429,7 +6429,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '144';
+window.GM_BUILD = '145';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7941,6 +7941,9 @@ window.addEventListener('submit', function(e){
   };
   EXT.actions.x_pushSettings = async function(){
     var en = L() === 'en';
+    try {
+      if(window.GhorbaNative && typeof GhorbaNative.openNotificationSettings === 'function'){ GhorbaNative.openNotificationSettings(); return; }
+    } catch(e){}
     showModal('<h3 style="margin:0 0 8px">' + T2('تشغيل الإشعارات من إعدادات التليفون','Turning notifications on in the phone settings') + '</h3>' +
       '<p>' + (en ? 'Notifications are switched off for Ghorba Masri at the phone level, so the app cannot ask again itself.' : 'الإشعارات متقفلة لغربة مصري من مستوى التليفون، فالتطبيق مش قادر يطلبها بنفسه تاني.') + '</p>' +
       '<ol style="padding-inline-start:20px;line-height:1.9">' +
