@@ -25,7 +25,7 @@ var S = G.s = {
   sel:{}, appOn:true, jobsOn:false, housingOn:false,
   pos:null,            /* موقعي: في الذاكرة فقط، لا يتحفظ ولا يتبعت */
   ref:null,            /* مدينة مختارة يدويًا {name,lat,lon} */
-  results:[], resultsMsg:'', osm:[], osmMsg:'', osmBusy:false,
+  results:[], resultsMsg:'', osm:[], osmMsg:'', osmBusy:false, osmFailed:false,
   app:null, appFailed:false, appBusy:false,
   card:null, geoAsk:false, geoMsg:'', geoBusy:false, pickMode:false, pick:null,
   layers:{}, tileIdx:0, tileErr:0, tileOk:0, tileMsg:'', theme:'', lastSearchAt:0, searchBusy:false, cityMarkers:[]
@@ -247,13 +247,24 @@ G.searchHere = function(){
   var bb = '(' + s.toFixed(3) + ',' + w.toFixed(3) + ',' + n.toFixed(3) + ',' + e.toFixed(3) + ')';
   var q = '[out:json][timeout:25];(' + ids.map(function(c){ return c.q + bb + ';'; }).join('') + ');out center 80;';
   var key = q; if(ovCache[key] && Date.now() - ovCache[key].at < 300000){ useOsm(ovCache[key].els, ids); return; }
-  S.osmBusy = true; S.osmMsg = L('جاري البحث في OpenStreetMap...', 'Searching OpenStreetMap...'); refreshPanel();
+  S.osmBusy = true; S.osmFailed = false; S.osmMsg = L('جاري البحث في OpenStreetMap...', 'Searching OpenStreetMap...'); refreshPanel();
   var i = 0;
   (function next(){
-    if(i >= OVP.length){ S.osmBusy = false; S.osmMsg = L('خدمة الأماكن (OpenStreetMap) مشغولة أو لا تستجيب الآن. جرّب بعد قليل.', 'The places service (OpenStreetMap) is busy or not responding. Try again shortly.'); refreshPanel(); return; }
-    fetchJson(OVP[i++], {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8', Accept:'application/json'}, body:'data=' + encodeURIComponent(q)}, 15000).then(function(j){
+    if(i >= OVP.length){
+      /* every public mirror failed: say so plainly, offer a retry, and give a way to see the area anyway */
+      S.osmBusy = false; S.osmFailed = true;
+      S.osmMsg = L('خدمة الأماكن (OpenStreetMap) مشغولة أو مش متاحة دلوقتي. جرّب تاني بعد شوية، أو افتح المنطقة على خريطة OpenStreetMap نفسها.', 'The places service (OpenStreetMap) is busy or unavailable right now. Try again in a bit, or open the area on OpenStreetMap itself.');
+      refreshPanel(); return;
+    }
+    var n = i + 1;
+    S.osmMsg = (n === 1)
+      ? L('جاري البحث في OpenStreetMap...', 'Searching OpenStreetMap...')
+      : L('بنحاول مصدر تاني للأماكن... (' + n + ' من ' + OVP.length + ')', 'Trying another places source... (' + n + ' of ' + OVP.length + ')');
+    refreshPanel();
+    /* 8 seconds per mirror: a mirror that hangs must not freeze the screen for fifteen */
+    fetchJson(OVP[i++], {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8', Accept:'application/json'}, body:'data=' + encodeURIComponent(q)}, 8000).then(function(j){
       if(!j || !Array.isArray(j.elements)) throw new Error('bad');
-      ovCache[key] = {at:Date.now(), els:j.elements}; useOsm(j.elements, ids);
+      ovCache[key] = {at:Date.now(), els:j.elements}; S.osmFailed = false; useOsm(j.elements, ids);
     }).catch(function(){ next(); });
   })();
 };
@@ -356,6 +367,12 @@ function panelHtml(){
   h += '<div class="chips wrap gm-chips">' + chip(S.appOn, 'x_mpLayer', 'appOn', L('أماكن التطبيق', 'App places'), APP_COLOR) + chip(S.jobsOn, 'x_mpLayer', 'jobsOn', L('وظائف (بالمدينة)', 'Jobs (by city)'), '#2563eb') + chip(S.housingOn, 'x_mpLayer', 'housingOn', L('سكن (بالمدينة)', 'Housing (by city)'), '#d97706') + '</div>';
   h += '<div class="chips wrap gm-chips">' + OSM_CATS.map(function(c){ return chip(!!S.sel[c.id], 'x_mpCat', c.id, en() ? c.en : c.ar, c.color); }).join('') + '</div>';
   if(S.osmMsg) h += '<div class="muted small" style="margin:4px 2px">' + esc(S.osmMsg) + '</div>';
+  if(S.osmFailed){
+    h += '<div class="row" style="margin:4px 2px;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" class="btn btn-primary btn-sm" data-action="x_mpOsmRetry">' + esc(L('جرّب تاني', 'Try again')) + '</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-action="x_mpOsmMap">' + esc(L('افتح المنطقة على OpenStreetMap', 'Open the area on OpenStreetMap')) + '</button>'
+      + '</div>';
+  }
   if(S.appFailed) h += '<div class="muted small" style="margin:4px 2px">' + esc(L('تعذّر تحميل أماكن التطبيق.', 'Could not load app places.')) + ' <button type="button" class="btn btn-ghost btn-sm" data-action="x_mpReload">' + esc(L('إعادة', 'Retry')) + '</button></div>';
   else if(S.app && S.appOn && !S.app.length) h += '<div class="muted small" style="margin:4px 2px">' + esc(L('لسه ما فيش أماكن مسجلة من الأعضاء. ضيف أول مكان!', 'No member-registered places yet. Add the first one!')) + '</div>';
   return h;
@@ -481,6 +498,13 @@ function reg(){
   A.x_mpCardX = function(){ S.card = null; refreshCard(); };
   A.x_mpRetry = function(){ S.libFailed = false; G._p = null; render(); };
   A.x_mpReload = function(){ S.app = null; loadApp(true); };
+  A.x_mpOsmRetry = function(){ S.osmFailed = false; S.osmMsg = ''; G.searchHere(); };
+  A.x_mpOsmMap = function(){
+    try{
+      var c = S.map.getCenter();
+      window.open('https://www.openstreetmap.org/#map=' + Math.round(S.map.getZoom()) + '/' + c.lat.toFixed(4) + '/' + c.lng.toFixed(4), '_blank', 'noopener');
+    }catch(e){}
+  };
   A.x_mpAdd = function(){ G.openAddForm(); };
   A.x_mpPickMode = function(){ G.pickOnMap(); };
   A.x_mpService = function(el){ G.serviceGo(el.id); };
