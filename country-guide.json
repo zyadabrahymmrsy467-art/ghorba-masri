@@ -418,15 +418,15 @@
       }
      ],
      "lead_en": "Your first month in Australia: a bank account, a tax number, health cover and housing.",
-     "points_en": [
+     "watch_en": [
+      "Rental and transport rules differ from state to state."
+     ],
+     "steps_en": [
       "Open a bank account in your first six weeks: a passport alone is enough as identification. After six weeks you need two forms of ID, one of them with a photo or a signature.",
       "Get a tax file number (TFN): it is free, you apply online if you hold a visa with work rights, and it arrives within about 28 days.",
       "If you are a permanent resident, enrol in Medicare online through myGov with your passport or ImmiCard and your visa details, and the card arrives by post.",
       "Housing: look at more than one site, attend the inspection yourself before signing, and read the contract terms and your rights and obligations.",
       "Health, transport and money: the Department of Home Affairs has official summary pages for these."
-     ],
-     "watch_en": [
-      "Rental and transport rules differ from state to state."
      ]
     }
    ],
@@ -628,15 +628,15 @@
       }
      ],
      "lead_en": "Your first month in Belgium: town hall registration, a bank account, a health fund, and a registered mobile line.",
-     "points_en": [
+     "watch_en": [
+      "Without town hall registration the other paperwork cannot go ahead, so make it your first step."
+     ],
+     "steps_en": [
       "Register at the town hall within 8 working days of arriving, and take your rental contract and proof of address.",
       "Open a bank account: you have the right to a basic account, and compare the fees between banks.",
       "Join a health fund (mutualité): it is required for the single permit, and on renewal you need a membership certificate.",
       "A prepaid mobile line has to be registered to your identity, either when you buy it or later on the operator's site.",
       "Transport: a city pass from the local transport company."
-     ],
-     "watch_en": [
-      "Without town hall registration the other paperwork cannot go ahead, so make it your first step."
      ]
     }
    ],
@@ -670,21 +670,38 @@
      "sources": [
       {
        "name_ar": "المنصة الوطنية — إصدار الإقامة (أبشر أعمال)",
-       "url": "https://my.gov.sa/ar/services/487367"
+       "url": "https://my.gov.sa/ar/services/487367",
+       "name_en": "National Platform - issuing the residence permit (Absher Business)"
       },
       {
        "name_ar": "المنصة الوطنية — تجديد الإقامة",
-       "url": "https://my.gov.sa/en/services/112096"
+       "url": "https://my.gov.sa/en/services/112096",
+       "name_en": "National Platform - renewing the residence permit"
       },
       {
        "name_ar": "منصة قوى — تصاريح العمل",
-       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits",
+       "name_en": "Qiwa platform - work permits"
       },
       {
        "name_ar": "وزارة الموارد البشرية — إصدار وتجديد رخصة العمل",
        "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
-       "date": "2026-10-05"
+       "date": "2026-10-05",
+       "name_en": "Ministry of Human Resources - issuing and renewing work permits"
       }
+     ],
+     "lead_en": "Residence in Saudi Arabia is the muqim identity card, and the employer issues it electronically through Absher Business, not you.",
+     "points_en": [
+      "Issuing the residence permit is an electronic service for the employer through Absher Business, and the stated service time is 5 working days.",
+      "A work permit is a precondition for issuing or renewing the residence permit, and the ministry says so itself on the service page.",
+      "The employer must obtain the work permit within the first 90 days of your entry into the Kingdom, and can renew it when 180 days or less remain before it expires.",
+      "Renewing the residence permit is done electronically: you do it yourself from Absher Individuals, and the employer's account does it for domestic workers and dependants.",
+      "The employer must be in good standing in Nitaqat: a red level for four consecutive weeks blocks issuing or renewing the work permit, and that stops the residence permit with it.",
+      "The work permit fee on the Ministry of Human Resources page is 100 riyals, paid through SADAD, and the Qiwa platform says the fee varies with the permit duration set at the time of issue."
+     ],
+     "watch_en": [
+      "The residence permit is tied to the work permit, so any delay in the permit on the employer's side affects your residence. Track its date yourself.",
+      "If you leave the job, sorting out your legal status is your own responsibility, and you do not wait until the residence permit runs out."
      ]
     },
     {
@@ -707,17 +724,32 @@
      "sources": [
       {
        "name_ar": "منصة التأشيرات — وزارة الخارجية السعودية",
-       "url": "https://visa.mofa.gov.sa/Home/Index2"
+       "url": "https://visa.mofa.gov.sa/Home/Index2",
+       "name_en": "Visa platform - Saudi Ministry of Foreign Affairs"
       },
       {
        "name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)",
-       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits",
+       "name_en": "Qiwa platform - work permits"
       },
       {
        "name_ar": "وزارة الموارد البشرية — رخصة العمل شرط للإقامة",
        "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
-       "date": "2026-10-05"
+       "date": "2026-10-05",
+       "name_en": "Ministry of Human Resources - issuing and renewing work permits"
       }
+     ],
+     "lead_en": "You do not apply for a Saudi work visa yourself: the employer applies for it on the Ministry of Foreign Affairs visa platform, and it is then printed electronically.",
+     "points_en": [
+      "The visa platform of the Ministry of Foreign Affairs lets individuals, companies and approved offices submit entry visa applications for the Kingdom.",
+      "The medical examination is part of the application: the platform has a service for health providers outside the Kingdom to enter the medical results, and a service to confirm the health certificate is issued before you travel.",
+      "After approval, the electronic visa is printed from the same platform.",
+      "As soon as you enter, the employer has 90 days to obtain the work permit, and then the residence permit.",
+      "Any wrong detail in the application, or a health certificate that does not match, means refusal and the file starts again from the beginning."
+     ],
+     "watch_en": [
+      "Do not book tickets or leave your job in Egypt before the visa is actually printed and you have seen it.",
+      "The medical examination has to be at an approved centre with the result recorded on the platform, not paper you carry in your hand."
      ]
     },
     {
@@ -740,12 +772,26 @@
      "sources": [
       {
        "name_ar": "البنك المركزي السعودي — لائحة التحويلات المحلية والدولية (٣-٢)",
-       "url": "https://www.rulebook.sama.gov.sa/en/3-2-domestic-and-international-money-transfers"
+       "url": "https://www.rulebook.sama.gov.sa/en/3-2-domestic-and-international-money-transfers",
+       "name_en": "Saudi Central Bank - rules for domestic and international transfers (3-2)"
       },
       {
        "name_ar": "البنك المركزي السعودي — قواعد نشاط الصرافة",
-       "url": "https://www.rulebook.sama.gov.sa/en/rules-regulating-money-changing-business"
+       "url": "https://www.rulebook.sama.gov.sa/en/rules-regulating-money-changing-business",
+       "name_en": "Saudi Central Bank - rules regulating the exchange business"
       }
+     ],
+     "lead_en": "Sending money from Saudi Arabia goes through a bank or an exchange house licensed by the Saudi Central Bank, and there is a monthly and yearly ceiling for individuals.",
+     "points_en": [
+      "Transfers inside and outside the Kingdom are allowed for exchange houses holding a Central Bank licence (category A), and they work over SWIFT, Sarie or other transfer systems.",
+      "The transfer limit for an individual customer: no more than your monthly salary, with a maximum of 50,000 riyals a month and 500,000 riyals a year, with proof of monthly income.",
+      "For business owners the limit is 500,000 riyals a year, and for companies 1,000,000 riyals a year.",
+      "Before you send, ask about the amount that will arrive for the recipient in pounds, not just the fee: the exchange rate usually matters more than the fee.",
+      "Sending straight from the bank is easier to document if you need paper proving where the money came from."
+     ],
+     "watch_en": [
+      "Use a licensed bank or exchange house, and do not use someone who sends in their own name for a lower fee: that is against the rules and puts you at risk of being held to account.",
+      "If you send more than your salary or above the monthly ceiling, the transfer is refused or held until you prove the source."
      ]
     },
     {
@@ -769,27 +815,46 @@
      "sources": [
       {
        "name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)",
-       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits",
+       "name_en": "Qiwa platform - work permits"
       },
       {
        "name_ar": "المنصة الوطنية — تسجيل العنوان الوطني للأفراد (سبل)",
-       "url": "https://my.gov.sa/en/services/182790"
+       "url": "https://my.gov.sa/en/services/182790",
+       "name_en": "National Platform - registering the national address for individuals (Sabil)"
       },
       {
        "name_ar": "مجلس الضمان الصحي — إلزامية التأمين على العاملين وأسرهم",
-       "url": "https://www.cchi.gov.sa/MediaCenter/NEWS/Pages/news-03-20-2021.aspx"
+       "url": "https://www.cchi.gov.sa/MediaCenter/NEWS/Pages/news-03-20-2021.aspx",
+       "name_en": "Council of Health Insurance - insurance is compulsory for employees and their families"
       },
       {
        "name_ar": "هيئة الاتصالات والفضاء والتقنية — خدمة أرقامي",
-       "url": "https://mutasilind.citc.gov.sa/Services/Details/4"
+       "url": "https://mutasilind.citc.gov.sa/Services/Details/4",
+       "name_en": "Communications, Space and Technology Commission - the Araqmi service"
       },
       {
        "name_ar": "المنصة الوطنية — إصدار الإقامة",
-       "url": "https://my.gov.sa/ar/services/487367"
+       "url": "https://my.gov.sa/ar/services/487367",
+       "name_en": "National Platform - issuing the residence permit (Absher Business)"
       }
+     ],
+     "lead_en": "Your first month in Saudi Arabia depends on two things: the employer finishing the work permit and residence permit, and you registering your national address and opening your account.",
+     "watch_en": [
+      "Do not do anything on a visit visa while intending to work: that is against the rules, and the penalty falls on both sides.",
+      "Keep a photo of the employment contract, work permit and residence permit on your phone; you will need them at almost every step."
+     ],
+     "steps_en": [
+      "Ask the employer to start the work permit in the first week: they have 90 days by law, and if that passes the employer is penalised and you sit without a valid residence permit.",
+      "Register your national address for free from the Sabil platform or through Nafath or Absher, and activation takes up to 24 hours. The national address is required in most official dealings and for deliveries.",
+      "Open an Absher Individuals account with your residence number so you can finish your own services without needing the employer for everything.",
+      "Health insurance is compulsory on the employer for employees and their covered families, so check that your card arrived and that the hospital near you is in the network.",
+      "A mobile line is registered to your identity number, and you can check every number registered in your name from the Araqmi service on the Communications Authority portal, free.",
+      "Open a bank account after the residence permit, and have your salary paid into it instead of taking cash."
      ]
     }
-   ]
+   ],
+   "intro_en": "Saudi Arabia is one of the biggest job markets for Egyptians, and the paperwork all revolves around the employer: the employer applies for the visa, and the employer issues the work permit and the residence permit."
   },
   {
    "code": "AE",
@@ -820,16 +885,32 @@
       {
        "name_ar": "بوابة الحكومة الإماراتية — تأشيرة العمل",
        "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae",
-       "date": "2026-08-07"
+       "date": "2026-08-07",
+       "name_en": "UAE government portal - work visa"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — أحكام الإقامة العامة",
-       "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa"
+       "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa",
+       "name_en": "UAE government portal - general provisions for the residence visa"
       },
       {
        "name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة",
-       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"
+       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a",
+       "name_en": "Federal Authority for Identity and Citizenship - issuing a new identity card"
       }
+     ],
+     "lead_en": "Residence in the UAE starts with an entry permit the sponsor applies for, and the residence procedures have to be finished within a month of your entry.",
+     "points_en": [
+      "The entry permit is issued on the sponsor's application (employer, individual or investor), and it is valid for two months from the date of issue.",
+      "Within a month of your entry you have to finish the residence procedures, and ordinary residence is for two years.",
+      "The residence duration varies by type: from one to three years if sponsored, and up to five or ten years for residence without a sponsor.",
+      "Residence requires a medical test for everyone aged 18 and over, a security check, and an application for the Emirates ID.",
+      "The Emirates ID is valid for five years if you are under 21, and ten years if older, and fingerprinting is compulsory from age 15.",
+      "Residence documents include an attested rental contract or proof that you own the home, and health insurance or a health card."
+     ],
+     "watch_en": [
+      "Residence is tied to the sponsor, and if the sponsor cancels the work permit or the residence, your position is affected immediately.",
+      "Sort out a residence permit that is close to expiring: renewal is done before expiry, and delay carries daily fines."
      ]
     },
     {
@@ -853,17 +934,33 @@
      "sources": [
       {
        "name_ar": "وزارة الموارد البشرية والتوطين — إصدار تصريح عمل جديد من الخارج",
-       "url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+       "url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022",
+       "name_en": "Ministry of Human Resources and Emiratisation - issuing a new work permit from abroad"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل",
-       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"
+       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work",
+       "name_en": "UAE government portal - preparing to work (entry permit and residence)"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة",
        "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa",
-       "date": "2026-11-09"
+       "date": "2026-11-09",
+       "name_en": "UAE government portal - health conditions for the residence visa"
       }
+     ],
+     "lead_en": "The UAE work permit is applied for by the employer at the Ministry of Human Resources and Emiratisation, and the permit runs for two years.",
+     "points_en": [
+      "A new work permit from outside the country is applied for by the employer, on condition that the establishment has an available electronic quota and a clean record with no violations that suspend activity.",
+      "The age is at least 18, and a profession that needs a licence has to meet the licensing conditions.",
+      "The permit runs for two years, and the contract types are: full time, part time, temporary, flexible, remote work, or job sharing.",
+      "Service fees: 50 dirhams for the permit application; issuing a two-year permit is 250 dirhams for the first category, 1,200 for the second and 3,450 for the third; and the business centre commission is capped at 72 dirhams.",
+      "The service takes two working days, and the passport has to be valid for at least six months.",
+      "Working on a visit or tourist visa is completely forbidden, and the penalty falls on the worker and the employer."
+     ],
+     "watch_en": [
+      "Your university certificate needs attestation from the foreign ministry in your country and from the UAE embassy, and some professions also need attestation from the Ministry of Education inside the UAE. Without attestation the file stops.",
+      "If your registered profession does not match the work you actually do, that affects the residence permit and later renewals."
      ]
     },
     {
@@ -886,12 +983,26 @@
      "sources": [
       {
        "name_ar": "البنك المركزي الإماراتي — نطاق نشاط الصرافة وعمليات التحويل",
-       "url": "https://rulebook.centralbank.ae/en/rulebook/12-scope-exchange-business-permitted-activities-exchange-business"
+       "url": "https://rulebook.centralbank.ae/en/rulebook/12-scope-exchange-business-permitted-activities-exchange-business",
+       "name_en": "UAE Central Bank - scope of the exchange business and permitted transfer activities"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — دفع الأجور ونظام حماية الأجور",
-       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"
+       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages",
+       "name_en": "UAE government portal - payment of wages and the Wages Protection System"
       }
+     ],
+     "lead_en": "Sending money from the UAE has to go through a bank or an exchange company licensed by the Central Bank, and your salary itself has to be paid through the Wages Protection System.",
+     "points_en": [
+      "Transfers are carried out only by establishments holding a category B or C licence from the Central Bank, or through a bank.",
+      "The employer is obliged to pay wages through the Wages Protection System, and the salary is transferred to an account at a bank, exchange company or financial institution licensed by the Central Bank.",
+      "The salary is due on the first day of each Gregorian month, and the establishment must transfer at least 85% of total wages on time.",
+      "Compare the amount that will arrive in pounds, not the fee: a company with a lower fee can give you a worse exchange rate.",
+      "If your salary is late or not paid, you can file a complaint with the Ministry of Human Resources and Emiratisation."
+     ],
+     "watch_en": [
+      "Use a licensed company and ask about the exchange rate before confirming, and be careful of any offer with a rate far above the market.",
+      "Sending in someone else's name for a lower fee is against the rules, and puts you and the other person at risk."
      ]
     },
     {
@@ -916,27 +1027,46 @@
       {
        "name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة",
        "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa",
-       "date": "2026-11-09"
+       "date": "2026-11-09",
+       "name_en": "UAE government portal - health conditions for the residence visa"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل (تصريح الدخول والإقامة)",
-       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"
+       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work",
+       "name_en": "UAE government portal - preparing to work (entry permit and residence)"
       },
       {
        "name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة",
-       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"
+       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a",
+       "name_en": "Federal Authority for Identity and Citizenship - issuing a new identity card"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — الاتصالات وحسابي",
-       "url": "https://u.ae/en/information-and-services/infrastructure/telecommunications"
+       "url": "https://u.ae/en/information-and-services/infrastructure/telecommunications",
+       "name_en": "UAE government portal - telecommunications and My Account"
       },
       {
        "name_ar": "بوابة الحكومة الإماراتية — دفع الأجور",
-       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"
+       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages",
+       "name_en": "UAE government portal - payment of wages and the Wages Protection System"
       }
+     ],
+     "lead_en": "Your first month in the UAE is a month of paperwork: medical test, fingerprinting, identity card, residence, and a bank account - all done within weeks if you go in order.",
+     "watch_en": [
+      "If your medical test shows a note, the residence permit may be issued for one year with a conditional fitness certificate, and it is handled with treatment inside the country.",
+      "Do not take paid extra work with someone else without the employer's approval and a permit: that puts your residence at risk of cancellation."
+     ],
+     "steps_en": [
+      "As soon as you arrive, do the residence medical test: an HIV and TB test is compulsory for everyone, with extra tests for certain professions such as nursery, restaurant and salon workers.",
+      "After the test, complete fingerprinting and signature at the authority's service centre (compulsory from age 15) and apply for the Emirates ID.",
+      "The residence permit is printed after the test and the card, and is usually for two years if sponsored by the employer.",
+      "Open a bank account for your salary, and make sure the employer pays through the Wages Protection System.",
+      "Register your mobile line with the Emirates ID, and you can see every number registered in your name from the My Account service.",
+      "Have an attested rental contract or proof of housing ready, because it is part of the residence paperwork, the renewals and almost every government service afterwards."
      ]
     }
-   ]
+   ],
+   "intro_en": "In the UAE every residence is tied to a sponsor, and almost everything happens in your first month after arriving: medical test, fingerprinting, identity card, and residence."
   },
   {
    "code": "IT",
@@ -966,12 +1096,27 @@
      "sources": [
       {
        "name_ar": "وزارة الداخلية الإيطالية — التأشيرة وتصريح الإقامة",
-       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno",
+       "name_en": "Italian Ministry of the Interior - the visa and the residence permit"
       },
       {
        "name_ar": "بريفيتورا روما — تصريح إقامة الاتحاد لطويلي المدة",
-       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/permesso-soggiorno-lungo-periodo"
+       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/permesso-soggiorno-lungo-periodo",
+       "name_en": "Prefecture of Rome - EU long-term residence permit"
       }
+     ],
+     "lead_en": "In Italy the residence permit is applied for at the questura in your province, and the visa alone is not enough: you have just 8 working days from your entry.",
+     "points_en": [
+      "The residence permit application has to be submitted within 8 working days of entry (Sundays and public holidays are not counted).",
+      "Duration: two years for permanent work, self-employment and family reunification; one year for study or training; nine months for seasonal work.",
+      "Renewal is applied for at the questura at least 60 days before expiry, so they can check the conditions still hold.",
+      "Everyone over 16 entering Italy for the first time signs the integration agreement with the state at the same time as the residence application.",
+      "Long-term residence (EU lungo periodo) requires at least five years of legal residence and an annual income not below the value of the social allowance (assegno sociale), and it is issued with no expiry.",
+      "The long-term residence permit is applied for at the post office with the yellow-striped kit, and as an identity document it is valid for five years."
+     ],
+     "watch_en": [
+      "8 working days is a very short window: prepare the residence paperwork before you travel, do not leave it until after you arrive.",
+      "A permit that expired and was not renewed puts you in an irregular position, and fixing it afterwards is harder and more expensive."
      ]
     },
     {
@@ -994,12 +1139,26 @@
      "sources": [
       {
        "name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (تصريح العمل من SUI)",
-       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno",
+       "name_en": "Italian Ministry of the Interior - the visa and the residence permit"
       },
       {
        "name_ar": "وزارة العمل — decreto flussi ٢٠٢٦-٢٠٢٨ والحصص والمواعيد",
-       "url": "https://www.lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"
+       "url": "https://www.lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi",
+       "name_en": "Ministry of Labour - the 2026-2028 decreto flussi, the quotas and the dates"
       }
+     ],
+     "lead_en": "The Italian work visa is not applied for on its own: it needs a work authorisation (nulla osta) applied for by the employer, and the number is limited by annual quotas called decreto flussi.",
+     "points_en": [
+      "The employer - Italian or a legally resident foreigner - submits the named work authorisation application to the one-stop immigration desk (SUI) in the province of work.",
+      "Once the authorisation is issued, the visa is issued by the Italian embassy or consulate in your country of residence.",
+      "The 2026 quota is 164,850 people, and the three-year total for 2026-2028 is 497,550.",
+      "The 2026 application dates go through the Ministry of the Interior's ALI portal, all at 9 am: 12 January for seasonal agricultural work, 9 February for seasonal tourism work, 16 February for non-seasonal workers from countries with migration cooperation agreements with Italy, and 18 February for the rest of the non-seasonal workers.",
+      "Before those dates there is a precompilazione stage for the application forms, starting at the time set by Circular 8047."
+     ],
+     "watch_en": [
+      "The dates are fixed to the hour, and applications go only through the official ALI portal. Any office promising you a quota for money is not an official source.",
+      "The visa is issued after the authorisation, so do not count on travelling before the authorisation and the visa are actually issued."
      ]
     },
     {
@@ -1022,12 +1181,26 @@
      "sources": [
       {
        "name_ar": "بنك إيطاليا — أسئلة شائعة مؤسسات الدفع (تحويل الفلوس)",
-       "url": "https://www.bancaditalia.it/compiti/vigilanza/accesso-mercato/istituti-pagamento/faq-istituti-pagamento/index.html"
+       "url": "https://www.bancaditalia.it/compiti/vigilanza/accesso-mercato/istituti-pagamento/faq-istituti-pagamento/index.html",
+       "name_en": "Bank of Italy - frequently asked questions on payment institutions (money transfer)"
       },
       {
        "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
-       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html",
+       "name_en": "EUR-Lex - the EU regulation on cross-border payments (2021/1230 and 2024/886)"
       }
+     ],
+     "lead_en": "Italy is in the euro area, so European rules protect your euro transfers, and sending to Egypt has to go through an institution licensed by the Bank of Italy.",
+     "points_en": [
+      "The money transfer service (rimessa di denaro) is allowed only for banks, electronic money institutions (IMEL) and payment institutions (IP) licensed by the Bank of Italy.",
+      "The fee for sending euros to another EU country has to be exactly the same as for a domestic transfer, and instant euro transfers have to be available (regulation 2021/1230 as amended by 2024/886).",
+      "Before any card payment in another currency, the bank has to tell you the currency conversion margin as a percentage above the European Central Bank rate, and send you the details afterwards.",
+      "Compare the amount that will arrive for the recipient in pounds between a bank and a transfer company: the fee alone is not the measure.",
+      "Keep the transfer receipt: you need it in any investigation, or to prove where money came from."
+     ],
+     "watch_en": [
+      "Anyone sending money without a licence from the Bank of Italy is not legal, even if they give you a better rate.",
+      "This European protection covers euro transfers inside the EU. Sending to Egypt in another currency has different terms, so compare the amount that actually arrives."
      ]
     },
     {
@@ -1051,19 +1224,36 @@
      "sources": [
       {
        "name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (٨ أيام عمل)",
-       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno",
+       "name_en": "Italian Ministry of the Interior - the visa and the residence permit"
       },
       {
        "name_ar": "وكالة الضرائب — التسجيل في الخدمة الصحية والكود الضريبي",
-       "url": "https://www.agenziaentrate.gov.it/portale/iscrizione-al-servizio-sanitario-nazionale"
+       "url": "https://www.agenziaentrate.gov.it/portale/iscrizione-al-servizio-sanitario-nazionale",
+       "name_en": "Revenue Agency - enrolment in the national health service and the tax code"
       },
       {
        "name_ar": "بريفيتورا روما — الأجانب والأناجرافي",
-       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/stranieri-e-anagrafe"
+       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/stranieri-e-anagrafe",
+       "name_en": "Prefecture of Rome - foreigners and the registry"
       }
+     ],
+     "lead_en": "Your first month in Italy turns on four pieces of paper: the residence permit, the tax code, enrolment in the health service, and registering your home at the comune.",
+     "watch_en": [
+      "Civil status papers (birth certificate and others) have to be translated and legalised before you travel: fixing them from Italy takes a long time.",
+      "Registry registration is not a formality: the driving licence, health cover and many services depend on it."
+     ],
+     "steps_en": [
+      "Submit the residence permit application within 8 working days of arriving, at the post office with the kit, then fingerprinting at the questura.",
+      "The tax code (codice fiscale) is generated with the residence application through the Ministry of the Interior, and you can also request it from the tax office (Agenzia delle Entrate); the code you request in the first 90 days stays valid afterwards.",
+      "Register with the national health service (SSN) at the ASL for your area: it runs for the same period as the residence permit, and then they send you the health card.",
+      "Register your residence (residenza) at the registry office in the comune: you need a residence permit valid for more than three months, a passport, a tax code, and civil status papers translated into Italian and legalised.",
+      "Open a bank account after the tax code and the permit, because salary, transfers and rent all go through it.",
+      "Keep a copy of your employment contract: it is the basis for the permit and for any renewal later."
      ]
     }
-   ]
+   ],
+   "intro_en": "Italy's paperwork splits into two stages: a work authorisation (nulla osta) from the employer before you travel, and a residence permit (permesso di soggiorno) from the questura very shortly after you arrive."
   },
   {
    "code": "FR",
@@ -1093,16 +1283,32 @@
      "sources": [
       {
        "name_ar": "المديرية العامة للأجانب في فرنسا — تأشيرات الإقامة الطويلة",
-       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/visas-en-france/visas-de-long-sejour-en-france"
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/visas-en-france/visas-de-long-sejour-en-france",
+       "name_en": "Directorate-General for Foreigners in France - long-stay visas"
       },
       {
        "name_ar": "المديرية العامة للأجانب — الهجرة المهنية (الإقامة المتعددة السنوات)",
-       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/limmigration-professionnelle-et-etudiante"
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/limmigration-professionnelle-et-etudiante",
+       "name_en": "Directorate-General for Foreigners - professional immigration (the multi-year permit)"
       },
       {
        "name_ar": "وزارة الداخلية — الامتحان المدني لطلب الإقامة",
-       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/lexamen-civique-pour-demander-titre-de-sejour"
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/lexamen-civique-pour-demander-titre-de-sejour",
+       "name_en": "Ministry of the Interior - the civic examination for a residence permit application"
       }
+     ],
+     "lead_en": "The VLS-TS long-stay visa in France is itself a residence permit, but you have to validate it within three months of arriving.",
+     "points_en": [
+      "The VLS-TS is valid from 3 to 12 months, and covers work on a permanent or fixed-term contract, students, visitors, and job seekers in the talent category.",
+      "Validating the visa is compulsory within three months of arrival, and that is what turns it into a valid legal residence.",
+      "After the first year a multi-year residence card (carte de séjour pluriannuelle) is issued for up to four years if the conditions are met: attending the required training, signing the charter of commitment to the principles of the Republic, and the residence conditions.",
+      "From 1 January 2026, any non-European foreigner applying for the first time for a multi-year permit (CSP or carte de résident) has to pass a civic examination before applying.",
+      "The examination is 40 multiple-choice questions in French over 45 minutes, and you pass with at least 32 correct answers (80%); the pass certificate has no expiry.",
+      "The examination is not required on renewal, and does not apply to people with international protection or to certain nationalities with bilateral agreements."
+     ],
+     "watch_en": [
+      "If you pass three months without validating the visa, your position becomes irregular and that affects any later application.",
+      "The multi-year permit is not automatic: you have to meet the first-year conditions, including the civic and language training."
      ]
     },
     {
@@ -1127,16 +1333,32 @@
       {
        "name_ar": "Service-Public — الفيزا الطويلة (أكتر من ٣ شهور)",
        "url": "https://www.service-public.fr/particuliers/vosdroits/F16162?lang=en",
-       "date": "2026-10-09"
+       "date": "2026-10-09",
+       "name_en": "Service-Public - the long-stay visa (more than three months)"
       },
       {
        "name_ar": "France-Visas — العمل براتب وتصريح العمل",
-       "url": "https://france-visas.gouv.fr/en/salaried-employment"
+       "url": "https://france-visas.gouv.fr/en/salaried-employment",
+       "name_en": "France-Visas - salaried employment and the work authorisation"
       },
       {
        "name_ar": "France-Visas — الوصول لفرنسا وورق الدخول والموارد المالية",
-       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"
+       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france",
+       "name_en": "France-Visas - arriving in France, entry papers and financial means"
       }
+     ],
+     "lead_en": "A French work visa needs a work authorisation (autorisation de travail) from the employer, and then a long-stay type D visa from the consulate.",
+     "points_en": [
+      "Any foreigner staying more than three months needs a long-stay type D visa, which also gives 90 days of Schengen travel within its validity.",
+      "The visa is issued by the French consular authorities, most often for study, work or family reasons.",
+      "Paid work (internship, permanent or fixed-term contract) requires a work authorisation applied for by the employer or the French company, except in specific exempt cases such as occasional teaching or a short audit assignment.",
+      "If your assignment is more than 90 days, the visa is a long-stay one marked «travailleur temporaire», and you have to validate it within three months of arrival.",
+      "Entry conditions: a passport valid for at least three months beyond the exit date, proof of accommodation, and financial means of 65 euros a day if you have a hotel booking, or 120 euros a day without one.",
+      "Full medical insurance for the whole stay is required on entry."
+     ],
+     "watch_en": [
+      "A visa without a work authorisation is refused, even if you have an employment contract.",
+      "Any means you declare have to be actually with you on entry, not estimates."
      ]
     },
     {
@@ -1159,12 +1381,26 @@
      "sources": [
       {
        "name_ar": "بنك فرنسا — التحويل الدولي (خارج منطقة SEPA)",
-       "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/virement-international"
+       "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/virement-international",
+       "name_en": "Banque de France - the international transfer (outside the SEPA area)"
       },
       {
        "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
-       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html",
+       "name_en": "EUR-Lex - the EU regulation on cross-border payments (2021/1230 and 2024/886)"
       }
+     ],
+     "lead_en": "France is in the euro area, and sending to Egypt outside the SEPA area goes over SWIFT with costs that differ from bank to bank.",
+     "points_en": [
+      "An international transfer outside the SEPA area usually goes over the SWIFT network, and can pass through an intermediary bank.",
+      "The documents usually needed: the recipient's name and address, the IBAN or account number, the bank's BIC/SWIFT code, and sometimes the bank's address.",
+      "In some cases they ask for the reason for the transfer and documents proving the source, especially for large amounts or countries with currency controls.",
+      "An international transfer costs more than a SEPA transfer, and the fees vary by bank and intermediary, so ask for the price list (plaquette tarifaire) before sending.",
+      "The fee for sending euros to another EU country has to be the same as a domestic transfer, and instant euro transfers have to be available (regulation 2021/1230 as amended by 2024/886)."
+     ],
+     "watch_en": [
+      "Not every bank sends to every country at the same price, so ask about the amount that will arrive in pounds, not just the fee.",
+      "Use a licensed bank or payment institution, and do not send in someone else's name."
      ]
     },
     {
@@ -1188,20 +1424,37 @@
      "sources": [
       {
        "name_ar": "France-Visas — العمل براتب وتفعيل الفيزا في ٣ شهور",
-       "url": "https://france-visas.gouv.fr/en/salaried-employment"
+       "url": "https://france-visas.gouv.fr/en/salaried-employment",
+       "name_en": "France-Visas - salaried employment and the work authorisation"
       },
       {
        "name_ar": "التأمين الصحي الفرنسي (ameli) — الرقم المؤقت والرقم النهائي للأجانب",
        "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-france/ne-etranger-demander-numero-securite-sociale",
-       "date": "2026-10-02"
+       "date": "2026-10-02",
+       "name_en": "French health insurance (ameli) - the temporary and final numbers for foreigners"
       },
       {
        "name_ar": "France-Visas — ورق الدخول وإثبات السكن",
-       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"
+       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france",
+       "name_en": "France-Visas - arriving in France, entry papers and financial means"
       }
+     ],
+     "lead_en": "Your first month in France starts with validating the visa, then health cover and a bank account, all of which run on your residence and housing paperwork.",
+     "watch_en": [
+      "The temporary number (NIA) is not a substitute for the final number, and does not give you a carte Vitale or an ameli account before the file is complete.",
+      "Do not delay validating the visa: three months is the deadline, and after that the procedure becomes a regularisation."
+     ],
+     "steps_en": [
+      "Validate the VLS-TS visa within three months of arriving from the official foreigners portal, and keep the validation receipt.",
+      "Apply to open health insurance rights at the CPAM with form Cerfa S1106, with a copy of your identity document or residence permit and the documents that apply to your case.",
+      "You receive a temporary number (NIA) that you use for nine months for treatment and reimbursement, and the final number also comes within nine months after you send a copy of your civil status document.",
+      "Open a bank account: you need it for salary, rent and subscriptions, and most services ask for a RIB.",
+      "Register your housing: proof of address (rental contract or utility bills) is required for the visa, the residence permit and the bank account.",
+      "Prepare your civil status papers translated into French; you will need them for health insurance and the residence file later."
      ]
     }
-   ]
+   ],
+   "intro_en": "France gives a long-stay visa (VLS-TS) that works as a residence permit, but only if you validate it within three months of arriving; after that it turns into a multi-year residence permit."
   }
  ]
 }
