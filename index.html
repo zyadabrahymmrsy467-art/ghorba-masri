@@ -1012,7 +1012,7 @@ body:has(.asst-screen){padding-bottom:0}
 .asst-screen{height:calc(100dvh - 56px - 66px - env(safe-area-inset-bottom));min-height:320px}
 .asst-msgs{padding:16px 14px}
 .asst-foot{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-.asst-chips{padding:2px 16px 8px;margin-inline:-16px;scroll-padding-inline:16px}
+.asst-chips{padding:2px 16px 8px;margin-inline:0;scroll-padding-inline:16px}
 .asst-ava{width:42px;height:42px;border-radius:14px}
 .asst-ttl b{font-size:var(--fs-15);font-weight:800}
 .asst-form input{min-height:48px;border-radius:14px}
@@ -3262,7 +3262,7 @@ const COUNTRY_GUIDES = {
 };
 const FAQS = [
   ['هل المحتوى في التطبيق حقيقي؟','نعم. السكن والمجتمع ينشرها مستخدمون حقيقيون بحسابات مسجلة. الوظائف بعضها ينشره مستخدمون وبعضها مستورد من مواقع وظائف معروفة وعليه اسم المصدر ورابط الإعلان الأصلي. الأخبار عناوين حية من مواقع إخبارية. لا يوجد محتوى وهمي. وإذا لم يوجد محتوى بعد في قسم، ستجده فارغًا حتى ينشر أحد.'],
-  ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). أما المستندات والمصروفات والمهام والمحفوظات وإعدادات الصلاة فتُحفظ على جهازك فقط.'],
+  ['أين تُحفظ بياناتي؟','المنشورات والإعلانات والحساب على خادم التطبيق (Supabase). ولما تسجّل دخول، المحفوظات والمهام والمصروفات وقوائم الإجراءات وإعداداتك بتتزامن مع حسابك عشان تفضل معاك على أي جهاز. المستندات وسجل البحث والموقع بيفضلوا على جهازك فقط، ومحدش غيرك بيشوف الحاجات دي.'],
   ['كيف أحفظ وظيفة أو سكن أو خبر؟','اضغط زر "حفظ" في البطاقة، وتلاقيه بعدها في قسم المحفوظات. تقدر تزيله من هناك.'],
   ['كيف أبحث في كل الأقسام؟','من أي صفحة اضغط أيقونة البحث فوق، أو من الرئيسية أو من المزيد. البحث بيغطي الوظائف والسكن والمجتمع والأخبار وأدلة الخدمات ونصائح المغتربين وتعلّم اللغة ودليل الدولة وأرقام الطوارئ، وتقدر تحدد الدولة أو المدينة أو النوع من "تصفية متقدمة".'],
   ['المساعد بيرد إزاي؟','المساعد مساعد ذكاء اصطناعي (Google Gemini) بيرد على أسئلتك عن الإقامة والشغل والسكن وأرقام الطوارئ. ممكن يغلط، ومش نصيحة قانونية أو رسمية، فتحقق من السفارة والجهات الحكومية. سؤالك بيتبعت للخدمة عشان يترد عليه، فمتكتبش فيه بيانات شخصية زي الرقم القومي أو الجواز. عنده حد يومي للأسئلة لكل مستخدم.'],
@@ -3274,7 +3274,7 @@ const FAQS = [
 /* English FAQ text, same order as FAQS, so the English UI shows full answers instead of a half-translated mix */
 const FAQS_EN = [
   ['Is the content in the app real?','Yes. Housing and community posts come from real users with registered accounts. Some jobs are posted by users and some are imported from well-known job sites, with the source name and a link to the original ad shown. News are live headlines from news sites. There is no fake content. If a section has no content yet it stays empty until someone posts.'],
-  ['Where is my data stored?','Posts, listings and your account are on the app server (Supabase). Documents, expenses, tasks, saved items and prayer settings are stored on your device only.'],
+  ['Where is my data stored?','Posts, listings and your account are on the app server (Supabase). When you are signed in, your saved items, tasks, expenses, checklists and settings also sync to your account so they follow you to any device. Documents, search history and your location stay on your device only, and nobody else can see them.'],
   ['How do I save a job, a housing listing or a news item?','Tap Save on the card and you will find it later in Saved. You can remove it from there.'],
   ['How do I search across every section?','From any page tap the search icon at the top, or from Home or from More. Search covers jobs, housing, community, news, service guides, expat tips, language learning, the country guide and emergency numbers. You can set the country, city or type from Advanced filters.'],
   ['How does the assistant answer?','The assistant is an AI assistant (Google Gemini) that answers your questions about residence, work, housing and emergency numbers. It can be wrong, and it is not legal or official advice, so check with the embassy and government bodies. Your question is sent to the service to be answered, so do not include personal data such as your national ID or passport number. It has a daily question limit per user.'],
@@ -3494,7 +3494,7 @@ function renderSaved(){
   return `
   <div class="container">
     <h1>المحفوظات</h1>
-    <div class="demo-banner">كل ما حفظته يظهر هنا، ومحفوظ على جهازك فقط.</div>
+    <div class="demo-banner">${T2('كل ما حفظته يظهر هنا. لو مسجّل دخول بيتزامن مع حسابك ويفضل معاك لو غيّرت التليفون، ولو مش مسجّل دخول فمحفوظ على التليفون ده بس.','Everything you saved appears here. If you are signed in it syncs with your account and stays with you if you change phones; if you are not signed in it is kept on this phone only.')}</div>
     <div class="chips">${['all'].concat(Object.keys(SAVE_TYPES)).map(k => '<button type="button" class="' + (tab === k ? 'active' : '') + '" data-action="setSavedTab" data-tab="' + k + '">' + (k === 'all' ? 'الكل' : SAVE_TYPES[k]) + ' (' + cnt(k) + ')</button>').join('')}</div>
     ${list.length ? list.map(savedRow).join('') : '<div class="empty">لا يوجد محفوظات هنا بعد. اضغط "حفظ" على أي وظيفة أو سكن أو خبر أو منشور.</div>'}
   </div>`;
@@ -5001,7 +5001,7 @@ document.addEventListener('change', async (e) => {
   /* pull as soon as an account appears (sign-in now, or a session restored on the next open) */
   function watchUser(){
     var s = sess(), u = (s && s.user_id) || null;
-    if(u !== lastUser){ lastUser = u; if(u){ try { localStorage.removeItem('gm_signin_nudge'); localStorage.removeItem('gm_sync_nudge'); } catch(e){} soon(300); } }
+    if(u !== lastUser){ lastUser = u; if(u){ try { localStorage.removeItem('gm_signin_nudge'); localStorage.removeItem('gm_sync_nudge'); } catch(e){} soon(300); try { render(); } catch(e){} } }
   }
   watchUser();
   setInterval(watchUser, 4000);
@@ -5035,8 +5035,8 @@ function gmSyncNudge(){
     if(!isNaN(n) && n >= 2) return '';
     var en = gmEn();
     return '<div class="card" style="border-inline-start:4px solid var(--primary)">' +
-      '<b>' + (en ? 'Your saved items live on this phone only' : 'حاجاتك المحفوظة على التليفون ده بس') + '</b>' +
-      '<p class="muted small" style="margin:6px 0 0">' + (en ? 'Sign in once and they are kept in your account, so they stay with you if you change phones.' : 'سجل دخول مرة واحدة وتتحفظ في حسابك، وتفضل معاك لو غيّرت التليفون.') + '</p>' +
+      '<b>' + (en ? 'Your saved items are on this phone only for now' : 'حاجاتك المحفوظة على التليفون ده بس دلوقتي') + '</b>' +
+      '<p class="muted small" style="margin:6px 0 0">' + (en ? 'Sign in once and they sync with your account, so they stay with you if you change phones.' : 'سجّل دخول مرة واحدة وتتزامن مع حسابك، وتفضل معاك لو غيّرت التليفون.') + '</p>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">' +
       '<button class="btn btn-primary btn-sm" type="button" data-action="x_sAuth" data-mode="login">' + (en ? 'Sign in' : 'تسجيل الدخول') + '</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-action="x_syncNudgeLater">' + (en ? 'Later' : 'بعدين') + '</button>' +
@@ -6375,7 +6375,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '133';
+window.GM_BUILD = '134';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -6491,7 +6491,7 @@ EXT.views.account = function(){
   return '<div class="container"><h1>' + ic('user','ic-h') + 'حسابي</h1>' +
    '<div class="card"><h3 style="margin-top:0">الاسم الظاهر للجميع</h3><form data-form="x_acName" class="ac-name"><input name="name" value="' + esc(SH.session.name || '') + '" minlength="2" maxlength="30" required aria-label="الاسم الظاهر"><button class="btn btn-primary btn-sm" type="submit">حفظ الاسم</button></form><p class="muted small">يظهر هذا الاسم مع منشوراتك وإجاباتك وإعلاناتك. تغييره يغيّره في كل ما نشرته.</p>' +
    '<div class="card"><h3 style="margin-top:0">الصورة الشخصية</h3><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + (AC.avatar ? '<img src="' + esc(AC.avatar) + '" alt="" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border)">' : '<div style="width:64px;height:64px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px">' + esc((SH.session.name || '؟').charAt(0)) + '</div>') + '<div class="row" style="gap:8px"><label class="btn btn-primary btn-sm" style="cursor:pointer">' + (AC.avatar ? 'تغيير الصورة' : 'رفع صورة') + '<input id="acAvatarIn" type="file" accept="image/*" hidden></label>' + (AC.avatar ? '<button type="button" class="btn btn-ghost btn-sm" data-action="x_acAvatarDel">إزالة</button>' : '') + '</div></div><p class="muted small" style="margin-bottom:0">تُصغَّر الصورة على جهازك قبل الرفع. تظهر في حسابك فقط.</p></div>' +
-   '<div class="card"><h3 style="margin-top:0">الخصوصية</h3><p class="small" style="margin:0 0 8px">المستندات والمهام والمحفوظات وسجل البحث على جهازك فقط. اسمك ومنشوراتك وإعلاناتك فقط هي اللي بتظهر للآخرين. تقدر تحذف كل حاجة من آخر الصفحة.</p><a class="btn btn-ghost btn-sm" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></div>' +
+   '<div class="card"><h3 style="margin-top:0">الخصوصية</h3><p class="small" style="margin:0 0 8px">' + T2('اسمك ومنشوراتك وإعلاناتك هي اللي بتظهر للآخرين. محفوظاتك ومهامك ومصروفاتك وإعداداتك بتتزامن مع حسابك عشان تفضل معاك على أي جهاز، ومحدش غيرك بيشوفها. المستندات وسجل البحث بيفضلوا على جهازك فقط.','Your name, posts and listings are what others see. Your saved items, tasks, expenses and settings sync to your account so they follow you to any device, and nobody else can see them. Documents and search history stay on your device only.') + '</p><a class="btn btn-ghost btn-sm" href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></div>' +
    '<p class="muted small">يمكنك الخروج من هذا الجهاز: <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogout">تسجيل الخروج</button> <button type="button" class="btn btn-ghost btn-sm" data-action="x_sLogoutAll">الخروج من كل الأجهزة</button></p>' +
    (EMAILS_ON ? '<p class="muted small">لتغيير كلمة المرور نرسل لك لينك على بريدك: <button type="button" class="btn btn-ghost btn-sm" data-action="x_acPwReset">إرسال لينك تغيير كلمة المرور</button></p>' : '') + '</div>' +
    online +
@@ -6499,7 +6499,7 @@ EXT.views.account = function(){
         sec('إجاباتي (' + d.answers.length + ')', acItems('', d.answers, 'answers', x => x.body)) +
         sec('إعلانات الوظائف (' + d.jobs.length + ')', acItems('', d.jobs, 'jobs', x => x.title + ' - ' + x.city)) +
         sec('إعلانات السكن (' + d.housing.length + ')', acItems('', d.housing, 'housing', x => x.title + ' - ' + x.city)) : '') +
-   '<div class="card ac-danger"><h3 style="margin-top:0">حذف الحساب</h3><p class="small">يحذف حسابك وبريدك واسمك وكل ما نشرته من منشورات وإجابات وإعلانات، نهائيًا ولا يمكن التراجع. بياناتك المحفوظة على جهازك فقط (المستندات والمهام وغيرها) لا تتأثر.</p><button class="btn btn-danger" type="button" data-action="x_acDelAcc">' + ic('trash') + ' حذف حسابي وكل محتواي</button></div></div>';
+   '<div class="card ac-danger"><h3 style="margin-top:0">حذف الحساب</h3><p class="small">' + T2('يحذف حسابك وبريدك واسمك وكل ما نشرته من منشورات وإجابات وإعلانات، ومعاه النسخة المتزامنة من محفوظاتك ومهامك وإعداداتك، نهائيًا ولا يمكن التراجع. المستندات اللي على جهازك بس هي اللي مش بتتأثر.','This deletes your account, your email, your name and everything you posted - posts, answers and listings - along with the synced copy of your saved items, tasks and settings. It cannot be undone. Only the documents kept on your device are not affected.') + '</p><button class="btn btn-danger" type="button" data-action="x_acDelAcc">' + ic('trash') + ' حذف حسابي وكل محتواي</button></div></div>';
 };
 async function acAvatarLoad(){
   try { const t = await sbToken(); if(!t) return; const r = await sbFetch('/auth/v1/user', {}, t); if(r.ok && r.json){ const u = (r.json.user_metadata || {}).avatar_url || ''; if(u !== (AC.avatar || '')){ AC.avatar = u; if(state.view === 'account') render(); } } } catch(e){}
