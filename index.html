@@ -6429,7 +6429,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '143';
+window.GM_BUILD = '144';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -7860,25 +7860,40 @@ window.addEventListener('submit', function(e){
   }
   function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   async function getSub(){ if(window.GhorbaNative) return nativeSub(); if(!supported()) return null; try { var reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch(e){ return null; } }
+  var lastSyncAt = 0, pendSync = null;
   async function sync(){
     var pr = prefs(); if(!pr.on) return false;
+    if(Date.now() - lastSyncAt < 15000){
+      /* collapse duplicate registrations into one call, but never drop the last change */
+      if(!pendSync) pendSync = setTimeout(function(){ pendSync = null; sync().catch(function(){}); }, 15000 - (Date.now() - lastSyncAt) + 100);
+      return true;
+    }
     var sub = await getSub(); if(!sub) return false;
     var j = sub.toJSON(); var k = j.keys || {};
     var docs = pr.docs ? (EXT.X.docs || []).filter(function(d){ return d.expiry; }).map(function(d){ return {t: d.type || '', d: d.expiry}; }) : [];
     var token = null; try { token = await EXT.sb.sbToken(); } catch(e){}
     var r = await EXT.sb.sbFetch('/rest/v1/rpc/' + (String(sub.endpoint).indexOf('fcm:') === 0 ? 'push_upsert_fcm' : 'push_upsert'), {method:'POST', body:{p_endpoint:sub.endpoint, p_p256dh:k.p256dh, p_auth:k.auth, p_country:(data.profile && data.profile.country) || null, p_lang:L(), p_tz:(Intl.DateTimeFormat().resolvedOptions().timeZone || null), p_jobs:!!pr.jobs, p_interviews:!!pr.interviews, p_docs:!!pr.docs, p_doc_items:docs}}, token);
     var okSub = !!(r.ok && r.json === true);
+    if(okSub) lastSyncAt = Date.now();
     if(okSub){ try { await EXT.sb.sbFetch('/rest/v1/rpc/push_set_city', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth, p_city:((data.profile && data.profile.city) || null), p_on:!!pr.city}}, token); } catch(e){} }
     return okSub;
   }
-  EXT.push = {sync: sync, supported: supported, prefs: prefs};
+  function savePrefsPub(p){ savePrefs(p); }
+  EXT.push = {sync: sync, supported: supported, prefs: prefs, set: savePrefsPub, getSub: getSub};
   EXT.actions.x_pushToggle = async function(){
     var pr = prefs();
     if(pr.on){
-      var sub = await getSub();
-      if(sub){ var k = (sub.toJSON().keys || {}); try { await EXT.sb.sbFetch('/rest/v1/rpc/push_remove', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth}}); } catch(e){} try { await sub.unsubscribe(); } catch(e){} }
-      pr.on = false; savePrefs(pr); render(); toast(L() === 'en' ? 'Push notifications turned off' : 'تم إيقاف إشعارات الجهاز', 'success'); return;
+      var sub = await getSub(), removed = true;
+      if(sub){ var k = (sub.toJSON().keys || {}); try { var rr = await EXT.sb.sbFetch('/rest/v1/rpc/push_remove', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth}}); removed = !!(rr && rr.ok); } catch(e){ removed = false; } try { await sub.unsubscribe(); } catch(e){} }
+      try { localStorage.setItem('gm_push_off', '1'); } catch(e){}
+      pr.on = false; savePrefs(pr); render();
+      toast(removed
+        ? (L() === 'en' ? 'Push notifications turned off' : 'تم إيقاف إشعارات الجهاز')
+        : (L() === 'en' ? 'Off on this phone, but the server did not confirm. It retries next time the app opens.' : 'اتوقفت على التليفون، بس السيرفر مأكدش. هيعيد المحاولة لما التطبيق يفتح.'),
+        removed ? 'success' : 'warn');
+      return;
     }
+    try { localStorage.removeItem('gm_push_off'); localStorage.removeItem('gm_push_removed'); } catch(e){}
     if(window.GhorbaNative){
       // Android app: the phone gets notifications through Firebase (FCM) instead of the browser push service
       var en2 = L() === 'en';
@@ -7924,6 +7939,18 @@ window.addEventListener('submit', function(e){
     var pr = prefs(); var k = el.k; if(['jobs','interviews','docs','city'].indexOf(k) === -1) return;
     pr[k] = !pr[k]; savePrefs(pr); try { await sync(); } catch(e){} render();
   };
+  EXT.actions.x_pushSettings = async function(){
+    var en = L() === 'en';
+    showModal('<h3 style="margin:0 0 8px">' + T2('تشغيل الإشعارات من إعدادات التليفون','Turning notifications on in the phone settings') + '</h3>' +
+      '<p>' + (en ? 'Notifications are switched off for Ghorba Masri at the phone level, so the app cannot ask again itself.' : 'الإشعارات متقفلة لغربة مصري من مستوى التليفون، فالتطبيق مش قادر يطلبها بنفسه تاني.') + '</p>' +
+      '<ol style="padding-inline-start:20px;line-height:1.9">' +
+      '<li>' + (en ? 'Open the phone Settings' : 'افتح إعدادات التليفون') + '</li>' +
+      '<li>' + (en ? 'Apps (or Applications)' : 'التطبيقات') + '</li>' +
+      '<li>' + (en ? 'Ghorba Masri' : 'غربة مصري') + '</li>' +
+      '<li>' + (en ? 'Notifications, then allow them' : 'الإشعارات، وبعدها اسمح بيها') + '</li>' +
+      '</ol>' +
+      '<p class="small muted">' + (en ? 'Come back here and they will be on automatically.' : 'ارجع هنا وهتلاقيها اتفعّلت لوحدها.') + '</p>');
+  };
   EXT.actions.x_pushTest = async function(){
     var sub = await getSub(); if(!sub){ toast(L() === 'en' ? 'Turn push on first' : 'فعّل الإشعارات الأول', 'warn'); return; }
     var k = sub.toJSON().keys || {};
@@ -7934,7 +7961,9 @@ window.addEventListener('submit', function(e){
   };
   function card(){
     var pr = prefs(), en = L() === 'en';
-    var perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+    var nat = !!window.GhorbaNative;
+    var perm = nat ? String((GhorbaNative.permission && GhorbaNative.permission()) || 'default')
+                   : (('Notification' in window) ? Notification.permission : 'unsupported');
     var h = '<div class="card"><b>' + (en ? 'Push notifications (even when the app is closed)' : 'إشعارات الدفع (حتى والتطبيق مقفول)') + '</b>';
     if(!supported()){
       h += '<p class="small muted">' + (isIOS() && !standalone()
@@ -7944,8 +7973,11 @@ window.addEventListener('submit', function(e){
     }
     h += '<p class="small muted">' + (en ? 'New jobs in your country, interview reminders, and document expiry, delivered to this device.' : 'وظائف جديدة في دولتك، وتذكير بالمقابلات، وانتهاء المستندات، توصلك على الجهاز ده.') + '</p>';
     if(isIOS() && !standalone()) h += '<p class="small muted">' + (en ? 'On iPhone this only works from the installed app (Share, then Add to Home Screen).' : 'على الآيفون بتشتغل بس من التطبيق المثبّت على الشاشة الرئيسية.') + '</p>';
-    if(perm === 'denied') h += '<p class="small" style="color:var(--danger,#c0392b)">' + (en ? 'Notifications are blocked for this site in the browser settings. Allow them there first.' : 'التنبيهات محظورة لهذا الموقع من إعدادات المتصفح. اسمح بيها من هناك الأول.') + '</p>';
-    h += '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ' + (pr.on ? 'btn-ghost' : 'btn-primary') + ' btn-sm" type="button" data-action="x_pushToggle">' + (pr.on ? (en ? 'Turn off' : 'إيقاف') : (en ? 'Turn on' : 'تفعيل')) + '</button>' + (pr.on ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_pushTest">' + (en ? 'Send a test' : 'إشعار تجريبي') + '</button>' : '') + '</div>';
+    if(perm === 'denied') h += '<p class="small" style="color:var(--danger,#c0392b)">' + (nat
+      ? (en ? 'Notifications are blocked for Ghorba Masri in the phone settings, so nothing can arrive on this device. Allow them there and they start working again.' : 'الإشعارات محظورة لغربة مصري من إعدادات التليفون، فمفيش حاجة هتوصل على الجهاز ده. اسمح بيها من هناك وترجع تشتغل.')
+      : (en ? 'Notifications are blocked for this site in the browser settings. Allow them there first.' : 'التنبيهات محظورة لهذا الموقع من إعدادات المتصفح. اسمح بيها من هناك الأول.')) + '</p>';
+    if(nat && perm === 'denied') h += '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn btn-primary btn-sm" type="button" data-action="x_pushSettings">' + (en ? 'Open phone settings' : 'افتح إعدادات التليفون') + '</button></div>';
+    h += '<div class="row" style="gap:8px;flex-wrap:wrap' + ((nat && perm === 'denied') ? ';display:none' : '') + '"><button class="btn ' + (pr.on ? 'btn-ghost' : 'btn-primary') + ' btn-sm" type="button" data-action="x_pushToggle">' + (pr.on ? (en ? 'Turn off' : 'إيقاف') : (en ? 'Turn on' : 'تفعيل')) + '</button>' + (pr.on ? '<button class="btn btn-ghost btn-sm" type="button" data-action="x_pushTest">' + (en ? 'Send a test' : 'إشعار تجريبي') + '</button>' : '') + '</div>';
     if(pr.on){
       var opt = function(k, a, b){ return '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" data-action="x_pushOpt" data-k="' + k + '"' + (pr[k] ? ' checked' : '') + '><span>' + (en ? b : a) + '</span></label>'; };
       h += opt('jobs', 'وظائف جديدة في ' + ((data.profile && data.profile.country) || 'دولتي'), 'New jobs in ' + ((data.profile && data.profile.country) || 'my country'));
@@ -7957,6 +7989,14 @@ window.addEventListener('submit', function(e){
         if(pr.city) h += '<p class="small muted">' + (en ? 'At most one notification every 6 hours, grouped, never between 10 PM and 8 AM, and never for your own posts. It follows the city in your profile.' : 'إشعار واحد كحد أقصى كل 6 ساعات، مجمّع، ومفيش إشعارات من 10 مساءً لـ 8 صباحًا، ولا لمنشوراتك أنت. بيتبع المدينة اللي في ملفك.') + '</p>';
       }
       if(pr.docs) h += '<p class="small muted">' + (en ? 'To do this, only the document type and its expiry date are sent to the server. Names and notes stay on your device.' : 'عشان ده يشتغل بيتبعت للسيرفر نوع المستند وتاريخ انتهائه بس. الأسماء والملاحظات بتفضل على جهازك.') + '</p>';
+    }
+    if(nat){
+      var last = null; try { last = JSON.parse(localStorage.getItem('gm_push_last') || 'null'); } catch(e){}
+      if(last && last.at){
+        var CODE = {registered:['',''], 'no-token':['جوجل لسه ما بعتتش مفتاح الجهاز','Google has not issued a token for this phone yet'], blocked:['الإشعارات ممنوعة من إعدادات التليفون','blocked in the phone settings'], 'no-play-services':['التليفون مفيهوش خدمات جوجل بلاي','no Google Play services on this phone'], 'not-configured':['إعداد الإشعارات ناقص في النسخة دي','push is not configured in this build'], 'register-failed':['السيرفر ما أكدش التسجيل','the server did not confirm'], 'no-permission':['لسه ما أخدناش إذن الإشعارات','notification permission is not granted yet'], 'no-answer':['مفيش رد على طلب الإذن','no answer to the permission request']};
+        var c = CODE[last.code] || ['', ''];
+        h += '<p class="small muted" style="margin-top:10px">' + (en ? 'Automatic registration: ' : 'التسجيل التلقائي: ') + (last.ok ? (en ? 'working' : 'شغال') : (en ? 'not working' : 'مش شغال')) + ' · ' + new Date(last.at).toLocaleString(en ? 'en-GB' : 'ar-EG', {hour:'2-digit', minute:'2-digit', day:'2-digit', month:'2-digit'}) + ((!last.ok && c[(en?1:0)]) ? ' · ' + c[(en?1:0)] : '') + '</p>';
+      }
     }
     return h + '</div>';
   }
@@ -7995,6 +8035,67 @@ window.addEventListener('submit', function(e){
     } catch(e){ return h; }
   };
   EXT.actions.x_authBannerHide = function(){ try { localStorage.setItem('gm_authbanner', String(Date.now())); } catch(e){} render(); };
+})();
+
+/* ===== Notifications on by default: register this phone on every launch, no tap needed ===== */
+(function(){
+  var ASKED = 'gm_push_asked', OFF = 'gm_push_off', LAST = 'gm_push_last', GONE = 'gm_push_removed';
+  function g(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function st(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function note(ok, code){ try { localStorage.setItem(LAST, JSON.stringify({at:Date.now(), ok:!!ok, code:code || ''})); } catch(e){} }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function perm(){ try { return String(GhorbaNative.permission() || ''); } catch(e){ return ''; } }
+  function flag(fn, dflt){ try { return fn ? !!fn() : dflt; } catch(e){ return dflt; } }
+
+  /* the user turned them off by hand: respect it, but finish a removal that did not reach the server */
+  async function finishRemoval(){
+    if(g(GONE) === '1') return;
+    try {
+      var sub = await EXT.push.getSub();
+      if(sub){ var k = (sub.toJSON().keys || {}); var r = await EXT.sb.sbFetch('/rest/v1/rpc/push_remove', {method:'POST', body:{p_endpoint:sub.endpoint, p_auth:k.auth}}); if(r && r.ok) st(GONE, '1'); }
+      else st(GONE, '1');
+    } catch(e){}
+  }
+
+  async function run(){
+    if(!window.GhorbaNative) return;
+    if(g(OFF) === '1'){ await finishRemoval(); return; }
+    var p = perm();
+    if(p !== 'granted'){
+      if(g(ASKED) === '1'){ note(false, p === 'denied' ? 'blocked' : 'no-permission'); return; }  /* never ask twice */
+      st(ASKED, '1');
+      try { GhorbaNative.requestPermission(); } catch(e){}
+      for(var i = 0; i < 40 && perm() !== 'granted'; i++) await wait(500);
+      p = perm();
+      if(p !== 'granted'){ note(false, p === 'denied' ? 'blocked' : 'no-answer'); return; }
+    }
+    if(!flag(GhorbaNative.isPlay, true)){ note(false, 'no-play-services'); return; }
+    if(!flag(GhorbaNative.isConfigured, true)){ note(false, 'not-configured'); return; }
+    var tk = '';
+    for(var j = 0; j < 30 && !tk; j++){ try { tk = GhorbaNative.token() || ''; } catch(e){ tk = ''; } if(!tk) await wait(500); }
+    if(!tk){ note(false, 'no-token'); return; }   /* quiet skip this launch, try again next open */
+    var P = EXT.push.prefs(); P.on = true; EXT.push.set(P);
+    var ok = false; try { ok = await EXT.push.sync(); } catch(e){}
+    if(!ok){ P.on = false; EXT.push.set(P); note(false, 'register-failed'); return; }
+    note(true, 'registered');
+  }
+
+  /* after the first screen is usable: never during first paint, never over the welcome or onboarding */
+  function visible(el){ return !!(el && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden'); }
+  function ready(){
+    var n = 0, started = false;
+    (function tick(){
+      if(started) return;
+      n++;
+      var busy = visible(document.querySelector('[data-action="obStep1"]')) || visible(document.querySelector('[data-action="obGoal"]')) || visible(document.getElementById('gmWelcome'));
+      var hasProfile = (typeof data !== 'undefined' && data && data.profile);
+      if(busy || !hasProfile){ if(n < 90) setTimeout(tick, 1000); return; }
+      started = true;
+      var go = function(){ setTimeout(function(){ run().catch(function(){}); }, 800); };
+      if(window.requestIdleCallback) requestIdleCallback(go, {timeout:2000}); else setTimeout(go, 1500);
+    })();
+  }
+  if(document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
 })();
 
 /* ===================== أدلة الخدمات حسب الدولة ===================== */
