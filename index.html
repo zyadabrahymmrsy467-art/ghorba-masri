@@ -5863,11 +5863,15 @@ async function slLoad(kind){
         const myC = (data.profile && data.profile.country) ? String(data.profile.country) : '';
         const ordr = '&order=posted_at.desc.nullslast,id.asc&limit=1000';
         let cf = '';
+        let early = [];
         if(myC){
-          const p0 = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + '&country=eq.' + encodeURIComponent(myC) + ordr);
-          if(p0.ok && Array.isArray(p0.json) && p0.json.length < 1000){
-            ri.json = p0.json; cf = '&country=neq.' + encodeURIComponent(myC);
-            SL.jobs = r.json.map(slMap).concat(ri.json.map(slMapImp)).sort((a, b) => b.createdAt - a.createdAt);
+          /* the newest ads from the user's own country, so the list can show something in seconds:
+             a whole country page can be a thousand rows and on mobile data the rest takes tens of seconds */
+          const p0 = await sbFetch('/rest/v1/imported_jobs?select=' + impCols + '&country=eq.' + encodeURIComponent(myC) + '&order=posted_at.desc.nullslast,id.asc&limit=200');
+          if(p0.ok && Array.isArray(p0.json) && p0.json.length){
+            early = p0.json;
+            if(p0.json.length < 200) cf = '&country=neq.' + encodeURIComponent(myC);
+            SL.jobs = r.json.map(slMap).concat(early.map(slMapImp)).sort((a, b) => b.createdAt - a.createdAt);
             SL.jobsAt = Date.now(); SL.jobsFailed = false;
             if(state.view === 'jobs') render();
           }
@@ -5877,6 +5881,14 @@ async function slLoad(kind){
           if(!pg.ok || !Array.isArray(pg.json)){ if(off === 0 && !ri.json.length) ri = pg; break; }
           ri.json = ri.json.concat(pg.json);
           if(pg.json.length < 1000) break;
+        }
+        /* the country page fetched first overlaps the full table, and it is also the fallback when the rest fails */
+        if(early.length && (!ri.ok || !Array.isArray(ri.json))) ri = {ok:true, json: early};
+        if(early.length && Array.isArray(ri.json) && ri.json.length){
+          const seen = {}, merged = [];
+          ri.json.forEach(function(x){ if(x && x.id && !seen[x.id]){ seen[x.id] = 1; merged.push(x); } });
+          early.forEach(function(x){ if(x && x.id && !seen[x.id]){ seen[x.id] = 1; merged.push(x); } });
+          ri.json = merged;
         }
         const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
         if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
@@ -6411,7 +6423,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '138';
+window.GM_BUILD = '139';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
