@@ -182,6 +182,15 @@ html[dir="ltr"] .pk-btn,html[dir="ltr"] .pk-opt{text-align:left}
 .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:16px 10px;background:var(--card);border:1px solid var(--border);border-radius:18px;color:var(--text);font-family:inherit;box-shadow:var(--shadow);transition:transform .1s,background .15s;text-align:center}
 .more-tile:active{transform:scale(.97);background:var(--primary-soft)}
+.more-sub{font-size:11.5px;line-height:1.35;color:var(--muted);font-weight:500;margin-top:-4px}
+.gm-loading{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.gm-spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--primary-soft);border-top-color:var(--primary);animation:gmspin .8s linear infinite;flex:0 0 auto}
+@keyframes gmspin{to{transform:rotate(360deg)}}
+.gm-skel{display:flex;flex-direction:column;gap:9px}
+.gm-skel-l{height:13px;border-radius:7px;background:linear-gradient(90deg,var(--soft),var(--border),var(--soft));background-size:200% 100%;animation:gmshine 1.2s ease-in-out infinite}
+.gm-skel-l.w70{width:70%}.gm-skel-l.w45{width:45%}.gm-skel-l.w55{width:55%}
+@keyframes gmshine{0%{background-position:0 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.gm-spin,.gm-skel-l{animation:none}}
 .more-ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--primary-soft);color:var(--primary)}
 .more-ico .ic{width:28px;height:28px;color:inherit}
 .more-ico .ic-art{width:30px;height:30px}
@@ -2169,12 +2178,27 @@ function quickChips(kind, f){
   h += '<button type="button" data-action="x_watchCity">' + J('نبّهني على الجديد','Alert me about new ones') + '</button>';
   return h + '</div>';
 }
+function gmLoadingBlock(kind){
+  /* first open has to pull thousands of listings, so the screen shows shape and progress instead of one grey line */
+  const en = gmEn();
+  const msg = kind === 'housing'
+    ? (en ? 'Bringing the rental listings...' : 'بنجيب إعلانات السكن...')
+    : (en ? 'Bringing the job listings...' : 'بنجيب إعلانات الوظائف...');
+  const sub = en ? 'The first load on a slow connection can take a few seconds. This screen fills in by itself.'
+                 : 'أول تحميل على شبكة بطيئة بياخد كام ثانية. الشاشة بتتعبّى لوحدها.';
+  let sk = '';
+  for(let i = 0; i < 3; i++){
+    sk += '<div class="card gm-skel"><span class="gm-skel-l w70"></span><span class="gm-skel-l w45"></span><span class="gm-skel-l w55"></span></div>';
+  }
+  return '<div class="gm-loading" role="status" aria-live="polite"><div class="gm-spin" aria-hidden="true"></div>'
+    + '<div><b>' + msg + '</b><div class="muted small" style="margin-top:2px">' + sub + '</div></div></div>' + sk;
+}
 function renderJobs(){
   const f = state.jobFilter;
   const sbx = window.EXT && EXT.sb ? EXT.sb : null;
   if(sbx) sbx.slEnsure('jobs');
   const shared = sbx ? sbx.slList('jobs') : null;
-  if(sbx && !shared && !EXT.sb.SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  if(sbx && !shared && !EXT.sb.SL.jobsFailed) return '<div class="container"><h1>الوظائف</h1>' + gmLoadingBlock('jobs') + '</div>';
   const list = shared ? filteredJobs(shared) : filteredJobs();
   const jaC = (window.jaCountry ? window.jaCountry() : '');
   /* Compute the new set once per country and keep it sticky across re-renders;
@@ -2281,7 +2305,7 @@ function renderHousing(){
   const sbx = window.EXT && EXT.sb ? EXT.sb : null;
   if(sbx) sbx.slEnsure('housing');
   const shared = sbx ? sbx.slList('housing') : null;
-  if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1><div class="empty">جارٍ تحميل الإعلانات المشتركة...</div></div>';
+  if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1>' + gmLoadingBlock('housing') + '</div>';
   const list = shared ? filteredHousing(shared) : filteredHousing();
   const banner = shared && !EXT.sb.SL.housingFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
@@ -2675,14 +2699,14 @@ function renderMessages(){
 
 function renderMore(){
   /* شبكة بلاطات من عمودين، مقسّمة لمجموعات. كل بلاطة: أيقونة كبيرة + اسم. */
-  const tile = (v, icon, ar, en) => '<button type="button" class="more-tile" data-view="' + v + '"><span class="more-ico" data-ic="' + icon + '"></span><span class="more-lbl">' + T2(ar, en) + '</span></button>';
+  const tile = (v, icon, ar, en, subAr, subEn) => '<button type="button" class="more-tile" data-view="' + v + '"><span class="more-ico" data-ic="' + icon + '"></span><span class="more-lbl">' + T2(ar, en) + '</span>' + (subAr ? '<span class="more-sub">' + T2(subAr, subEn || subAr) + '</span>' : '') + '</button>';
   let admin = '';
   try { if(window.GM_ADM_CHECK) window.GM_ADM_CHECK(); if(window.GM_ISADM && window.GM_ISADM()) admin = tile('admin', 'a-settings', 'لوحة الإدارة', 'Admin dashboard'); } catch(e){}
   const group = (ar, en, tiles) => '<div class="section-header"><h2>' + T2(ar, en) + '</h2></div><div class="more-grid">' + tiles + '</div>';
   return `
   <div class="container">
     <h1>${T2('المزيد','More')}</h1>
-    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('cg','a-world','دليل البلد','Country guide') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
+    ${group('أدلة وإرشاد', 'Guides', tile('svc','a-guides','أدلة الخدمات','Service guides') + tile('cg','a-world','دليل البلد','Country guide','الإقامة والتأشيرة وتحويل الفلوس لكل دولة','Residence, visa and sending money, country by country') + tile('lang','a-docs','تعلّم اللغة','Learn the language') + tile('country','a-country','دليل الدولة','Country guide','أرقام الطوارئ وأول أيامك في البلد','Emergency numbers and your first days there') + tile('first30','a-checklist','أول 30 يوم','First 30 days') + tile('scams','a-scams','احذر النصب','Beware of scams') + tile('news','a-news','أخبار بلدي','My country news') + tile('assistant','a-assistant','اسأل غربة مصري','Ask Ghorba Masri') + tile('search','a-advsearch','بحث شامل','Search'))}
     ${group('أدواتي', 'My tools', tile('inbox','a-notif','الإشعارات','Notifications') + tile('prayer','a-prayer','أوقات الصلاة والقبلة','Prayer times and Qibla') + tile('docs','a-docs','مستنداتي','My documents') + tile('apps','a-apps','متابعة طلباتي','Track my applications') + tile('checklists','a-checklist','قوائم الإجراءات','Procedure checklists') + tile('saved','a-saved','المحفوظات','Saved') + tile('tools','a-tools','الأدوات والحاسبة','Tools and calculator'))}
     ${group('حسابي', 'Account', tile('profile','a-user','الملف الشخصي','Profile') + tile('account','a-user','حسابي','My account') + tile('support','a-support','الدعم والمساعدة','Support and help') + tile('settings','a-settings','الإعدادات والخصوصية','Settings and privacy') + admin)}
   </div>`;
@@ -6375,7 +6399,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '134';
+window.GM_BUILD = '135';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
