@@ -6399,7 +6399,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '135';
+window.GM_BUILD = '136';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
@@ -8218,17 +8218,34 @@ function cgCountryName(c){
   try { const n = new Intl.DisplayNames(['en'], {type:'region'}).of(cgTxt(c && c.code).toUpperCase()); return n || ar; } catch(e){ return ar; }
 }
 function cgHost(u){ try { return new URL(u).host.replace(/^www\./, ''); } catch(e){ return ''; } }
-function cgP(v){
+function cgPick(obj, base){
+  /* the English text is used only where it exists, so a country that is not translated yet still reads correctly in Arabic */
+  if(cgEn() && obj){
+    const e = obj[base + '_en'];
+    if(e && (Array.isArray(e) ? e.length : cgTxt(e))) return e;
+  }
+  return obj ? obj[base + '_ar'] : '';
+}
+function cgHasEn(c){
+  if(!c || !Array.isArray(c.topics)) return false;
+  return c.topics.some(function(t){ return cgTxt(t.lead_en) || cgArr(t.points_en).length || cgArr(t.steps_en).length || cgArr(t.watch_en).length; });
+}
+function cgP(v, isEn){
   const t = cgTxt(v);
-  return t ? '<p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>' : '';
+  if(!t) return '';
+  return isEn ? '<p style="margin:0">' + escapeHtml(t) + '</p>' : '<p dir="rtl" data-no-i18n style="margin:0">' + escapeHtml(t) + '</p>';
 }
-function cgList(items, cls){
+function cgList(items, cls, isEn){
   const xs = cgArr(items);
-  return xs.length ? '<ul class="' + cls + '" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>' : '';
+  if(!xs.length) return '';
+  const attrs = isEn ? '' : ' dir="rtl" data-no-i18n';
+  return '<ul class="' + cls + '"' + attrs + '>' + xs.map(function(x){ return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>';
 }
-function cgSteps(items){
+function cgSteps(items, isEn){
   const xs = cgArr(items);
-  return xs.length ? '<ol class="svc-steps" dir="rtl" data-no-i18n>' + xs.map(function(x){ return '<li>' + escapeHtml(String(x).replace(/^\s*\d+\s*[.)\-]\s*/, '')) + '</li>'; }).join('') + '</ol>' : '';
+  if(!xs.length) return '';
+  const attrs = isEn ? '' : ' dir="rtl" data-no-i18n';
+  return '<ol class="svc-steps"' + attrs + '>' + xs.map(function(x){ return '<li>' + escapeHtml(String(x).replace(/^\s*\d+\s*[.)\-]\s*/, '')) + '</li>'; }).join('') + '</ol>';
 }
 function cgSources(t){
   const xs = (t && Array.isArray(t.sources)) ? t.sources.filter(function(s){ return s && /^https:\/\//i.test(cgTxt(s.url)); }) : [];
@@ -8237,19 +8254,23 @@ function cgSources(t){
     + xs.map(function(s){
         const d = cgDate(s.date);
         return '<a class="cg-src-a" href="' + escapeHtml(cgTxt(s.url)) + '" target="_blank" rel="noopener noreferrer">'
-          + '<span class="cg-src-n" dir="rtl" data-no-i18n>' + escapeHtml(cgTxt(s.name_ar) || cgHost(s.url)) + '</span>'
+          + (cgEn() && cgTxt(s.name_en)
+              ? '<span class="cg-src-n">' + escapeHtml(cgTxt(s.name_en)) + '</span>'
+              : '<span class="cg-src-n" dir="rtl" data-no-i18n>' + escapeHtml(cgTxt(s.name_ar) || cgHost(s.url)) + '</span>')
           + '<span class="cg-src-u"><span dir="ltr" style="unicode-bidi:isolate">' + escapeHtml(cgHost(s.url)) + '</span> ↗</span>'
           + (d ? '<span class="cg-src-d">' + T2('الصفحة آخر تحديث: ', 'Page last updated: ') + escapeHtml(d) + '</span>' : '')
           + '</a>';
       }).join('') + '</div>';
 }
 function cgTopicCard(t){
+  const isEn = cgEn() && !!(cgTxt(t.lead_en) || cgArr(t.points_en).length || cgArr(t.steps_en).length || cgArr(t.watch_en).length);
+  const watch = cgPick(t, 'watch');
   return '<div class="card cg-topic">'
     + '<div class="cg-topic-h">' + ic(cgTxt(t.icon) || 'docs') + '<h2>' + T2(cgTxt(t.title_ar), cgTxt(t.title_en) || cgTxt(t.title_ar)) + '</h2></div>'
-    + cgP(t.lead_ar)
-    + cgList(t.points_ar, 'svc-stages')
-    + cgSteps(t.steps_ar)
-    + (cgArr(t.watch_ar).length ? '<div class="card svc-note cg-watch"><h3>' + T2('خد بالك', 'Watch out') + '</h3>' + cgList(t.watch_ar, 'svc-stages') + '</div>' : '')
+    + cgP(cgPick(t, 'lead'), isEn)
+    + cgList(cgPick(t, 'points'), 'svc-stages', isEn)
+    + cgSteps(cgPick(t, 'steps'), isEn)
+    + (cgArr(watch).length ? '<div class="card svc-note cg-watch"><h3>' + T2('خد بالك', 'Watch out') + '</h3>' + cgList(watch, 'svc-stages', isEn) + '</div>' : '')
     + cgSources(t)
     + '</div>';
 }
@@ -8286,8 +8307,10 @@ EXT.views.cg = function(){
       }).join('') + '</div>';
   const intro = '<div class="card cg-intro"><div class="cg-intro-h"><b>' + escapeHtml(cgCountryName(cur)) + '</b>'
     + (rev ? '<span class="svc-rev">' + T2('آخر تحديث: ', 'Last updated: ') + escapeHtml(rev) + '</span>' : '') + '</div>'
-    + (cgTxt(cur.intro_ar) ? '<p dir="rtl" data-no-i18n style="margin:8px 0 0">' + escapeHtml(cgTxt(cur.intro_ar)) + '</p>' : '') + '</div>';
-  const enNote = cgEn() ? '<p class="muted small" dir="ltr" style="text-align:start">' + T2('', 'The guide text is in Arabic for now. The official links are in the country\'s own language.') + '</p>' : '';
+    + (cgEn() && cgTxt(cur.intro_en)
+        ? '<p style="margin:8px 0 0">' + escapeHtml(cgTxt(cur.intro_en)) + '</p>'
+        : (cgTxt(cur.intro_ar) ? '<p dir="rtl" data-no-i18n style="margin:8px 0 0">' + escapeHtml(cgTxt(cur.intro_ar)) + '</p>' : '')) + '</div>';
+  const enNote = (cgEn() && !cgHasEn(cur)) ? '<p class="muted small" dir="ltr" style="text-align:start">' + T2('', 'This country\'s guide text is still in Arabic. The official links are in the country\'s own language.') + '</p>' : '';
   return '<div class="container">' + head + countryChips + intro + topicChips + enNote
     + (shown.length ? shown.map(cgTopicCard).join('') : '<div class="empty">' + T2('مفيش محتوى للقسم ده.', 'Nothing here yet.') + '</div>')
     + '<p class="muted small">' + T2('الدليل بيغطي ' + cs.length + ' دول دلوقتي، والباقي بيتضاف بعد مراجعة مصادره الرسمية.', 'The guide covers ' + cs.length + ' countries so far; the rest are added after their official sources are reviewed.') + '</p>'

@@ -1,728 +1,1207 @@
 {
-  "version": 2,
-  "reviewed": "2026-12-16",
-  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
-  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
-  "countries": [
+ "version": 2,
+ "reviewed": "2026-12-16",
+ "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
+ "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
+ "countries": [
+  {
+   "code": "DE",
+   "name_ar": "ألمانيا",
+   "name_en": "Germany",
+   "reviewed": "2026-12-13",
+   "intro_ar": "ألمانيا أكبر سوق شغل في التطبيق. الأوراق هنا بتتقسم لمحطتين: فيزا من السفارة قبل السفر، وتصريح إقامة من مكتب الأجانب بعد الوصول.",
+   "topics": [
     {
-      "code": "DE",
-      "name_ar": "ألمانيا",
-      "name_en": "Germany",
-      "reviewed": "2026-12-13",
-      "intro_ar": "ألمانيا أكبر سوق شغل في التطبيق. الأوراق هنا بتتقسم لمحطتين: فيزا من السفارة قبل السفر، وتصريح إقامة من مكتب الأجانب بعد الوصول.",
-      "topics": [
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "الإقامة في ألمانيا اسمها تصريح إقامة (Aufenthaltstitel)، وبتطلع من مكتب الأجانب (Ausländerbehörde) في المدينة اللي بتسكن فيها، بعد ما تدخل بفيزا.",
-          "points_ar": [
-            "الطرق الأساسية للشغل: الكارت الأزرق الأوروبي (EU Blue Card) لأصحاب المؤهلات العالية، وتأشيرة العمالة المؤهلة (لازم مؤهل معترف بيه في ألمانيا + عرض شغل)، وتأشيرة الباحثين، وتأشيرة أصحاب الخبرة الكبيرة.",
-            "لو معندكش عرض شغل: كارت الفرص (Chancenkarte) بتدخل بيه تدور على شغل جوه ألمانيا، وبيتصدر أول مرة لمدة سنة على الأكثر.",
-            "الكارت الأزرق بيتصدر ٤ سنين. لو عقدك أقل من كده، بيتصدر لمدة العقد + ٣ شهور. لازم عقد أو عرض شغل ٦ شهور على الأقل، والتجديد ممكن لو الشروط لسه متوفرة.",
-            "أول ١٢ شهر في الكارت الأزرق، مكتب الأجانب يقدر يعترض على تغيير صاحب العمل وياخد لحد ٣٠ يوم يراجع.",
-            "الإقامة الدائمة (Niederlassungserlaubnis): لأصحاب الكارت الأزرق بعد ٢٧ شهر شغل بيه، أو ٢١ شهر لو ألمانيتك كويسة.",
-            "رسوم طلب الإقامة الدائمة لحد حوالي ١٥٠ يورو، وبتتدفع وقت التقديم، والمبلغ النهائي بيحدده مكتب الأجانب."
-          ],
-          "watch_ar": [
-            "كل مدينة ليها مواعيدها وورقها، فخد الموعد بدري.",
-            "الفيزا والتأشيرة بتخلص، وطلب التجديد لازم يتقدم قبل الانتهاء، مش بعده."
-          ],
-          "sources": [
-            {"name_ar": "Make it in Germany — أنواع التأشيرات والإقامة (بوابة الحكومة الاتحادية)", "url": "https://www.make-it-in-germany.com/en/visa-residence/types"},
-            {"name_ar": "BAMF — الكارت الأزرق الأوروبي", "url": "https://www.bamf.de/DE/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Migrathek/BlaueKarteEU/blauekarteeu-node.html", "date": "2023-11-18"},
-            {"name_ar": "Service Berlin — الإقامة الدائمة لحاملي الكارت الأزرق", "url": "https://service.berlin.de/dienstleistung/326556/"},
-            {"name_ar": "Make it in Germany — الإقامة الدائمة", "url": "https://www.make-it-in-germany.com/en/arriving-living/long-term/settlement-permit"}
-          ]
-        },
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "اللي رايح يشتغل محتاج فيزا وطنية (لإقامة أطول من ٩٠ يوم) من السفارة الألمانية في بلده، مش فيزا شنغن.",
-          "points_ar": [
-            "رسوم الفيزا الوطنية ٧٥ يورو، والشنغن ٩٠ يورو، والرسوم مش بترجع لو الطلب اترفض.",
-            "معالجة الفيزا الوطنية بتاخد شهور في بعض الأغراض، فالمواعيد والتذاكر تتظبط بعد الموافقة.",
-            "كارت الفرص (Chancenkarte): إما مؤهل معترف بيه في ألمانيا، أو ٦ نقاط على الأقل في نظام النقاط (لغة ألمانية أو إنجليزي، السن، خبرة، إقامة سابقة في ألمانيا، شريك مؤهل).",
-            "لازم تثبت إنك تقدر تعيش نفسك: حساب مغلق بمبلغ ١٠٩١ يورو صافي في الشهر (مبلغ ٢٠٢٦)، أو تعهد بالتزام.",
-            "وأنت على كارت الفرص، مسموح تشتغل شغل جانبي لحد ٢٠ ساعة في الأسبوع، وتجربة شغل عند صاحب عمل لمدة أسبوعين على الأكثر.",
-            "من مصر: السفارة الألمانية في القاهرة بتطلب المستندات من نسختين، والأوراق العربية مترجمة لألماني من مترجم معتمد عندهم، وصورة شخصية بالمواصفات البيومترية، ونموذج الطلب والإقرار موقعين.",
-            "بعد الوصول، طلب تصريح الإقامة بيتقدم قبل ما الفيزا تخلص."
-          ],
-          "watch_ar": [
-            "قايمة الورق بتتحدث، والقايمة النهائية هي اللي على صفحة السفارة الألمانية في القاهرة.",
-            "أي بيانات غلط أو مستندات مزورة معناها رفض، وممكن تتسجل في قاعدة بيانات شنغن."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الخارجية الألمانية — التأشيرات والرسوم ومدة المعالجة", "url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870", "date": "2026-06-16"},
-            {"name_ar": "Make it in Germany — كارت الفرص (بالألماني، بالنقاط والمبلغ)", "url": "https://www.make-it-in-germany.com/de/visum-anerkennung/chancenkarte/jobsuche"},
-            {"name_ar": "Make it in Germany — كارت الفرص", "url": "https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card"},
-            {"name_ar": "السفارة الألمانية في القاهرة — المستندات المطلوبة (بالعربي)", "url": "https://kairo.diplo.de/eg-ar/service/05-visaeinreise/1587302-1587302"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "ألمانيا جوه منطقة اليورو، ففيه قواعد أوروبية بتحميك في التحويلات الأوروبية وبتوريك تكلفة تحويل العملة.",
-          "points_ar": [
-            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
-            "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
-            "قبل أي تحويل أو دفع بكارت بعملة تانية، البنك لازم يقولك نسبة هامش تحويل العملة كام في المية فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
-            "البنوك في ألمانيا بتحط رسوم مختلفة على الحساب وعلى التحويلات بره أوروبا، فقارن قبل ما تفتح حساب.",
-            "الطريقة العملية: اسأل عن المبلغ اللي هيوصل للمستلم بالجنيه، مش عن العمولة بس."
-          ],
-          "watch_ar": [
-            "الحماية الأوروبية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
-          ],
-          "sources": [
-            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"},
-            {"name_ar": "Make it in Germany — فتح حساب بنكي ورسوم التحويل بره أوروبا", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول أسبوعين في ألمانيا فيهم ٣ حاجات ملهاش بديل: تسجيل العنوان، التأمين الصحي، والحساب البنكي.",
-          "steps_ar": [
-            "سجّل عنوانك (Anmeldung) في مكتب البلدية خلال أسبوعين من وصولك. شهادة التسجيل دي بتتطلب في كل حاجة بعد كده.",
-            "افتح حساب بنكي: باسبور ساري + تصريح إقامة + شهادة التسجيل + قسيمة راتب حسب نوع الحساب.",
-            "أمّن نفسك صحيًا من أول يوم: تأمين سفر من بلدك للفترة لحد ما شغلك يبدأ، وبعدها التأمين القانوني بيتخصم من الراتب.",
-            "رقمك الضريبي (Steuer-ID) ١١ رقم وثابت مدى الحياة وبيوصلك بالبريد. لو ضاع، بتطلبه من مكتب الضرائب المركزي (BZSt) بنموذج، وبيتبعت بالبريد بس.",
-            "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، فخد معاك باسبورك أو إقامتك."
-          ],
-          "watch_ar": [
-            "تدبير سكن في المدن الكبيرة بياخد وقت، والسكن المؤقت (شقة مفروشة أو هوستل) غالبًا مش بيتسجل عنوان، فدوّر على عقد إيجار قبل ميعاد التسجيل."
-          ],
-          "sources": [
-            {"name_ar": "Make it in Germany — السكن وتسجيل العنوان خلال أسبوعين", "url": "https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration"},
-            {"name_ar": "Make it in Germany — الحساب البنكي", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/"},
-            {"name_ar": "Make it in Germany — التأمين الصحي", "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/health-insurance"},
-            {"name_ar": "BZSt — الرقم الضريبي (Steuer-ID)", "url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html"},
-            {"name_ar": "Bundesnetzagentur — تسجيل خطوط الموبايل المدفوعة مقدمًا", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/OeffentlicheSicherheit/IdentverfahrenPrepaid/artikel.html"}
-          ]
-        }
-      ]
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "الإقامة في ألمانيا اسمها تصريح إقامة (Aufenthaltstitel)، وبتطلع من مكتب الأجانب (Ausländerbehörde) في المدينة اللي بتسكن فيها، بعد ما تدخل بفيزا.",
+     "points_ar": [
+      "الطرق الأساسية للشغل: الكارت الأزرق الأوروبي (EU Blue Card) لأصحاب المؤهلات العالية، وتأشيرة العمالة المؤهلة (لازم مؤهل معترف بيه في ألمانيا + عرض شغل)، وتأشيرة الباحثين، وتأشيرة أصحاب الخبرة الكبيرة.",
+      "لو معندكش عرض شغل: كارت الفرص (Chancenkarte) بتدخل بيه تدور على شغل جوه ألمانيا، وبيتصدر أول مرة لمدة سنة على الأكثر.",
+      "الكارت الأزرق بيتصدر ٤ سنين. لو عقدك أقل من كده، بيتصدر لمدة العقد + ٣ شهور. لازم عقد أو عرض شغل ٦ شهور على الأقل، والتجديد ممكن لو الشروط لسه متوفرة.",
+      "أول ١٢ شهر في الكارت الأزرق، مكتب الأجانب يقدر يعترض على تغيير صاحب العمل وياخد لحد ٣٠ يوم يراجع.",
+      "الإقامة الدائمة (Niederlassungserlaubnis): لأصحاب الكارت الأزرق بعد ٢٧ شهر شغل بيه، أو ٢١ شهر لو ألمانيتك كويسة.",
+      "رسوم طلب الإقامة الدائمة لحد حوالي ١٥٠ يورو، وبتتدفع وقت التقديم، والمبلغ النهائي بيحدده مكتب الأجانب."
+     ],
+     "watch_ar": [
+      "كل مدينة ليها مواعيدها وورقها، فخد الموعد بدري.",
+      "الفيزا والتأشيرة بتخلص، وطلب التجديد لازم يتقدم قبل الانتهاء، مش بعده."
+     ],
+     "sources": [
+      {
+       "name_ar": "Make it in Germany — أنواع التأشيرات والإقامة (بوابة الحكومة الاتحادية)",
+       "url": "https://www.make-it-in-germany.com/en/visa-residence/types",
+       "name_en": "Make it in Germany - visa and residence types (federal government portal)"
+      },
+      {
+       "name_ar": "BAMF — الكارت الأزرق الأوروبي",
+       "url": "https://www.bamf.de/DE/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Migrathek/BlaueKarteEU/blauekarteeu-node.html",
+       "date": "2023-11-18",
+       "name_en": "BAMF - the EU Blue Card"
+      },
+      {
+       "name_ar": "Service Berlin — الإقامة الدائمة لحاملي الكارت الأزرق",
+       "url": "https://service.berlin.de/dienstleistung/326556/",
+       "name_en": "Service Berlin - settlement permit for Blue Card holders"
+      },
+      {
+       "name_ar": "Make it in Germany — الإقامة الدائمة",
+       "url": "https://www.make-it-in-germany.com/en/arriving-living/long-term/settlement-permit",
+       "name_en": "Make it in Germany - settlement permit"
+      }
+     ],
+     "lead_en": "Residence in Germany is called a residence permit (Aufenthaltstitel). It is issued by the foreigners office (Ausländerbehörde) in the city where you live, after you enter on a visa.",
+     "points_en": [
+      "The main routes to work: the EU Blue Card for people with high qualifications, the skilled worker visa (you need a qualification recognised in Germany plus a job offer), the job seeker visa, and the visa for experienced workers.",
+      "If you do not have a job offer: the Opportunity Card (Chancenkarte) lets you enter to look for work inside Germany, and is first issued for up to one year.",
+      "The Blue Card is issued for four years. If your contract is shorter, it is issued for the length of the contract plus three months. You need a contract or a job offer of at least six months, and it can be renewed if the conditions still hold.",
+      "In the first twelve months on a Blue Card, the foreigners office can object to a change of employer and take up to 30 days to review it.",
+      "Settlement permit (Niederlassungserlaubnis): for Blue Card holders after 27 months of work on it, or 21 months if your German is good.",
+      "The fee for a settlement permit application is up to about 150 euros, paid when you apply, and the final amount is set by the foreigners office."
+     ],
+     "watch_en": [
+      "Every city has its own appointments and paperwork, so book the appointment early.",
+      "Visas and permits expire, and a renewal has to be applied for before the expiry, not after."
+     ]
     },
     {
-      "code": "AU",
-      "name_ar": "أستراليا",
-      "name_en": "Australia",
-      "reviewed": "2026-12-13",
-      "intro_ar": "أستراليا نظام نقاط وتوظيف من صاحب عمل، والفرق بين إقامة مؤقتة ودائمة هو أهم حاجة تفهمها من الأول.",
-      "topics": [
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "الفيزات اللي بتهم اللي رايح يشتغل في أستراليا، وكل واحدة ليها شرط مختلف.",
-          "points_ar": [
-            "482 Skills in Demand: فيزا مؤقتة برعاية صاحب عمل، لازم صاحب عمل معتمد وترشيح ليك، ومدتها لحد ٤ سنين (٥ لحاملي باسبور هونج كونج) ومفيش حد أقصى للسن. فيها ٣ مسارات: Core Skills، Specialist Skills، وLabour agreement.",
-            "189 Skilled Independent: إقامة دائمة من أول يوم، بنظام نقاط، من غير راعي ولا ترشيح ولاية. لازم تعمل Expression of Interest وتوصلك دعوة قبل ما تقدم.",
-            "190 Skilled Nominated: إقامة دائمة بترشيح من حكومة ولاية أو إقليم.",
-            "491 Skilled Work Regional: فيزا مؤقتة لمناطق إقليمية محددة، وطريقها للإقامة الدائمة فيزا 191.",
-            "417 Working Holiday: من ١٨ لـ٣٠ سنة (٣٥ لبعض الجنسيات)، باسبور من دولة مؤهلة، ومن غير أطفال معالين. متوسط المعالجة حوالي ٣ شهور."
-          ],
-          "watch_ar": [
-            "متجزمش تذاكر ولا تسب شغلك قبل ما الفيزا تتوافق. الوزارة بتقول كده بنفسها على صفحة 417."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية الأسترالية — فيزا 482", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482", "date": "2026-11-02"},
-            {"name_ar": "Smart Move Australia (حكومي) — مسارات فيزا 482", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa"},
-            {"name_ar": "Smart Move Australia — فيزا 189", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-independent-visa"},
-            {"name_ar": "Smart Move Australia — فيزا 190", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-nominated-visa"},
-            {"name_ar": "Smart Move Australia — فيزا 491", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa"},
-            {"name_ar": "وزارة الداخلية — فيزا 417 وركينج هوليدي", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417", "date": "2024-12-09"}
-          ]
-        },
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "في أستراليا الفرق المهم بين إقامة مؤقتة وإقامة دائمة، وحق السفر مش دايمًا بيفضل معاك.",
-          "points_ar": [
-            "الإقامة الدائمة نفسها مش بتخلص، بس حق السفر بيها (travel facility) ليه مدة.",
-            "لو خرجت من أستراليا بعد ما حق السفر خلص، مش هتقدر ترجع كمقيم دائم إلا بفيزا Resident Return (155/157).",
-            "الـRRV بيدي حق سفر لحد ٥ سنين حسب حالتك، وتقدر تدخل وتخرج براحتك طول ما هو ساري. اللي في أستراليا مش محتاج يقدم عليها إلا لو عايز يسافر ويرجع.",
-            "482 مؤقتة، وطريقها للإقامة الدائمة بيكون عن طريق صاحب العمل (186) لو الشروط اتوفرت.",
-            "491 مؤقتة، وبعد ٣ سنين إقامة وعمل في المنطقة الإقليمية بتبقى مؤهلة لفيزا 191."
-          ],
-          "watch_ar": [
-            "قوانين الهجرة بتتغير كل سنة، والفيزا اللي تناسبك بتتوقف على سنك ومهنتك ومستوى إنجليزيتك."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية — فيزا Resident Return 155/157", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/resident-return-visa-155-157", "date": "2026-11-05"},
-            {"name_ar": "Smart Move Australia — فيزا 491 وطريق 191", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa"},
-            {"name_ar": "Smart Move Australia — فيزا 482", "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "مفيش سعر ثابت، واللي بيفرق فعلًا هو المبلغ اللي المستلم بياخده، مش العمولة اللي انت بتدفعها.",
-          "points_ar": [
-            "تقدر تحوّل عن طريق بنك (شبكة SWIFT) أو شركة تحويل أموال.",
-            "قارن بنفس المبلغ لنفس البلد: شركة بعمولة قليلة ممكن تديك سعر صرف أسوأ، فالتحويل يطلع أغلى في الآخر.",
-            "اسأل ٦ أسئلة: سعر الصرف كام وهل مضمون؟ فيه رسوم على المستلم؟ التحويل بياخد دقايق ولا أيام؟ فيه حد أدنى أو أقصى؟ المستلم هيستلم إزاي (حساب، كاش، محفظة موبايل)؟",
-            "مش كل الشركات بتحوّل لكل الدول، فاتأكد الأول.",
-            "فيه مقارنات مجانية: World Bank Remittance Prices Worldwide وSaverAsia."
-          ],
-          "watch_ar": [
-            "استخدم شركة مسجلة ورسمية، وخد بالك من أي عرض بسعر صرف أحسن من السوق بكتير."
-          ],
-          "sources": [
-            {"name_ar": "Moneysmart (هيئة الأوراق المالية الأسترالية ASIC) — التحويل للخارج", "url": "https://moneysmart.gov.au/banking/sending-money-overseas", "date": "2026-12-09"},
-            {"name_ar": "Moneysmart — البنوك والحسابات", "url": "https://moneysmart.gov.au/banking", "date": "2026-11-19"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في أستراليا: حساب بنكي، رقم ضريبي، وتأمين صحي، وسكن.",
-          "steps_ar": [
-            "افتح حساب بنكي في أول ٦ أسابيع من وصولك: الباسبور لوحده كافي كإثبات هوية. بعد ٦ أسابيع لازم إثباتين واحد فيهم بصورة أو توقيع.",
-            "طلع رقم ضريبي (TFN): مجاني، وتقدم أونلاين لو معاك فيزا بحق العمل، وبيوصلك في حدود ٢٨ يوم.",
-            "لو إقامتك دائمة، سجّل في Medicare أونلاين من myGov بالباسبور أو ImmiCard وتفاصيل الفيزا، والكارت بيوصل بالبريد.",
-            "السكن: شوف أكتر من موقع، واحضر المعاينة بنفسك قبل التوقيع، واقرا شروط العقد وحقوقك وواجباتك.",
-            "الصحة والمواصلات والفلوس: وزارة الداخلية عندها صفحات تجميعية رسمية للمواضيع دي."
-          ],
-          "watch_ar": [
-            "قواعد الإيجار والمواصلات بتختلف من ولاية لولاية."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية — إدارة فلوسك وحساب البنك في أول ٦ أسابيع", "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/managing-your-finances"},
-            {"name_ar": "مكتب الضرائب الأسترالي ATO — الرقم الضريبي للمهاجرين", "url": "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application", "date": "2026-06-22"},
-            {"name_ar": "Services Australia — التسجيل في Medicare للمقيم الدائم", "url": "https://www.servicesaustralia.gov.au/enrolling-medicare-if-youre-australian-permanent-resident?context=60092"},
-            {"name_ar": "وزارة الداخلية — السكن", "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/housing"}
-          ]
-        }
-      ]
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "اللي رايح يشتغل محتاج فيزا وطنية (لإقامة أطول من ٩٠ يوم) من السفارة الألمانية في بلده، مش فيزا شنغن.",
+     "points_ar": [
+      "رسوم الفيزا الوطنية ٧٥ يورو، والشنغن ٩٠ يورو، والرسوم مش بترجع لو الطلب اترفض.",
+      "معالجة الفيزا الوطنية بتاخد شهور في بعض الأغراض، فالمواعيد والتذاكر تتظبط بعد الموافقة.",
+      "كارت الفرص (Chancenkarte): إما مؤهل معترف بيه في ألمانيا، أو ٦ نقاط على الأقل في نظام النقاط (لغة ألمانية أو إنجليزي، السن، خبرة، إقامة سابقة في ألمانيا، شريك مؤهل).",
+      "لازم تثبت إنك تقدر تعيش نفسك: حساب مغلق بمبلغ ١٠٩١ يورو صافي في الشهر (مبلغ ٢٠٢٦)، أو تعهد بالتزام.",
+      "وأنت على كارت الفرص، مسموح تشتغل شغل جانبي لحد ٢٠ ساعة في الأسبوع، وتجربة شغل عند صاحب عمل لمدة أسبوعين على الأكثر.",
+      "من مصر: السفارة الألمانية في القاهرة بتطلب المستندات من نسختين، والأوراق العربية مترجمة لألماني من مترجم معتمد عندهم، وصورة شخصية بالمواصفات البيومترية، ونموذج الطلب والإقرار موقعين.",
+      "بعد الوصول، طلب تصريح الإقامة بيتقدم قبل ما الفيزا تخلص."
+     ],
+     "watch_ar": [
+      "قايمة الورق بتتحدث، والقايمة النهائية هي اللي على صفحة السفارة الألمانية في القاهرة.",
+      "أي بيانات غلط أو مستندات مزورة معناها رفض، وممكن تتسجل في قاعدة بيانات شنغن."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الخارجية الألمانية — التأشيرات والرسوم ومدة المعالجة",
+       "url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
+       "date": "2026-06-16",
+       "name_en": "German Federal Foreign Office - visas, fees and processing time"
+      },
+      {
+       "name_ar": "Make it in Germany — كارت الفرص (بالألماني، بالنقاط والمبلغ)",
+       "url": "https://www.make-it-in-germany.com/de/visum-anerkennung/chancenkarte/jobsuche",
+       "name_en": "Make it in Germany - Opportunity Card (in German, with the points and the amount)"
+      },
+      {
+       "name_ar": "Make it in Germany — كارت الفرص",
+       "url": "https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card",
+       "name_en": "Make it in Germany - Opportunity Card"
+      },
+      {
+       "name_ar": "السفارة الألمانية في القاهرة — المستندات المطلوبة (بالعربي)",
+       "url": "https://kairo.diplo.de/eg-ar/service/05-visaeinreise/1587302-1587302",
+       "name_en": "German embassy in Cairo - required documents (in Arabic)"
+      }
+     ],
+     "lead_en": "If you are going to work you need a national visa (for a stay longer than 90 days) from the German embassy in your country, not a Schengen visa.",
+     "points_en": [
+      "The national visa fee is 75 euros and the Schengen visa is 90 euros, and the fee is not refunded if the application is refused.",
+      "The national visa can take months to process for some purposes, so book appointments and tickets only after approval.",
+      "Opportunity Card (Chancenkarte): either a qualification recognised in Germany, or at least 6 points in the points system (German or English, age, experience, a previous stay in Germany, a qualified partner).",
+      "You have to prove you can support yourself: a blocked account of 1,091 euros net per month (the 2026 figure), or a declaration of commitment.",
+      "While on the Opportunity Card you may take a side job of up to 20 hours a week, and do a trial job with an employer for up to two weeks.",
+      "From Egypt: the German embassy in Cairo asks for documents in two copies, Arabic papers translated into German by a translator accredited by them, a photo to biometric specifications, and the application form and declaration signed.",
+      "After you arrive, apply for the residence permit before the visa expires."
+     ],
+     "watch_en": [
+      "The document list changes, and the final list is the one on the German embassy in Cairo's page.",
+      "Any wrong detail or forged document means refusal, and can be recorded in the Schengen database."
+     ]
     },
     {
-      "code": "BE",
-      "name_ar": "بلجيكا",
-      "name_en": "Belgium",
-      "reviewed": "2026-12-13",
-      "intro_ar": "الشغل في بلجيكا بيبدأ بتصريح موحد بيدمج تصريح العمل والإقامة، وبيتعمل من صاحب العمل مش منك.",
-      "topics": [
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "الشغل أكتر من ٩٠ يوم = تصريح موحد (Single Permit) بيدمج تصريح العمل والإقامة، وبعدها فيزا D.",
-          "points_ar": [
-            "الطلب بيعمله صاحب العمل البلجيكي من الشباك الواحد (one-stop counter)، والملف بيروح للإقليم اللي فيه مكان شغلك.",
-            "الإقليم ومصلحة الهجرة (Immigration Office) بيدرسوا الطلب مع بعض، ولو اتوافق مصلحة الهجرة بتصدر التصريح الموحد.",
-            "بعد كده بتقدم على فيزا D (إقامة طويلة) من السفارة البلجيكية في بلدك.",
-            "رسوم فيزا الإقامة الطويلة من ١ يوليو ٢٠٢٦ بقت ٢٥٠ يورو.",
-            "من الوثائق اللي السفارات بتطلبها عادة: شهادة طبية (اختبار دم وأشعة صدر للسل)، وفيش وتشبيه موثق، وإثبات دفع الرسوم. القايمة النهائية من سفارة بلجيكا في القاهرة.",
-            "فيه حالات لسه بالنظام القديم (تصريح عمل B) زي الأوبر إير والشغل أقل من ٩٠ يوم."
-          ],
-          "watch_ar": [
-            "الرسوم والشروط اتغيرت أكتر من مرة، راجع صفحة السفارة قبل الدفع.",
-            "مين اللي بيطلب إيه؟ صاحب العمل بيطلب تصريح العمل، وانت بتطلب الفيزا."
-          ],
-          "sources": [
-            {"name_ar": "مصلحة الهجرة البلجيكية IBZ — التصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit"},
-            {"name_ar": "IBZ — الشغل في بلجيكا", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work"},
-            {"name_ar": "السفارة البلجيكية في القاهرة — رسوم فيزا الإقامة الطويلة ٢٥٠ يورو من ١ يوليو ٢٠٢٦", "url": "https://egypt.diplomatie.belgium.be/fr/visa-pour-la-belgique/travailler-en-belgique"},
-            {"name_ar": "وزارة الخارجية البلجيكية — مراحل فيزا العمل (٣ مراحل)", "url": "https://australia.diplomatie.belgium.be/en/travel-belgium/visa-belgium/single-permit-and-work-visa", "date": "2023-06-15"}
-          ]
-        },
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "التصريح الموحد بيخليك تقعد وتشتغل، وبيتجدد من البلدية اللي ساكن فيها.",
-          "points_ar": [
-            "الطلب الأول: صاحب العمل بيطلب تصريح العمل من الإقليم، وانت بتطلب الإقامة من السفارة (فيزا D)، ولو انت أصلًا في بلجيكا بتقدم للبلدية.",
-            "سجّل نفسك في البلدية خلال ٨ أيام عمل من وصولك، وبيتسجل اسمك في السجل الوطني، ولازم يكون ليك عنوان إقامة فعلي.",
-            "التجديد: الطلب بيتقدم للبلدية بين ٦٠ و٣٠ يوم قبل انتهاء الكارت، ومعاه إثبات إنك لسه مستوفي شروط الإقامة.",
-            "التأمين الصحي: في أول طلب ممكن صاحب العمل يتعهد إنه يضمك لصندوق تأمين (mutualité) لما توصل. في التجديد لازم شهادة عضوية من الصندوق أو عقد تأمين خاص.",
-            "تصريح العمل بتطلبه من الإقليم المختص: فلاندرز، بروكسل، والونيا، أو الجالية الألمانية، وكل واحد ليه شروطه."
-          ],
-          "watch_ar": [
-            "شروط كل إقليم مختلفة، والبلديات بتاخد أسابيع، فابدأ بدري."
-          ],
-          "sources": [
-            {"name_ar": "IBZ — التصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit"},
-            {"name_ar": "IBZ — التأمين الصحي للتصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit"},
-            {"name_ar": "IBZ — تمديد وتجديد الإقامة (بين ٦٠ و٣٠ يوم قبل الانتهاء)", "url": "https://dofi.ibz.be/en/themes/faq/extending-visa-or-residence-permit"},
-            {"name_ar": "Belgium.be — الانتقال لبلجيكا والتسجيل في البلدية خلال ٨ أيام", "url": "https://www.belgium.be/en/housing/moving_to_belgium"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "بلجيكا في منطقة اليورو، فقواعد الاتحاد الأوروبي هي اللي بتحمي تحويلاتك، وفيه حق قانوني في حساب بنكي أساسي.",
-          "points_ar": [
-            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
-            "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
-            "قبل أي دفع بعملة تانية، البنك لازم يوضح نسبة هامش تحويل العملة فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
-            "من حقك حساب بنكي أساسي (basic banking service): البنوك ملزمة تفتحلك حساب جاري بالخدمات الأساسية، بس ده مش معناه إنه مجاني.",
-            "البنك المركزي البلجيكي هو المسؤول عن أنظمة الدفع والتسوية في البلد."
-          ],
-          "watch_ar": [
-            "الحماية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
-          ],
-          "sources": [
-            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"},
-            {"name_ar": "وزارة الاقتصاد البلجيكية — حق الحساب البنكي الأساسي", "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service"},
-            {"name_ar": "البنك المركزي البلجيكي — أنظمة الدفع", "url": "https://www.nbb.be/en/payment-systems"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في بلجيكا: تسجيل البلدية، حساب بنكي، صندوق تأمين صحي، وخط موبايل مسجل.",
-          "steps_ar": [
-            "سجّل في البلدية خلال ٨ أيام عمل من وصولك، وخد معاك عقد الإيجار وإثبات العنوان.",
-            "افتح حساب بنكي: من حقك حساب أساسي، وقارن الرسوم بين البنوك.",
-            "انضم لصندوق تأمين صحي (mutualité): مطلوب للتصريح الموحد، وفي التجديد لازم شهادة عضوية.",
-            "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، وممكن يتسجل وقت الشراء أو بعدها من موقع المشغل.",
-            "المواصلات: اشتراك المدينة من شركة النقل المحلية."
-          ],
-          "watch_ar": [
-            "من غير تسجيل في البلدية مفيش أوراق تانية بتكمل، فخليه أول خطوة."
-          ],
-          "sources": [
-            {"name_ar": "Belgium.be — التسجيل في البلدية خلال ٨ أيام", "url": "https://www.belgium.be/en/housing/moving_to_belgium"},
-            {"name_ar": "وزارة الاقتصاد البلجيكية — الحساب البنكي الأساسي", "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service"},
-            {"name_ar": "IBZ — التأمين الصحي للتصريح الموحد", "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit"},
-            {"name_ar": "BIPT (هيئة الاتصالات البلجيكية) — تسجيل الخطوط المدفوعة مقدمًا", "url": "https://bipt.be/consumers/telephone-internet-tv/consumer-protection/prepaid-cards"}
-          ]
-        }
-      ]
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "ألمانيا جوه منطقة اليورو، ففيه قواعد أوروبية بتحميك في التحويلات الأوروبية وبتوريك تكلفة تحويل العملة.",
+     "points_ar": [
+      "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
+      "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
+      "قبل أي تحويل أو دفع بكارت بعملة تانية، البنك لازم يقولك نسبة هامش تحويل العملة كام في المية فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
+      "البنوك في ألمانيا بتحط رسوم مختلفة على الحساب وعلى التحويلات بره أوروبا، فقارن قبل ما تفتح حساب.",
+      "الطريقة العملية: اسأل عن المبلغ اللي هيوصل للمستلم بالجنيه، مش عن العمولة بس."
+     ],
+     "watch_ar": [
+      "الحماية الأوروبية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html",
+       "name_en": "EUR-Lex - the EU regulation on cross-border payments (2021/1230 and 2024/886)"
+      },
+      {
+       "name_ar": "Make it in Germany — فتح حساب بنكي ورسوم التحويل بره أوروبا",
+       "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/",
+       "name_en": "Make it in Germany - opening a bank account and fees for transfers outside Europe"
+      }
+     ],
+     "lead_en": "Germany is inside the euro area, so European rules protect you on transfers within Europe and show you what converting currency costs.",
+     "points_en": [
+      "The fee for sending euros to another EU country has to be exactly the same as for a domestic transfer.",
+      "Instant euro transfers have to be available, and must not cost more than an ordinary transfer (regulation 2024/886).",
+      "Before any transfer or card payment in another currency, the bank has to tell you the currency conversion margin as a percentage above the European Central Bank rate, and send you the details afterwards.",
+      "German banks charge different fees for the account and for transfers outside Europe, so compare before you open an account.",
+      "In practice: ask about the amount that will arrive for the recipient in pounds, not just the fee."
+     ],
+     "watch_en": [
+      "This European protection covers euro transfers inside the EU. Sending to Egypt in another currency has different terms, so compare the amount that actually arrives."
+     ]
     },
     {
-      "code": "SA",
-      "name_ar": "السعودية",
-      "name_en": "Saudi Arabia",
-      "reviewed": "2026-12-16",
-      "intro_ar": "السعودية من أكبر أسواق الشغل للمصريين، والأوراق فيها كلها بتدور حول صاحب العمل: هو اللي بيطلب التأشيرة، وهو اللي بيطلع رخصة العمل والإقامة.",
-      "topics": [
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "الإقامة في السعودية اسمها هوية مقيم، وبيصدرها صاحب العمل إلكترونيًا من أبشر أعمال، مش انت بنفسك.",
-          "points_ar": [
-            "إصدار الإقامة خدمة إلكترونية لصاحب المنشأة عبر أبشر أعمال، ومدة الخدمة المعلنة ٥ أيام عمل.",
-            "رخصة العمل شرط أساسي لإصدار الإقامة أو تجديدها، والوزارة بتقول ده بنفسها على صفحة الخدمة.",
-            "المنشأة ملزمة تطلع رخصة العمل خلال أول ٩٠ يوم من دخولك المملكة، وتقدر تجددها لما يفضل ١٨٠ يوم أو أقل على انتهائها.",
-            "تجديد الإقامة بيتعمل إلكترونيًا: ليك انت من أبشر أفراد، وللعمالة المنزلية والتابعين من حساب صاحب العمل.",
-            "المنشأة لازم تكون سليمة في نطاقات: مستوى أحمر لأربع أسابيع متصلة بيمنع إصدار رخصة العمل أو تجديدها، وبالتالي بيوقف الإقامة.",
-            "رسوم رخصة العمل على صفحة وزارة الموارد البشرية ١٠٠ ريال بتتدفع عن طريق سداد، ومنصة قوى بتقول إن الرسوم بتختلف حسب مدة التصريح اللي بتتحدد وقت الإصدار."
-          ],
-          "watch_ar": [
-            "الإقامة مربوطة برخصة العمل، فأي تأخير في الرخصة من صاحب العمل بيأثر على إقامتك انت. تابع موعدها بنفسك.",
-            "لو سبت الشغل، ترتيب وضعك القانوني مسؤوليتك انت، ومش بتستنى لحد ما الإقامة تخلص."
-          ],
-          "sources": [
-            {"name_ar": "المنصة الوطنية — إصدار الإقامة (أبشر أعمال)", "url": "https://my.gov.sa/ar/services/487367"},
-            {"name_ar": "المنصة الوطنية — تجديد الإقامة", "url": "https://my.gov.sa/en/services/112096"},
-            {"name_ar": "منصة قوى — تصاريح العمل", "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"},
-            {"name_ar": "وزارة الموارد البشرية — إصدار وتجديد رخصة العمل", "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84", "date": "2026-10-05"}
-          ]
-        },
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "تأشيرة العمل في السعودية مش بتتقدم بنفسك: صاحب العمل هو اللي بيطلبها من منصة التأشيرات بوزارة الخارجية، وبعدها بتتطبع إلكترونيًا.",
-          "points_ar": [
-            "منصة التأشيرات التابعة لوزارة الخارجية بتتيح للأفراد والشركات والمكاتب المعتمدة تقديم طلبات تأشيرات الدخول للمملكة.",
-            "الكشف الطبي جزء من الطلب: المنصة فيها خدمة مخصصة لمقدمي الخدمات الصحية خارج المملكة لإضافة نتائج الكشف الطبي، وخدمة للتأكد من إصدار الشهادة الصحية قبل السفر.",
-            "بعد الموافقة، التأشيرة الإلكترونية بتتطبع من نفس المنصة.",
-            "أول ما تدخل، صاحب العمل عنده ٩٠ يوم يطلع رخصة العمل، وبعدها الإقامة.",
-            "أي بيانات غلط في الطلب أو شهادة صحية مش مطابقة معناها رفض، والملف بيرجع من الأول."
-          ],
-          "watch_ar": [
-            "متجزمش تذاكر ولا تسيب شغلك في مصر قبل ما التأشيرة تتطبع فعليًا وتشوفها.",
-            "الكشف الطبي لازم يكون من مركز معتمد ونتيجته مسجلة على المنصة، مش ورق بتمسكه في إيدك."
-          ],
-          "sources": [
-            {"name_ar": "منصة التأشيرات — وزارة الخارجية السعودية", "url": "https://visa.mofa.gov.sa/Home/Index2"},
-            {"name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)", "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"},
-            {"name_ar": "وزارة الموارد البشرية — رخصة العمل شرط للإقامة", "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84", "date": "2026-10-05"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "التحويل من السعودية لمصر بيعدي من بنك أو مركز صرافة مرخص من البنك المركزي السعودي، وفيه سقف شهري وسنوي للأفراد.",
-          "points_ar": [
-            "التحويلات جوه المملكة وبراها مسموحة لمراكز الصرافة الحاصلة على ترخيص البنك المركزي (فئة أ)، وبتشتغل على سويفت أو نظام سريع أو غيرها من أنظمة التحويل.",
-            "حد التحويل للعميل الفرد: ما يزيدش عن راتبك الشهري، وبحد أقصى ٥٠٠٠٠ ريال في الشهر و٥٠٠٠٠٠ ريال في السنة، مع إثبات الدخل الشهري.",
-            "لرجال الأعمال الحد ٥٠٠٠٠٠ ريال في السنة، وللشركات ١٠٠٠٠٠٠ ريال في السنة.",
-            "قبل ما تحوّل، اسأل عن المبلغ اللي هيوصل للمستلم بالجنيه، مش عن العمولة بس: سعر الصرف بيفرق أكتر من العمولة في معظم الأحيان.",
-            "التحويل من البنك مباشرة أسهل في الإثبات لو محتاج ورق يثبت مصدر الفلوس."
-          ],
-          "watch_ar": [
-            "استخدم بنك أو مركز صرافة مرخص، ومتستخدمش حد بيحوّل باسمه مقابل عمولة أقل: ده مخالف وبيعرضك للمساءلة.",
-            "لو حولت أكتر من راتبك أو فوق السقف الشهري، العملية بتترفض أو بتتوقف لحد ما تثبت المصدر."
-          ],
-          "sources": [
-            {"name_ar": "البنك المركزي السعودي — لائحة التحويلات المحلية والدولية (٣-٢)", "url": "https://www.rulebook.sama.gov.sa/en/3-2-domestic-and-international-money-transfers"},
-            {"name_ar": "البنك المركزي السعودي — قواعد نشاط الصرافة", "url": "https://www.rulebook.sama.gov.sa/en/rules-regulating-money-changing-business"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في السعودية بيتوقف على حاجتين: صاحب العمل يخلص رخصة العمل والإقامة، وانت تسجل عنوانك الوطني وتفتح حسابك.",
-          "steps_ar": [
-            "اطلب من صاحب العمل يبدأ رخصة العمل من أول أسبوع: عنده ٩٠ يوم قانونيًا، ولو عدت المدة بتتحاسب عليها المنشأة وانت بتقعد من غير إقامة سارية.",
-            "سجّل عنوانك الوطني مجانًا من منصة سبل أو عبر نفاذ/أبشر، والتفعيل بياخد لحد ٢٤ ساعة. العنوان الوطني مطلوب في معظم التعاملات الرسمية والتوصيل.",
-            "سجّل حساب أبشر أفراد برقم إقامتك عشان تخلص خدماتك بنفسك من غير ما تحتاج صاحب العمل في كل حاجة.",
-            "التأمين الصحي إلزامي على صاحب العمل للعاملين وأسرهم المشمولين، فاتأكد إن بطاقتك وصلتك وإن المستشفى اللي جنبك داخل الشبكة.",
-            "خط الموبايل بيتسجل برقم هويتك، وتقدر تتأكد من كل الأرقام المسجلة باسمك من خدمة «أرقامي» على بوابة هيئة الاتصالات مجانًا.",
-            "افتح حساب بنكي بعد الإقامة، وخلي راتبك ينزل عليه بدل الكاش."
-          ],
-          "watch_ar": [
-            "متعملش أي حاجة بفيزا زيارة وأنت ناوي تشتغل: ده مخالف، والعقوبة على الطرفين.",
-            "خد صورة من عقد العمل ورخصة العمل والإقامة على تليفونك، هتحتاجهم في كل خطوة تقريبًا."
-          ],
-          "sources": [
-            {"name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)", "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"},
-            {"name_ar": "المنصة الوطنية — تسجيل العنوان الوطني للأفراد (سبل)", "url": "https://my.gov.sa/en/services/182790"},
-            {"name_ar": "مجلس الضمان الصحي — إلزامية التأمين على العاملين وأسرهم", "url": "https://www.cchi.gov.sa/MediaCenter/NEWS/Pages/news-03-20-2021.aspx"},
-            {"name_ar": "هيئة الاتصالات والفضاء والتقنية — خدمة أرقامي", "url": "https://mutasilind.citc.gov.sa/Services/Details/4"},
-            {"name_ar": "المنصة الوطنية — إصدار الإقامة", "url": "https://my.gov.sa/ar/services/487367"}
-          ]
-        }
-      ]
-    },
-    {
-      "code": "AE",
-      "name_ar": "الإمارات",
-      "name_en": "United Arab Emirates",
-      "reviewed": "2026-12-16",
-      "intro_ar": "الإمارات كلها إقامات مرتبطة بصاحب العمل، وكل حاجة تقريبًا بتتم في أول شهر من وصولك: فحص طبي، بصمة، بطاقة هوية، وإقامة.",
-      "topics": [
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "الإقامة في الإمارات بتبدأ بتصريح دخول بيطلبه الكفيل، ولازم تخلص إجراءات الإقامة خلال شهر من دخولك.",
-          "points_ar": [
-            "تصريح الدخول بيطلع بطلب من الكفيل (صاحب العمل أو الفرد أو المستثمر)، وصلاحيته شهرين من تاريخ الإصدار.",
-            "خلال شهر من دخولك لازم تخلص إجراءات الإقامة، والإقامة العادية مدتها سنتين.",
-            "مدة الإقامة بتختلف حسب نوعها: من سنة لـ٣ سنين لو بكفالة، ولحد ٥ أو ١٠ سنين لو إقامة مش بكفالة.",
-            "الإقامة بتطلب فحص طبي لكل من عمره ١٨ سنة أو أكتر، وفحص أمني، وتقديم على بطاقة الهوية الإماراتية.",
-            "بطاقة الهوية الإماراتية صلاحيتها ٥ سنين لو عمرك أقل من ٢١ سنة، و١٠ سنين لو أكتر، والبصمة إلزامية من ١٥ سنة.",
-            "من ورق الإقامة المطلوب: عقد إيجار موثّق أو إثبات ملكية السكن، وتأمين صحي أو بطاقة صحية."
-          ],
-          "watch_ar": [
-            "الإقامة مربوطة بالكفيل، ولو الكفيل لغى تصريح العمل أو الإقامة، وضعك بيتأثر فورًا.",
-            "الإقامة اللي صلاحيتها قربت خلص: التجديد بيتعمل قبل الانتهاء، والتأخير عليه غرامات يومية."
-          ],
-          "sources": [
-            {"name_ar": "بوابة الحكومة الإماراتية — تأشيرة العمل", "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae", "date": "2026-08-07"},
-            {"name_ar": "بوابة الحكومة الإماراتية — أحكام الإقامة العامة", "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa"},
-            {"name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة", "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"}
-          ]
-        },
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "تصريح العمل في الإمارات بيطلبه صاحب العمل من وزارة الموارد البشرية والتوطين، ومدة التصريح سنتين.",
-          "points_ar": [
-            "تصريح العمل الجديد من بره الدولة بيطلبه صاحب العمل، وشرطه إن المنشأة عندها حصة إلكترونية متاحة وسجل سليم من غير مخالفات موقفة للنشاط.",
-            "السن ١٨ سنة على الأقل، والمهنة اللي محتاجة ترخيص لازم تستوفي شروط الترخيص.",
-            "مدة التصريح سنتين، وأنواع العقود: دوام كامل أو جزئي أو مؤقت أو مرن أو عمل عن بعد أو مشاركة وظيفية.",
-            "رسوم الخدمة: ٥٠ درهم على طلب التصريح، وإصدار تصريح سنتين ٢٥٠ درهم للفئة الأولى و١٢٠٠ للثانية و٣٤٥٠ للثالثة، وعمولة مراكز الأعمال بحد أقصى ٧٢ درهم.",
-            "مدة إنجاز الخدمة يومين عمل، والباسبور لازم يكون ساري ٦ شهور على الأقل.",
-            "الشغل بفيزا زيارة أو سياحة ممنوع تمامًا، والعقوبة على العامل وصاحب العمل."
-          ],
-          "watch_ar": [
-            "شهادتك الجامعية محتاجة تصديق من الخارجية في بلدك ومن السفارة الإماراتية، وبعض المهن بتحتاج تصديق وزارة التربية والتعليم جوه الإمارات. من غير التصديق الملف بيتوقف.",
-            "لو مهنتك مش مطابقة لشغلك الحقيقي، ده بيأثر على الإقامة والتجديد بعدين."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الموارد البشرية والتوطين — إصدار تصريح عمل جديد من الخارج", "url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"},
-            {"name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل", "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"},
-            {"name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة", "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa", "date": "2026-11-09"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "التحويل من الإمارات لازم يعدي من بنك أو شركة صرافة مرخصة من البنك المركزي، وراتبك نفسه لازم ينزل عن طريق نظام حماية الأجور.",
-          "points_ar": [
-            "عمليات التحويل بيتم تنفيذها بس من المنشآت الحاصلة على ترخيص فئة B أو C من البنك المركزي، أو عن طريق بنك.",
-            "صاحب العمل ملزم يدفع الأجور عن طريق نظام حماية الأجور، والراتب بيتحول لحساب في بنك أو شركة صرافة أو مؤسسة مالية مرخصة من البنك المركزي.",
-            "الراتب مستحق أول يوم في كل شهر ميلادي، والمنشأة ملزمة تحوّل ٨٥٪ على الأقل من إجمالي الأجور في ميعادها.",
-            "قارن المبلغ اللي هيوصل بالجنيه، مش العمولة: شركة بعمولة أقل ممكن تديك سعر صرف أسوأ.",
-            "لو راتبك اتأخر أو محصلش، تقدر تقدم شكوى لوزارة الموارد البشرية والتوطين."
-          ],
-          "watch_ar": [
-            "استخدم شركة مرخصة واسأل عن سعر الصرف قبل التأكيد، وخد بالك من أي عرض بسعر أعلى من السوق بكتير.",
-            "التحويل باسم حد تاني مقابل عمولة أقل مخالف، وبيعرّضك للمساءلة انت وحد تاني."
-          ],
-          "sources": [
-            {"name_ar": "البنك المركزي الإماراتي — نطاق نشاط الصرافة وعمليات التحويل", "url": "https://rulebook.centralbank.ae/en/rulebook/12-scope-exchange-business-permitted-activities-exchange-business"},
-            {"name_ar": "بوابة الحكومة الإماراتية — دفع الأجور ونظام حماية الأجور", "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في الإمارات هو شهر الورق: فحص طبي، بصمة، بطاقة هوية، إقامة، وحساب بنكي — وكلهم بيخلصوا في أسابيع لو مشيوا بالترتيب.",
-          "steps_ar": [
-            "أول ما توصل، ادخل على الفحص الطبي للإقامة: تحليل HIV وTB إلزامي للكل، وفيه تحاليل إضافية لمهن معينة زي العاملين في الحضانات والمطاعم والصالونات.",
-            "بعد الفحص، خلّص البصمة والتوقيع في مركز خدمة الهيئة (إلزامية من ١٥ سنة) وقدّم على بطاقة الهوية الإماراتية.",
-            "الإقامة بتتطبع بعد الفحص والبطاقة، ومدتها عادة سنتين لو على كفالة صاحب العمل.",
-            "افتح حساب بنكي براتبك، واتأكد إن صاحب العمل بيدفع عن طريق نظام حماية الأجور.",
-            "سجّل خط الموبايل برقم الهوية الإماراتية، وتقدر تشوف كل الأرقام المسجلة باسمك من خدمة حسابي.",
-            "جهّز عقد إيجار موثّق أو إثبات سكن، لأن ده من ورق الإقامة والتجديد وأي خدمة حكومية بعد كده."
-          ],
-          "watch_ar": [
-            "لو نتيجتك في الفحص الطبي فيها ملاحظة، الإقامة ممكن تطلع سنة واحدة بشهادة لياقة مشروطة، وبتتحول لعلاج جوه الدولة.",
-            "متعملش شغل إضافي بفلوس مع حد تاني من غير موافقة صاحب العمل وتصريح: ده بيعرض إقامتك للإلغاء."
-          ],
-          "sources": [
-            {"name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة", "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa", "date": "2026-11-09"},
-            {"name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل (تصريح الدخول والإقامة)", "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"},
-            {"name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة", "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"},
-            {"name_ar": "بوابة الحكومة الإماراتية — الاتصالات وحسابي", "url": "https://u.ae/en/information-and-services/infrastructure/telecommunications"},
-            {"name_ar": "بوابة الحكومة الإماراتية — دفع الأجور", "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"}
-          ]
-        }
-      ]
-    },
-    {
-      "code": "IT",
-      "name_ar": "إيطاليا",
-      "name_en": "Italy",
-      "reviewed": "2026-12-16",
-      "intro_ar": "إيطاليا أوراقها بتتقسم لمحطتين: تصريح عمل (nulla osta) من صاحب العمل قبل السفر، وتصريح إقامة (permesso di soggiorno) من الكويستورا بعد الوصول بمدة قصيرة جدًا.",
-      "topics": [
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "تصريح الإقامة في إيطاليا بيتطلب من الكويستورا في مقاطعتك، والفيزا لوحدها مش كفاية: عندك ٨ أيام عمل بس من دخولك.",
-          "points_ar": [
-            "طلب تصريح الإقامة لازم يتقدم خلال ٨ أيام عمل من الدخول (الأحد والاعياد مش محسوبين).",
-            "المدة: سنتين للشغل الدائم وللشغل المستقل ولم الشمل، سنة للدراسة أو التدريب، ٩ شهور للشغل الموسمي.",
-            "التجديد بيتقدم للكويستورا قبل الانتهاء بـ٦٠ يوم على الأقل، عشان يتأكدوا من الشروط لسه متوفرة.",
-            "كل من عدّى ١٦ سنة ودايق يدخل إيطاليا لأول مرة بيوقع «اتفاق الاندماج» مع الدولة في نفس وقت طلب الإقامة.",
-            "الإقامة طويلة الأمد (EU lungo periodo) بتتطلب ٥ سنين إقامة قانونية على الأقل ودخل سنوي مش أقل من قيمة «أسيكوراتسيوني سوتشيالي»، وبتطلع مفتوحة المدة.",
-            "تصريح الإقامة طويلة الأمد بيتقدم من مكتب البريد بالـkit ذو الشريط الأصفر، وصلاحيته كوثيقة هوية ٥ سنين."
-          ],
-          "watch_ar": [
-            "٨ أيام عمل مدة قصيرة جدًا: جهّز ورق الإقامة قبل ما تسافر، متسيبها لبعد الوصول.",
-            "الإقامة اللي انتهت ومتجددتش بتحوّلك لوضع غير قانوني، والتصحيح بعدها أصعب وأغلى."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية الإيطالية — التأشيرة وتصريح الإقامة", "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"},
-            {"name_ar": "بريفيتورا روما — تصريح إقامة الاتحاد لطويلي المدة", "url": "https://prefettura.interno.gov.it/it/prefetture/roma/permesso-soggiorno-lungo-periodo"}
-          ]
-        },
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "فيزا الشغل الإيطالية مش بتتطلب غير بتصريح عمل (nulla osta) بيطلبه صاحب العمل، والعدد محدود بحصص سنوية اسمها decreto flussi.",
-          "points_ar": [
-            "صاحب العمل - إيطالي أو أجنبي مقيم قانونيًا - هو اللي بيقدم طلب تصريح العمل بالاسم لـ«الشباك الموحد للهجرة» (SUI) في مقاطعة الشغل.",
-            "بعد ما التصريح يطلع، الفيزا بتتصدر من السفارة أو القنصلية الإيطالية في بلد إقامتك.",
-            "حصة ٢٠٢٦: ١٦٤٨٥٠ شخص، وجملة الثلاث سنين ٢٠٢٦-٢٠٢٨ هي ٤٩٧٥٥٠.",
-            "مواعيد تقديم طلبات ٢٠٢٦ عبر بوابة ALI بوزارة الداخلية، كلها الساعة ٩ صباحًا: ١٢ يناير للموسميين في الزراعة، ٩ فبراير للموسميين في السياحة، ١٦ فبراير لغير الموسميين من دول عندها اتفاقيات تعاون هجرة مع إيطاليا، ١٨ فبراير لباقي غير الموسميين.",
-            "قبل المواعيد دي فيه مرحلة «precompilazione» لنماذج الطلب، بتبدأ في الميعاد اللي حددته Circular 8047."
-          ],
-          "watch_ar": [
-            "المواعيد محددة بالساعة، والتقديم بيبقى على بوابة ALI الرسمية بس. أي مكتب بيوعدك بحصة مقابل فلوس مش مصدر رسمي.",
-            "الفيزا بتتصدر بعد التصريح، فمتعملش أي حساب على إنك مسافر قبل ما التصريح والفيزا يطلعوا فعليًا."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (تصريح العمل من SUI)", "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"},
-            {"name_ar": "وزارة العمل — decreto flussi ٢٠٢٦-٢٠٢٨ والحصص والمواعيد", "url": "https://www.lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "إيطاليا جوه منطقة اليورو، ففيه قواعد أوروبية بتحميك في التحويلات باليورو، والتحويل لمصر لازم يعدي من جهة مرخصة من بنك إيطاليا.",
-          "points_ar": [
-            "خدمة تحويل الفلوس (rimessa di denaro) مسموح بيها بس للبنوك ومؤسسات النقد الإلكتروني (IMEL) ومؤسسات الدفع (IP) المرخصة من بنك إيطاليا.",
-            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط، والتحويل الفوري باليورو لازم يكون متاح (قانون ٢٠٢١/١٢٣٠ المعدل بـ٢٠٢٤/٨٨٦).",
-            "قبل أي دفع بكارت بعملة تانية، البنك لازم يقولك نسبة هامش تحويل العملة كام في المية فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
-            "قارن المبلغ اللي هيوصل للمستلم بالجنيه بين بنك وشركة تحويل: العمولة وحدها مش مقياس.",
-            "خد إيصال التحويل واحفظه: بيحتاج في أي تحقيق أو إثبات مصدر فلوس."
-          ],
-          "watch_ar": [
-            "أي حد بيحوّل فلوس من غير ترخيص من بنك إيطاليا مش قانوني، حتى لو بيديك سعر أحسن.",
-            "الحماية الأوروبية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
-          ],
-          "sources": [
-            {"name_ar": "بنك إيطاليا — أسئلة شائعة مؤسسات الدفع (تحويل الفلوس)", "url": "https://www.bancaditalia.it/compiti/vigilanza/accesso-mercato/istituti-pagamento/faq-istituti-pagamento/index.html"},
-            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في إيطاليا كله بيدور حول ٤ ورقات: تصريح الإقامة، الكود الضريبي، التسجيل في التأمين الصحي، وتسجيل السكن في الكوميوني.",
-          "steps_ar": [
-            "قدّم طلب تصريح الإقامة خلال ٨ أيام عمل من وصولك، من مكتب البريد بالـkit وبعدها البصمة في الكويستورا.",
-            "الكود الضريبي (codice fiscale) بيتعمل عند طلب الإقامة عن طريق وزارة الداخلية، وتقدر تطلبه من مكتب الضرائب (Agenzia delle Entrate)، والكود اللي بتطلبه في أول ٩٠ يوم صالح بعد كده.",
-            "سجّل في الخدمة الصحية الوطنية (SSN) في الـASL بتاعت منطقتك: المدة بتكون زي مدة تصريح الإقامة، وبعدها بيبعتوا لك التيسيرا سانيتاريا.",
-            "سجّل سكنك (residenza) في مكتب الأناجرافي في الكوميوني: محتاج تصريح إقامة ساري أكتر من ٣ شهور، وباسبور، وكود ضريبي، وورق الحالة المدنية مترجم للإيطالي ومُصدّق.",
-            "افتح حساب بنكي بعد الكود الضريبي والإقامة، لأن الراتب والحوالات والإيجار كله بيمشي عليه.",
-            "احفظ نسخة من عقد الشغل: هو الأساس في الإقامة وفي أي تجديد بعدين."
-          ],
-          "watch_ar": [
-            "ورق الحالة المدنية (شهادة الميلاد وغيرها) لازم يبقى مترجم ومُصدّق قبل ما تسافر: تعديله من إيطاليا بياخد وقت طويل.",
-            "التسجيل في الأناجرافي مش إجراء شكلي: عليه رخصة القيادة والتأمين الصحي وخدمات كتير."
-          ],
-          "sources": [
-            {"name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (٨ أيام عمل)", "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"},
-            {"name_ar": "وكالة الضرائب — التسجيل في الخدمة الصحية والكود الضريبي", "url": "https://www.agenziaentrate.gov.it/portale/iscrizione-al-servizio-sanitario-nazionale"},
-            {"name_ar": "بريفيتورا روما — الأجانب والأناجرافي", "url": "https://prefettura.interno.gov.it/it/prefetture/roma/stranieri-e-anagrafe"}
-          ]
-        }
-      ]
-    },
-    {
-      "code": "FR",
-      "name_ar": "فرنسا",
-      "name_en": "France",
-      "reviewed": "2026-12-16",
-      "intro_ar": "فرنسا بتدي فيزا طويلة (VLS-TS) بتشتغل كإقامة، بس بشرط تفعّلها خلال ٣ شهور من وصولك، وبعدها بتتحول لإقامة متعددة السنوات.",
-      "topics": [
-        {
-          "id": "residence",
-          "icon": "idcard",
-          "title_ar": "الإقامة",
-          "title_en": "Residence",
-          "lead_ar": "الفيزا الطويلة VLS-TS في فرنسا بتبقى إقامة بنفسها، لكن لازم تفعّلها (valider) خلال ٣ شهور من وصولك.",
-          "points_ar": [
-            "VLS-TS صالحة من ٣ لـ١٢ شهر، وبتشمل الشغل بعقد دائم أو محدد المدة، والطلبة، والزوار، والباحثين عن شغل من نوع talent.",
-            "تفعيل الفيزا إلزامي خلال ٣ شهور من الوصول، وده اللي بيحولها لإقامة قانونية سارية.",
-            "بعد أول سنة، بيتم إصدار «carte de séjour pluriannuelle» لمدة تصل لـ٤ سنين لو الشروط متوفرة (حضور التكوين المقرر، التوقيع على ميثاق الالتزام بمبادئ الجمهورية، وشروط الإقامة).",
-            "من ١ يناير ٢٠٢٦: أي أجنبي غير أوروبي بيقدم أول مرة على إقامة متعددة السنوات (CSP أو carte de résident) لازم ينجح في «امتحان مدني» قبل تقديم الطلب.",
-            "الامتحان ٤٠ سؤال اختيار من متعدد بالفرنسي، ٤٥ دقيقة، والنجاح بـ٣٢ إجابة صحيحة على الأقل (٨٠٪)، وشهادة النجاح مش ليها مدة صلاحية.",
-            "الامتحان مش مطلوب في التجديد، ومش بيخص أصحاب الحماية الدولية وبعض الجنسيات اللي عندها اتفاقيات ثنائية."
-          ],
-          "watch_ar": [
-            "لو عدت ٣ شهور من غير تفعيل الفيزا، وضعك بيتحول لوضع غير قانوني وده بيأثر على أي طلب بعدها.",
-            "الإقامة متعددة السنوات مش تلقائية: لازم تكون مستوفي شروط السنة الأولى، ومنها التكوين المدني واللغوي."
-          ],
-          "sources": [
-            {"name_ar": "المديرية العامة للأجانب في فرنسا — تأشيرات الإقامة الطويلة", "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/visas-en-france/visas-de-long-sejour-en-france"},
-            {"name_ar": "المديرية العامة للأجانب — الهجرة المهنية (الإقامة المتعددة السنوات)", "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/limmigration-professionnelle-et-etudiante"},
-            {"name_ar": "وزارة الداخلية — الامتحان المدني لطلب الإقامة", "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/lexamen-civique-pour-demander-titre-de-sejour"}
-          ]
-        },
-        {
-          "id": "visa",
-          "icon": "docs",
-          "title_ar": "التأشيرة",
-          "title_en": "Visa",
-          "lead_ar": "فيزا الشغل في فرنسا بتحتاج تصريح عمل (autorisation de travail) من صاحب العمل، وبعدها فيزا طويلة نوع D من القنصلية.",
-          "points_ar": [
-            "أي أجنبي عايز يقعد أكتر من ٣ شهور لازم فيزا طويلة نوع D، وبتدي حق التنقل في شنغن ٩٠ يوم في المدة.",
-            "التأشيرة بتتصدر من السلطات القنصلية الفرنسية، وغالبًا لأسباب دراسة أو شغل أو عائلة.",
-            "الشغل براتب (متدرب أو عقد دائم أو محدد المدة) لازم قبله تصريح عمل بيطلبه صاحب العمل أو الشركة الفرنسية، إلا في حالات إعفاء محددة زي التدريس العرضي أو مهمة تدقيق قصيرة.",
-            "لو مهمتك أكتر من ٩٠ يوم، الفيزا بتبقى طويلة ومكتوب عليها «travailleur temporaire»، ولازم تفعّلها في ٣ شهور من الوصول.",
-            "شروط الدخول: باسبور صالح ٣ شهور على الأقل بعد تاريخ الخروج، وإثبات سكن، وموارد مالية: ٦٥ يورو في اليوم لو معاك حجز فندق، أو ١٢٠ يورو في اليوم لو من غير حجز.",
-            "تأمين طبي شامل طول مدة الإقامة مطلوب عند الدخول."
-          ],
-          "watch_ar": [
-            "الفيزا من غير تصريح عمل بتترفض، حتى لو معاك عقد شغل.",
-            "أي مبلغ موارد بتصرح بيه لازم يكون معاك فعلًا وقت الدخول، مش تقديرات."
-          ],
-          "sources": [
-            {"name_ar": "Service-Public — الفيزا الطويلة (أكتر من ٣ شهور)", "url": "https://www.service-public.fr/particuliers/vosdroits/F16162?lang=en", "date": "2026-10-09"},
-            {"name_ar": "France-Visas — العمل براتب وتصريح العمل", "url": "https://france-visas.gouv.fr/en/salaried-employment"},
-            {"name_ar": "France-Visas — الوصول لفرنسا وورق الدخول والموارد المالية", "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"}
-          ]
-        },
-        {
-          "id": "money",
-          "icon": "banknote",
-          "title_ar": "تحويل الفلوس",
-          "title_en": "Sending money",
-          "lead_ar": "فرنسا جوه منطقة اليورو، والتحويل لمصر بره منطقة SEPA بيمشي على سويفت وتكاليفه بتختلف من بنك لبنك.",
-          "points_ar": [
-            "التحويل الدولي بره منطقة SEPA بيتم غالبًا عن طريق نظام سويفت، وممكن يعدي من بنك وسيط.",
-            "الورق المطلوب عادة: اسم المستلم وعنوانه، والـIBAN أو رقم الحساب، وكود BIC/SWIFT للبنك، وساعات عنوان البنك.",
-            "في حالات معينة بيطلبوا سبب التحويل ومستندات تثبت المصدر، خصوصًا في المبالغ الكبيرة أو الدول اللي فيها رقابة على العملة.",
-            "التحويل الدولي أغلى من تحويل SEPA، والرسوم بتختلف حسب البنك والوسطاء، فاسأل على قائمة الأسعار (plaquette tarifaire) قبل التحويل.",
-            "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي، والتحويل الفوري باليورو لازم يكون متاح (قانون ٢٠٢١/١٢٣٠ المعدل بـ٢٠٢٤/٨٨٦)."
-          ],
-          "watch_ar": [
-            "مش كل البنوك بتحوّل لكل الدول بنفس السعر، فاسأل عن المبلغ اللي هيوصل بالجنيه مش عن العمولة بس.",
-            "استخدم بنك أو مؤسسة دفع مرخصة، ومتحوّلش باسم حد تاني."
-          ],
-          "sources": [
-            {"name_ar": "بنك فرنسا — التحويل الدولي (خارج منطقة SEPA)", "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/virement-international"},
-            {"name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"}
-          ]
-        },
-        {
-          "id": "first",
-          "icon": "checklist",
-          "title_ar": "أول شهر",
-          "title_en": "First month",
-          "lead_ar": "أول شهر في فرنسا بتبدأ بتفعيل الفيزا، وبعدها التأمين الصحي والحساب البنكي، وكلهم بيمشوا على ورق الإقامة والسكن.",
-          "steps_ar": [
-            "فعّل الفيزا (VLS-TS) خلال ٣ شهور من وصولك من بوابة الأجانب الرسمية، وخد إيصال التفعيل واحفظه.",
-            "قدّم طلب فتح حقوق التأمين الصحي للكاسة (CPAM) بنموذج Cerfa S1106 مع صورة وثيقة الهوية أو الإقامة والمستندات اللي تنطبق على حالتك.",
-            "هتستلم رقم مؤقت (NIA) تستخدمه ٩ شهور للعلاج والاسترداد، والرقم النهائي بيتاخد خلال ٩ شهور برده بعد ما تبعت صورة وثيقة الحالة المدنية.",
-            "افتح حساب بنكي: هتحتاجه للراتب والإيجار والاشتراكات، وأغلب الخدمات بتطلب RIB.",
-            "سجّل سكنك: إثبات السكن (عقد إيجار أو إيصال فواتير) مطلوب في الفيزا والإقامة والحساب البنكي.",
-            "جهّز ورق الحالة المدنية مترجم للفرنسي، هتحتاجه في التأمين الصحي وملف الإقامة بعدين."
-          ],
-          "watch_ar": [
-            "الرقم المؤقت (NIA) مش بديل عن الرقم النهائي، ومش بيديك carte Vitale ولا حساب ameli قبل ما يخلص الملف.",
-            "متأخرش تفعيل الفيزا: ٣ شهور هي المهلة، وبعدها الإجراء بيبقى تصحيح وضع."
-          ],
-          "sources": [
-            {"name_ar": "France-Visas — العمل براتب وتفعيل الفيزا في ٣ شهور", "url": "https://france-visas.gouv.fr/en/salaried-employment"},
-            {"name_ar": "التأمين الصحي الفرنسي (ameli) — الرقم المؤقت والرقم النهائي للأجانب", "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-france/ne-etranger-demander-numero-securite-sociale", "date": "2026-10-02"},
-            {"name_ar": "France-Visas — ورق الدخول وإثبات السكن", "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"}
-          ]
-        }
-      ]
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول أسبوعين في ألمانيا فيهم ٣ حاجات ملهاش بديل: تسجيل العنوان، التأمين الصحي، والحساب البنكي.",
+     "steps_ar": [
+      "سجّل عنوانك (Anmeldung) في مكتب البلدية خلال أسبوعين من وصولك. شهادة التسجيل دي بتتطلب في كل حاجة بعد كده.",
+      "افتح حساب بنكي: باسبور ساري + تصريح إقامة + شهادة التسجيل + قسيمة راتب حسب نوع الحساب.",
+      "أمّن نفسك صحيًا من أول يوم: تأمين سفر من بلدك للفترة لحد ما شغلك يبدأ، وبعدها التأمين القانوني بيتخصم من الراتب.",
+      "رقمك الضريبي (Steuer-ID) ١١ رقم وثابت مدى الحياة وبيوصلك بالبريد. لو ضاع، بتطلبه من مكتب الضرائب المركزي (BZSt) بنموذج، وبيتبعت بالبريد بس.",
+      "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، فخد معاك باسبورك أو إقامتك."
+     ],
+     "watch_ar": [
+      "تدبير سكن في المدن الكبيرة بياخد وقت، والسكن المؤقت (شقة مفروشة أو هوستل) غالبًا مش بيتسجل عنوان، فدوّر على عقد إيجار قبل ميعاد التسجيل."
+     ],
+     "sources": [
+      {
+       "name_ar": "Make it in Germany — السكن وتسجيل العنوان خلال أسبوعين",
+       "url": "https://www.make-it-in-germany.com/en/arriving-living/getting-started/housing-registration",
+       "name_en": "Make it in Germany - housing and registering your address within two weeks"
+      },
+      {
+       "name_ar": "Make it in Germany — الحساب البنكي",
+       "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/bank-account/",
+       "name_en": "Make it in Germany - opening a bank account and fees for transfers outside Europe"
+      },
+      {
+       "name_ar": "Make it in Germany — التأمين الصحي",
+       "url": "https://www.make-it-in-germany.com/en/living-in-germany/money-insurance/health-insurance",
+       "name_en": "Make it in Germany - health insurance"
+      },
+      {
+       "name_ar": "BZSt — الرقم الضريبي (Steuer-ID)",
+       "url": "https://www.bzst.de/EN/Private_individuals/Tax_identification_number/tax_identification_number_node.html",
+       "name_en": "BZSt - the tax ID (Steuer-ID)"
+      },
+      {
+       "name_ar": "Bundesnetzagentur — تسجيل خطوط الموبايل المدفوعة مقدمًا",
+       "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/OeffentlicheSicherheit/IdentverfahrenPrepaid/artikel.html",
+       "name_en": "Bundesnetzagentur - registering prepaid mobile lines"
+      }
+     ],
+     "lead_en": "Your first two weeks in Germany have three things with no substitute: registering your address, health insurance, and a bank account.",
+     "steps_en": [
+      "Register your address (Anmeldung) at the town hall within two weeks of arriving. That registration certificate is asked for in everything that follows.",
+      "Open a bank account: valid passport, residence permit, the registration certificate, and a payslip depending on the type of account.",
+      "Get health cover from day one: travel insurance from your country for the period until your job starts, and after that statutory insurance is deducted from your salary.",
+      "Your tax ID (Steuer-ID) is 11 digits, stays with you for life, and arrives by post. If you lose it, you request it from the central tax office (BZSt) with a form, and it is only sent by post.",
+      "A prepaid mobile line has to be registered to your identity, so take your passport or residence permit with you."
+     ],
+     "watch_en": [
+      "Finding housing in big cities takes time, and temporary housing (a furnished flat or a hostel) usually cannot be registered as an address, so look for a rental contract before your registration appointment."
+     ]
     }
-  ]
+   ],
+   "intro_en": "Germany is the biggest job market in the app. The paperwork splits into two stages: a visa from the embassy before you travel, and a residence permit from the foreigners office after you arrive."
+  },
+  {
+   "code": "AU",
+   "name_ar": "أستراليا",
+   "name_en": "Australia",
+   "reviewed": "2026-12-13",
+   "intro_ar": "أستراليا نظام نقاط وتوظيف من صاحب عمل، والفرق بين إقامة مؤقتة ودائمة هو أهم حاجة تفهمها من الأول.",
+   "topics": [
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "الفيزات اللي بتهم اللي رايح يشتغل في أستراليا، وكل واحدة ليها شرط مختلف.",
+     "points_ar": [
+      "482 Skills in Demand: فيزا مؤقتة برعاية صاحب عمل، لازم صاحب عمل معتمد وترشيح ليك، ومدتها لحد ٤ سنين (٥ لحاملي باسبور هونج كونج) ومفيش حد أقصى للسن. فيها ٣ مسارات: Core Skills، Specialist Skills، وLabour agreement.",
+      "189 Skilled Independent: إقامة دائمة من أول يوم، بنظام نقاط، من غير راعي ولا ترشيح ولاية. لازم تعمل Expression of Interest وتوصلك دعوة قبل ما تقدم.",
+      "190 Skilled Nominated: إقامة دائمة بترشيح من حكومة ولاية أو إقليم.",
+      "491 Skilled Work Regional: فيزا مؤقتة لمناطق إقليمية محددة، وطريقها للإقامة الدائمة فيزا 191.",
+      "417 Working Holiday: من ١٨ لـ٣٠ سنة (٣٥ لبعض الجنسيات)، باسبور من دولة مؤهلة، ومن غير أطفال معالين. متوسط المعالجة حوالي ٣ شهور."
+     ],
+     "watch_ar": [
+      "متجزمش تذاكر ولا تسب شغلك قبل ما الفيزا تتوافق. الوزارة بتقول كده بنفسها على صفحة 417."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية الأسترالية — فيزا 482",
+       "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
+       "date": "2026-11-02",
+       "name_en": "Australian Department of Home Affairs - the 482 visa"
+      },
+      {
+       "name_ar": "Smart Move Australia (حكومي) — مسارات فيزا 482",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa",
+       "name_en": "Smart Move Australia (government) - 482 visa pathways"
+      },
+      {
+       "name_ar": "Smart Move Australia — فيزا 189",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-independent-visa",
+       "name_en": "Smart Move Australia - the 189 visa"
+      },
+      {
+       "name_ar": "Smart Move Australia — فيزا 190",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-nominated-visa",
+       "name_en": "Smart Move Australia - the 190 visa"
+      },
+      {
+       "name_ar": "Smart Move Australia — فيزا 491",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa",
+       "name_en": "Smart Move Australia - the 491 visa"
+      },
+      {
+       "name_ar": "وزارة الداخلية — فيزا 417 وركينج هوليدي",
+       "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417",
+       "date": "2024-12-09",
+       "name_en": "Department of Home Affairs - the 417 Working Holiday visa"
+      }
+     ],
+     "lead_en": "The visas that matter if you are going to work in Australia, and each one has a different condition.",
+     "points_en": [
+      "482 Skills in Demand: a temporary visa sponsored by an employer. The employer has to be approved and has to nominate you, it runs for up to four years (five for Hong Kong passport holders), and there is no age limit. It has three streams: Core Skills, Specialist Skills, and Labour agreement.",
+      "189 Skilled Independent: permanent residence from day one, on a points system, with no sponsor and no state nomination. You have to submit an Expression of Interest and be invited before you apply.",
+      "190 Skilled Nominated: permanent residence with nomination from a state or territory government.",
+      "491 Skilled Work Regional: a temporary visa for specified regional areas, and its route to permanent residence is the 191 visa.",
+      "417 Working Holiday: from 18 to 30 (35 for some nationalities), a passport from an eligible country, and no dependent children. Average processing is about three months."
+     ],
+     "watch_en": [
+      "Do not book tickets or leave your job before the visa is granted. The department says this itself on the 417 page."
+     ]
+    },
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "في أستراليا الفرق المهم بين إقامة مؤقتة وإقامة دائمة، وحق السفر مش دايمًا بيفضل معاك.",
+     "points_ar": [
+      "الإقامة الدائمة نفسها مش بتخلص، بس حق السفر بيها (travel facility) ليه مدة.",
+      "لو خرجت من أستراليا بعد ما حق السفر خلص، مش هتقدر ترجع كمقيم دائم إلا بفيزا Resident Return (155/157).",
+      "الـRRV بيدي حق سفر لحد ٥ سنين حسب حالتك، وتقدر تدخل وتخرج براحتك طول ما هو ساري. اللي في أستراليا مش محتاج يقدم عليها إلا لو عايز يسافر ويرجع.",
+      "482 مؤقتة، وطريقها للإقامة الدائمة بيكون عن طريق صاحب العمل (186) لو الشروط اتوفرت.",
+      "491 مؤقتة، وبعد ٣ سنين إقامة وعمل في المنطقة الإقليمية بتبقى مؤهلة لفيزا 191."
+     ],
+     "watch_ar": [
+      "قوانين الهجرة بتتغير كل سنة، والفيزا اللي تناسبك بتتوقف على سنك ومهنتك ومستوى إنجليزيتك."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية — فيزا Resident Return 155/157",
+       "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/resident-return-visa-155-157",
+       "date": "2026-11-05",
+       "name_en": "Department of Home Affairs - Resident Return visa 155/157"
+      },
+      {
+       "name_ar": "Smart Move Australia — فيزا 491 وطريق 191",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skilled-work-regional-visa",
+       "name_en": "Smart Move Australia - the 491 visa"
+      },
+      {
+       "name_ar": "Smart Move Australia — فيزا 482",
+       "url": "https://www.smartmoveaustralia.gov.au/visa-pathways/skills-demand-visa",
+       "name_en": "Smart Move Australia (government) - 482 visa pathways"
+      }
+     ],
+     "lead_en": "In Australia the important difference is between temporary and permanent residence, and the right to travel does not always stay with you.",
+     "points_en": [
+      "Permanent residence itself does not expire, but the travel facility attached to it does.",
+      "If you leave Australia after the travel facility ends, you cannot come back as a permanent resident without a Resident Return visa (155/157).",
+      "The RRV gives a travel right of up to five years depending on your case, and you can come and go freely while it is valid. If you are in Australia you only need to apply when you want to travel and come back.",
+      "The 482 is temporary, and its route to permanent residence is through the employer (186) if the conditions are met.",
+      "The 491 is temporary, and after three years of residence and work in the regional area you qualify for the 191 visa."
+     ],
+     "watch_en": [
+      "Immigration rules change every year, and which visa suits you depends on your age, your occupation and your level of English."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "مفيش سعر ثابت، واللي بيفرق فعلًا هو المبلغ اللي المستلم بياخده، مش العمولة اللي انت بتدفعها.",
+     "points_ar": [
+      "تقدر تحوّل عن طريق بنك (شبكة SWIFT) أو شركة تحويل أموال.",
+      "قارن بنفس المبلغ لنفس البلد: شركة بعمولة قليلة ممكن تديك سعر صرف أسوأ، فالتحويل يطلع أغلى في الآخر.",
+      "اسأل ٦ أسئلة: سعر الصرف كام وهل مضمون؟ فيه رسوم على المستلم؟ التحويل بياخد دقايق ولا أيام؟ فيه حد أدنى أو أقصى؟ المستلم هيستلم إزاي (حساب، كاش، محفظة موبايل)؟",
+      "مش كل الشركات بتحوّل لكل الدول، فاتأكد الأول.",
+      "فيه مقارنات مجانية: World Bank Remittance Prices Worldwide وSaverAsia."
+     ],
+     "watch_ar": [
+      "استخدم شركة مسجلة ورسمية، وخد بالك من أي عرض بسعر صرف أحسن من السوق بكتير."
+     ],
+     "sources": [
+      {
+       "name_ar": "Moneysmart (هيئة الأوراق المالية الأسترالية ASIC) — التحويل للخارج",
+       "url": "https://moneysmart.gov.au/banking/sending-money-overseas",
+       "date": "2026-12-09",
+       "name_en": "Moneysmart (Australian Securities and Investments Commission) - sending money overseas"
+      },
+      {
+       "name_ar": "Moneysmart — البنوك والحسابات",
+       "url": "https://moneysmart.gov.au/banking",
+       "date": "2026-11-19",
+       "name_en": "Moneysmart - banks and accounts"
+      }
+     ],
+     "lead_en": "There is no fixed rate, and what really matters is the amount the recipient receives, not the fee you pay.",
+     "points_en": [
+      "You can send through a bank (the SWIFT network) or through a money transfer company.",
+      "Compare the same amount to the same country: a company with a low fee can give you a worse exchange rate, so the transfer ends up dearer.",
+      "Ask six questions: what is the rate and is it guaranteed? Are there fees on the recipient? Does it take minutes or days? Is there a minimum or a maximum? How does the recipient get the money (account, cash, mobile wallet)?",
+      "Not every company sends to every country, so check first.",
+      "There are free comparisons: World Bank Remittance Prices Worldwide and SaverAsia."
+     ],
+     "watch_en": [
+      "Use a registered, official company, and be careful of any offer with a rate far better than the market."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في أستراليا: حساب بنكي، رقم ضريبي، وتأمين صحي، وسكن.",
+     "steps_ar": [
+      "افتح حساب بنكي في أول ٦ أسابيع من وصولك: الباسبور لوحده كافي كإثبات هوية. بعد ٦ أسابيع لازم إثباتين واحد فيهم بصورة أو توقيع.",
+      "طلع رقم ضريبي (TFN): مجاني، وتقدم أونلاين لو معاك فيزا بحق العمل، وبيوصلك في حدود ٢٨ يوم.",
+      "لو إقامتك دائمة، سجّل في Medicare أونلاين من myGov بالباسبور أو ImmiCard وتفاصيل الفيزا، والكارت بيوصل بالبريد.",
+      "السكن: شوف أكتر من موقع، واحضر المعاينة بنفسك قبل التوقيع، واقرا شروط العقد وحقوقك وواجباتك.",
+      "الصحة والمواصلات والفلوس: وزارة الداخلية عندها صفحات تجميعية رسمية للمواضيع دي."
+     ],
+     "watch_ar": [
+      "قواعد الإيجار والمواصلات بتختلف من ولاية لولاية."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية — إدارة فلوسك وحساب البنك في أول ٦ أسابيع",
+       "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/managing-your-finances",
+       "name_en": "Department of Home Affairs - managing your money and opening a bank account in the first six weeks"
+      },
+      {
+       "name_ar": "مكتب الضرائب الأسترالي ATO — الرقم الضريبي للمهاجرين",
+       "url": "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn/foreign-passport-holders-permanent-migrants-and-temporary-visitors-tfn-application",
+       "date": "2026-06-22",
+       "name_en": "Australian Taxation Office - tax file number for migrants"
+      },
+      {
+       "name_ar": "Services Australia — التسجيل في Medicare للمقيم الدائم",
+       "url": "https://www.servicesaustralia.gov.au/enrolling-medicare-if-youre-australian-permanent-resident?context=60092",
+       "name_en": "Services Australia - enrolling in Medicare as a permanent resident"
+      },
+      {
+       "name_ar": "وزارة الداخلية — السكن",
+       "url": "https://immi.homeaffairs.gov.au/settling-in-australia/settle-in-australia/key-settlement-topics/housing",
+       "name_en": "Department of Home Affairs - housing"
+      }
+     ],
+     "lead_en": "Your first month in Australia: a bank account, a tax number, health cover and housing.",
+     "points_en": [
+      "Open a bank account in your first six weeks: a passport alone is enough as identification. After six weeks you need two forms of ID, one of them with a photo or a signature.",
+      "Get a tax file number (TFN): it is free, you apply online if you hold a visa with work rights, and it arrives within about 28 days.",
+      "If you are a permanent resident, enrol in Medicare online through myGov with your passport or ImmiCard and your visa details, and the card arrives by post.",
+      "Housing: look at more than one site, attend the inspection yourself before signing, and read the contract terms and your rights and obligations.",
+      "Health, transport and money: the Department of Home Affairs has official summary pages for these."
+     ],
+     "watch_en": [
+      "Rental and transport rules differ from state to state."
+     ]
+    }
+   ],
+   "intro_en": "Australia runs on a points system and employer sponsorship, and the difference between temporary and permanent residence is the first thing to understand."
+  },
+  {
+   "code": "BE",
+   "name_ar": "بلجيكا",
+   "name_en": "Belgium",
+   "reviewed": "2026-12-13",
+   "intro_ar": "الشغل في بلجيكا بيبدأ بتصريح موحد بيدمج تصريح العمل والإقامة، وبيتعمل من صاحب العمل مش منك.",
+   "topics": [
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "الشغل أكتر من ٩٠ يوم = تصريح موحد (Single Permit) بيدمج تصريح العمل والإقامة، وبعدها فيزا D.",
+     "points_ar": [
+      "الطلب بيعمله صاحب العمل البلجيكي من الشباك الواحد (one-stop counter)، والملف بيروح للإقليم اللي فيه مكان شغلك.",
+      "الإقليم ومصلحة الهجرة (Immigration Office) بيدرسوا الطلب مع بعض، ولو اتوافق مصلحة الهجرة بتصدر التصريح الموحد.",
+      "بعد كده بتقدم على فيزا D (إقامة طويلة) من السفارة البلجيكية في بلدك.",
+      "رسوم فيزا الإقامة الطويلة من ١ يوليو ٢٠٢٦ بقت ٢٥٠ يورو.",
+      "من الوثائق اللي السفارات بتطلبها عادة: شهادة طبية (اختبار دم وأشعة صدر للسل)، وفيش وتشبيه موثق، وإثبات دفع الرسوم. القايمة النهائية من سفارة بلجيكا في القاهرة.",
+      "فيه حالات لسه بالنظام القديم (تصريح عمل B) زي الأوبر إير والشغل أقل من ٩٠ يوم."
+     ],
+     "watch_ar": [
+      "الرسوم والشروط اتغيرت أكتر من مرة، راجع صفحة السفارة قبل الدفع.",
+      "مين اللي بيطلب إيه؟ صاحب العمل بيطلب تصريح العمل، وانت بتطلب الفيزا."
+     ],
+     "sources": [
+      {
+       "name_ar": "مصلحة الهجرة البلجيكية IBZ — التصريح الموحد",
+       "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit",
+       "name_en": "Belgian Immigration Office (IBZ) - the single permit"
+      },
+      {
+       "name_ar": "IBZ — الشغل في بلجيكا",
+       "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work",
+       "name_en": "IBZ - working in Belgium"
+      },
+      {
+       "name_ar": "السفارة البلجيكية في القاهرة — رسوم فيزا الإقامة الطويلة ٢٥٠ يورو من ١ يوليو ٢٠٢٦",
+       "url": "https://egypt.diplomatie.belgium.be/fr/visa-pour-la-belgique/travailler-en-belgique",
+       "name_en": "Belgian embassy in Cairo - long-stay visa fee of 250 euros from 1 July 2026"
+      },
+      {
+       "name_ar": "وزارة الخارجية البلجيكية — مراحل فيزا العمل (٣ مراحل)",
+       "url": "https://australia.diplomatie.belgium.be/en/travel-belgium/visa-belgium/single-permit-and-work-visa",
+       "date": "2023-06-15",
+       "name_en": "Belgian Ministry of Foreign Affairs - the three stages of a work visa"
+      }
+     ],
+     "lead_en": "Work for more than 90 days means a single permit (Single Permit) that combines the work permit and the residence permit, followed by a D visa.",
+     "points_en": [
+      "The application is made by the Belgian employer through the one-stop counter, and the file goes to the region where the job is.",
+      "The region and the Immigration Office assess the application together, and if the Immigration Office approves it, it issues the single permit.",
+      "After that you apply for a D visa (long stay) at the Belgian embassy in your country.",
+      "The long-stay visa fee has been 250 euros since 1 July 2026.",
+      "Documents the embassies usually ask for: a medical certificate (blood test and chest X-ray for TB), a certified police record with legalisation, and proof the fee is paid. The final list comes from the Belgian embassy in Cairo.",
+      "Some cases still use the old system (B work permit), such as au pairs and work of under 90 days."
+     ],
+     "watch_en": [
+      "The fees and conditions have changed more than once, so check the embassy page before paying.",
+      "Who applies for what? The employer applies for the work permit, and you apply for the visa."
+     ]
+    },
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "التصريح الموحد بيخليك تقعد وتشتغل، وبيتجدد من البلدية اللي ساكن فيها.",
+     "points_ar": [
+      "الطلب الأول: صاحب العمل بيطلب تصريح العمل من الإقليم، وانت بتطلب الإقامة من السفارة (فيزا D)، ولو انت أصلًا في بلجيكا بتقدم للبلدية.",
+      "سجّل نفسك في البلدية خلال ٨ أيام عمل من وصولك، وبيتسجل اسمك في السجل الوطني، ولازم يكون ليك عنوان إقامة فعلي.",
+      "التجديد: الطلب بيتقدم للبلدية بين ٦٠ و٣٠ يوم قبل انتهاء الكارت، ومعاه إثبات إنك لسه مستوفي شروط الإقامة.",
+      "التأمين الصحي: في أول طلب ممكن صاحب العمل يتعهد إنه يضمك لصندوق تأمين (mutualité) لما توصل. في التجديد لازم شهادة عضوية من الصندوق أو عقد تأمين خاص.",
+      "تصريح العمل بتطلبه من الإقليم المختص: فلاندرز، بروكسل، والونيا، أو الجالية الألمانية، وكل واحد ليه شروطه."
+     ],
+     "watch_ar": [
+      "شروط كل إقليم مختلفة، والبلديات بتاخد أسابيع، فابدأ بدري."
+     ],
+     "sources": [
+      {
+       "name_ar": "IBZ — التصريح الموحد",
+       "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit",
+       "name_en": "Belgian Immigration Office (IBZ) - the single permit"
+      },
+      {
+       "name_ar": "IBZ — التأمين الصحي للتصريح الموحد",
+       "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit",
+       "name_en": "IBZ - health insurance for the single permit"
+      },
+      {
+       "name_ar": "IBZ — تمديد وتجديد الإقامة (بين ٦٠ و٣٠ يوم قبل الانتهاء)",
+       "url": "https://dofi.ibz.be/en/themes/faq/extending-visa-or-residence-permit",
+       "name_en": "IBZ - extending and renewing residence (between 60 and 30 days before expiry)"
+      },
+      {
+       "name_ar": "Belgium.be — الانتقال لبلجيكا والتسجيل في البلدية خلال ٨ أيام",
+       "url": "https://www.belgium.be/en/housing/moving_to_belgium",
+       "name_en": "Belgium.be - moving to Belgium and registering at the town hall within 8 days"
+      }
+     ],
+     "lead_en": "The single permit lets you stay and work, and it is renewed at the town hall where you live.",
+     "points_en": [
+      "The first application: the employer applies for the work permit from the region, and you apply for residence at the embassy (D visa); if you are already in Belgium you apply at the town hall.",
+      "Register at the town hall within 8 working days of arriving; your name goes into the national register, and you need an actual residential address.",
+      "Renewal: the application is made at the town hall between 60 and 30 days before the card expires, with proof that you still meet the conditions of residence.",
+      "Health insurance: on the first application the employer can undertake to enrol you in a health fund (mutualité) when you arrive. On renewal you need a membership certificate from the fund, or a private insurance contract.",
+      "The work permit is requested from the competent region: Flanders, Brussels, Wallonia, or the German-speaking Community, and each has its own conditions."
+     ],
+     "watch_en": [
+      "Each region's conditions differ, and town halls take weeks, so start early."
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "بلجيكا في منطقة اليورو، فقواعد الاتحاد الأوروبي هي اللي بتحمي تحويلاتك، وفيه حق قانوني في حساب بنكي أساسي.",
+     "points_ar": [
+      "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط.",
+      "التحويل الفوري باليورو (Instant) لازم يكون متاح، وعمولته ما تزيدش عن التحويل العادي (قانون ٢٠٢٤/٨٨٦).",
+      "قبل أي دفع بعملة تانية، البنك لازم يوضح نسبة هامش تحويل العملة فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
+      "من حقك حساب بنكي أساسي (basic banking service): البنوك ملزمة تفتحلك حساب جاري بالخدمات الأساسية، بس ده مش معناه إنه مجاني.",
+      "البنك المركزي البلجيكي هو المسؤول عن أنظمة الدفع والتسوية في البلد."
+     ],
+     "watch_ar": [
+      "الحماية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html",
+       "name_en": "EUR-Lex - the EU regulation on cross-border payments (2021/1230 and 2024/886)"
+      },
+      {
+       "name_ar": "وزارة الاقتصاد البلجيكية — حق الحساب البنكي الأساسي",
+       "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service",
+       "name_en": "Belgian Ministry of Economy - the right to a basic bank account"
+      },
+      {
+       "name_ar": "البنك المركزي البلجيكي — أنظمة الدفع",
+       "url": "https://www.nbb.be/en/payment-systems",
+       "name_en": "National Bank of Belgium - payment systems"
+      }
+     ],
+     "lead_en": "Belgium is in the euro area, so EU rules protect your transfers, and you have a legal right to a basic bank account.",
+     "points_en": [
+      "The fee for sending euros to another EU country has to be exactly the same as for a domestic transfer.",
+      "Instant euro transfers have to be available, and must not cost more than an ordinary transfer (regulation 2024/886).",
+      "Before any payment in another currency, the bank has to show the currency conversion margin above the European Central Bank rate, and send you the details afterwards.",
+      "You have the right to a basic banking service: banks must open a current account with the basic services for you, but that does not mean it is free.",
+      "The National Bank of Belgium is responsible for the country's payment and settlement systems."
+     ],
+     "watch_en": [
+      "This protection covers euro transfers inside the EU. Sending to Egypt in another currency has different terms, so compare the amount that actually arrives."
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في بلجيكا: تسجيل البلدية، حساب بنكي، صندوق تأمين صحي، وخط موبايل مسجل.",
+     "steps_ar": [
+      "سجّل في البلدية خلال ٨ أيام عمل من وصولك، وخد معاك عقد الإيجار وإثبات العنوان.",
+      "افتح حساب بنكي: من حقك حساب أساسي، وقارن الرسوم بين البنوك.",
+      "انضم لصندوق تأمين صحي (mutualité): مطلوب للتصريح الموحد، وفي التجديد لازم شهادة عضوية.",
+      "خط الموبايل المدفوع مقدمًا لازم يتسجل بهويتك، وممكن يتسجل وقت الشراء أو بعدها من موقع المشغل.",
+      "المواصلات: اشتراك المدينة من شركة النقل المحلية."
+     ],
+     "watch_ar": [
+      "من غير تسجيل في البلدية مفيش أوراق تانية بتكمل، فخليه أول خطوة."
+     ],
+     "sources": [
+      {
+       "name_ar": "Belgium.be — التسجيل في البلدية خلال ٨ أيام",
+       "url": "https://www.belgium.be/en/housing/moving_to_belgium",
+       "name_en": "Belgium.be - moving to Belgium and registering at the town hall within 8 days"
+      },
+      {
+       "name_ar": "وزارة الاقتصاد البلجيكية — الحساب البنكي الأساسي",
+       "url": "https://economie.fgov.be/en/themes/financial-services/basic-banking-service",
+       "name_en": "Belgian Ministry of Economy - the right to a basic bank account"
+      },
+      {
+       "name_ar": "IBZ — التأمين الصحي للتصريح الموحد",
+       "url": "https://dofi.ibz.be/en/themes/third-country-nationals/work/single-permit/health-insurance-single-permit",
+       "name_en": "IBZ - health insurance for the single permit"
+      },
+      {
+       "name_ar": "BIPT (هيئة الاتصالات البلجيكية) — تسجيل الخطوط المدفوعة مقدمًا",
+       "url": "https://bipt.be/consumers/telephone-internet-tv/consumer-protection/prepaid-cards",
+       "name_en": "BIPT (Belgian telecoms regulator) - registering prepaid lines"
+      }
+     ],
+     "lead_en": "Your first month in Belgium: town hall registration, a bank account, a health fund, and a registered mobile line.",
+     "points_en": [
+      "Register at the town hall within 8 working days of arriving, and take your rental contract and proof of address.",
+      "Open a bank account: you have the right to a basic account, and compare the fees between banks.",
+      "Join a health fund (mutualité): it is required for the single permit, and on renewal you need a membership certificate.",
+      "A prepaid mobile line has to be registered to your identity, either when you buy it or later on the operator's site.",
+      "Transport: a city pass from the local transport company."
+     ],
+     "watch_en": [
+      "Without town hall registration the other paperwork cannot go ahead, so make it your first step."
+     ]
+    }
+   ],
+   "intro_en": "Work in Belgium starts with a single permit that combines the work permit and the residence permit, and it is applied for by the employer, not by you."
+  },
+  {
+   "code": "SA",
+   "name_ar": "السعودية",
+   "name_en": "Saudi Arabia",
+   "reviewed": "2026-12-16",
+   "intro_ar": "السعودية من أكبر أسواق الشغل للمصريين، والأوراق فيها كلها بتدور حول صاحب العمل: هو اللي بيطلب التأشيرة، وهو اللي بيطلع رخصة العمل والإقامة.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "الإقامة في السعودية اسمها هوية مقيم، وبيصدرها صاحب العمل إلكترونيًا من أبشر أعمال، مش انت بنفسك.",
+     "points_ar": [
+      "إصدار الإقامة خدمة إلكترونية لصاحب المنشأة عبر أبشر أعمال، ومدة الخدمة المعلنة ٥ أيام عمل.",
+      "رخصة العمل شرط أساسي لإصدار الإقامة أو تجديدها، والوزارة بتقول ده بنفسها على صفحة الخدمة.",
+      "المنشأة ملزمة تطلع رخصة العمل خلال أول ٩٠ يوم من دخولك المملكة، وتقدر تجددها لما يفضل ١٨٠ يوم أو أقل على انتهائها.",
+      "تجديد الإقامة بيتعمل إلكترونيًا: ليك انت من أبشر أفراد، وللعمالة المنزلية والتابعين من حساب صاحب العمل.",
+      "المنشأة لازم تكون سليمة في نطاقات: مستوى أحمر لأربع أسابيع متصلة بيمنع إصدار رخصة العمل أو تجديدها، وبالتالي بيوقف الإقامة.",
+      "رسوم رخصة العمل على صفحة وزارة الموارد البشرية ١٠٠ ريال بتتدفع عن طريق سداد، ومنصة قوى بتقول إن الرسوم بتختلف حسب مدة التصريح اللي بتتحدد وقت الإصدار."
+     ],
+     "watch_ar": [
+      "الإقامة مربوطة برخصة العمل، فأي تأخير في الرخصة من صاحب العمل بيأثر على إقامتك انت. تابع موعدها بنفسك.",
+      "لو سبت الشغل، ترتيب وضعك القانوني مسؤوليتك انت، ومش بتستنى لحد ما الإقامة تخلص."
+     ],
+     "sources": [
+      {
+       "name_ar": "المنصة الوطنية — إصدار الإقامة (أبشر أعمال)",
+       "url": "https://my.gov.sa/ar/services/487367"
+      },
+      {
+       "name_ar": "المنصة الوطنية — تجديد الإقامة",
+       "url": "https://my.gov.sa/en/services/112096"
+      },
+      {
+       "name_ar": "منصة قوى — تصاريح العمل",
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+      },
+      {
+       "name_ar": "وزارة الموارد البشرية — إصدار وتجديد رخصة العمل",
+       "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
+       "date": "2026-10-05"
+      }
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تأشيرة العمل في السعودية مش بتتقدم بنفسك: صاحب العمل هو اللي بيطلبها من منصة التأشيرات بوزارة الخارجية، وبعدها بتتطبع إلكترونيًا.",
+     "points_ar": [
+      "منصة التأشيرات التابعة لوزارة الخارجية بتتيح للأفراد والشركات والمكاتب المعتمدة تقديم طلبات تأشيرات الدخول للمملكة.",
+      "الكشف الطبي جزء من الطلب: المنصة فيها خدمة مخصصة لمقدمي الخدمات الصحية خارج المملكة لإضافة نتائج الكشف الطبي، وخدمة للتأكد من إصدار الشهادة الصحية قبل السفر.",
+      "بعد الموافقة، التأشيرة الإلكترونية بتتطبع من نفس المنصة.",
+      "أول ما تدخل، صاحب العمل عنده ٩٠ يوم يطلع رخصة العمل، وبعدها الإقامة.",
+      "أي بيانات غلط في الطلب أو شهادة صحية مش مطابقة معناها رفض، والملف بيرجع من الأول."
+     ],
+     "watch_ar": [
+      "متجزمش تذاكر ولا تسيب شغلك في مصر قبل ما التأشيرة تتطبع فعليًا وتشوفها.",
+      "الكشف الطبي لازم يكون من مركز معتمد ونتيجته مسجلة على المنصة، مش ورق بتمسكه في إيدك."
+     ],
+     "sources": [
+      {
+       "name_ar": "منصة التأشيرات — وزارة الخارجية السعودية",
+       "url": "https://visa.mofa.gov.sa/Home/Index2"
+      },
+      {
+       "name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)",
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+      },
+      {
+       "name_ar": "وزارة الموارد البشرية — رخصة العمل شرط للإقامة",
+       "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D8%B9%D9%85%D9%84",
+       "date": "2026-10-05"
+      }
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "التحويل من السعودية لمصر بيعدي من بنك أو مركز صرافة مرخص من البنك المركزي السعودي، وفيه سقف شهري وسنوي للأفراد.",
+     "points_ar": [
+      "التحويلات جوه المملكة وبراها مسموحة لمراكز الصرافة الحاصلة على ترخيص البنك المركزي (فئة أ)، وبتشتغل على سويفت أو نظام سريع أو غيرها من أنظمة التحويل.",
+      "حد التحويل للعميل الفرد: ما يزيدش عن راتبك الشهري، وبحد أقصى ٥٠٠٠٠ ريال في الشهر و٥٠٠٠٠٠ ريال في السنة، مع إثبات الدخل الشهري.",
+      "لرجال الأعمال الحد ٥٠٠٠٠٠ ريال في السنة، وللشركات ١٠٠٠٠٠٠ ريال في السنة.",
+      "قبل ما تحوّل، اسأل عن المبلغ اللي هيوصل للمستلم بالجنيه، مش عن العمولة بس: سعر الصرف بيفرق أكتر من العمولة في معظم الأحيان.",
+      "التحويل من البنك مباشرة أسهل في الإثبات لو محتاج ورق يثبت مصدر الفلوس."
+     ],
+     "watch_ar": [
+      "استخدم بنك أو مركز صرافة مرخص، ومتستخدمش حد بيحوّل باسمه مقابل عمولة أقل: ده مخالف وبيعرضك للمساءلة.",
+      "لو حولت أكتر من راتبك أو فوق السقف الشهري، العملية بتترفض أو بتتوقف لحد ما تثبت المصدر."
+     ],
+     "sources": [
+      {
+       "name_ar": "البنك المركزي السعودي — لائحة التحويلات المحلية والدولية (٣-٢)",
+       "url": "https://www.rulebook.sama.gov.sa/en/3-2-domestic-and-international-money-transfers"
+      },
+      {
+       "name_ar": "البنك المركزي السعودي — قواعد نشاط الصرافة",
+       "url": "https://www.rulebook.sama.gov.sa/en/rules-regulating-money-changing-business"
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في السعودية بيتوقف على حاجتين: صاحب العمل يخلص رخصة العمل والإقامة، وانت تسجل عنوانك الوطني وتفتح حسابك.",
+     "steps_ar": [
+      "اطلب من صاحب العمل يبدأ رخصة العمل من أول أسبوع: عنده ٩٠ يوم قانونيًا، ولو عدت المدة بتتحاسب عليها المنشأة وانت بتقعد من غير إقامة سارية.",
+      "سجّل عنوانك الوطني مجانًا من منصة سبل أو عبر نفاذ/أبشر، والتفعيل بياخد لحد ٢٤ ساعة. العنوان الوطني مطلوب في معظم التعاملات الرسمية والتوصيل.",
+      "سجّل حساب أبشر أفراد برقم إقامتك عشان تخلص خدماتك بنفسك من غير ما تحتاج صاحب العمل في كل حاجة.",
+      "التأمين الصحي إلزامي على صاحب العمل للعاملين وأسرهم المشمولين، فاتأكد إن بطاقتك وصلتك وإن المستشفى اللي جنبك داخل الشبكة.",
+      "خط الموبايل بيتسجل برقم هويتك، وتقدر تتأكد من كل الأرقام المسجلة باسمك من خدمة «أرقامي» على بوابة هيئة الاتصالات مجانًا.",
+      "افتح حساب بنكي بعد الإقامة، وخلي راتبك ينزل عليه بدل الكاش."
+     ],
+     "watch_ar": [
+      "متعملش أي حاجة بفيزا زيارة وأنت ناوي تشتغل: ده مخالف، والعقوبة على الطرفين.",
+      "خد صورة من عقد العمل ورخصة العمل والإقامة على تليفونك، هتحتاجهم في كل خطوة تقريبًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "منصة قوى — تصاريح العمل (٩٠ يوم من الدخول)",
+       "url": "https://www.qiwa.sa/en/service-overview/business-owners/hire-employees/work-permits"
+      },
+      {
+       "name_ar": "المنصة الوطنية — تسجيل العنوان الوطني للأفراد (سبل)",
+       "url": "https://my.gov.sa/en/services/182790"
+      },
+      {
+       "name_ar": "مجلس الضمان الصحي — إلزامية التأمين على العاملين وأسرهم",
+       "url": "https://www.cchi.gov.sa/MediaCenter/NEWS/Pages/news-03-20-2021.aspx"
+      },
+      {
+       "name_ar": "هيئة الاتصالات والفضاء والتقنية — خدمة أرقامي",
+       "url": "https://mutasilind.citc.gov.sa/Services/Details/4"
+      },
+      {
+       "name_ar": "المنصة الوطنية — إصدار الإقامة",
+       "url": "https://my.gov.sa/ar/services/487367"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "AE",
+   "name_ar": "الإمارات",
+   "name_en": "United Arab Emirates",
+   "reviewed": "2026-12-16",
+   "intro_ar": "الإمارات كلها إقامات مرتبطة بصاحب العمل، وكل حاجة تقريبًا بتتم في أول شهر من وصولك: فحص طبي، بصمة، بطاقة هوية، وإقامة.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "الإقامة في الإمارات بتبدأ بتصريح دخول بيطلبه الكفيل، ولازم تخلص إجراءات الإقامة خلال شهر من دخولك.",
+     "points_ar": [
+      "تصريح الدخول بيطلع بطلب من الكفيل (صاحب العمل أو الفرد أو المستثمر)، وصلاحيته شهرين من تاريخ الإصدار.",
+      "خلال شهر من دخولك لازم تخلص إجراءات الإقامة، والإقامة العادية مدتها سنتين.",
+      "مدة الإقامة بتختلف حسب نوعها: من سنة لـ٣ سنين لو بكفالة، ولحد ٥ أو ١٠ سنين لو إقامة مش بكفالة.",
+      "الإقامة بتطلب فحص طبي لكل من عمره ١٨ سنة أو أكتر، وفحص أمني، وتقديم على بطاقة الهوية الإماراتية.",
+      "بطاقة الهوية الإماراتية صلاحيتها ٥ سنين لو عمرك أقل من ٢١ سنة، و١٠ سنين لو أكتر، والبصمة إلزامية من ١٥ سنة.",
+      "من ورق الإقامة المطلوب: عقد إيجار موثّق أو إثبات ملكية السكن، وتأمين صحي أو بطاقة صحية."
+     ],
+     "watch_ar": [
+      "الإقامة مربوطة بالكفيل، ولو الكفيل لغى تصريح العمل أو الإقامة، وضعك بيتأثر فورًا.",
+      "الإقامة اللي صلاحيتها قربت خلص: التجديد بيتعمل قبل الانتهاء، والتأخير عليه غرامات يومية."
+     ],
+     "sources": [
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — تأشيرة العمل",
+       "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae",
+       "date": "2026-08-07"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — أحكام الإقامة العامة",
+       "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa"
+      },
+      {
+       "name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة",
+       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"
+      }
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "تصريح العمل في الإمارات بيطلبه صاحب العمل من وزارة الموارد البشرية والتوطين، ومدة التصريح سنتين.",
+     "points_ar": [
+      "تصريح العمل الجديد من بره الدولة بيطلبه صاحب العمل، وشرطه إن المنشأة عندها حصة إلكترونية متاحة وسجل سليم من غير مخالفات موقفة للنشاط.",
+      "السن ١٨ سنة على الأقل، والمهنة اللي محتاجة ترخيص لازم تستوفي شروط الترخيص.",
+      "مدة التصريح سنتين، وأنواع العقود: دوام كامل أو جزئي أو مؤقت أو مرن أو عمل عن بعد أو مشاركة وظيفية.",
+      "رسوم الخدمة: ٥٠ درهم على طلب التصريح، وإصدار تصريح سنتين ٢٥٠ درهم للفئة الأولى و١٢٠٠ للثانية و٣٤٥٠ للثالثة، وعمولة مراكز الأعمال بحد أقصى ٧٢ درهم.",
+      "مدة إنجاز الخدمة يومين عمل، والباسبور لازم يكون ساري ٦ شهور على الأقل.",
+      "الشغل بفيزا زيارة أو سياحة ممنوع تمامًا، والعقوبة على العامل وصاحب العمل."
+     ],
+     "watch_ar": [
+      "شهادتك الجامعية محتاجة تصديق من الخارجية في بلدك ومن السفارة الإماراتية، وبعض المهن بتحتاج تصديق وزارة التربية والتعليم جوه الإمارات. من غير التصديق الملف بيتوقف.",
+      "لو مهنتك مش مطابقة لشغلك الحقيقي، ده بيأثر على الإقامة والتجديد بعدين."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الموارد البشرية والتوطين — إصدار تصريح عمل جديد من الخارج",
+       "url": "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل",
+       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة",
+       "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa",
+       "date": "2026-11-09"
+      }
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "التحويل من الإمارات لازم يعدي من بنك أو شركة صرافة مرخصة من البنك المركزي، وراتبك نفسه لازم ينزل عن طريق نظام حماية الأجور.",
+     "points_ar": [
+      "عمليات التحويل بيتم تنفيذها بس من المنشآت الحاصلة على ترخيص فئة B أو C من البنك المركزي، أو عن طريق بنك.",
+      "صاحب العمل ملزم يدفع الأجور عن طريق نظام حماية الأجور، والراتب بيتحول لحساب في بنك أو شركة صرافة أو مؤسسة مالية مرخصة من البنك المركزي.",
+      "الراتب مستحق أول يوم في كل شهر ميلادي، والمنشأة ملزمة تحوّل ٨٥٪ على الأقل من إجمالي الأجور في ميعادها.",
+      "قارن المبلغ اللي هيوصل بالجنيه، مش العمولة: شركة بعمولة أقل ممكن تديك سعر صرف أسوأ.",
+      "لو راتبك اتأخر أو محصلش، تقدر تقدم شكوى لوزارة الموارد البشرية والتوطين."
+     ],
+     "watch_ar": [
+      "استخدم شركة مرخصة واسأل عن سعر الصرف قبل التأكيد، وخد بالك من أي عرض بسعر أعلى من السوق بكتير.",
+      "التحويل باسم حد تاني مقابل عمولة أقل مخالف، وبيعرّضك للمساءلة انت وحد تاني."
+     ],
+     "sources": [
+      {
+       "name_ar": "البنك المركزي الإماراتي — نطاق نشاط الصرافة وعمليات التحويل",
+       "url": "https://rulebook.centralbank.ae/en/rulebook/12-scope-exchange-business-permitted-activities-exchange-business"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — دفع الأجور ونظام حماية الأجور",
+       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في الإمارات هو شهر الورق: فحص طبي، بصمة، بطاقة هوية، إقامة، وحساب بنكي — وكلهم بيخلصوا في أسابيع لو مشيوا بالترتيب.",
+     "steps_ar": [
+      "أول ما توصل، ادخل على الفحص الطبي للإقامة: تحليل HIV وTB إلزامي للكل، وفيه تحاليل إضافية لمهن معينة زي العاملين في الحضانات والمطاعم والصالونات.",
+      "بعد الفحص، خلّص البصمة والتوقيع في مركز خدمة الهيئة (إلزامية من ١٥ سنة) وقدّم على بطاقة الهوية الإماراتية.",
+      "الإقامة بتتطبع بعد الفحص والبطاقة، ومدتها عادة سنتين لو على كفالة صاحب العمل.",
+      "افتح حساب بنكي براتبك، واتأكد إن صاحب العمل بيدفع عن طريق نظام حماية الأجور.",
+      "سجّل خط الموبايل برقم الهوية الإماراتية، وتقدر تشوف كل الأرقام المسجلة باسمك من خدمة حسابي.",
+      "جهّز عقد إيجار موثّق أو إثبات سكن، لأن ده من ورق الإقامة والتجديد وأي خدمة حكومية بعد كده."
+     ],
+     "watch_ar": [
+      "لو نتيجتك في الفحص الطبي فيها ملاحظة، الإقامة ممكن تطلع سنة واحدة بشهادة لياقة مشروطة، وبتتحول لعلاج جوه الدولة.",
+      "متعملش شغل إضافي بفلوس مع حد تاني من غير موافقة صاحب العمل وتصريح: ده بيعرض إقامتك للإلغاء."
+     ],
+     "sources": [
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — الشروط الصحية لتأشيرة الإقامة",
+       "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-travel/health-conditions-for-uae-residence-visa",
+       "date": "2026-11-09"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — الاستعداد للعمل (تصريح الدخول والإقامة)",
+       "url": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/preparing-to-work"
+      },
+      {
+       "name_ar": "الهيئة الاتحادية للهوية والجنسية — إصدار بطاقة هوية جديدة",
+       "url": "https://icp.gov.ae/services-details/?serviceid=64afe3c1035448005bd52e5a"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — الاتصالات وحسابي",
+       "url": "https://u.ae/en/information-and-services/infrastructure/telecommunications"
+      },
+      {
+       "name_ar": "بوابة الحكومة الإماراتية — دفع الأجور",
+       "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "IT",
+   "name_ar": "إيطاليا",
+   "name_en": "Italy",
+   "reviewed": "2026-12-16",
+   "intro_ar": "إيطاليا أوراقها بتتقسم لمحطتين: تصريح عمل (nulla osta) من صاحب العمل قبل السفر، وتصريح إقامة (permesso di soggiorno) من الكويستورا بعد الوصول بمدة قصيرة جدًا.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "تصريح الإقامة في إيطاليا بيتطلب من الكويستورا في مقاطعتك، والفيزا لوحدها مش كفاية: عندك ٨ أيام عمل بس من دخولك.",
+     "points_ar": [
+      "طلب تصريح الإقامة لازم يتقدم خلال ٨ أيام عمل من الدخول (الأحد والاعياد مش محسوبين).",
+      "المدة: سنتين للشغل الدائم وللشغل المستقل ولم الشمل، سنة للدراسة أو التدريب، ٩ شهور للشغل الموسمي.",
+      "التجديد بيتقدم للكويستورا قبل الانتهاء بـ٦٠ يوم على الأقل، عشان يتأكدوا من الشروط لسه متوفرة.",
+      "كل من عدّى ١٦ سنة ودايق يدخل إيطاليا لأول مرة بيوقع «اتفاق الاندماج» مع الدولة في نفس وقت طلب الإقامة.",
+      "الإقامة طويلة الأمد (EU lungo periodo) بتتطلب ٥ سنين إقامة قانونية على الأقل ودخل سنوي مش أقل من قيمة «أسيكوراتسيوني سوتشيالي»، وبتطلع مفتوحة المدة.",
+      "تصريح الإقامة طويلة الأمد بيتقدم من مكتب البريد بالـkit ذو الشريط الأصفر، وصلاحيته كوثيقة هوية ٥ سنين."
+     ],
+     "watch_ar": [
+      "٨ أيام عمل مدة قصيرة جدًا: جهّز ورق الإقامة قبل ما تسافر، متسيبها لبعد الوصول.",
+      "الإقامة اللي انتهت ومتجددتش بتحوّلك لوضع غير قانوني، والتصحيح بعدها أصعب وأغلى."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية الإيطالية — التأشيرة وتصريح الإقامة",
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+      },
+      {
+       "name_ar": "بريفيتورا روما — تصريح إقامة الاتحاد لطويلي المدة",
+       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/permesso-soggiorno-lungo-periodo"
+      }
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "فيزا الشغل الإيطالية مش بتتطلب غير بتصريح عمل (nulla osta) بيطلبه صاحب العمل، والعدد محدود بحصص سنوية اسمها decreto flussi.",
+     "points_ar": [
+      "صاحب العمل - إيطالي أو أجنبي مقيم قانونيًا - هو اللي بيقدم طلب تصريح العمل بالاسم لـ«الشباك الموحد للهجرة» (SUI) في مقاطعة الشغل.",
+      "بعد ما التصريح يطلع، الفيزا بتتصدر من السفارة أو القنصلية الإيطالية في بلد إقامتك.",
+      "حصة ٢٠٢٦: ١٦٤٨٥٠ شخص، وجملة الثلاث سنين ٢٠٢٦-٢٠٢٨ هي ٤٩٧٥٥٠.",
+      "مواعيد تقديم طلبات ٢٠٢٦ عبر بوابة ALI بوزارة الداخلية، كلها الساعة ٩ صباحًا: ١٢ يناير للموسميين في الزراعة، ٩ فبراير للموسميين في السياحة، ١٦ فبراير لغير الموسميين من دول عندها اتفاقيات تعاون هجرة مع إيطاليا، ١٨ فبراير لباقي غير الموسميين.",
+      "قبل المواعيد دي فيه مرحلة «precompilazione» لنماذج الطلب، بتبدأ في الميعاد اللي حددته Circular 8047."
+     ],
+     "watch_ar": [
+      "المواعيد محددة بالساعة، والتقديم بيبقى على بوابة ALI الرسمية بس. أي مكتب بيوعدك بحصة مقابل فلوس مش مصدر رسمي.",
+      "الفيزا بتتصدر بعد التصريح، فمتعملش أي حساب على إنك مسافر قبل ما التصريح والفيزا يطلعوا فعليًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (تصريح العمل من SUI)",
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+      },
+      {
+       "name_ar": "وزارة العمل — decreto flussi ٢٠٢٦-٢٠٢٨ والحصص والمواعيد",
+       "url": "https://www.lavoro.gov.it/priorita/pagine/flussi-2026-2028-pubblicato-il-decreto-da-oltre-497mila-ingressi"
+      }
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "إيطاليا جوه منطقة اليورو، ففيه قواعد أوروبية بتحميك في التحويلات باليورو، والتحويل لمصر لازم يعدي من جهة مرخصة من بنك إيطاليا.",
+     "points_ar": [
+      "خدمة تحويل الفلوس (rimessa di denaro) مسموح بيها بس للبنوك ومؤسسات النقد الإلكتروني (IMEL) ومؤسسات الدفع (IP) المرخصة من بنك إيطاليا.",
+      "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي بالظبط، والتحويل الفوري باليورو لازم يكون متاح (قانون ٢٠٢١/١٢٣٠ المعدل بـ٢٠٢٤/٨٨٦).",
+      "قبل أي دفع بكارت بعملة تانية، البنك لازم يقولك نسبة هامش تحويل العملة كام في المية فوق سعر البنك المركزي الأوروبي، وبعد العملية يبعتلك تفاصيلها.",
+      "قارن المبلغ اللي هيوصل للمستلم بالجنيه بين بنك وشركة تحويل: العمولة وحدها مش مقياس.",
+      "خد إيصال التحويل واحفظه: بيحتاج في أي تحقيق أو إثبات مصدر فلوس."
+     ],
+     "watch_ar": [
+      "أي حد بيحوّل فلوس من غير ترخيص من بنك إيطاليا مش قانوني، حتى لو بيديك سعر أحسن.",
+      "الحماية الأوروبية دي على تحويلات اليورو جوه الاتحاد. التحويل لمصر بعملة تانية بتختلف شروطه، فقارن المبلغ اللي هيوصل فعلًا."
+     ],
+     "sources": [
+      {
+       "name_ar": "بنك إيطاليا — أسئلة شائعة مؤسسات الدفع (تحويل الفلوس)",
+       "url": "https://www.bancaditalia.it/compiti/vigilanza/accesso-mercato/istituti-pagamento/faq-istituti-pagamento/index.html"
+      },
+      {
+       "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في إيطاليا كله بيدور حول ٤ ورقات: تصريح الإقامة، الكود الضريبي، التسجيل في التأمين الصحي، وتسجيل السكن في الكوميوني.",
+     "steps_ar": [
+      "قدّم طلب تصريح الإقامة خلال ٨ أيام عمل من وصولك، من مكتب البريد بالـkit وبعدها البصمة في الكويستورا.",
+      "الكود الضريبي (codice fiscale) بيتعمل عند طلب الإقامة عن طريق وزارة الداخلية، وتقدر تطلبه من مكتب الضرائب (Agenzia delle Entrate)، والكود اللي بتطلبه في أول ٩٠ يوم صالح بعد كده.",
+      "سجّل في الخدمة الصحية الوطنية (SSN) في الـASL بتاعت منطقتك: المدة بتكون زي مدة تصريح الإقامة، وبعدها بيبعتوا لك التيسيرا سانيتاريا.",
+      "سجّل سكنك (residenza) في مكتب الأناجرافي في الكوميوني: محتاج تصريح إقامة ساري أكتر من ٣ شهور، وباسبور، وكود ضريبي، وورق الحالة المدنية مترجم للإيطالي ومُصدّق.",
+      "افتح حساب بنكي بعد الكود الضريبي والإقامة، لأن الراتب والحوالات والإيجار كله بيمشي عليه.",
+      "احفظ نسخة من عقد الشغل: هو الأساس في الإقامة وفي أي تجديد بعدين."
+     ],
+     "watch_ar": [
+      "ورق الحالة المدنية (شهادة الميلاد وغيرها) لازم يبقى مترجم ومُصدّق قبل ما تسافر: تعديله من إيطاليا بياخد وقت طويل.",
+      "التسجيل في الأناجرافي مش إجراء شكلي: عليه رخصة القيادة والتأمين الصحي وخدمات كتير."
+     ],
+     "sources": [
+      {
+       "name_ar": "وزارة الداخلية — التأشيرة وتصريح الإقامة (٨ أيام عمل)",
+       "url": "https://www.interno.gov.it/it/temi/immigrazione-e-asilo/modalita-dingresso/visto-e-permesso-soggiorno"
+      },
+      {
+       "name_ar": "وكالة الضرائب — التسجيل في الخدمة الصحية والكود الضريبي",
+       "url": "https://www.agenziaentrate.gov.it/portale/iscrizione-al-servizio-sanitario-nazionale"
+      },
+      {
+       "name_ar": "بريفيتورا روما — الأجانب والأناجرافي",
+       "url": "https://prefettura.interno.gov.it/it/prefetture/roma/stranieri-e-anagrafe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "FR",
+   "name_ar": "فرنسا",
+   "name_en": "France",
+   "reviewed": "2026-12-16",
+   "intro_ar": "فرنسا بتدي فيزا طويلة (VLS-TS) بتشتغل كإقامة، بس بشرط تفعّلها خلال ٣ شهور من وصولك، وبعدها بتتحول لإقامة متعددة السنوات.",
+   "topics": [
+    {
+     "id": "residence",
+     "icon": "idcard",
+     "title_ar": "الإقامة",
+     "title_en": "Residence",
+     "lead_ar": "الفيزا الطويلة VLS-TS في فرنسا بتبقى إقامة بنفسها، لكن لازم تفعّلها (valider) خلال ٣ شهور من وصولك.",
+     "points_ar": [
+      "VLS-TS صالحة من ٣ لـ١٢ شهر، وبتشمل الشغل بعقد دائم أو محدد المدة، والطلبة، والزوار، والباحثين عن شغل من نوع talent.",
+      "تفعيل الفيزا إلزامي خلال ٣ شهور من الوصول، وده اللي بيحولها لإقامة قانونية سارية.",
+      "بعد أول سنة، بيتم إصدار «carte de séjour pluriannuelle» لمدة تصل لـ٤ سنين لو الشروط متوفرة (حضور التكوين المقرر، التوقيع على ميثاق الالتزام بمبادئ الجمهورية، وشروط الإقامة).",
+      "من ١ يناير ٢٠٢٦: أي أجنبي غير أوروبي بيقدم أول مرة على إقامة متعددة السنوات (CSP أو carte de résident) لازم ينجح في «امتحان مدني» قبل تقديم الطلب.",
+      "الامتحان ٤٠ سؤال اختيار من متعدد بالفرنسي، ٤٥ دقيقة، والنجاح بـ٣٢ إجابة صحيحة على الأقل (٨٠٪)، وشهادة النجاح مش ليها مدة صلاحية.",
+      "الامتحان مش مطلوب في التجديد، ومش بيخص أصحاب الحماية الدولية وبعض الجنسيات اللي عندها اتفاقيات ثنائية."
+     ],
+     "watch_ar": [
+      "لو عدت ٣ شهور من غير تفعيل الفيزا، وضعك بيتحول لوضع غير قانوني وده بيأثر على أي طلب بعدها.",
+      "الإقامة متعددة السنوات مش تلقائية: لازم تكون مستوفي شروط السنة الأولى، ومنها التكوين المدني واللغوي."
+     ],
+     "sources": [
+      {
+       "name_ar": "المديرية العامة للأجانب في فرنسا — تأشيرات الإقامة الطويلة",
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/visas-en-france/visas-de-long-sejour-en-france"
+      },
+      {
+       "name_ar": "المديرية العامة للأجانب — الهجرة المهنية (الإقامة المتعددة السنوات)",
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/limmigration-professionnelle-et-etudiante"
+      },
+      {
+       "name_ar": "وزارة الداخلية — الامتحان المدني لطلب الإقامة",
+       "url": "https://www.immigration.interieur.gouv.fr/limmigration-en-france/sejour-des-etrangers/lexamen-civique-pour-demander-titre-de-sejour"
+      }
+     ]
+    },
+    {
+     "id": "visa",
+     "icon": "docs",
+     "title_ar": "التأشيرة",
+     "title_en": "Visa",
+     "lead_ar": "فيزا الشغل في فرنسا بتحتاج تصريح عمل (autorisation de travail) من صاحب العمل، وبعدها فيزا طويلة نوع D من القنصلية.",
+     "points_ar": [
+      "أي أجنبي عايز يقعد أكتر من ٣ شهور لازم فيزا طويلة نوع D، وبتدي حق التنقل في شنغن ٩٠ يوم في المدة.",
+      "التأشيرة بتتصدر من السلطات القنصلية الفرنسية، وغالبًا لأسباب دراسة أو شغل أو عائلة.",
+      "الشغل براتب (متدرب أو عقد دائم أو محدد المدة) لازم قبله تصريح عمل بيطلبه صاحب العمل أو الشركة الفرنسية، إلا في حالات إعفاء محددة زي التدريس العرضي أو مهمة تدقيق قصيرة.",
+      "لو مهمتك أكتر من ٩٠ يوم، الفيزا بتبقى طويلة ومكتوب عليها «travailleur temporaire»، ولازم تفعّلها في ٣ شهور من الوصول.",
+      "شروط الدخول: باسبور صالح ٣ شهور على الأقل بعد تاريخ الخروج، وإثبات سكن، وموارد مالية: ٦٥ يورو في اليوم لو معاك حجز فندق، أو ١٢٠ يورو في اليوم لو من غير حجز.",
+      "تأمين طبي شامل طول مدة الإقامة مطلوب عند الدخول."
+     ],
+     "watch_ar": [
+      "الفيزا من غير تصريح عمل بتترفض، حتى لو معاك عقد شغل.",
+      "أي مبلغ موارد بتصرح بيه لازم يكون معاك فعلًا وقت الدخول، مش تقديرات."
+     ],
+     "sources": [
+      {
+       "name_ar": "Service-Public — الفيزا الطويلة (أكتر من ٣ شهور)",
+       "url": "https://www.service-public.fr/particuliers/vosdroits/F16162?lang=en",
+       "date": "2026-10-09"
+      },
+      {
+       "name_ar": "France-Visas — العمل براتب وتصريح العمل",
+       "url": "https://france-visas.gouv.fr/en/salaried-employment"
+      },
+      {
+       "name_ar": "France-Visas — الوصول لفرنسا وورق الدخول والموارد المالية",
+       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"
+      }
+     ]
+    },
+    {
+     "id": "money",
+     "icon": "banknote",
+     "title_ar": "تحويل الفلوس",
+     "title_en": "Sending money",
+     "lead_ar": "فرنسا جوه منطقة اليورو، والتحويل لمصر بره منطقة SEPA بيمشي على سويفت وتكاليفه بتختلف من بنك لبنك.",
+     "points_ar": [
+      "التحويل الدولي بره منطقة SEPA بيتم غالبًا عن طريق نظام سويفت، وممكن يعدي من بنك وسيط.",
+      "الورق المطلوب عادة: اسم المستلم وعنوانه، والـIBAN أو رقم الحساب، وكود BIC/SWIFT للبنك، وساعات عنوان البنك.",
+      "في حالات معينة بيطلبوا سبب التحويل ومستندات تثبت المصدر، خصوصًا في المبالغ الكبيرة أو الدول اللي فيها رقابة على العملة.",
+      "التحويل الدولي أغلى من تحويل SEPA، والرسوم بتختلف حسب البنك والوسطاء، فاسأل على قائمة الأسعار (plaquette tarifaire) قبل التحويل.",
+      "عمولة تحويل اليورو لدولة تانية في الاتحاد الأوروبي لازم تبقى نفس عمولة التحويل المحلي، والتحويل الفوري باليورو لازم يكون متاح (قانون ٢٠٢١/١٢٣٠ المعدل بـ٢٠٢٤/٨٨٦)."
+     ],
+     "watch_ar": [
+      "مش كل البنوك بتحوّل لكل الدول بنفس السعر، فاسأل عن المبلغ اللي هيوصل بالجنيه مش عن العمولة بس.",
+      "استخدم بنك أو مؤسسة دفع مرخصة، ومتحوّلش باسم حد تاني."
+     ],
+     "sources": [
+      {
+       "name_ar": "بنك فرنسا — التحويل الدولي (خارج منطقة SEPA)",
+       "url": "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/virement-international"
+      },
+      {
+       "name_ar": "EUR-Lex — تنظيم الاتحاد الأوروبي للتحويلات عبر الحدود (2021/1230 و2024/886)",
+       "url": "https://eur-lex.europa.eu/EN/legal-content/summary/cross-border-payments-in-the-european-union.html"
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "icon": "checklist",
+     "title_ar": "أول شهر",
+     "title_en": "First month",
+     "lead_ar": "أول شهر في فرنسا بتبدأ بتفعيل الفيزا، وبعدها التأمين الصحي والحساب البنكي، وكلهم بيمشوا على ورق الإقامة والسكن.",
+     "steps_ar": [
+      "فعّل الفيزا (VLS-TS) خلال ٣ شهور من وصولك من بوابة الأجانب الرسمية، وخد إيصال التفعيل واحفظه.",
+      "قدّم طلب فتح حقوق التأمين الصحي للكاسة (CPAM) بنموذج Cerfa S1106 مع صورة وثيقة الهوية أو الإقامة والمستندات اللي تنطبق على حالتك.",
+      "هتستلم رقم مؤقت (NIA) تستخدمه ٩ شهور للعلاج والاسترداد، والرقم النهائي بيتاخد خلال ٩ شهور برده بعد ما تبعت صورة وثيقة الحالة المدنية.",
+      "افتح حساب بنكي: هتحتاجه للراتب والإيجار والاشتراكات، وأغلب الخدمات بتطلب RIB.",
+      "سجّل سكنك: إثبات السكن (عقد إيجار أو إيصال فواتير) مطلوب في الفيزا والإقامة والحساب البنكي.",
+      "جهّز ورق الحالة المدنية مترجم للفرنسي، هتحتاجه في التأمين الصحي وملف الإقامة بعدين."
+     ],
+     "watch_ar": [
+      "الرقم المؤقت (NIA) مش بديل عن الرقم النهائي، ومش بيديك carte Vitale ولا حساب ameli قبل ما يخلص الملف.",
+      "متأخرش تفعيل الفيزا: ٣ شهور هي المهلة، وبعدها الإجراء بيبقى تصحيح وضع."
+     ],
+     "sources": [
+      {
+       "name_ar": "France-Visas — العمل براتب وتفعيل الفيزا في ٣ شهور",
+       "url": "https://france-visas.gouv.fr/en/salaried-employment"
+      },
+      {
+       "name_ar": "التأمين الصحي الفرنسي (ameli) — الرقم المؤقت والرقم النهائي للأجانب",
+       "url": "https://www.ameli.fr/assure/droits-demarches/europe-international/protection-sociale-france/ne-etranger-demander-numero-securite-sociale",
+       "date": "2026-10-02"
+      },
+      {
+       "name_ar": "France-Visas — ورق الدخول وإثبات السكن",
+       "url": "https://france-visas.gouv.fr/votre-arrivee-en-france"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
