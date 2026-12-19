@@ -1,4 +1,4 @@
-const CACHE = 'ghorba-v186';
+const CACHE = 'ghorba-v187';
 const FILES = ['./','./index.html','./i18n-en.js?v=92','./fonts/cairo-arabic.woff2','./fonts/cairo-latin.woff2','./manifest.json','./guides.json','./country-guide.json','./tips.json','./icons/icon-192.png','./icons/favicon.png'];
 /* map code is fetched in the background after install so the map also works offline; a failure here never blocks the update */
 const LATER = ['./map.js?v=142','./vendor/leaflet.js?v=91','./vendor/leaflet.css?v=91','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
@@ -7,6 +7,10 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const req = e.request;
   if(req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  /* live snapshots always come from the network: the app asks for them with no-store, and in the app
+     the wrapper answers the first request from its bundled copy - if this worker cached that answer,
+     the bundle would stick and the fresh data would never arrive */
+  if(/\/live\//.test(new URL(req.url).pathname)) return;
   /* cache first, refresh in the background: instant repeat loads even on a very slow connection */
   e.respondWith(caches.match(req).then(hit => {
     const net = fetch(req, {cache:'no-cache'}).then(res => { if(res && res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
