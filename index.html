@@ -709,7 +709,8 @@ h3{font-size:15.5px;font-weight:700}
 @keyframes gmIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes gmPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 #app > .container{animation:gmIn .28s cubic-bezier(.2,.7,.3,1) both}
-.card,#app .post-card,#app .svc-item,#app .lng-unit{will-change:transform}
+/* cards must not each hold a compositor layer: on a long list that is dozens of GPU textures */
+.card,#app .post-card,#app .svc-item,#app .lng-unit{will-change:auto}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -6429,7 +6430,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-window.GM_BUILD = '145';
+window.GM_BUILD = '146';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
