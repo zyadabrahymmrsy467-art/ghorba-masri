@@ -209,7 +209,8 @@ function remotive(list){
 const JOOBLE_COUNTRIES = {
   eg: ['مصر', 'وظائف'], sa: ['السعودية', 'وظائف'], ae: ['الإمارات', 'وظائف'], de: ['ألمانيا', 'jobs'],
   fr: ['فرنسا', 'emploi'], it: ['إيطاليا', 'lavoro'], be: ['بلجيكا', 'jobs'], us: ['الولايات المتحدة', 'jobs'],
-  au: ['أستراليا', 'jobs']
+  au: ['أستراليا', 'jobs'], kw: ['الكويت', 'وظائف'], qa: ['قطر', 'وظائف'], uk: ['بريطانيا', 'jobs'],
+  es: ['إسبانيا', 'empleo'], nl: ['هولندا', 'banen'], gr: ['اليونان', 'εργασία']
 };
 async function joobleKeys(){
   try {
