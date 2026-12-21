@@ -1199,37 +1199,6 @@ function renderHousing(){
   </div>`;
 }
 
-function renderCommunity(){
-  const posts = data.posts.slice().sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
-  const groups = data.groups;
-  return `
-  <div class="container">
-    <h1>المجتمع</h1>
-    <div class="demo-banner">${apiConfig.connected ? 'الخادم متصل: المنشورات تُزامَن بين الأجهزة المتصلة.' : 'الوضع المحلي: المشاركات تظهر على جهازك فقط. للتواصل بين المستخدمين يلزم خادم API (اختياري في الإعدادات).'}</div>
-    <div class="row" style="margin-bottom:12px">
-      <button class="btn btn-primary" type="button" data-action="openCreatePost">منشور جديد</button>
-      <button class="btn btn-ghost" type="button" data-action="openCreateGroup">مجموعة جديدة</button>
-    </div>
-    <div class="section-header"><h2>المجموعات</h2></div>
-    ${groups.length ? groups.map(g => {
-      const isRemote = !g.isDemo && apiConfig.connected;
-      return `
-      <div class="group-card">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-          <div>
-            <strong>${escapeHtml(g.name)}</strong>
-            ${isRemote ? ' <span class="badge badge-remote">من الخادم</span>' : ''}
-            <p class="muted small" style="margin:4px 0">${escapeHtml(g.description || '')}</p>
-            <p class="muted small">${ic('users')} ${g.members || 0} عضو</p>
-          </div>
-          <button class="btn ${g.joined ? 'btn-ghost' : 'btn-primary'} btn-sm" type="button" data-action="joinGroup" data-id="${escapeHtml(g.id)}">${g.joined ? 'مغادرة' : 'انضمام'}</button>
-        </div>
-      </div>`;
-    }).join('') : '<div class="empty">لا توجد مجموعات بعد.</div>'}
-    <div class="section-header"><h2>المنشورات</h2></div>
-    ${posts.length ? posts.map(renderPost).join('') : '<div class="empty">لا توجد منشورات بعد.</div>'}
-  </div>`;
-}
 function renderPost(p){
   const comments = data.comments.filter(c => c.postId === p.id);
   const isOpen = !!state.openComments[p.id];
@@ -2219,7 +2188,6 @@ function qGroups(raw){
 }
 function qMatch(hay, groups){ return groups.every(g => g.some(a => hay.indexOf(a) !== -1)); }
 function isSavedItem(type, id){ return data.saved.some(s => s.type === type && s.itemId === id); }
-function savedRec(type, id){ return data.saved.find(s => s.type === type && s.itemId === id); }
 function saveBtn(action, id, type){
   return '<button class="btn btn-ghost btn-sm" type="button" data-action="' + action + '" data-id="' + escapeHtml(id) + '">' + (isSavedItem(type, id) ? 'إلغاء الحفظ' : 'حفظ') + '</button>';
 }
