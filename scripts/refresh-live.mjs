@@ -257,7 +257,8 @@ async function preserveRecentUnavailableJooble(data){
     const sourceName = 'Jooble ' + pair[0].toUpperCase();
     if(successful.has(sourceName) || urls.has(item.url)) continue;
     const fetchedMs = Date.parse(item.fetched_at || '');
-    if(!Number.isFinite(fetchedMs) || nowMs - fetchedMs > MAX_LOCAL_JOOBLE_AGE_MS){
+    const ageMs = nowMs - fetchedMs;
+    if(!Number.isFinite(fetchedMs) || ageMs < 0 || ageMs > MAX_LOCAL_JOOBLE_AGE_MS){
       expiredByCountry.set(item.country, (expiredByCountry.get(item.country) || 0) + 1);
       continue;
     }
@@ -378,7 +379,8 @@ const h = await housing();
 /* If every source failed, keep the previous file unless retention removed expired adverts. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
 if(okCount(j) > 0 || retainedJobs.expired > 0) await write('live/jobs.json', j);
-else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
+else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');
+const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
 if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
 else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
 if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
