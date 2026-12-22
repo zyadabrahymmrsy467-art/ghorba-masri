@@ -170,38 +170,6 @@ async function getNewsFeed(f){
 }
 
 /* ---------- jobs ---------- */
-function arbeitnow(list){
-  return (list || []).map(j => ({
-    id: 'arb-' + (j.slug || j.url || '').toString().slice(-40),
-    source_name: 'Arbeitnow',
-    country: 'ألمانيا',
-    city: decode(j.location || ''),
-    title: decode(j.title || ''),
-    company: decode(j.company_name || ''),
-    job_type: (j.job_types || []).map(decode).join(', ').slice(0, 60),
-    salary: '',
-    remote: !!j.remote,
-    url: j.url || '',
-    posted_at: j.created_at ? new Date(Number(j.created_at) * 1000).toISOString() : iso,
-    fetched_at: iso
-  })).filter(j => j.title && j.url);
-}
-function remotive(list){
-  return (list || []).map(j => ({
-    id: 'rem-' + j.id,
-    source_name: 'Remotive',
-    country: 'عن بعد',
-    city: decode(j.candidate_required_location || ''),
-    title: decode(j.title || ''),
-    company: decode(j.company_name || ''),
-    job_type: decode(j.job_type || ''),
-    salary: decode(j.salary || '').slice(0, 60),
-    remote: true,
-    url: j.url || '',
-    posted_at: j.publication_date ? new Date(j.publication_date).toISOString() : iso,
-    fetched_at: iso
-  })).filter(j => j.title && j.url);
-}
 /* Jooble: one free key per country (100 requests/day each). Keys come from the environment, never from this file:
    JOOBLE_KEYS='{"eg":"...","sa":"..."}' or JOOBLE_KEYS_FILE=/path/to/keys.json. Countries with no key are skipped. */
 /* Jooble needs a non-empty keyword: an empty search is rejected with HTTP 400. One broad word per country is enough,
@@ -258,13 +226,9 @@ async function jooble(keys){
 
 async function jobs(){
   const out = [], sources = [];
-  for(const [name, fn] of [
-    ['Arbeitnow', async () => arbeitnow((await getJson('https://www.arbeitnow.com/api/job-board-api')).data)],
-    ['Remotive', async () => remotive((await getJson('https://remotive.com/api/remote-jobs?limit=80')).jobs)]
-  ]){
-    try { const items = await fn(); out.push(...items); sources.push({ name, ok: true, count: items.length }); }
-    catch(e){ sources.push({ name, ok: false, error: String(e.message || e) }); }
-  }
+  /* Arbeitnow and Remotive were removed on 2026-12-22: their terms forbid showing their jobs on
+     another site (Arbeitnow: personal, non-commercial transitory viewing only; Remotive: do not
+     submit Remotive jobs to third party websites). Do not add them back. */
   const jo = await jooble(await joobleKeys());
   out.push(...jo.out);
   sources.push(...jo.sources);

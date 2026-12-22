@@ -26,8 +26,13 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    Never write a key into the repo, a commit, a log or a report.
 3. Run it: `JOOBLE_KEYS_FILE=/path/to/keys.json node scripts/refresh-live.mjs`
    Plain Node 20, no dependencies. It writes `live/jobs.json` and `live/news.json`.
+3b. Then run `node scripts/refresh-remote.mjs` (keyless, about a minute). It writes `live/remote.json`
+   only, and it must run in the same run as the rest so the jobs screen's remote block does not freeze.
+   Arbeitnow and Remotive were dropped from the pipeline on 2026-12-22: their terms forbid republishing
+   their listings. Do not add them back.
 4. Verify before committing (all four):
    - exit code 0, and the log line shows sources ok for both files;
+   - `live/remote.json`: `generated_at` is minutes old, all 15 countries present with items;
    - `live/jobs.json`: `generated_at` is minutes old, `items` > 100, and the country list includes
      مصر، السعودية، الإمارات، ألمانيا، فرنسا، إيطاليا، بلجيكا، الولايات المتحدة، أستراليا and عن بعد;
    - `live/news.json`: `generated_at` minutes old, `items` > 20;
@@ -50,8 +55,7 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 | What | Source | Notes |
 |---|---|---|
 | News | اليوم السابع (section 65 and 203), Egypt Independent, Daily News Egypt | RSS. Arabic and English as published, never translated. |
-| Jobs | Arbeitnow | Germany, keyless. |
-| Jobs | Remotive | Remote, keyless. |
+| Jobs | Himalayas | Remote roles open to residents of each country, keyless. Every card must keep its `applicationLink` and show Himalayas as the source with a visible link; that is the condition of the licence. |
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
 | Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |
 

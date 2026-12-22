@@ -999,7 +999,8 @@ function filteredJobs(src){
   });
 }
 function jobsSourcesNote(f){
-  const SL = EXT.sb.SL, st = Array.isArray(SL.status) ? SL.status : [];
+  const SL = EXT.sb.SL, st0 = Array.isArray(SL.status) ? SL.status : [];
+  const st = window.slSrcOk ? st0.filter(window.slSrcOk) : st0;   /* المصادر اللي اتشالت ما تظهرش في السطر ده */
   const okSrc = st.filter(x => x.ok && x.last_ok);
   const bad = st.filter(x => x.ok === false);
   let h = '';
@@ -1044,6 +1045,12 @@ function gmLoadingBlock(kind){
     + '<div><b>' + msg + '</b><div class="muted small" style="margin-top:2px">' + sub + '</div></div></div>' + sk;
 }
 function renderJobs(){
+  /* أول ما تفتح الوظائف، الفلتر يبدأ على دولة المستخدم بدل ما يعرض كل الدول.
+     لو مسحها بنفسه (أو ضغط إعادة تعيين) ما نرجّعهاش تلقائيًا. */
+  if(!state.jobCountryInit && data.profile && data.profile.country){
+    state.jobCountryInit = 1;
+    if(!state.jobFilter.country && !state.jobFilter.q) state.jobFilter.country = data.profile.country;
+  }
   const f = state.jobFilter;
   const sbx = window.EXT && EXT.sb ? EXT.sb : null;
   if(sbx) sbx.slEnsure('jobs');

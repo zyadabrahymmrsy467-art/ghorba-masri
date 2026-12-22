@@ -746,6 +746,12 @@ function slMap(x){
     lat:(typeof x.lat === 'number' ? x.lat : null), lon:(typeof x.lon === 'number' ? x.lon : null),
     author:shName(x), mine:shMine(x), shared:true, isDemo:false, source:(x.by_team ? 'فريق التطبيق' : 'مستخدم')};
 }
+/* مصادر اتشالت 2026-12-22 لأن شروطها بتمنع نشر إعلاناتها عندنا (Arbeitnow و Remotive).
+   الصفوف القديمة لسه في الجدول لحد ما تتمسح بمفتاح service_role، فبنستبعدها هنا كمان
+   عشان ما تظهرش لأي مستخدم في الوقت ده. */
+const SL_BLOCKED = {Arbeitnow:1, Remotive:1};
+function slSrcOk(x){ return !!x && !SL_BLOCKED[String(x.source_name || '')]; }
+window.slSrcOk = slSrcOk;
 function slMapImp(x){
   return {id:'imp-' + x.id, title:x.title, country:x.country, city:x.city || '', area:'', field:'', type:x.job_type || '', salary:x.salary || '', hours:'',
     kind:'', price:'', description:x.description || '', contact:'', createdAt:Date.parse(x.posted_at || x.fetched_at) || Date.now(), fetchedAt:Date.parse(x.fetched_at) || 0, user_id:null,
@@ -798,7 +804,7 @@ async function slLoad(kind){
           ri.json = merged;
         }
         const rs = await sbFetch('/rest/v1/job_source_status?select=source,source_name,country,last_ok,ok');
-        if(ri.ok && Array.isArray(ri.json)) imp = ri.json.map(slMapImp); else SL.impFailed = true;
+        if(ri.ok && Array.isArray(ri.json)) imp = ri.json.filter(slSrcOk).map(slMapImp); else SL.impFailed = true;
         if(rs.ok && Array.isArray(rs.json)) SL.status = rs.json;
         /* the daily snapshot the repo's refresh job writes, so the list keeps getting new jobs even if the shared table stops updating */
         try {
@@ -809,7 +815,7 @@ async function slLoad(kind){
             if(Array.isArray(lj.items)){
               const have = {};
               imp.forEach(j => { if(j.url) have[j.url] = 1; });
-              imp = imp.concat(lj.items.filter(j => j.url && !have[j.url]).map(slMapImp));
+              imp = imp.concat(lj.items.filter(j => j.url && !have[j.url] && slSrcOk(j)).map(slMapImp));
             }
           }
         } catch(e){}
@@ -1330,7 +1336,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '152';
+if(!window.GM_BUILD) window.GM_BUILD = '153';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
