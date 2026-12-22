@@ -39,8 +39,9 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
      (see the housing rule below);
    - every `sources[].ok` you expected is true, or you can say which source failed and why.
+   - Unavailable local Jooble countries may keep their previous Jooble items only while their original `fetched_at` is no more than seven days old. Preserve that timestamp as-is; remove older or missing-timestamp local items and log the affected country. Never keep stale local adverts just to fill a country list.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
-   that file; report the failure with the `error` strings from `sources[]`.
+   that file; report the failure with the `error` strings from `sources[]`, except that jobs may be written as a pruned snapshot when the seven-day retention rule removes expired cached local items.
 6. Commit only `live/` (and `scripts/` or `REFRESH.md` if they changed): `live: refresh <UTC date>`, push to `main`.
 7. Delete the temporary key file.
 8. Wait about 45 s, then confirm the live site serves the new snapshot:

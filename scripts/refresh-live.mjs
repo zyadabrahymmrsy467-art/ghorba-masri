@@ -238,6 +238,42 @@ async function jobs(){
   return { generated_at: iso, sources, items: uniq.slice(0, 600) };
 }
 
+/* Keep the last successful local Jooble results for a country when its key/source is unavailable,
+   but never show a cached local listing more than seven days after it was fetched. */
+const MAX_LOCAL_JOOBLE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+async function preserveRecentUnavailableJooble(data){
+  let previous;
+  try { previous = JSON.parse(await fs.readFile('live/jobs.json', 'utf8')); }
+  catch(e){ if(e.code === 'ENOENT') return { data, expired: 0 }; throw e; }
+
+  const successful = new Set((data.sources || []).filter(s => s.ok && s.count > 0).map(s => s.name));
+  const urls = new Set((data.items || []).map(x => x.url).filter(Boolean));
+  const expiredByCountry = new Map();
+  const nowMs = Date.parse(iso);
+  for(const item of previous.items || []){
+    if(item.source_name !== 'Jooble' || !item.url) continue;
+    const pair = Object.entries(JOOBLE_COUNTRIES).find(([, config]) => config[0] === item.country);
+    if(!pair) continue;
+    const sourceName = 'Jooble ' + pair[0].toUpperCase();
+    if(successful.has(sourceName) || urls.has(item.url)) continue;
+    const fetchedMs = Date.parse(item.fetched_at || '');
+    if(!Number.isFinite(fetchedMs) || nowMs - fetchedMs > MAX_LOCAL_JOOBLE_AGE_MS){
+      expiredByCountry.set(item.country, (expiredByCountry.get(item.country) || 0) + 1);
+      continue;
+    }
+    data.items.push(item);
+    urls.add(item.url);
+  }
+  for(const [country, count] of expiredByCountry){
+    const remaining = data.items.filter(x => x.country === country && x.source_name === 'Jooble').length;
+    if(remaining === 0) console.log('jobs: local list expired for', country + '; removed', count, 'stale item(s); remote-only');
+    else console.log('jobs: removed', count, 'stale local Jooble item(s) for', country + ';', remaining, 'recent item(s) kept');
+  }
+  data.items.sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at));
+  return { data, expired: [...expiredByCountry.values()].reduce((sum, n) => sum + n, 0) };
+}
+
+
 /* ---------- news ---------- */
 const FEEDS = [
   { url: 'https://www.youm7.com/rss/SectionRss?SectionID=65', source: 'اليوم السابع' },
@@ -334,13 +370,15 @@ async function write(file, data){
   console.log(file, '->', (data.items || []).length, 'items;', ok, '/', (data.sources || []).length, 'sources ok');
   for(const s of data.sources || []) if(!s.ok) console.log('  source failed:', s.name, '-', s.error);
 }
-const j = await jobs();
+const freshJobs = await jobs();
+const retainedJobs = await preserveRecentUnavailableJooble(freshJobs);
+const j = retainedJobs.data;
 const n = await news();
 const h = await housing();
-/* If every source failed, keep the previous file rather than wiping the app's content. */
+/* If every source failed, keep the previous file unless retention removed expired adverts. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
-if(okCount(j) > 0) await write('live/jobs.json', j); else console.log('jobs: every source failed, keeping the previous file');
-const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
+if(okCount(j) > 0 || retainedJobs.expired > 0) await write('live/jobs.json', j);
+else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
 if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
 else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
 if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
