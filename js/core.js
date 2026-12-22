@@ -1125,6 +1125,7 @@ function renderJobs(){
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
     ${shared ? jobsSourcesNote(f) : ''}
     ${list.length ? list.slice(0, state.jobLimit || 40).map(jobCardBrief).join('') + (list.length > (state.jobLimit || 40) ? '<button type="button" class="btn btn-ghost" data-action="moreJobs" style="width:100%;margin-top:8px">عرض المزيد (' + (list.length - (state.jobLimit || 40)) + ')</button>' : '') : (shared ? '<div class="empty">' + ((f.q || f.country || f.city || f.field || f.type || f.origin) ? 'لا توجد وظائف مطابقة للفلاتر.' : 'لا توجد إعلانات وظائف بعد. كن أول من ينشر.') + '</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
+    ${(window.GM_REMOTE ? GM_REMOTE.html((data.profile && data.profile.country) || '') : '')}
   </div>`;
 }
 
