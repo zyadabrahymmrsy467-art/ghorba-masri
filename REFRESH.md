@@ -55,7 +55,10 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 
 | What | Source | Notes |
 |---|---|---|
-| News | اليوم السابع (section 65 and 203), Egypt Independent, Daily News Egypt | RSS. Arabic and English as published, never translated. |
+| News | مصراوي | Arabic Egypt-local and politics feed. Publisher's About page permits quotation/republication only with source attribution; preserve the source label and direct story link. |
+| News | صحيفة عاجل (Ajel) | Arabic regional news with Egypt coverage. Its open syndication terms permit app republication with clear attribution and a direct article link. |
+| News | Egypt Independent | RSS. |
+| News | Daily News Egypt | RSS. |
 | Jobs | Himalayas | Remote roles open to residents of each country, keyless. Every card must keep its `applicationLink` and show Himalayas as the source with a visible link; that is the condition of the licence. |
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
 | Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |
