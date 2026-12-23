@@ -1,6 +1,6 @@
 {
- "version": 4,
- "reviewed": "2026-12-18",
+ "version": 5,
+ "reviewed": "2026-12-23",
  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
  "countries": [
@@ -8,7 +8,7 @@
    "code": "DE",
    "name_ar": "ألمانيا",
    "name_en": "Germany",
-   "reviewed": "2026-12-13",
+   "reviewed": "2026-12-23",
    "intro_ar": "ألمانيا أكبر سوق شغل في التطبيق. الأوراق هنا بتتقسم لمحطتين: فيزا من السفارة قبل السفر، وتصريح إقامة من مكتب الأجانب بعد الوصول.",
    "topics": [
     {
@@ -89,7 +89,6 @@
       {
        "name_ar": "وزارة الخارجية الألمانية — التأشيرات والرسوم ومدة المعالجة",
        "url": "https://www.auswaertiges-amt.de/en/visa-service/215870-215870",
-       "date": "2026-06-16",
        "name_en": "German Federal Foreign Office - visas, fees and processing time"
       },
       {
@@ -225,7 +224,7 @@
    "code": "AU",
    "name_ar": "أستراليا",
    "name_en": "Australia",
-   "reviewed": "2026-12-13",
+   "reviewed": "2026-12-23",
    "intro_ar": "أستراليا نظام نقاط وتوظيف من صاحب عمل، والفرق بين إقامة مؤقتة ودائمة هو أهم حاجة تفهمها من الأول.",
    "topics": [
     {
@@ -436,7 +435,7 @@
    "code": "BE",
    "name_ar": "بلجيكا",
    "name_en": "Belgium",
-   "reviewed": "2026-12-13",
+   "reviewed": "2026-12-23",
    "intro_ar": "الشغل في بلجيكا بيبدأ بتصريح موحد بيدمج تصريح العمل والإقامة، وبيتعمل من صاحب العمل مش منك.",
    "topics": [
     {
@@ -573,7 +572,7 @@
       },
       {
        "name_ar": "البنك المركزي البلجيكي — أنظمة الدفع",
-       "url": "https://www.nbb.be/en/payment-systems",
+       "url": "https://www.nbb.be/en/payments-and-securities",
        "name_en": "National Bank of Belgium - payment systems"
       }
      ],
@@ -623,7 +622,7 @@
       },
       {
        "name_ar": "BIPT (هيئة الاتصالات البلجيكية) — تسجيل الخطوط المدفوعة مقدمًا",
-       "url": "https://bipt.be/consumers/telephone-internet-tv/consumer-protection/prepaid-cards",
+       "url": "https://bipt.be/users/telephone-internet-tv/consumer-protection/prepaid-cards",
        "name_en": "BIPT (Belgian telecoms regulator) - registering prepaid lines"
       }
      ],
@@ -646,7 +645,7 @@
    "code": "SA",
    "name_ar": "السعودية",
    "name_en": "Saudi Arabia",
-   "reviewed": "2026-12-16",
+   "reviewed": "2026-12-23",
    "intro_ar": "السعودية من أكبر أسواق الشغل للمصريين، والأوراق فيها كلها بتدور حول صاحب العمل: هو اللي بيطلب التأشيرة، وهو اللي بيطلع رخصة العمل والإقامة.",
    "topics": [
     {
@@ -860,7 +859,7 @@
    "code": "AE",
    "name_ar": "الإمارات",
    "name_en": "United Arab Emirates",
-   "reviewed": "2026-12-16",
+   "reviewed": "2026-12-23",
    "intro_ar": "الإمارات كلها إقامات مرتبطة بصاحب العمل، وكل حاجة تقريبًا بتتم في أول شهر من وصولك: فحص طبي، بصمة، بطاقة هوية، وإقامة.",
    "topics": [
     {
@@ -1072,7 +1071,7 @@
    "code": "IT",
    "name_ar": "إيطاليا",
    "name_en": "Italy",
-   "reviewed": "2026-12-16",
+   "reviewed": "2026-12-23",
    "intro_ar": "إيطاليا أوراقها بتتقسم لمحطتين: تصريح عمل (nulla osta) من صاحب العمل قبل السفر، وتصريح إقامة (permesso di soggiorno) من الكويستورا بعد الوصول بمدة قصيرة جدًا.",
    "topics": [
     {
@@ -1259,7 +1258,7 @@
    "code": "FR",
    "name_ar": "فرنسا",
    "name_en": "France",
-   "reviewed": "2026-12-16",
+   "reviewed": "2026-12-23",
    "intro_ar": "فرنسا بتدي فيزا طويلة (VLS-TS) بتشتغل كإقامة، بس بشرط تفعّلها خلال ٣ شهور من وصولك، وبعدها بتتحول لإقامة متعددة السنوات.",
    "topics": [
     {
@@ -1332,7 +1331,7 @@
      "sources": [
       {
        "name_ar": "Service-Public — الفيزا الطويلة (أكتر من ٣ شهور)",
-       "url": "https://www.service-public.fr/particuliers/vosdroits/F16162?lang=en",
+       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16162?lang=en",
        "date": "2026-10-09",
        "name_en": "Service-Public - the long-stay visa (more than three months)"
       },
@@ -1460,7 +1459,7 @@
    "code": "KW",
    "name_ar": "الكويت",
    "name_en": "Kuwait",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "الكويت سوق كبير للمصريين، وكل حاجة فيه بتدور على الكفيل: هو اللي بيطلع رخصة العمل من هيئة القوى العاملة، وبعدها الإقامة والتأمين الصحي والبطاقة المدنية.",
    "intro_en": "Kuwait is a big market for Egyptians, and everything there runs through the sponsor: they obtain the work permit from the Public Authority for Manpower, then the residence permit, the health insurance and the civil ID.",
    "topics": [
@@ -1643,7 +1642,7 @@
    "code": "QA",
    "name_ar": "قطر",
    "name_en": "Qatar",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "في قطر التأشيرة والإقامة ماشيين من صاحب العمل، والراتب بيتدفع على البنك بنظام حماية الأجور، والحد الأدنى للأجور محدد بقانون.",
    "intro_en": "In Qatar the visa and the residence permit both run through the employer, wages are paid into a bank under the wage protection system, and the minimum wage is set by law.",
    "topics": [
@@ -1759,7 +1758,7 @@
       {
        "name_ar": "الجريدة الرسمية القطرية — قرار وزير العمل رقم ٥٠ لسنة ٢٠٢٦ (نظام حماية الأجور)",
        "url": "https://officialgazette.gov.qa/legislations/684b65be-c62d-5a1b-be37-7c10945d6d29",
-       "date": "2026-09-01",
+       "date": "2026-09-07",
        "name_en": "Qatar Official Gazette - Minister of Labour Decision No. 50 of 2026 (wage protection system)"
       },
       {
@@ -1839,7 +1838,7 @@
    "code": "NL",
    "name_ar": "هولندا",
    "name_en": "Netherlands",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "في هولندا صاحب العمل هو اللي بيقدم على التصريح، وأول حاجة بعد الوصول هي تسجيل العنوان ورقم BSN والتأمين الصحي.",
    "intro_en": "In the Netherlands the employer files the permit application, and the first things after arrival are registering your address, getting a BSN and taking out health insurance.",
    "topics": [
@@ -1864,7 +1863,7 @@
       {
        "name_ar": "دائرة الهجرة الهولندية IND — التصريح الموحد (GVVA)",
        "url": "https://ind.nl/en/residence-permits/work/single-permit-gvva",
-       "date": "2026-10-27",
+       "date": "2026-12-22",
        "name_en": "IND - single permit (GVVA)"
       },
       {
@@ -2000,12 +1999,12 @@
       },
       {
        "name_ar": "الحكومة الهولندية — رقم المواطن (BSN)",
-       "url": "https://www.government.nl/topics/personal-data/citizen-service-number-bsn",
+       "url": "https://www.government.nl/themes/government-and-democracy/personal-data/citizen-service-number-bsn",
        "name_en": "Government.nl - citizen service number (BSN)"
       },
       {
        "name_ar": "الحكومة الهولندية — التأمين الصحي إلزامي",
-       "url": "https://www.government.nl/topics/health-insurance",
+       "url": "https://www.government.nl/themes/family-health-and-care/health-insurance",
        "name_en": "Government.nl - health insurance is compulsory"
       },
       {
@@ -2033,7 +2032,7 @@
    "code": "SE",
    "name_ar": "السويد",
    "name_en": "Sweden",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "في السويد تصريح العمل هو البوابة، ومن يونيو ٢٠٢٦ بقى فيه شرط راتب أعلى بكتير، والضريبة بتتخصم من أول راتب.",
    "intro_en": "In Sweden the work permit is the gate, a much higher salary requirement has applied since June 2026, and tax is deducted from the first salary.",
    "topics": [
@@ -2217,7 +2216,7 @@
    "code": "TR",
    "name_ar": "تركيا",
    "name_en": "Turkey",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "تركيا قريبة من مصر والرحلة مش محتاجة طيران طويل، والشغل فيها كله بيدور على تصريح عمل من وزارة العمل والضمان الاجتماعي: هو اللي بيقوم مقام الإقامة، ومن غيره مفيش شغل قانوني.",
    "intro_en": "Turkey is close to Egypt and the trip does not need a long flight. Work there all runs through a work permit from the Ministry of Labour and Social Security: it stands in for a residence permit, and without it there is no legal work.",
    "topics": [
@@ -2422,7 +2421,7 @@
    "code": "JO",
    "name_ar": "الأردن",
    "name_en": "Jordan",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "الأردن قريب واللغة عربي، وكل حاجة فيه بتدور على تصريح عمل من وزارة العمل: هو اللي بيفتح تأشيرة العمل، وبعده الإقامة والضمان الاجتماعي.",
    "intro_en": "Jordan is close by and the language is Arabic, and everything there runs through a work permit from the Ministry of Labour: it opens the work visa, and after it come the residence permit and social security.",
    "topics": [
@@ -2616,7 +2615,7 @@
    "code": "CA",
    "name_ar": "كندا",
    "name_en": "Canada",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "كندا بلد هجرة بنظام نقاط مش بعقد شغل بس: الدخول للشغل بفيزا وتصريح عمل، والإقامة الدائمة بتيجي من Express Entry أو ترشيح مقاطعة.",
    "intro_en": "Canada is an immigration country built on a points system, not just a job offer: getting in to work means a visa and a work permit, and permanent residence comes through Express Entry or a provincial nomination.",
    "topics": [
@@ -2828,7 +2827,7 @@
    "code": "GB",
    "name_ar": "بريطانيا",
    "name_en": "United Kingdom",
-   "reviewed": "2026-12-18",
+   "reviewed": "2026-12-23",
    "intro_ar": "بريطانيا كلها إلكترونية: الفيزا على حساب UKVI، والإقامة سجل رقمي (eVisa) مش كارت. الشغل بفيزا Skilled Worker من صاحب عمل معتمد.",
    "intro_en": "The UK is all digital: your visa lives in a UKVI account, and your status is an eVisa rather than a card. Work is through a Skilled Worker visa from an approved employer.",
    "topics": [
@@ -2993,7 +2992,7 @@
      "sources": [
       {
        "name_ar": "GOV.UK — التقديم على رقم التأمين الوطني",
-       "url": "https://www.gov.uk/national-insurance-number",
+       "url": "https://www.gov.uk/apply-national-insurance-number",
        "name_en": "GOV.UK - apply for a National Insurance number"
       },
       {
