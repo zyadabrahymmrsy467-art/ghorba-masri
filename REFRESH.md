@@ -25,7 +25,8 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    for CC in `EG SA AE DE FR IT BE US AU`, then build `{"eg":"...","sa":"...", ...}` as JSON.
    Never write a key into the repo, a commit, a log or a report.
 3. Run it: `JOOBLE_KEYS_FILE=/path/to/keys.json node scripts/refresh-live.mjs`
-   Plain Node 20, no dependencies. It writes `live/jobs.json` and `live/news.json`.
+   Plain Node 20, no dependencies. It writes `live/jobs.json`, `live/news.json` and `live/housing.json`.
+   For a news-only correction that should not refresh jobs or housing, run `node scripts/refresh-live.mjs --news-only`; it writes only `live/news.json` and needs no Jooble keys.
 3b. Then run `node scripts/refresh-remote.mjs` (keyless, about a minute). It writes `live/remote.json`
    only, and it must run in the same run as the rest so the jobs screen's remote block does not freeze.
    Arbeitnow and Remotive were dropped from the pipeline on 2026-12-22: their terms forbid republishing
@@ -55,10 +56,9 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 
 | What | Source | Notes |
 |---|---|---|
-| News | مصراوي | Arabic Egypt-local and politics feed. Publisher's About page permits quotation/republication only with source attribution; preserve the source label and direct story link. |
-| News | صحيفة عاجل (Ajel) | Arabic regional news with Egypt coverage. Its open syndication terms permit app republication with clear attribution and a direct article link. |
-| News | Egypt Independent | RSS. |
-| News | Daily News Egypt | RSS. |
+| News | مصراوي | Arabic Egypt-local feed. Its Egypt section (`news_egypt`) or a clear Egypt-related headline is the scope signal; source and original link remain visible. |
+| News | Egypt Independent | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
+| News | Daily News Egypt | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
 | Jobs | Himalayas | Remote roles open to residents of each country, keyless. Every card must keep its `applicationLink` and show Himalayas as the source with a visible link; that is the condition of the licence. |
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
 | Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |

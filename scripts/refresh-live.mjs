@@ -21,7 +21,9 @@ function decode(s){
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&[a-z]+;/gi, ' ')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(x[0-9a-f]+|\d+);/gi, (_, code) => { const cp = code[0].toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : parseInt(code, 10); return Number.isInteger(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : ' '; })
+    .replace(/&[a-z]+;/gi, ' ')
     .replace(/\s+/g, ' ').trim();
 }
 function cut(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
@@ -277,11 +279,16 @@ async function preserveRecentUnavailableJooble(data){
 
 /* ---------- news ---------- */
 const FEEDS = [
-  { url: 'https://www.masrawy.com/rss/feed/35/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%85%D8%B5%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9', source: 'مصراوي' },
-  { url: 'https://ajel.sa/rss.xml', source: 'صحيفة عاجل' },
+  { url: 'https://www.masrawy.com/rss/feed/35/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%85%D8%B5%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9', source: 'مصراوي', country_tag: true },
   { url: 'https://www.egyptindependent.com/feed/', source: 'Egypt Independent' },
   { url: 'https://www.dailynewsegypt.com/feed/', source: 'Daily News Egypt' }
 ];
+function isEgyptRelated(item, countryTagged = false){
+  if(countryTagged && /\/news\/news_egypt\//i.test(item.link || '')) return true;
+  if((item.categories || []).some(category => /^egypt$/i.test(category))) return true;
+  const text = [item.title, item.link].join(' ');
+  return /(?:\b(?:egypt|egyptian|cairo|alexandria|giza|hurghada|aswan|luxor|suez|sinai|port\s+said|ismailia|damietta|mansoura|menoufia|menoufeya|sohag|minya|qena|beni\s+suef|assiut|tanta|fayoum|new\s+administrative\s+capital)\b|مصر|المصري(?:ة|ين)?|القاهرة|الإسكندرية|الجيزة|الغردقة|أسوان|الأقصر|بورسعيد|السويس|سيناء|مطروح|الإسماعيلية|دمياط|المنصورة|المنوفية|سوهاج|المنيا|قنا|بني\s+سويف|أسيوط|طنطا|الفيوم|العاصمة\s+الإدارية|قناة\s+السويس)/i.test(text);
+}
 function parseRss(xml, source){
   const items = [];
   const blocks = xml.split(/<item[\s>]/).slice(1);
@@ -291,16 +298,22 @@ function parseRss(xml, source){
     const link = decode(grab(/<link>([\s\S]*?)<\/link>/));
     const date = grab(/<pubDate>([\s\S]*?)<\/pubDate>/);
     const desc = decode(grab(/<description>([\s\S]*?)<\/description>/));
+    const categories = [...b.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)].map(m => decode(m[1]));
     if(!title || !link) continue;
     const ts = Date.parse(date);
-    items.push({ title: cut(title, 160), link, source, summary: cut(desc, 220), ts: isNaN(ts) ? 0 : ts });
+    items.push({ title: cut(title, 160), link, source, summary: cut(desc, 220), categories, ts: isNaN(ts) ? 0 : ts });
   }
   return items;
 }
 async function news(){
   const out = [], sources = [];
   for(const f of FEEDS){
-    try { const items = await getNewsFeed(f); out.push(...items); sources.push({ name: f.source, url: f.url, ok: true, count: items.length }); }
+    try {
+      const fetched = await getNewsFeed(f);
+      const items = fetched.filter(item => isEgyptRelated(item, !!f.country_tag)).map(({ categories, ...item }) => item);
+      out.push(...items);
+      sources.push({ name: f.source, url: f.url, ok: true, count: items.length, fetched_count: fetched.length, filtered_out: fetched.length - items.length });
+    }
     catch(e){ sources.push({ name: f.source, url: f.url, ok: false, error: String(e.message || e) }); }
   }
   const seen = {}, uniq = [];
@@ -371,16 +384,21 @@ async function write(file, data){
   console.log(file, '->', (data.items || []).length, 'items;', ok, '/', (data.sources || []).length, 'sources ok');
   for(const s of data.sources || []) if(!s.ok) console.log('  source failed:', s.name, '-', s.error);
 }
-const freshJobs = await jobs();
-const retainedJobs = await preserveRecentUnavailableJooble(freshJobs);
-const j = retainedJobs.data;
+const newsOnly = process.argv.includes('--news-only');
+const freshJobs = newsOnly ? null : await jobs();
+const retainedJobs = newsOnly ? null : await preserveRecentUnavailableJooble(freshJobs);
+const j = retainedJobs && retainedJobs.data;
 const n = await news();
-const h = await housing();
+const h = newsOnly ? null : await housing();
 /* If every source failed, keep the previous file unless retention removed expired adverts. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
-if(okCount(j) > 0 || retainedJobs.expired > 0) await write('live/jobs.json', j);
-else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');
+if(!newsOnly){
+  if(okCount(j) > 0 || retainedJobs.expired > 0) await write('live/jobs.json', j);
+  else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');
+}
 const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
 if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
 else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
-if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
+if(!newsOnly){
+  if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
+}
