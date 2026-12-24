@@ -25,8 +25,7 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    for CC in `EG SA AE DE FR IT BE US AU`, then build `{"eg":"...","sa":"...", ...}` as JSON.
    Never write a key into the repo, a commit, a log or a report.
 3. Run it: `JOOBLE_KEYS_FILE=/path/to/keys.json node scripts/refresh-live.mjs`
-   Plain Node 20, no dependencies. It writes `live/jobs.json`, `live/news.json` and `live/housing.json`.
-   For a news-only correction that should not refresh jobs or housing, run `node scripts/refresh-live.mjs --news-only`; it writes only `live/news.json` and needs no Jooble keys.
+   Plain Node 20, no dependencies. It writes `live/jobs.json` and `live/news.json`.
 3b. Then run `node scripts/refresh-remote.mjs` (keyless, about a minute). It writes `live/remote.json`
    only, and it must run in the same run as the rest so the jobs screen's remote block does not freeze.
    Arbeitnow and Remotive were dropped from the pipeline on 2026-12-22: their terms forbid republishing
@@ -40,9 +39,8 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
      (see the housing rule below);
    - every `sources[].ok` you expected is true, or you can say which source failed and why.
-   - Unavailable local Jooble countries may keep their previous Jooble items only while their original `fetched_at` is no more than seven days old. Preserve that timestamp as-is; remove older or missing-timestamp local items and log the affected country. Never keep stale local adverts just to fill a country list.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
-   that file; report the failure with the `error` strings from `sources[]`, except that jobs may be written as a pruned snapshot when the seven-day retention rule removes expired cached local items.
+   that file; report the failure with the `error` strings from `sources[]`.
 6. Commit only `live/` (and `scripts/` or `REFRESH.md` if they changed): `live: refresh <UTC date>`, push to `main`.
 7. Delete the temporary key file.
 8. Wait about 45 s, then confirm the live site serves the new snapshot:
@@ -56,12 +54,20 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 
 | What | Source | Notes |
 |---|---|---|
-| News | مصراوي | Arabic Egypt-local feed. Its Egypt section (`news_egypt`) or a clear Egypt-related headline is the scope signal; source and original link remain visible. |
-| News | Egypt Independent | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
-| News | Daily News Egypt | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
+| News | اليوم السابع (section 65 and 203), Egypt Independent, Daily News Egypt | RSS. Arabic and English as published, never translated. |
 | Jobs | Himalayas | Remote roles open to residents of each country, keyless. Every card must keep its `applicationLink` and show Himalayas as the source with a visible link; that is the condition of the licence. |
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
 | Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |
+
+## Housing: only places someone could live
+
+The Immobiliero rent feed carries more than flats: parking bays, garages, storage rooms, offices,
+surgeries and workshops are all in it, tagged by `property_category`. `scripts/refresh-live.mjs` keeps
+only dwellings - a category whitelist (`apartment`, `house`, `room`, `studio` and the like) plus a
+title check that drops anything that reads as a garage, parking spot, storage room or business premises
+while saying nothing about living in it. A flat that comes with a parking spot or a cellar stays, because
+the title also says Wohnung, Haus or Appartement. On 2026-12-24 the feed held 214 rentals: 123 flats,
+3 houses, 7 parking bays and 81 commercial units, and 125 of them are dwellings.
 
 ## Housing: why only Germany has live listings
 
