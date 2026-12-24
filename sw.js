@@ -1,5 +1,5 @@
-const CACHE = 'ghorba-v195';
-const FILES = ['./','./index.html','./i18n-en.js?v=92','./js/core.js?v=157','./js/extras.js?v=157','./js/sources.js?v=157','./js/lang.js?v=157','./js/guides-push.js?v=157','./js/ios-demo.js?v=157','./js/tips.js?v=157','./js/remote.js?v=157','./fonts/cairo-arabic.woff2','./fonts/cairo-latin.woff2','./manifest.json','./guides.json','./country-guide.json','./tips.json','./icons/icon-192.png','./icons/favicon.png'];
+const CACHE = 'ghorba-v196';
+const FILES = ['./','./index.html','./i18n-en.js?v=92','./js/core.js?v=158','./js/extras.js?v=158','./js/sources.js?v=158','./js/lang.js?v=158','./js/guides-push.js?v=158','./js/ios-demo.js?v=158','./js/tips.js?v=158','./js/remote.js?v=158','./fonts/cairo-arabic.woff2','./fonts/cairo-latin.woff2','./manifest.json','./guides.json','./country-guide.json','./tips.json','./icons/icon-192.png','./icons/favicon.png'];
 /* map code is fetched in the background after install so the map also works offline; a failure here never blocks the update */
 const LATER = ['./map.js?v=142','./vendor/leaflet.js?v=91','./vendor/leaflet.css?v=91','./vendor/images/marker-icon.png','./vendor/images/marker-icon-2x.png','./vendor/images/marker-shadow.png','./vendor/images/layers.png','./vendor/images/layers-2x.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).then(() => { e.waitUntil(Promise.all(LATER.map(u => c.add(u).catch(() => {})))); })).then(() => self.skipWaiting())); });
