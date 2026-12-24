@@ -323,13 +323,16 @@ async function housing(){
   const sources = [];
   let items = [], total = 0;
   try {
-    const first = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=50&page=1');
+    /* The API caps per_page at 12 whatever you ask for, so the whole feed arrives as a run of small
+       pages. Read every page: this snapshot is what the app falls back to when the live call fails, so
+       it should carry the complete list of dwellings, not the newest handful. */
+    const first = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12&page=1');
     total = (first.meta && first.meta.total) || 0;
     items = immoliberoPage(first.data);
-    const pages = Math.min((first.meta && first.meta.last_page) || 1, 2);
+    const pages = Math.min((first.meta && first.meta.last_page) || 1, 20);
     for(let pg = 2; pg <= pages; pg++){
       try {
-        const nxt = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=50&page=' + pg);
+        const nxt = await getJson('https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12&page=' + pg);
         items = items.concat(immoliberoPage(nxt.data));
       } catch(e){ sources.push({ name: 'Immolibero page ' + pg, ok: false, error: String(e.message || e) }); }
     }

@@ -161,11 +161,16 @@ function deIsDwelling(l){
 function loadDE(){
   var box = document.getElementById('deLive'); if(!box) return;
   var city = housingCity();
-  var url = 'https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12' + (city?'&q='+encodeURIComponent(city):'');
-  var ck = 'de:'+url, hit = cache(ck, 900000);
+  /* The API caps per_page at 12 whatever you ask for, and that page holds parking bays and business
+     premises too, so one page leaves barely a handful of homes. Read three pages, then filter, then show
+     the newest 20 that are actually places to live. */
+  var BASE = 'https://www.immolibero.com/api/v1/listings?marketing_type=rent&sort=newest&per_page=12' + (city?'&q='+encodeURIComponent(city):'');
+  var PAGES = 3, WANT = 20;
+  var ck = 'de:'+BASE+':p'+PAGES, hit = cache(ck, 900000);
   function show(items,total,note){
     var b = document.getElementById('deLive'); if(!b) return;
     items = items.filter(deIsDwelling);
+    if(items.length > WANT) items = items.slice(0, WANT);
     try { var hf = (state.housingFilter || {}), mp = parseFloat(hf.maxPrice);
       if(isFinite(mp) && mp > 0){
         if(hf.currency && hf.currency !== 'EUR'){ b.innerHTML = '<div class="empty">' + T3('هذا المصدر بسعر اليورو فقط، فاختر اليورو أو امسح حد السعر لرؤية إعلاناته.', 'This source lists prices in euros only. Choose EUR or clear the price limit to see its listings.') + '</div>'; return; }
@@ -184,8 +189,16 @@ function loadDE(){
       }).join('');
   }
   if(hit){ show(hit.items,hit.total); return; }
-  fetch(url,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
-    var v={items:j.data||[],total:(j.meta&&j.meta.total)||(j.data||[]).length}; put(ck,v); show(v.items,v.total);
+  var urls = []; for(var pg = 1; pg <= PAGES; pg++) urls.push(BASE + '&page=' + pg);
+  Promise.all(urls.map(function(u){
+    return fetch(u,{headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return null; });
+  })).then(function(pages){
+    var got = pages.filter(Boolean); if(!got.length) throw 0;
+    var seen = {}, items = [];
+    got.forEach(function(j){ (j.data||[]).forEach(function(l){ var k = l.id || l.expose_url; if(k && !seen[k]){ seen[k] = 1; items.push(l); } }); });
+    if(!items.length) throw 0;
+    var v = {items:items, total:(got[0].meta && got[0].meta.total) || items.length};
+    put(ck,v); show(v.items,v.total);
   }).catch(function(){
     /* the daily run keeps a copy of the newest listings, so a blocked or offline visit still shows real ones */
     fetch('live/housing.json?h='+Math.floor(Date.now()/3600000),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
