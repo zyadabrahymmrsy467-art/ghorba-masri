@@ -274,9 +274,14 @@ function svcCountryName(c){
   try { const n = new Intl.DisplayNames(['en'], {type:'region'}).of(svcTxt(c && c.code).toUpperCase()); return n || ar; } catch(e){ return ar; }
 }
 function svcReviewedLabel(iso){
-  const m = /^(\d{4})-(\d{2})$/.exec(String(iso || ''));
+  const t = String(iso || '');
+  /* تاريخ كامل للخدمة (2026-12-24) بيتعرض يوم وشهر وسنة، وتاريخ الدليل كله (2026-12) بيتعرض شهر وسنة */
+  const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  const en = (typeof gmEn === 'function' && gmEn());
+  if(d && SVC_MONTHS[d[2]]) return Number(d[3]) + ' ' + (en ? SVC_MONTHS_EN[d[2]] : SVC_MONTHS[d[2]]) + ' ' + d[1];
+  const m = /^(\d{4})-(\d{2})$/.exec(t);
   if(!m || !SVC_MONTHS[m[2]]) return '';
-  const mm = (typeof gmEn === 'function' && gmEn()) ? SVC_MONTHS_EN[m[2]] : SVC_MONTHS[m[2]];
+  const mm = en ? SVC_MONTHS_EN[m[2]] : SVC_MONTHS[m[2]];
   return mm + ' ' + m[1];
 }
 async function svcLoad(){
@@ -381,7 +386,8 @@ function svcStepCount(s){
   return n;
 }
 function svcDetail(c, s){
-  const rev = svcReviewedLabel(SVC.data && SVC.data.reviewed);
+  /* الخدمة بتحمل تاريخ مراجعتها هي (checked) لو موجود، ولو لأ بنرجع لتاريخ مراجعة الدليل كله */
+  const rev = svcReviewedLabel(svcTxt(s.checked) || (SVC.data && SVC.data.reviewed));
   const url = svcTxt(s.official_url);
   const official = /^https:\/\//i.test(url)
     ? '<a class="btn btn-primary btn-block svc-off" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + T2('افتح الصفحة الرسمية','Open the official page') + ' ↗</a>'
