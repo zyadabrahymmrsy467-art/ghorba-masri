@@ -143,6 +143,21 @@ function housingBlock(){
   return h;
 }
 function T3(a,e){ try { return localStorage.getItem('gm_lang') === 'en' ? e : a; } catch(x){ return a; } }
+/* Only places someone could live. Immobiliero's rent feed also carries parking bays, garages, storage
+   rooms, offices, surgeries and workshops. The category whitelist does the work; the title check drops
+   anything that reads as a garage or business premises and says nothing about living in it, which also
+   catches the odd listing filed under a residential category. A flat that comes with a parking spot or a
+   cellar stays, because its title still says Wohnung, Haus or Appartement. */
+var DE_DWELLING = {apartment:1,house:1,flat:1,room:1,rooms:1,studio:1,loft:1,maisonette:1,shared_room:1,shared_flat:1,duplex:1,penthouse:1,bungalow:1,villa:1,terraced_house:1,detached_house:1,semi_detached_house:1,granny_flat:1};
+var DE_NOT_HOME = /(stellplatz|parkplatz|parken\b|tiefgarage|garage|carport|lagerraum|lagerhalle|büro|buero|praxis|schulungsraum|gewerbe|produktionshalle|werkstatt|halle\b|grundstück|grundstueck|acker|wiese|container|abstellraum|abstellplatz|kellerraum)/i;
+var DE_IS_HOME = /(wohnung|whg|appartement|apartment|zimmer|haus|dachgeschoss|maisonette|möbliert|mobliert|wohnen|studio|loft|einliegerwohnung)/i;
+function deIsDwelling(l){
+  var c = String((l && l.property_category) || '').toLowerCase();
+  if(c && !DE_DWELLING[c]) return false;
+  var t = String((l && l.title) || '');
+  if(DE_NOT_HOME.test(t) && !DE_IS_HOME.test(t)) return false;
+  return true;
+}
 function loadDE(){
   var box = document.getElementById('deLive'); if(!box) return;
   var city = housingCity();
@@ -150,7 +165,7 @@ function loadDE(){
   var ck = 'de:'+url, hit = cache(ck, 900000);
   function show(items,total,note){
     var b = document.getElementById('deLive'); if(!b) return;
-    items = items.filter(function(l){ return l.property_category !== 'commercial'; });
+    items = items.filter(deIsDwelling);
     try { var hf = (state.housingFilter || {}), mp = parseFloat(hf.maxPrice);
       if(isFinite(mp) && mp > 0){
         if(hf.currency && hf.currency !== 'EUR'){ b.innerHTML = '<div class="empty">' + T3('هذا المصدر بسعر اليورو فقط، فاختر اليورو أو امسح حد السعر لرؤية إعلاناته.', 'This source lists prices in euros only. Choose EUR or clear the price limit to see its listings.') + '</div>'; return; }
