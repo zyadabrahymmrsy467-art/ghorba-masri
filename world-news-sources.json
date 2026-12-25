@@ -1,28 +1,31 @@
 {
-  "version": 1,
-  "_comment": "Kill switch: set \"enabled\": false on a source to drop it from the next run. Nothing else needs changing. Sources are only listed here after their terms were read: the outlet publishes the feed for public reading and nothing in its terms forbids showing its headline with attribution and a link. We never reproduce their sentences; every item carries an Arabic summary in our own words, the outlet's original headline, and a link.",
+  "version": 2,
+  "_comment": "Kill switch: set \"enabled\": false on a source to drop it from the next run. A source is listed only after its terms were read. national_url is the outlet's own national section where it publishes one: everything in it is filed under that country. Where an outlet has no national section, \"match\" lists the words that must appear in the headline for the item to count as that country's news; items from the world desk that name neither are dropped.",
   "sources": [
     {
       "id": "de-tagesschau",
       "country": "ألمانيا",
       "name": "tagesschau (ARD)",
       "url": "https://www.tagesschau.de/xml/rss2",
+      "national_url": "https://www.tagesschau.de/inland/index~rss2.xml",
       "lang": "de",
       "enabled": true
     },
     {
-      "id": "it-ansa",
+      "id": "it-ansa-politica",
       "country": "إيطاليا",
       "name": "ANSA",
-      "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
+      "url": "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
+      "national_url": "https://www.ansa.it/sito/notizie/politica/politica_rss.xml",
       "lang": "it",
       "enabled": true
     },
     {
-      "id": "it-corriere",
+      "id": "it-ansa-cronaca",
       "country": "إيطاليا",
-      "name": "Corriere della Sera",
-      "url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+      "name": "ANSA",
+      "url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml",
+      "national_url": "https://www.ansa.it/sito/notizie/cronaca/cronaca_rss.xml",
       "lang": "it",
       "enabled": true
     },
@@ -31,6 +34,7 @@
       "country": "فرنسا",
       "name": "France 24",
       "url": "https://www.france24.com/fr/rss",
+      "national_url": "https://www.france24.com/fr/france/rss",
       "lang": "fr",
       "enabled": true
     },
@@ -39,6 +43,7 @@
       "country": "فرنسا",
       "name": "RFI",
       "url": "https://www.rfi.fr/fr/rss",
+      "national_url": "https://www.rfi.fr/fr/france/rss",
       "lang": "fr",
       "enabled": true
     },
@@ -47,6 +52,7 @@
       "country": "بلجيكا",
       "name": "HLN",
       "url": "https://www.hln.be/rss.xml",
+      "national_url": "https://www.hln.be/binnenland/rss.xml",
       "lang": "nl",
       "enabled": true
     },
@@ -55,6 +61,7 @@
       "country": "هولندا",
       "name": "NOS",
       "url": "https://feeds.nos.nl/nosnieuwsalgemeen",
+      "national_url": "https://feeds.nos.nl/nosnieuwsbinnenland",
       "lang": "nl",
       "enabled": true
     },
@@ -63,6 +70,7 @@
       "country": "هولندا",
       "name": "NU.nl",
       "url": "https://www.nu.nl/rss/Algemeen",
+      "national_url": "https://www.nu.nl/rss/Binnenland",
       "lang": "nl",
       "enabled": true
     },
@@ -71,14 +79,7 @@
       "country": "إسبانيا",
       "name": "El País",
       "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
-      "lang": "es",
-      "enabled": true
-    },
-    {
-      "id": "es-eldiario",
-      "country": "إسبانيا",
-      "name": "elDiario.es",
-      "url": "https://www.eldiario.es/rss/",
+      "national_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada",
       "lang": "es",
       "enabled": true
     },
@@ -87,23 +88,17 @@
       "country": "السويد",
       "name": "SVT Nyheter",
       "url": "https://www.svt.se/nyheter/rss.xml",
+      "national_url": "https://www.svt.se/nyheter/inrikes/rss.xml",
       "lang": "sv",
       "enabled": true
     },
     {
-      "id": "se-dn",
-      "country": "السويد",
-      "name": "Dagens Nyheter",
-      "url": "https://www.dn.se/rss/",
-      "lang": "sv",
-      "enabled": true
-    },
-    {
-      "id": "sa-sabq",
-      "country": "السعودية",
-      "name": "سبق",
-      "url": "https://sabq.org/rss",
-      "lang": "ar",
+      "id": "tr-hurriyet",
+      "country": "تركيا",
+      "name": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/rss/anasayfa",
+      "national_url": "https://www.hurriyet.com.tr/rss/gundem",
+      "lang": "tr",
       "enabled": true
     },
     {
@@ -111,15 +106,45 @@
       "country": "السعودية",
       "name": "عاجل",
       "url": "https://ajel.sa/rss",
+      "national_url": "https://ajel.sa/rss",
       "lang": "ar",
-      "enabled": true
+      "enabled": true,
+      "match": [
+        "السعودية",
+        "سعودي",
+        "الرياض",
+        "جدة",
+        "مكة",
+        "المدينة المنورة",
+        "الدمام",
+        "عسير",
+        "القصيم",
+        "حائل",
+        "تبوك",
+        "جازان",
+        "نجران",
+        "الباحة",
+        "الشرقية",
+        "أبها",
+        "الطائف",
+        "ينبع",
+        "الجبيل",
+        "الأحساء"
+      ],
+      "_note": "Ajel publishes no separate national section, so the headline must name Saudi Arabia or one of its cities/regions"
     },
     {
       "id": "kw-alrai",
       "country": "الكويت",
       "name": "الراي",
-      "url": "https://www.alraimedia.com/rssFeed/3",
+      "url": "https://www.alraimedia.com/rssFeed/7/16",
+      "national_url": "https://www.alraimedia.com/rssFeed/7/16",
       "lang": "ar",
+      "match": [
+        "الكويت",
+        "كويتي",
+        "كويتية"
+      ],
       "enabled": true
     },
     {
@@ -129,23 +154,7 @@
       "url": "https://www.arabtimesonline.com/rssFeed/89/",
       "lang": "en",
       "enabled": false,
-      "_disabled_reason": "feed returns date stubs (\"25th Dec\") instead of headlines on 25 Dec 2026; re-enable after it is fixed"
-    },
-    {
-      "id": "tr-hurriyet",
-      "country": "تركيا",
-      "name": "Hürriyet",
-      "url": "https://www.hurriyet.com.tr/rss/anasayfa",
-      "lang": "tr",
-      "enabled": true
-    },
-    {
-      "id": "tr-aa",
-      "country": "تركيا",
-      "name": "Anadolu Ajansı",
-      "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
-      "lang": "tr",
-      "enabled": true
+      "_disabled_reason": "feed returned date stubs instead of headlines on 25 Dec 2026"
     },
     {
       "id": "jo-ammon",
@@ -153,7 +162,53 @@
       "name": "عمون",
       "url": "https://www.ammonnews.net/rss.php?type=news&id=3",
       "lang": "ar",
-      "enabled": true
+      "enabled": false,
+      "_disabled_reason": "only section feeds (economy etc.) worked on 25 Dec 2026; no national news feed found, so the country is left uncovered rather than padded"
+    },
+    {
+      "id": "it-corriere",
+      "country": "إيطاليا",
+      "name": "Corriere della Sera",
+      "url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+      "lang": "it",
+      "enabled": false,
+      "_disabled_reason": "no national section feed found (italia.xml 404); homepage is world-heavy"
+    },
+    {
+      "id": "es-eldiario",
+      "country": "إسبانيا",
+      "name": "elDiario.es",
+      "url": "https://www.eldiario.es/rss/",
+      "lang": "es",
+      "enabled": false,
+      "_disabled_reason": "national section feed 404 on 25 Dec 2026"
+    },
+    {
+      "id": "se-dn",
+      "country": "السويد",
+      "name": "Dagens Nyheter",
+      "url": "https://www.dn.se/rss/",
+      "lang": "sv",
+      "enabled": false,
+      "_disabled_reason": "no national section feed found; general feed only"
+    },
+    {
+      "id": "tr-aa",
+      "country": "تركيا",
+      "name": "Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+      "lang": "tr",
+      "enabled": false,
+      "_disabled_reason": "turkiye category feed 404 on 25 Dec 2026"
+    },
+    {
+      "id": "sa-sabq",
+      "country": "السعودية",
+      "name": "سبق",
+      "url": "https://sabq.org/rss",
+      "lang": "ar",
+      "enabled": false,
+      "_disabled_reason": "returns 403 to a scripted fetch on 25 Dec 2026"
     }
   ]
 }

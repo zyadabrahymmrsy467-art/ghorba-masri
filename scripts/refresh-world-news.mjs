@@ -100,14 +100,25 @@ async function summarise(source, items){
     catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 1500)); }
   }
   if(lastErr) throw lastErr;
-  let data;
+  /* a malformed model answer is not a reason to lose the source: the items stay, with their original
+     headline and link and no Arabic, and the next run tries them again */
+  let data = { items: [] };
   try { data = JSON.parse(txt); }
   catch(e){
-    const m = txt.match(/\{[\s\S]*\}/);
-    data = m ? JSON.parse(m[0]) : { items: [] };
+    const m = String(txt).match(/\{[\s\S]*\}/);
+    if(m){ try { data = JSON.parse(m[0]); } catch(e2){ data = { items: [] }; } }
   }
   const map = {};
   for(const row of (data.items || [])) if(row && row.i) map[Number(row.i)] = String(row.s || '').trim();
+  /* lenient pass: a long answer sometimes comes back with a stray comma or a truncated tail, and losing
+     every summary in the batch for that is not acceptable */
+  if(!Object.keys(map).length){
+    const re = /"i"\s*:\s*(\d+)[\s\S]{0,40}?"s"\s*:\s*"((?:[^"\\]|\\.)*)"/g;
+    let m;
+    while((m = re.exec(txt))){
+      try { map[Number(m[1])] = JSON.parse('"' + m[2] + '"').trim(); } catch(e){ map[Number(m[1])] = m[2].trim(); }
+    }
+  }
   return items.map((x, i) => map[i + 1] || '');
 }
 
@@ -129,7 +140,8 @@ let spent = 0;
 for(const src of enabled){
   let items = [];
   try {
-    const r = await fetch(src.url, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
+    const feedUrl = src.national_url || src.url;   /* the outlet's own national section where it has one */
+    const r = await fetch(feedUrl, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
     if(!r.ok) throw new Error('http ' + r.status);
     items = parseFeed(await r.text());
   } catch(e){
@@ -142,6 +154,9 @@ for(const src of enabled){
   const seenT = new Set();
   const kept = items.filter(x => {
     if(NOT_NEWS.test(x.title) || x.cats.some(c => NOT_NEWS.test(c))) return false;
+    /* a general feed is only trusted when the headline names the country; a national section feed is
+       already filed under the country, so it passes without the name */
+    if(src.match && src.match.length && !src.match.some(w => x.title.includes(w))) return false;
     if(x.title.length < 25) return false;
     const k = x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 28);
     if(seenT.has(k)) return false;
