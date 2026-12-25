@@ -1163,7 +1163,7 @@ function renderHousing(){
   const sbx = window.EXT && EXT.sb ? EXT.sb : null;
   if(sbx) sbx.slEnsure('housing');
   const shared = sbx ? sbx.slList('housing') : null;
-  if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1>' + gmLoadingBlock('housing') + '</div>';
+  if(sbx && !shared && !EXT.sb.SL.housingFailed) return '<div class="container"><h1>السكن</h1>' + gmLoadingBlock('housing') + (window.GM_HOUSING_LINKS ? GM_HOUSING_LINKS.html(f.country || data.profile.country) : '') + '</div>';
   const list = shared ? filteredHousing(shared) : filteredHousing();
   const banner = shared && !EXT.sb.SL.housingFailed
     ? 'إعلانات مشتركة: ما تنشره بعد تسجيل الدخول يراه كل مستخدمي التطبيق مع اسمك الظاهر. لا تتم مراجعة الإعلانات قبل ظهورها، والإعلان الذي يبلّغ عنه 5 أشخاص يختفي. <a href="#" data-action="x_sPrivacy">ملاحظة الخصوصية</a>'
@@ -1204,6 +1204,7 @@ function renderHousing(){
     </form>
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
     ${list.length ? list.map(housingCardBrief).join('') : (shared ? '<div class="empty">لا توجد إعلانات سكن مشتركة بعد. كن أول من ينشر.</div>' : '<div class="empty">لا يوجد سكن مطابق.</div>')}
+    ${window.GM_HOUSING_LINKS ? GM_HOUSING_LINKS.html(f.country || data.profile.country) : ''}
   </div>`;
 }
 
