@@ -31,7 +31,12 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    only, and it must run in the same run as the rest so the jobs screen's remote block does not freeze.
    Arbeitnow and Remotive were dropped from the pipeline on 2026-12-22: their terms forbid republishing
    their listings. Do not add them back.
-4. Verify before committing (all four):
+3c. On a confirmed free-tier Gemini API project, run `GEMINI_KEY_FILE=/path/to/gemini-key.json node scripts/refresh-world-news.mjs`.
+   Read the vault item `Gemini API key` with `tools vault write-file --key password`, never print or commit it.
+   This writes `live/world-news.json` and updates `live/world-news-cache.json`. Keep the cache between runs
+   so existing headline summaries are reused, and delete the temporary key file after the run. Do not use
+   paid-tier calls without Ziad's explicit approval.
+4. Verify before committing (all live files):
    - exit code 0, and the log line shows sources ok for both files;
    - `live/remote.json`: `generated_at` is minutes old, all 15 countries present with items;
    - `live/jobs.json`: `generated_at` is minutes old, `items` > 100, and the country list includes
@@ -39,12 +44,14 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/news.json`: `generated_at` minutes old, `items` > 20;
    - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
      (see the housing rule below);
+   - `live/world-news.json`: `generated_at` matches the run, and `live/world-news-cache.json` retains its
+     prior unexpired hash entries plus new summaries rather than being replaced with an empty cache;
    - every `sources[].ok` you expected is true, or you can say which source failed and why.
    - Unavailable local Jooble countries may keep their previous Jooble items only while their original `fetched_at` is no more than seven days old. Preserve that timestamp as-is; remove older or missing-timestamp local items and log the affected country. Never keep stale local adverts just to fill a country list.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
    that file; report the failure with the `error` strings from `sources[]`, except that jobs may be written as a pruned snapshot when the seven-day retention rule removes expired cached local items.
 6. Commit only `live/` (and `scripts/` or `REFRESH.md` if they changed): `live: refresh <UTC date>`, push to `main`.
-7. Delete the temporary key file.
+7. Delete all temporary key files.
 8. Wait about 45 s, then confirm the live site serves the new snapshot:
    `curl -s https://zyadabrahymmrsy467-art.github.io/ghorba-masri/live/jobs.json | jq -r .generated_at`
    must equal the new timestamp. Do the same for `live/news.json`.
