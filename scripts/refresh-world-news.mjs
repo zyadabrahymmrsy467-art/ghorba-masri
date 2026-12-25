@@ -15,9 +15,13 @@ import crypto from 'node:crypto';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MODEL_FALLBACK = 'gemini-3.6-flash';
-const MAX_ITEMS_PER_SOURCE = 6;
+const MAX_ITEMS_PER_SOURCE = 6; // one batched API call per source, never one call per headline
 const CACHE_DAYS = 45;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
+const QUOTA_BILLING_RATE_LIMIT = /\b(?:402|403|429)\b|resource[\s_-]*exhausted|\bquota\b|rate[\s_-]*limit|\bbilling\b|payment required/i;
+function isQuotaBillingRateLimitError(error){
+  return QUOTA_BILLING_RATE_LIMIT.test(String(error && (error.message || error) || ''));
+}
 
 const iso = new Date().toISOString();
 const KEY = process.env.GEMINI_KEY_FILE ? (await fs.readFile(process.env.GEMINI_KEY_FILE, 'utf8')).trim() : '';
@@ -97,7 +101,11 @@ async function summarise(source, items){
   let txt, lastErr;
   for(const model of [MODEL, MODEL, MODEL_FALLBACK, MODEL_FALLBACK]){
     try { txt = await callGemini(prompt, model); lastErr = null; break; }
-    catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 1500)); }
+    catch(e){
+      lastErr = e;
+      if(isQuotaBillingRateLimitError(e)) break;   /* never retry a tier/usage limit through another model */
+      await new Promise(r => setTimeout(r, 1500));
+    }
   }
   if(lastErr) throw lastErr;
   /* a malformed model answer is not a reason to lose the source: the items stay, with their original
@@ -176,6 +184,10 @@ for(const src of enabled){
         summaries.set(hash(x.title), s);
       });
     } catch(e){
+      if(isQuotaBillingRateLimitError(e)){
+        console.error('world-news: Gemini quota/billing/rate-limit response; aborting before writing either output file');
+        throw e;
+      }
       report.push({ id: src.id, ok: false, error: 'summarise: ' + String(e.message || e).slice(0, 80) });
     }
   }

@@ -31,11 +31,13 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    only, and it must run in the same run as the rest so the jobs screen's remote block does not freeze.
    Arbeitnow and Remotive were dropped from the pipeline on 2026-12-22: their terms forbid republishing
    their listings. Do not add them back.
-3c. Before every run, check the Gemini API project's billing/plan page in Google AI Studio. Run only if it shows Free Tier; if it shows a paid plan, do not call the API and report to main.
-   Get the key from the vault item `Gemini API key` with `tools vault write-file --name "Gemini API key" --key password --return-channel none --json`; never print or commit it.
-   Then run `GEMINI_KEY_FILE=/path/to/gemini-key.json node scripts/refresh-world-news.mjs`.
+3c. Use the existing `Gemini API key` on the Free Tier only. Do not create a new key, switch projects, or enable billing.
+   Fetch its password with `tools vault write-file --name "Gemini API key" --key password --return-channel none --json`; never print or commit it.
+   Run `GEMINI_KEY_FILE=/path/to/gemini-key.json node scripts/refresh-world-news.mjs`.
    This writes `live/world-news.json` and updates `live/world-news-cache.json`. Keep the cache between runs
-   so existing headline summaries are reused, and delete the temporary key file after the run.
+   so existing headline summaries are reused, and delete the temporary key file after the run. Keep one
+   batched call per source, never one call per headline. If Gemini returns a quota, billing or rate-limit
+   error, stop without writing either world-news file/cache; do not retry that failure via another model.
 4. Verify before committing (all live files):
    - exit code 0, and the log line shows sources ok for both files;
    - `live/remote.json`: `generated_at` is minutes old, all 15 countries present with items;
