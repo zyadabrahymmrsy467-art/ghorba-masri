@@ -35,8 +35,9 @@
     var head = '<div class="section-header" style="margin-top:28px"><h2>'
       + L('أخبار ' + country + ' — ملخص بالعربي', 'News of ' + country + ' — summarised in Arabic') + '</h2></div>';
     if(!c || !c.items || !c.items.length){
-      return head + '<div class="card"><div class="muted small">'
-        + esc(L(D.unavailable_ar || '', D.unavailable_en || '')) + '</div></div>';
+      /* quiet: the outlet was read and had nothing practical today. unavailable: no source at all. */
+      var msg = (c && c.quiet) ? L(D.quiet_ar || '', D.quiet_en || '') : L(D.unavailable_ar || '', D.unavailable_en || '');
+      return head + '<div class="card"><div class="muted small">' + esc(msg) + '</div></div>';
     }
     var notice = '<div class="demo-banner" style="border-color:#6366f1">'
       + esc(L(D.notice_ar || '', D.notice_en || '')) + '</div>';

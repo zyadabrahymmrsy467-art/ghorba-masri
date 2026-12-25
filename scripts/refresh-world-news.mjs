@@ -16,6 +16,8 @@ import crypto from 'node:crypto';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MODEL_FALLBACK = 'gemini-3.6-flash';
 const MAX_ITEMS_PER_SOURCE = 6; // one batched API call per source, never one call per headline
+const MAX_PER_SOURCE = 6;      /* per feed */
+const MAX_PER_COUNTRY = 10;    /* one block */
 const MAX_MODEL_REQUESTS = 20; // hard per-run cap, including retries and fallback models
 const CACHE_DAYS = 45;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
@@ -140,6 +142,43 @@ async function summarise(source, items){
   return items.map((x, i) => map[i + 1] || '');
 }
 
+/* ---------- selection ---------- */
+/* Ziad's test for this section: would an Egyptian living in that country act differently having read it?
+   So the subject has to be residence, work, housing, cost of living, transport, health, schools or a rule
+   that changes. An item is kept only when its headline carries a subject word and no block word: graphic
+   crime, celebrity, sport, weather and festival pieces go, even when they touch money. */
+function subject(src, title){
+  const lang = (cfg.practical || {})[src.lang] || {};
+  const keep = src.keep || lang.keep || [];
+  const block = src.block || lang.block || [];
+  if(!keep.length) return false;
+  const t = ' ' + title.toLowerCase() + ' ';
+  if(block.some(w => t.includes(w))) return false;
+  return keep.some(w => t.includes(w));
+}
+
+/* Two outlets covering one event is one story. Headlines are compared as distinctive word sets: shared
+   words plus overall overlap, so "Meloni in Bosnia, in visita al contingente" and "Meloni in Bosnia dai
+   militari italiani" collapse while two unrelated stories that both mention a minister do not. */
+const STOP = new Set(('della delle dello degli nella nelle negli sul sulla avec pour dans les des une aux van het een voor met och att med för på som ile için bir ve esta este como pero para entre desde hasta sobre según tras anche della sono stato stato wurde worden sowie dieser diese denen deren التي الذي اللاتي هذا هذه كان كانت وقد بعد قبل بين خلال حسب عند منذ حول').split(' '));
+function toks(s){
+  return new Set(String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4 && !STOP.has(w)));
+}
+function sameEvent(a, b){
+  let shared = 0;
+  for(const t of a) if(b.has(t)) shared++;
+  if(!shared) return false;
+  const dice = 2 * shared / (a.size + b.size);
+  return shared >= 3 || (shared >= 2 && dice >= 0.4);
+}
+/* the clearest version of an event: one that states a number, is not a fragment, comes from the outlet's
+   practical section first, and already has a summary we paid for */
+function quality(x){
+  const digits = /\d/.test(x.title) ? 1 : 0;
+  return digits * 2 + Math.min(x.title.length, 100) / 100 + (x.cached ? 0.6 : 0) - ((x.src.rank || 2) - 1) * 0.15;
+}
+
 /* ---------- run ---------- */
 const cfg = JSON.parse(await fs.readFile('world-news-sources.json', 'utf8'));
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
@@ -151,72 +190,75 @@ cache.items = cache.items || {};
 const cutoff = Date.now() - CACHE_DAYS * 86400000;
 for(const k of Object.keys(cache.items)) if((cache.items[k].at || 0) < cutoff || !cache.items[k].s) delete cache.items[k];   /* an empty summary is a miss, not a result: retry it next run */
 
-const countries = {};
+const byCountry = {};
 const report = [];
 
+/* phase one: read every feed and keep only items that pass the subject, country and shape filters */
 for(const src of enabled){
   let items = [];
   try {
-    const feedUrl = src.national_url || src.url;   /* the outlet's own national section where it has one */
-    const r = await fetch(feedUrl, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
+    const r = await fetch(src.url, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
     if(!r.ok) throw new Error('http ' + r.status);
     items = parseFeed(await r.text());
   } catch(e){
     report.push({ id: src.id, ok: false, error: String(e.message || e).slice(0, 80) });
     continue;
   }
-  /* drop opinion / live / video etc. before anything reaches the model */
-  /* drop opinion/live, drop fragments (a headline under 25 characters is usually a sub-headline of the
-     story above it, not a story of its own), and drop repeats of the same story inside one source */
   const seenT = new Set();
   const kept = items.filter(x => {
     if(NOT_NEWS.test(x.title) || x.cats.some(c => NOT_NEWS.test(c))) return false;
-    /* a general feed is only trusted when the headline names the country; a national section feed is
-       already filed under the country, so it passes without the name */
+    /* a feed that is not filed under the country only counts when the headline names it */
     if(src.match && src.match.length && !src.match.some(w => x.title.includes(w))) return false;
     if(x.title.length < 25) return false;
+    if(!subject(src, x.title)) return false;
     const k = x.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 28);
     if(seenT.has(k)) return false;
     seenT.add(k); return true;
-  }).slice(0, MAX_ITEMS_PER_SOURCE);
-  const fresh = kept.filter(x => !cache.items[hash(x.title)]);
-  let summaries = new Map();
-  for(const x of kept) if(cache.items[hash(x.title)]) summaries.set(hash(x.title), cache.items[hash(x.title)].s);
-
-  if(fresh.length){
-    try {
-      const out = await summarise(src, fresh);
-      fresh.forEach((x, i) => {
-        const s = cleanSummary(out[i] || '');
-        cache.items[hash(x.title)] = { s, at: Date.now() };
-        summaries.set(hash(x.title), s);
-      });
-    } catch(e){
-      if(isQuotaBillingRateLimitError(e) || (e && e.code === 'MODEL_REQUEST_CAP')){
-        console.error('world-news: Gemini quota/billing/rate-limit or request-cap stop; actual model requests:', modelRequests + '/' + MAX_MODEL_REQUESTS + '; aborting before writing either output file');
-        throw e;
-      }
-      report.push({ id: src.id, ok: false, error: 'summarise: ' + String(e.message || e).slice(0, 80) });
-    }
-  }
-
-  const out = kept.map(x => ({
-    t: x.title,            /* the outlet's own headline, in its own language */
-    l: src.lang,
-    u: x.link,
-    s: src.name,
-    a: cleanSummary(summaries.get(hash(x.title)) || '')   /* Arabic summary in our words; empty means show headline only */
-  }));
-
-  if(!out.length) continue;
-  countries[src.country] = countries[src.country] || { items: [] };
-  countries[src.country].items.push(...out);
-  report.push({ id: src.id, ok: true, kept: out.length, summarised: out.filter(x => x.a).length, dropped: items.length - kept.length });
+  }).slice(0, MAX_PER_SOURCE);
+  report.push({ id: src.id, ok: true, fetched: items.length, kept: kept.length });
+  (byCountry[src.country] = byCountry[src.country] || []).push(...kept.map(x => Object.assign({}, x, { src })));
 }
 
-for(const c of Object.keys(countries)){
-  const seen = {};
-  countries[c].items = countries[c].items.filter(x => { if(seen[x.u]) return false; seen[x.u] = 1; return true; }).slice(0, 10);
+/* phase two: one story per event, then the ten slots, then the summaries */
+const countries = {};
+const dupDropped = {};
+for(const country of Object.keys(byCountry)){
+  const groups = [];
+  const list = byCountry[country].slice().sort((a, b) => (a.src.rank || 2) - (b.src.rank || 2));
+  for(const x of list){
+    x.tokens = toks(x.title);
+    x.cached = !!cache.items[hash(x.title)];
+    const hit = groups.find(g => sameEvent(g.tokens, x.tokens));
+    if(!hit){ groups.push(x); continue; }
+    if(quality(x) > quality(hit)){ hit.dup = hit.dup || []; hit.dup.push(hit.title); Object.assign(hit, x); }
+    else { hit.dup = hit.dup || []; hit.dup.push(x.title); }
+  }
+  dupDropped[country] = groups.reduce((a, g) => a + ((g.dup || []).length), 0);
+  const picked = groups.sort((a, b) => (a.src.rank || 2) - (b.src.rank || 2)).slice(0, MAX_PER_COUNTRY);
+
+  const bySrc = {};
+  for(const x of picked) (bySrc[x.src.id] = bySrc[x.src.id] || []).push(x);
+  const out = [];
+  for(const sid of Object.keys(bySrc)){
+    const src = bySrc[sid][0].src;
+    const fresh = bySrc[sid].filter(x => !cache.items[hash(x.title)]);
+    if(fresh.length){
+      try {
+        const s = await summarise(src, fresh);
+        fresh.forEach((x, i) => { cache.items[hash(x.title)] = { s: cleanSummary(s[i] || ''), at: Date.now() }; });
+      } catch(e){
+        if(isQuotaBillingRateLimitError(e) || (e && e.code === 'MODEL_REQUEST_CAP')){
+          console.error('world-news: Gemini quota/billing/rate-limit or request-cap stop; actual model requests:', modelRequests + '/' + MAX_MODEL_REQUESTS + '; aborting before writing either output file');
+          throw e;
+        }
+        report.push({ id: sid, ok: false, error: 'summarise: ' + String(e.message || e).slice(0, 80) });
+      }
+    }
+    for(const x of bySrc[sid]){
+      out.push({ t: x.title, l: src.lang, u: x.link, s: src.name, a: cleanSummary((cache.items[hash(x.title)] || {}).s || '') });
+    }
+  }
+  if(out.length) countries[country] = { items: out };
 }
 
 const data = {
@@ -232,4 +274,5 @@ await fs.writeFile('live/world-news.json', JSON.stringify(data), 'utf8');
 await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
 console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
-for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ', summarised ' + r.summarised + ', dropped ' + r.dropped) : ('FAILED ' + r.error));
+for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ' of ' + r.fetched + ' fetched') : ('FAILED ' + r.error));
+for(const c of Object.keys(dupDropped)) console.log('  dupes dropped', c, dupDropped[c]);
