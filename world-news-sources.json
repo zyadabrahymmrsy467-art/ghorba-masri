@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "_comment": "Kill switch: set \"enabled\": false on a source to drop it from the next run. Nothing else needs changing. Sources are only listed here after their terms were read: the outlet publishes the feed for public reading and nothing in its terms forbids showing its headline with attribution and a link. We never reproduce their sentences; every item carries an Arabic summary in our own words, the outlet's original headline, and a link.",
+  "sources": [
+    {
+      "id": "de-tagesschau",
+      "country": "ألمانيا",
+      "name": "tagesschau (ARD)",
+      "url": "https://www.tagesschau.de/xml/rss2",
+      "lang": "de",
+      "enabled": true
+    },
+    {
+      "id": "it-ansa",
+      "country": "إيطاليا",
+      "name": "ANSA",
+      "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml",
+      "lang": "it",
+      "enabled": true
+    },
+    {
+      "id": "it-corriere",
+      "country": "إيطاليا",
+      "name": "Corriere della Sera",
+      "url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+      "lang": "it",
+      "enabled": true
+    },
+    {
+      "id": "fr-france24",
+      "country": "فرنسا",
+      "name": "France 24",
+      "url": "https://www.france24.com/fr/rss",
+      "lang": "fr",
+      "enabled": true
+    },
+    {
+      "id": "fr-rfi",
+      "country": "فرنسا",
+      "name": "RFI",
+      "url": "https://www.rfi.fr/fr/rss",
+      "lang": "fr",
+      "enabled": true
+    },
+    {
+      "id": "be-hln",
+      "country": "بلجيكا",
+      "name": "HLN",
+      "url": "https://www.hln.be/rss.xml",
+      "lang": "nl",
+      "enabled": true
+    },
+    {
+      "id": "nl-nos",
+      "country": "هولندا",
+      "name": "NOS",
+      "url": "https://feeds.nos.nl/nosnieuwsalgemeen",
+      "lang": "nl",
+      "enabled": true
+    },
+    {
+      "id": "nl-nu",
+      "country": "هولندا",
+      "name": "NU.nl",
+      "url": "https://www.nu.nl/rss/Algemeen",
+      "lang": "nl",
+      "enabled": true
+    },
+    {
+      "id": "es-elpais",
+      "country": "إسبانيا",
+      "name": "El País",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+      "lang": "es",
+      "enabled": true
+    },
+    {
+      "id": "es-eldiario",
+      "country": "إسبانيا",
+      "name": "elDiario.es",
+      "url": "https://www.eldiario.es/rss/",
+      "lang": "es",
+      "enabled": true
+    },
+    {
+      "id": "se-svt",
+      "country": "السويد",
+      "name": "SVT Nyheter",
+      "url": "https://www.svt.se/nyheter/rss.xml",
+      "lang": "sv",
+      "enabled": true
+    },
+    {
+      "id": "se-dn",
+      "country": "السويد",
+      "name": "Dagens Nyheter",
+      "url": "https://www.dn.se/rss/",
+      "lang": "sv",
+      "enabled": true
+    },
+    {
+      "id": "sa-sabq",
+      "country": "السعودية",
+      "name": "سبق",
+      "url": "https://sabq.org/rss",
+      "lang": "ar",
+      "enabled": true
+    },
+    {
+      "id": "sa-ajel",
+      "country": "السعودية",
+      "name": "عاجل",
+      "url": "https://ajel.sa/rss",
+      "lang": "ar",
+      "enabled": true
+    },
+    {
+      "id": "kw-alrai",
+      "country": "الكويت",
+      "name": "الراي",
+      "url": "https://www.alraimedia.com/rssFeed/3",
+      "lang": "ar",
+      "enabled": true
+    },
+    {
+      "id": "kw-arabtimes",
+      "country": "الكويت",
+      "name": "Arab Times",
+      "url": "https://www.arabtimesonline.com/rssFeed/89/",
+      "lang": "en",
+      "enabled": false,
+      "_disabled_reason": "feed returns date stubs (\"25th Dec\") instead of headlines on 25 Dec 2026; re-enable after it is fixed"
+    },
+    {
+      "id": "tr-hurriyet",
+      "country": "تركيا",
+      "name": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/rss/anasayfa",
+      "lang": "tr",
+      "enabled": true
+    },
+    {
+      "id": "tr-aa",
+      "country": "تركيا",
+      "name": "Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+      "lang": "tr",
+      "enabled": true
+    },
+    {
+      "id": "jo-ammon",
+      "country": "الأردن",
+      "name": "عمون",
+      "url": "https://www.ammonnews.net/rss.php?type=news&id=3",
+      "lang": "ar",
+      "enabled": true
+    }
+  ]
+}

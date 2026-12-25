@@ -3061,6 +3061,7 @@ function renderNews(){
       </form></details>` : ''}
     <div class="news-status" id="newsStatus">${newsStatusHtml()}</div>
     <div id="newsList">${newsListHtml()}</div>
+    ${(window.GM_WORLD ? GM_WORLD.html((data.profile && data.profile.country) || '') : '')}
   </div>`;
 }
 function showAddNewsForm(){
