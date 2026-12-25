@@ -36,8 +36,11 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    Run `GEMINI_KEY_FILE=/path/to/gemini-key.json node scripts/refresh-world-news.mjs`.
    This writes `live/world-news.json` and updates `live/world-news-cache.json`. Keep the cache between runs
    so existing headline summaries are reused, and delete the temporary key file after the run. Keep one
-   batched call per source, never one call per headline. If Gemini returns a quota, billing or rate-limit
-   error, stop without writing either world-news file/cache; do not retry that failure via another model.
+   batched call per source, never one call per headline. The script hard-caps actual Gemini requests at 20
+   per run, counting retries and fallback models, logs the actual request count, and refuses request 21. If
+   Gemini returns a quota, billing or rate-limit error, stop without writing either world-news file/cache; do not retry that failure via another model.
+3d. Billing check recorded 2026-12-25: searched all mail in the one connected Gmail account for Google Cloud, Google AI Studio, Google Payments, Google Workspace, Gemini API/Generative Language, billing-account setup, and invoice/receipt/payment terms; no billing receipt, invoice, payment confirmation, or billing-setup email was found.
+   Google AI Studio marketing mail mentioned paid API keys generically; two Google Cloud Gemini Cloud Assist notices state no charge absent an explicit paid action. A single billing, invoice, or quota-exceeded email means stop this section until Ziad decides.
 4. Verify before committing (all live files):
    - exit code 0, and the log line shows sources ok for both files;
    - `live/remote.json`: `generated_at` is minutes old, all 15 countries present with items;

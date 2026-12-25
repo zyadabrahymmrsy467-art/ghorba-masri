@@ -16,9 +16,16 @@ import crypto from 'node:crypto';
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const MODEL_FALLBACK = 'gemini-3.6-flash';
 const MAX_ITEMS_PER_SOURCE = 6; // one batched API call per source, never one call per headline
+const MAX_MODEL_REQUESTS = 20; // hard per-run cap, including retries and fallback models
 const CACHE_DAYS = 45;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const QUOTA_BILLING_RATE_LIMIT = /\b(?:402|403|429)\b|resource[\s_-]*exhausted|\bquota\b|rate[\s_-]*limit|\bbilling\b|payment required/i;
+let modelRequests = 0;
+function modelRequestCapError(){
+  const error = new Error('Gemini per-run request cap reached (' + MAX_MODEL_REQUESTS + '); refusing further requests');
+  error.code = 'MODEL_REQUEST_CAP';
+  return error;
+}
 function isQuotaBillingRateLimitError(error){
   return QUOTA_BILLING_RATE_LIMIT.test(String(error && (error.message || error) || ''));
 }
@@ -54,6 +61,8 @@ function parseFeed(xml){
 function hash(t){ return crypto.createHash('sha1').update(t).digest('hex').slice(0, 20); }
 
 async function callGemini(prompt, model){
+  if(modelRequests >= MAX_MODEL_REQUESTS) throw modelRequestCapError();
+  modelRequests++;
   const r = await fetch(API + encodeURIComponent(model) + ':generateContent', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
@@ -103,6 +112,7 @@ async function summarise(source, items){
     try { txt = await callGemini(prompt, model); lastErr = null; break; }
     catch(e){
       lastErr = e;
+      if(e && e.code === 'MODEL_REQUEST_CAP') break;
       if(isQuotaBillingRateLimitError(e)) break;   /* never retry a tier/usage limit through another model */
       await new Promise(r => setTimeout(r, 1500));
     }
@@ -143,7 +153,6 @@ for(const k of Object.keys(cache.items)) if((cache.items[k].at || 0) < cutoff ||
 
 const countries = {};
 const report = [];
-let spent = 0;
 
 for(const src of enabled){
   let items = [];
@@ -177,15 +186,14 @@ for(const src of enabled){
   if(fresh.length){
     try {
       const out = await summarise(src, fresh);
-      spent++;
       fresh.forEach((x, i) => {
         const s = cleanSummary(out[i] || '');
         cache.items[hash(x.title)] = { s, at: Date.now() };
         summaries.set(hash(x.title), s);
       });
     } catch(e){
-      if(isQuotaBillingRateLimitError(e)){
-        console.error('world-news: Gemini quota/billing/rate-limit response; aborting before writing either output file');
+      if(isQuotaBillingRateLimitError(e) || (e && e.code === 'MODEL_REQUEST_CAP')){
+        console.error('world-news: Gemini quota/billing/rate-limit or request-cap stop; actual model requests:', modelRequests + '/' + MAX_MODEL_REQUESTS + '; aborting before writing either output file');
         throw e;
       }
       report.push({ id: src.id, ok: false, error: 'summarise: ' + String(e.message || e).slice(0, 80) });
@@ -223,5 +231,5 @@ const data = {
 await fs.writeFile('live/world-news.json', JSON.stringify(data), 'utf8');
 await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
-console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', spent, 'model calls');
+console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
 for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ', summarised ' + r.summarised + ', dropped ' + r.dropped) : ('FAILED ' + r.error));
