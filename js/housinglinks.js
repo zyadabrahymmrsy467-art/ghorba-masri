@@ -51,7 +51,11 @@
         + '<div class="small muted" style="margin-bottom:6px">' + esc(e ? r.note_en : r.note_ar) + '</div>'
         + '<div class="small muted">' + (e ? 'Opens outside the app' : 'بيفتح خارج التطبيق') + '</div></a>';
     }).join('');
-    return head + intro + cards;
+    var close = '<div class="small muted" style="margin:10px 2px 0">'
+      + (e ? 'We hold no rental listings for this country: the sites above are the official source, and member posts in the app sit above them. A new member post appears here as soon as it is published.'
+           : 'مفيش عندنا قوائم إيجار للدولة دي: المواقع اللي فوق هي المصدر الرسمي، وإعلانات الأعضاء في التطبيق فوقها. أي إعلان جديد من الأعضاء بيظهر هنا أول ما ينشر.')
+      + '</div>';
+    return head + intro + cards + close;
   }
   window.GM_HOUSING_LINKS = {html: html, countries: Object.keys(D)};
 })();
