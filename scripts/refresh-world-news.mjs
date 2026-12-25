@@ -270,7 +270,9 @@ const data = {
   countries
 };
 
-await fs.writeFile('live/world-news.json', JSON.stringify(data), 'utf8');
+/* a scoped test run (--only=) must never overwrite the file the site serves: it writes a preview instead */
+const OUT = only.length ? 'live/world-news.preview.json' : 'live/world-news.json';
+await fs.writeFile(OUT, JSON.stringify(data), 'utf8');
 await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
 console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
