@@ -21,7 +21,9 @@ function decode(s){
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&[a-z]+;/gi, ' ')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(x[0-9a-f]+|\d+);/gi, (_, code) => { const cp = code[0].toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : parseInt(code, 10); return Number.isInteger(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : ' '; })
+    .replace(/&[a-z]+;/gi, ' ')
     .replace(/\s+/g, ' ').trim();
 }
 function cut(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; }
@@ -238,13 +240,55 @@ async function jobs(){
   return { generated_at: iso, sources, items: uniq.slice(0, 600) };
 }
 
+/* Keep the last successful local Jooble results for a country when its key/source is unavailable,
+   but never show a cached local listing more than seven days after it was fetched. */
+const MAX_LOCAL_JOOBLE_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+async function preserveRecentUnavailableJooble(data){
+  let previous;
+  try { previous = JSON.parse(await fs.readFile('live/jobs.json', 'utf8')); }
+  catch(e){ if(e.code === 'ENOENT') return { data, expired: 0 }; throw e; }
+
+  const successful = new Set((data.sources || []).filter(s => s.ok && s.count > 0).map(s => s.name));
+  const urls = new Set((data.items || []).map(x => x.url).filter(Boolean));
+  const expiredByCountry = new Map();
+  const nowMs = Date.parse(iso);
+  for(const item of previous.items || []){
+    if(item.source_name !== 'Jooble' || !item.url) continue;
+    const pair = Object.entries(JOOBLE_COUNTRIES).find(([, config]) => config[0] === item.country);
+    if(!pair) continue;
+    const sourceName = 'Jooble ' + pair[0].toUpperCase();
+    if(successful.has(sourceName) || urls.has(item.url)) continue;
+    const fetchedMs = Date.parse(item.fetched_at || '');
+    const ageMs = nowMs - fetchedMs;
+    if(!Number.isFinite(fetchedMs) || ageMs < 0 || ageMs > MAX_LOCAL_JOOBLE_AGE_MS){
+      expiredByCountry.set(item.country, (expiredByCountry.get(item.country) || 0) + 1);
+      continue;
+    }
+    data.items.push(item);
+    urls.add(item.url);
+  }
+  for(const [country, count] of expiredByCountry){
+    const remaining = data.items.filter(x => x.country === country && x.source_name === 'Jooble').length;
+    if(remaining === 0) console.log('jobs: local list expired for', country + '; removed', count, 'stale item(s); remote-only');
+    else console.log('jobs: removed', count, 'stale local Jooble item(s) for', country + ';', remaining, 'recent item(s) kept');
+  }
+  data.items.sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at));
+  return { data, expired: [...expiredByCountry.values()].reduce((sum, n) => sum + n, 0) };
+}
+
+
 /* ---------- news ---------- */
 const FEEDS = [
-  { url: 'https://www.youm7.com/rss/SectionRss?SectionID=65', source: 'اليوم السابع' },
-  { url: 'https://www.youm7.com/rss/SectionRss?SectionID=203', source: 'اليوم السابع' },
+  { url: 'https://www.masrawy.com/rss/feed/35/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%85%D8%B5%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9', source: 'مصراوي', country_tag: true },
   { url: 'https://www.egyptindependent.com/feed/', source: 'Egypt Independent' },
   { url: 'https://www.dailynewsegypt.com/feed/', source: 'Daily News Egypt' }
 ];
+function isEgyptRelated(item, countryTagged = false){
+  if(countryTagged && /\/news\/news_egypt\//i.test(item.link || '')) return true;
+  if((item.categories || []).some(category => /^egypt$/i.test(category))) return true;
+  const text = [item.title, item.link].join(' ');
+  return /(?:\b(?:egypt|egyptian|cairo|alexandria|giza|hurghada|aswan|luxor|suez|sinai|port\s+said|ismailia|damietta|mansoura|menoufia|menoufeya|sohag|minya|qena|beni\s+suef|assiut|tanta|fayoum|new\s+administrative\s+capital)\b|مصر|المصري(?:ة|ين)?|القاهرة|الإسكندرية|الجيزة|الغردقة|أسوان|الأقصر|بورسعيد|السويس|سيناء|مطروح|الإسماعيلية|دمياط|المنصورة|المنوفية|سوهاج|المنيا|قنا|بني\s+سويف|أسيوط|طنطا|الفيوم|العاصمة\s+الإدارية|قناة\s+السويس)/i.test(text);
+}
 function parseRss(xml, source){
   const items = [];
   const blocks = xml.split(/<item[\s>]/).slice(1);
@@ -254,16 +298,22 @@ function parseRss(xml, source){
     const link = decode(grab(/<link>([\s\S]*?)<\/link>/));
     const date = grab(/<pubDate>([\s\S]*?)<\/pubDate>/);
     const desc = decode(grab(/<description>([\s\S]*?)<\/description>/));
+    const categories = [...b.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)].map(m => decode(m[1]));
     if(!title || !link) continue;
     const ts = Date.parse(date);
-    items.push({ title: cut(title, 160), link, source, summary: cut(desc, 220), ts: isNaN(ts) ? 0 : ts });
+    items.push({ title: cut(title, 160), link, source, summary: cut(desc, 220), categories, ts: isNaN(ts) ? 0 : ts });
   }
   return items;
 }
 async function news(){
   const out = [], sources = [];
   for(const f of FEEDS){
-    try { const items = await getNewsFeed(f); out.push(...items); sources.push({ name: f.source, url: f.url, ok: true, count: items.length }); }
+    try {
+      const fetched = await getNewsFeed(f);
+      const items = fetched.filter(item => isEgyptRelated(item, !!f.country_tag)).map(({ categories, ...item }) => item);
+      out.push(...items);
+      sources.push({ name: f.source, url: f.url, ok: true, count: items.length, fetched_count: fetched.length, filtered_out: fetched.length - items.length });
+    }
     catch(e){ sources.push({ name: f.source, url: f.url, ok: false, error: String(e.message || e) }); }
   }
   const seen = {}, uniq = [];
@@ -278,25 +328,9 @@ async function news(){
    (https://immolibero.de/schnittstellen): 120 requests a minute, and you may show title, place, price and
    the other facts WITH a link to the listing, but you may not copy, store or show their photos.
    So this keeps only those facts, never an image address, and every item links to its own page. */
-/* Only places a person could actually live. Immobiliero tags each listing with a property_category,
-   and the rent feed really does carry parking bays, garages, storage rooms, offices and workshops.
-   The category whitelist does most of the work; the title check catches listings filed under a
-   residential category that are plainly not a home (an office filed as a house, for example).
-   A title that mentions a garage or a parking spot but also says Wohnung/Haus/Appartement is a home
-   that comes with one, so it stays. */
-const DWELLING_CATEGORIES = new Set(['apartment','house','flat','room','rooms','studio','loft','maisonette','shared_room','shared_flat','granny_flat','duplex','penthouse','terraced_house','detached_house','semi_detached_house','bungalow','villa']);
-const NOT_A_HOME = /(stellplatz|parkplatz|parken\b|tiefgarage|garage|carport|lagerraum|lagerhalle|b\u00fcro|buero|praxis|schulungsraum|gewerbe|gewerbefl\u00e4che|gewerbeflaeche|produktionshalle|werkstatt|werkstatthalle|halle\b|grundst\u00fcck|grundstueck|acker|wiese|container|abstellraum|abstellplatz|kellerraum)/i;
-const IS_A_HOME = /(wohnung|whg\.|\bwhg\b|appartement|apartment|zimmer|\bhaus\b|dachgeschoss|maisonette|m\u00f6bliert|mobliert|wohnen|studio|loft|einliegerwohnung)/i;
-function isDwelling(l){
-  const cat = String(l.property_category || '').toLowerCase();
-  if(cat && !DWELLING_CATEGORIES.has(cat)) return false;
-  const title = decode(l.title || '');
-  if(NOT_A_HOME.test(title) && !IS_A_HOME.test(title)) return false;
-  return true;
-}
 function immoliberoPage(list){
   return (list || [])
-    .filter(l => l && l.expose_url && isDwelling(l))
+    .filter(l => l && l.property_category !== 'commercial' && l.expose_url)
     .map(l => ({
       id: l.id,
       title: decode(l.title || ''),
@@ -353,19 +387,21 @@ async function write(file, data){
   console.log(file, '->', (data.items || []).length, 'items;', ok, '/', (data.sources || []).length, 'sources ok');
   for(const s of data.sources || []) if(!s.ok) console.log('  source failed:', s.name, '-', s.error);
 }
-/* Optional single file: `node scripts/refresh-live.mjs housing` refreshes only live/housing.json.
-   With no argument it does the whole run, which is what the daily job does. */
-const only = (process.argv[2] || '').toLowerCase();
-const want = k => !only || only === k;
-const j = want('jobs') ? await jobs() : null;
-const n = want('news') ? await news() : null;
-const h = want('housing') ? await housing() : null;
-/* If every source failed, keep the previous file rather than wiping the app's content. */
+const newsOnly = process.argv.includes('--news-only');
+const freshJobs = newsOnly ? null : await jobs();
+const retainedJobs = newsOnly ? null : await preserveRecentUnavailableJooble(freshJobs);
+const j = retainedJobs && retainedJobs.data;
+const n = await news();
+const h = newsOnly ? null : await housing();
+/* If every source failed, keep the previous file unless retention removed expired adverts. */
 const okCount = d => (d.sources || []).filter(s => s.ok && s.count > 0).length;
-if(j){ if(okCount(j) > 0) await write('live/jobs.json', j); else console.log('jobs: every source failed, keeping the previous file'); }
-if(n){
-  const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
-  if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
-  else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
+if(!newsOnly){
+  if(okCount(j) > 0 || retainedJobs.expired > 0) await write('live/jobs.json', j);
+  else console.log('jobs: every source failed and no stale local items expired, keeping the previous file');
 }
-if(h){ if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file'); }
+const allNewsFeedsOk = n.sources.length === FEEDS.length && n.sources.every(s => s.ok);
+if(allNewsFeedsOk && okCount(n) > 0) await write('live/news.json', n);
+else console.log('news: one or more feeds failed or returned no items, keeping the previous file');
+if(!newsOnly){
+  if(okCount(h) > 0) await write('live/housing.json', h); else console.log('housing: every source failed, keeping the previous file');
+}
