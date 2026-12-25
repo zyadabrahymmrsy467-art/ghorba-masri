@@ -328,9 +328,25 @@ async function news(){
    (https://immolibero.de/schnittstellen): 120 requests a minute, and you may show title, place, price and
    the other facts WITH a link to the listing, but you may not copy, store or show their photos.
    So this keeps only those facts, never an image address, and every item links to its own page. */
+/* Only places a person could actually live. Immobiliero tags each listing with a property_category,
+   and the rent feed really does carry parking bays, garages, storage rooms, offices and workshops.
+   The category whitelist does most of the work; the title check catches listings filed under a
+   residential category that are plainly not a home (an office filed as a house, for example).
+   A title that mentions a garage or a parking spot but also says Wohnung/Haus/Appartement is a home
+   that comes with one, so it stays. */
+const DWELLING_CATEGORIES = new Set(['apartment','house','flat','room','rooms','studio','loft','maisonette','shared_room','shared_flat','granny_flat','duplex','penthouse','terraced_house','detached_house','semi_detached_house','bungalow','villa']);
+const NOT_A_HOME = /(stellplatz|parkplatz|parken\b|tiefgarage|garage|carport|lagerraum|lagerhalle|b\u00fcro|buero|praxis|schulungsraum|gewerbe|gewerbefl\u00e4che|gewerbeflaeche|produktionshalle|werkstatt|werkstatthalle|halle\b|grundst\u00fcck|grundstueck|acker|wiese|container|abstellraum|abstellplatz|kellerraum)/i;
+const IS_A_HOME = /(wohnung|whg\.|\bwhg\b|appartement|apartment|zimmer|\bhaus\b|dachgeschoss|maisonette|m\u00f6bliert|mobliert|wohnen|studio|loft|einliegerwohnung)/i;
+function isDwelling(l){
+  const cat = String(l.property_category || '').toLowerCase();
+  if(cat && !DWELLING_CATEGORIES.has(cat)) return false;
+  const title = decode(l.title || '');
+  if(NOT_A_HOME.test(title) && !IS_A_HOME.test(title)) return false;
+  return true;
+}
 function immoliberoPage(list){
   return (list || [])
-    .filter(l => l && l.property_category !== 'commercial' && l.expose_url)
+    .filter(l => l && l.expose_url && isDwelling(l))
     .map(l => ({
       id: l.id,
       title: decode(l.title || ''),

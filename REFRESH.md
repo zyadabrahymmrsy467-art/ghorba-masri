@@ -63,6 +63,16 @@ when `index.html`, `sw.js` or another app file changes, so devices pick up the n
 | Jobs | Jooble | One free key per country, 100 requests/day each. Nine countries: EG SA AE DE FR IT BE US AU. Jooble rejects an empty keyword with HTTP 400, so each country sends one broad word. |
 | Housing | Immolibero (Germany) | Public API, no key, read-only, documented at https://immolibero.de/schnittstellen. 120 requests a minute. |
 
+## Housing: only places someone could live
+
+The Immobiliero rent feed carries more than flats: parking bays, garages, storage rooms, offices,
+surgeries and workshops are all in it, tagged by `property_category`. `scripts/refresh-live.mjs` keeps
+only dwellings - a category whitelist (`apartment`, `house`, `room`, `studio` and the like) plus a
+title check that drops anything that reads as a garage, parking spot, storage room or business premises
+while saying nothing about living in it. A flat that comes with a parking spot or a cellar stays, because
+the title also says Wohnung, Haus or Appartement. On 2026-12-24 the feed held 214 rentals: 123 flats,
+3 houses, 7 parking bays and 81 commercial units, and 125 of them are dwellings.
+
 ## Housing: why only Germany has live listings
 
 Checked in December 2026, one country at a time. Only one source passed:
