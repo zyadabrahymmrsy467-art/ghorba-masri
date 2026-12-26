@@ -2293,7 +2293,7 @@ function renderCountry(){
     <div class="chips">${names.map(n => '<button type="button" class="' + (n === c ? 'active' : '') + '" data-action="setGuideCountry" data-c="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>').join('')}</div>
     ${sec('سوق العمل', 'briefcase', g.jobs)}
     ${sec('السكن', 'building', g.housing)}
-    ${sec('الإقامة (أساسيات)', 'lock', g.residency)}${g.immi ? '<p class="muted small" style="margin:-6px 4px 12px">البوابة الرسمية: <a href="' + escapeHtml(g.immi) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.immiName) + '</a></p>' : ''}
+    ${sec('الإقامة (أساسيات)', 'lock', g.residency)}${window.GM_SALARY ? GM_SALARY.html(c) : ''}${g.immi ? '<p class="muted small" style="margin:-6px 4px 12px">البوابة الرسمية: <a href="' + escapeHtml(g.immi) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.immiName) + '</a></p>' : ''}
     <div class="card guide-sec"><h3>${ic('alert')} أرقام الطوارئ</h3><p>${escapeHtml(g.emergency)}</p>${g.src ? '<p class="muted small">المصدر الرسمي: <a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.srcName) + '</a></p>' : ''}</div>
     <div class="row">
       <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
