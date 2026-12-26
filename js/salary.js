@@ -167,6 +167,7 @@
   }
   function html(country){
     var c = String(country || '').trim().toLowerCase();
+    if(window.GM_SALARY_DE && (country === 'ألمانيا' || c === 'germany' || c === 'deutschland')) return window.GM_SALARY_DE.html(country);
     if(c === 'هولندا' || c === 'netherlands' || c === 'the netherlands' || c === 'holland') return nlHtml();
     var key = country === 'إيطاليا' || c === 'italy';
     if(!key) return '';
