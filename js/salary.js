@@ -30,6 +30,54 @@
     ]
   };
 
+  /* Netherlands, tax year 2026. Sources, all read on 2026-12-26:
+     - Belastingdienst, "Tarieven, bedragen en percentages loonheffingen vanaf 1 januari 2026" (Cijferbijlage
+       bij de Nieuwsbrief Loonheffingen 2026, 16 december 2025): schijf 1 to 38,883 at 35.75% (17.90% AOW +
+       0.10% Anw + 9.65% Wlz + 8.10% loonbelasting), schijf 2 from 38,883 to 78,426 at 37.56%, schijf 3 above
+       78,426 at 49.50%.
+     - Belastingdienst, "Tabel algemene heffingskorting 2026": 3,115 to 29,736, then 3,115 - 6.398% x
+       (income - 29,736) to 78,426, then zero.
+     - Belastingdienst, "Tabel arbeidskorting 2026": 8.324% to 11,965; 996 + 31.009% above 11,965 to 25,845;
+       5,300 + 1.950% above 25,845 to 45,592; 5,685 - 6.510% above 45,592 to 132,920; zero above.
+     Not included and said on screen: pension premium (per CAO/employer), the 8% holiday allowance (usually
+     paid separately and taxed the same way), health insurance premium, and the AOW-age tables. */
+  var NL = {
+    year: 2026,
+    currency: 'EUR',
+    months: 12,
+    sources: [
+      {ar:'Belastingdienst — نسب وشرائح 2026 (Cijferbijlage, 16 ديسمبر 2025)', en:'Belastingdienst — 2026 rates (Cijferbijlage, 16 December 2025)', u:'https://odb.belastingdienst.nl/wp-content/uploads/2025/12/Cijferbijlage-2026-bij-Nieuwsbrief-LH-LH-209-1B61FD%5FTG.pdf', d:'01/01/2026'},
+      {ar:'Belastingdienst — خصم عام 2026', en:'Belastingdienst — general tax credit 2026', u:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026', d:'2026'},
+      {ar:'Belastingdienst — خصم العمل 2026', en:'Belastingdienst — employment tax credit 2026', u:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026', d:'2026'}
+    ]
+  };
+  function nlCalc(gross){
+    gross = Math.max(0, Number(gross) || 0);
+    function tax(r){
+      var t = 0;
+      t += Math.min(r, 38883) * 0.3575;
+      if(r > 38883) t += (Math.min(r, 78426) - 38883) * 0.3756;
+      if(r > 78426) t += (r - 78426) * 0.4950;
+      return t;
+    }
+    function ahk(r){
+      if(r <= 29736) return 3115;
+      if(r <= 78426) return 3115 - 0.06398 * (r - 29736);
+      return 0;
+    }
+    function ak(r){
+      if(r <= 11965) return 0.08324 * r;
+      if(r <= 25845) return 996 + 0.31009 * (r - 11965);
+      if(r <= 45592) return 5300 + 0.01950 * (r - 25845);
+      if(r <= 132920) return 5685 - 0.06510 * (r - 45592);
+      return 0;
+    }
+    var grossTax = tax(gross);
+    var credits = Math.min(grossTax, ahk(gross) + ak(gross));
+    var withheld = Math.max(0, grossTax - credits);
+    var net = gross - withheld;
+    return {gross:gross, contrib:0, exempt:0, taxable:gross, lorda:grossTax, det:credits, irpef:withheld, net:net, month:net / NL.months};
+  }
   function irpefLorda(R){
     var tax = 0, prev = 0;
     for(var i = 0; i < IT.brackets.length; i++){
@@ -91,8 +139,36 @@
       + row(e ? 'Net a year' : 'الصافي في السنة', money(g.net), true)
       + row(e ? 'Net a month (13 payments)' : 'الصافي في الشهر (13 مرتب)', money(g.month), true);
   }
+  function nlResultHtml(g){
+    var e = en();
+    return row(e ? 'Gross a year' : 'الراتب الإجمالي في السنة', money(g.gross))
+      + row(e ? 'Tax and national insurance' : 'الضريبة والتأمينات الاجتماعية', money(g.lorda))
+      + row(e ? 'Credits (general + employment)' : 'الخصومات (العام + العمل)', '− ' + money(g.det))
+      + row(e ? 'Withheld (loonheffing)' : 'المستقطع من الراتب', '− ' + money(g.irpef))
+      + row(e ? 'Net a year' : 'الصافي في السنة', money(g.net), true)
+      + row(e ? 'Net a month (12 payments)' : 'الصافي في الشهر (12 مرتب)', money(g.month), true);
+  }
+  function nlHtml(){
+    var e = en();
+    return '<div class="card guide-sec" style="margin-top:12px" id="gmSalaryCardNL">'
+      + '<h3>' + (e ? 'Net salary calculator — Netherlands, 2026' : 'حاسبة صافي الراتب — هولندا 2026') + '</h3>'
+      + '<p class="muted small" style="margin:6px 0 10px">'
+      + (e ? 'Write the gross yearly salary in euro. The result is what the 2026 payroll rules produce for someone under the AOW age: the two-rate tax with national insurance, the general tax credit and the employment tax credit. Pension premium, the 8% holiday allowance, health insurance and the AOW-age tables are not included.'
+           : 'اكتب الراتب الإجمالي في السنة باليورو. النتيجة حسب قواعد 2026 لحد لسه تحت سن AOW: ضريبة بشرائح مع التأمينات، والخصم العام، وخصم العمل. مش محسوب: اشتراك المعاش، وبدل الإجازة 8%، والتأمين الصحي، وجداول سن AOW.')
+      + '</p>'
+      + '<label class="field"><span>' + (e ? 'Gross a year (euro)' : 'الإجمالي في السنة (يورو)') + '</span>'
+      + '<input id="gmSalaryGrossNL" type="number" inputmode="numeric" min="0" step="500" value="40000" data-no-i18n></label>'
+      + '<div id="gmSalaryOutNL">' + nlResultHtml(nlCalc(40000)) + '</div>'
+      + '<p class="muted small" style="margin:10px 0 0">'
+      + (e ? 'Sources, with the year each figure is valid for:' : 'المصادر، ومعاها السنة اللي الرقم ساري فيها:')
+      + '</p><ul class="small" style="margin:4px 0 0;padding-inline-start:18px">'
+      + NL.sources.map(function(s){ return '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(e ? s.en : s.ar) + '</a> <span class="muted">(' + esc(s.d) + ')</span></li>'; }).join('')
+      + '</ul></div>';
+  }
   function html(country){
-    var key = country === 'إيطاليا' || String(country || '').toLowerCase() === 'italy';
+    var c = String(country || '').trim().toLowerCase();
+    if(c === 'هولندا' || c === 'netherlands' || c === 'the netherlands' || c === 'holland') return nlHtml();
+    var key = country === 'إيطاليا' || c === 'italy';
     if(!key) return '';
     var e = en();
     var demo = calc(30000);
@@ -113,9 +189,14 @@
   }
   document.addEventListener('input', function(ev){
     var el = ev.target;
-    if(!el || el.id !== 'gmSalaryGross') return;
-    var out = document.getElementById('gmSalaryOut');
-    if(out) out.innerHTML = resultHtml(calc(el.value));
+    if(!el) return;
+    if(el.id === 'gmSalaryGross'){
+      var out = document.getElementById('gmSalaryOut');
+      if(out) out.innerHTML = resultHtml(calc(el.value));
+    } else if(el.id === 'gmSalaryGrossNL'){
+      var out2 = document.getElementById('gmSalaryOutNL');
+      if(out2) out2.innerHTML = nlResultHtml(nlCalc(el.value));
+    }
   });
   window.GM_SALARY = {html: html, calc: calc, rules: IT};
 })();
