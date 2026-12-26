@@ -71,6 +71,10 @@
       + (e ? 'Write the gross yearly salary in euro. This is the monthly withholding for an ordinary contract, single with no children, one payer, mainland. The regional scale applies in the annual return, not in the monthly withholding, so the region does not change this figure.'
            : 'اكتب الراتب الإجمالي في السنة باليورو. دي نسبة الاستقطاع الشهرية لعقد عادي، أعزب بدون أطفال، من مصدر واحد، وبر الصين. شرائح الإقليم بتتطبق في الإقرار السنوي مش في الاستقطاع الشهري، فالإقليم مش بيغير الرقم ده.')
       + '</p>'
+      + '<p class="muted small" style="margin:0 0 10px">'
+      + (e ? 'What was checked: the scale reproduces AEAT&rsquo;s own printed figure of 5,365.50 on a base of 24,000 exactly, and every other step follows their published algorithm in the order they publish it. Their document&rsquo;s only worked example stops at the quota, so the last step is checked against the algorithm rather than against a finished case.'
+           : 'اللي اتأكدنا منه: شرائح الاستقطاع بتطلع نفس الرقم المنشور عند AEAT وهو 5,365.50 على أساس 24,000 بالظبط، وكل خطوة تانية ماشية على الخوارزمية المنشورة عندهم وبنفس ترتيبها. المثال الوحيد في وثيقتهم بيقف عند القسط، فالخطوة الأخيرة متأكدة من الخوارزمية مش من مثال كامل.')
+      + '</p>'
       + '<label class="field"><span>' + (e ? 'Gross a year (euro)' : 'الإجمالي في السنة (يورو)') + '</span>'
       + '<input id="gmSalaryGrossES" type="number" inputmode="numeric" min="0" step="500" value="30000" data-no-i18n></label>'
       + '<div id="gmSalaryOutES">' + result(calc(30000)) + '</div>'
