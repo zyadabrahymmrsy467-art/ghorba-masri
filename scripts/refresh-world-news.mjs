@@ -9,7 +9,7 @@
      Arabic text at all. No invented text, ever.
    - Summaries are cached by headline hash, so the same headline is never paid for twice.
    The kill switch is world-news-sources.json: set "enabled": false on a source. No code change needed.
-   Run: GEMINI_KEY_FILE=/path/to/key node scripts/refresh-world-news.mjs [--only=it-ansa,de-tagesschau] */
+   Run: GEMINI_KEY_FILE=/path/to/key node scripts/refresh-world-news.mjs [--only=de-verbraucher] [--headlines-only] */
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 
@@ -22,6 +22,7 @@ const MAX_MODEL_REQUESTS = 20; // hard per-run cap, including retries and fallba
 const CACHE_DAYS = 45;
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const QUOTA_BILLING_RATE_LIMIT = /\b(?:402|403|429)\b|resource[\s_-]*exhausted|\bquota\b|rate[\s_-]*limit|\bbilling\b|payment required/i;
+const HEADLINES_ONLY = process.argv.includes('--headlines-only');
 let modelRequests = 0;
 function modelRequestCapError(){
   const error = new Error('Gemini per-run request cap reached (' + MAX_MODEL_REQUESTS + '); refusing further requests');
@@ -33,7 +34,7 @@ function isQuotaBillingRateLimitError(error){
 }
 
 const iso = new Date().toISOString();
-const KEY = process.env.GEMINI_KEY_FILE ? (await fs.readFile(process.env.GEMINI_KEY_FILE, 'utf8')).trim() : '';
+const KEY = !HEADLINES_ONLY && process.env.GEMINI_KEY_FILE ? (await fs.readFile(process.env.GEMINI_KEY_FILE, 'utf8')).trim() : '';
 
 const decode = s => String(s == null ? '' : s)
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -242,7 +243,7 @@ for(const country of Object.keys(byCountry)){
   for(const sid of Object.keys(bySrc)){
     const src = bySrc[sid][0].src;
     const fresh = bySrc[sid].filter(x => !cache.items[hash(x.title)]);
-    if(fresh.length){
+    if(!HEADLINES_ONLY && fresh.length){
       try {
         const s = await summarise(src, fresh);
         fresh.forEach((x, i) => { cache.items[hash(x.title)] = { s: cleanSummary(s[i] || ''), at: Date.now() }; });
@@ -255,7 +256,7 @@ for(const country of Object.keys(byCountry)){
       }
     }
     for(const x of bySrc[sid]){
-      out.push({ t: x.title, l: src.lang, u: x.link, s: src.name, a: cleanSummary((cache.items[hash(x.title)] || {}).s || '') });
+      out.push({ t: x.title, l: src.lang, u: x.link, s: src.name, a: HEADLINES_ONLY ? '' : cleanSummary((cache.items[hash(x.title)] || {}).s || '') });
     }
   }
   if(out.length) countries[country] = { items: out };
@@ -263,8 +264,12 @@ for(const country of Object.keys(byCountry)){
 
 const data = {
   generated_at: iso,
-  notice_ar: 'العناوين والتقارير ملك الناشرين المذكورين على كل بطاقة. إحنا بنلخص في كلامنا وبنحط لينك للمقال الأصلي، ومش بنعيد نشر نصهم.',
-  notice_en: 'The headlines and reports belong to the publishers named on each card. We summarise in our own words and link to the original article; we do not republish their text.',
+  notice_ar: HEADLINES_ONLY
+    ? 'العناوين الأصلية وروابط مصادرها فقط في هذا التحديث، من غير ملخص عربي.'
+    : 'العناوين والتقارير ملك الناشرين المذكورين على كل بطاقة. إحنا بنلخص في كلامنا وبنحط لينك للمقال الأصلي، ومش بنعيد نشر نصهم.',
+  notice_en: HEADLINES_ONLY
+    ? 'Original headlines and source links only in this update, without Arabic summaries.'
+    : 'The headlines and reports belong to the publishers named on each card. We summarise in our own words and link to the original article; we do not republish their text.',
   unavailable_ar: 'لسه مفيش عندنا مصدر أخبار موثوق لهذه الدولة. مش بنعرض headlines من غير مصدر يسمح بده.',
   unavailable_en: 'We do not have a trusted news source for this country yet. We do not show headlines from a publisher that has not allowed it.',
   countries
@@ -273,8 +278,8 @@ const data = {
 /* a scoped test run (--only=) must never overwrite the file the site serves: it writes a preview instead */
 const OUT = only.length ? 'live/world-news.preview.json' : 'live/world-news.json';
 await fs.writeFile(OUT, JSON.stringify(data), 'utf8');
-await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
+if(!HEADLINES_ONLY) await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
-console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
+console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', HEADLINES_ONLY ? 'headline-only mode,' : 'translated mode,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
 for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ' of ' + r.fetched + ' fetched') : ('FAILED ' + r.error));
 for(const c of Object.keys(dupDropped)) console.log('  dupes dropped', c, dupDropped[c]);
