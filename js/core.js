@@ -1013,7 +1013,7 @@ function jobsSourcesNote(f){
   if(bad.length) h += '<p class="muted small">تعذّر آخر تحديث من: ' + bad.map(x => escapeHtml(x.source_name + ' (' + x.country + ')')).slice(0, 6).join('، ') + '. تظهر آخر نسخة محفوظة.</p>';
   if(SL.impFailed) h += '<p class="muted small">تعذّر تحميل الوظائف المستوردة الآن.</p>';
   if(f.country && f.country !== 'عن بعد' && !okSrc.some(x => x.country === f.country))
-    h += '<p class="muted small">لا يوجد مصدر وظائف مستورد لـ ' + escapeHtml(f.country) + ' حتى الآن. الإعلانات هنا ينشرها المستخدمون فقط.</p>';
+    h += '<p class="muted small">لا يوجد مصدر وظائف مستورد شغّال لـ ' + escapeHtml(f.country) + ' حتى الآن.</p>';
   return h;
 }
 function quickChips(kind, f){
@@ -1129,6 +1129,7 @@ function renderJobs(){
     </form>
     ${window.renderJobAlertsCard ? renderJobAlertsCard() : ''}
     ${jaBanner}
+    ${(window.GM_LOCALSRC && f.country) ? GM_LOCALSRC.html(f.country) : ''}
     <div class="section-header"><h2>النتائج (${list.length})</h2></div>
     ${shared ? jobsSourcesNote(f) : ''}
     ${list.length ? list.slice(0, state.jobLimit || 40).map(jobCardBrief).join('') + (list.length > (state.jobLimit || 40) ? '<button type="button" class="btn btn-ghost" data-action="moreJobs" style="width:100%;margin-top:8px">عرض المزيد (' + (list.length - (state.jobLimit || 40)) + ')</button>' : '') : (shared ? '<div class="empty">' + ((f.q || f.country || f.city || f.field || f.type || f.origin) ? 'لا توجد وظائف مطابقة للفلاتر.' : 'لا توجد إعلانات وظائف بعد. كن أول من ينشر.') + '</div>' : '<div class="empty">لا توجد وظائف مطابقة للفلاتر.</div>')}
