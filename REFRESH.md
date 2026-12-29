@@ -46,6 +46,7 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/remote.json`: `generated_at` is minutes old, all 15 countries present with items;
    - `live/jobs.json`: `generated_at` is minutes old, `items` > 100, and the country list includes
      مصر، السعودية، الإمارات، ألمانيا، فرنسا، إيطاليا، بلجيكا، الولايات المتحدة، أستراليا and عن بعد;
+     EURES must not appear in `sources` or as an item's source; Spain, the Netherlands, and Greece have no local source until a separately reviewed source is approved;
    - `live/news.json`: `generated_at` minutes old, `items` > 20;
    - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
      (see the housing rule below);
@@ -63,6 +64,12 @@ after the push. The token can push code and `live/` files, but it cannot push `.
 
 A data refresh does not need a build bump. `window.GM_BUILD` and the `sw.js` cache name are bumped only
 when `index.html`, `sw.js` or another app file changes, so devices pick up the new app code.
+
+## Job-source terms gate
+
+Add a job source only after its own terms have been read and recorded here. Finding a public endpoint, or finding a page that works without a key, is not permission to fetch, retain, or republish its listings. Record the exact source, permitted use, required attribution, and relevant conditions before adding code. Do not replace a rejected source with another unreviewed keyless endpoint.
+
+EURES is not used. Its vacancy disclaimer says job-vacancy data may not be extracted by automated or manual means for further processing or republication; API-style extraction is reserved for EURES partner organisations recognised by a National Coordination Office. Ghorba's status as such a partner has not been established. The general ELA legal notice permits reuse with attribution but makes that subject to additional conditions on individual content, so it does not override the specific portal restriction. Sources checked: [EURES portal and vacancy disclaimer](https://europa.eu/eures/portal/jv-se/home?lang=en) and [EURES legal notice](https://eures.europa.eu/eures-legal-notice_en). Keep the EURES fetcher, cards, and source-status entries removed unless EURES provides terms that permit this use and the required partner eligibility is verified.
 
 ## Sources
 

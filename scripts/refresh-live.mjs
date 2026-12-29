@@ -234,9 +234,6 @@ async function jobs(){
   const jo = await jooble(await joobleKeys());
   out.push(...jo.out);
   sources.push(...jo.sources);
-  const eu = await eures();
-  out.push(...eu.out);
-  sources.push(...eu.sources);
   const seen = {}, uniq = [];
   for(const j of out){ if(seen[j.url]) continue; seen[j.url] = 1; uniq.push(j); }
   uniq.sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at));
@@ -279,55 +276,6 @@ async function preserveRecentUnavailableJooble(data){
   return { data, expired: [...expiredByCountry.values()].reduce((sum, n) => sum + n, 0) };
 }
 
-
-/* ---------- EURES ---------- */
-/* EURES, the EU employment-service portal, publishes member-state vacancies through a public API that needs
-   no key and no account. Its legal notice authorises re-use provided the European Labour Authority is
-   acknowledged as the source, which is why source_name names both. Only the countries whose Jooble key is
-   missing are taken from here, and every item is kept only when the listing's own country field matches. */
-const EURES_COUNTRIES = { es: 'إسبانيا', nl: 'هولندا', el: 'اليونان' };
-const EURES_SOURCE_NAME = 'EURES (European Labour Authority)';
-async function eures(){
-  const out = [], sources = [];
-  for(const cc of Object.keys(EURES_COUNTRIES)){
-    const code = cc.toUpperCase();
-    try {
-      const r = await fetch('https://europa.eu/eures/api/jv-searchengine/public/jv-search/search', {
-        method: 'POST',
-        headers: Object.assign({ 'Content-Type': 'application/json', 'Accept': 'application/json' }, UA),
-        body: JSON.stringify({
-          resultsPerPage: 30, page: 1, sortSearch: 'MOST_RECENT', keywordsLanguage: 'en',
-          locationCodes: [code], occupationCodes: [], requiredExperienceCodes: [], positionScheduleCodes: [],
-          educationAndQualificationLevelCodes: [], sectorCodes: [], contractTypeCodes: [], workingLanguageCodes: [],
-          requiredLanguages: [], euresFlagCodes: [], otherBenefitsCodes: [], requiredSkillsCodes: [],
-          minNumberPost: null, sessionId: '', requestLanguage: 'en'
-        })
-      });
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json();
-      const items = (j.jvs || []).filter(x => x && x.locationMap && x.locationMap[code]).slice(0, 30).map(x => {
-        const t = Number(x.creationDate);
-        return {
-          id: 'eu-' + cc + '-' + x.id,
-          source_name: EURES_SOURCE_NAME,
-          country: EURES_COUNTRIES[cc],
-          city: '',
-          title: decode(String(x.title || '')).replace(/\s+/g, ' ').trim(),
-          company: decode(String((x.employer && x.employer.name) || '')),
-          job_type: (x.positionScheduleCodes || []).join(', '),
-          salary: '',
-          remote: /remote|عن بعد/i.test(String(x.title || '')),
-          url: 'https://europa.eu/eures/portal/jv-se/job/' + encodeURIComponent(x.id),
-          posted_at: Number.isFinite(t) ? new Date(t).toISOString() : iso,
-          fetched_at: iso
-        };
-      }).filter(x => x.title && x.url);
-      out.push(...items);
-      sources.push({ name: 'EURES ' + code, ok: true, count: items.length, total: j.numberRecords });
-    } catch(e){ sources.push({ name: 'EURES ' + code, ok: false, error: String(e.message || e) }); }
-  }
-  return { out, sources };
-}
 
 /* ---------- news ---------- */
 const FEEDS = [
