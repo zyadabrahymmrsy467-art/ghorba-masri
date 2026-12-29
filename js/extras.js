@@ -749,7 +749,11 @@ function slMap(x){
 /* مصادر اتشالت 2026-12-22 لأن شروطها بتمنع نشر إعلاناتها عندنا (Arbeitnow و Remotive).
    الصفوف القديمة لسه في الجدول لحد ما تتمسح بمفتاح service_role، فبنستبعدها هنا كمان
    عشان ما تظهرش لأي مستخدم في الوقت ده. */
-const SL_BLOCKED = {Arbeitnow:1, Remotive:1};
+const SL_BLOCKED = {Arbeitnow:1, Remotive:1,
+  /* EURES removed 2026-12-29: the portal's terms prohibit automated extraction for republication and
+     limit API use to partner organisations recognised by an NCO. Kept in the block list so any rows still
+     in the shared table or the snapshot never reach a user; restore only if that ever changes. */
+  'EURES (European Labour Authority)':1, EURES:1};
 function slSrcOk(x){ return !!x && !SL_BLOCKED[String(x.source_name || '')]; }
 window.slSrcOk = slSrcOk;
 function slMapImp(x){
@@ -1336,7 +1340,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '180';
+if(!window.GM_BUILD) window.GM_BUILD = '181';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }

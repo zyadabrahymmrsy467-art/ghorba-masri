@@ -4,6 +4,10 @@
    named, and the remote block below is described for what it is. Nothing here fetches jobs. */
 (function(){
   var D = null, loading = false;
+  /* EURES is switched off in the app: its portal terms do not allow us to republish its vacancies, so no
+     EURES row is treated as a working local source and no country is credited to it. The code is kept so it
+     is one flag away if that ever changes. */
+  var EURES_ON = false;
   /* Jooble and EURES do not always use the same country code: Greece is GR for Jooble and EL for EURES. */
   var CODES = {'مصر':{j:'EG'},'السعودية':{j:'SA'},'الإمارات':{j:'AE'},'ألمانيا':{j:'DE'},'فرنسا':{j:'FR'},
     'إيطاليا':{j:'IT'},'بلجيكا':{j:'BE'},'الولايات المتحدة':{j:'US'},'أستراليا':{j:'AU'},'الكويت':{j:'KW'},
@@ -36,8 +40,7 @@
     if(!country || !CODES[country]) return '';
     if(!D){ load(); return ''; }
     /* A working source of any kind means no notice: EURES covers the countries without a Jooble key. */
-    var eu = sourceFor(country, 'EURES');
-    if(eu && eu.ok && eu.count > 0) return '';
+    if(EURES_ON){ var eu = sourceFor(country, 'EURES'); if(eu && eu.ok && eu.count > 0) return ''; }
     var s = sourceFor(country, 'Jooble');
     if(!s || s.ok !== false) return '';
     var n = localCount(country);
@@ -58,13 +61,13 @@
      "no working imported source" line must not be printed for it. */
   function ok(country){
     if(!D) { load(); return false; }
-    var eu = sourceFor(country, 'EURES');
-    if(eu && eu.ok && eu.count > 0) return true;
+    if(EURES_ON){ var eu = sourceFor(country, 'EURES'); if(eu && eu.ok && eu.count > 0) return true; }
     var jo = sourceFor(country, 'Jooble');
     return !!(jo && jo.ok && jo.count > 0);
   }
   /* The countries EURES is currently delivering, so the sources line can name it like the others. */
   function euresCountries(){
+    if(!EURES_ON) return [];
     if(!D || !Array.isArray(D.sources)) return [];
     var out = [];
     for(var c in CODES){ var e = sourceFor(c, 'EURES'); if(e && e.ok && e.count > 0) out.push(c); }
