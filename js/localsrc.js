@@ -4,9 +4,10 @@
    named, and the remote block below is described for what it is. Nothing here fetches jobs. */
 (function(){
   var D = null, loading = false;
-  var CODES = {'مصر':'EG','السعودية':'SA','الإمارات':'AE','ألمانيا':'DE','فرنسا':'FR','إيطاليا':'IT',
-    'بلجيكا':'BE','الولايات المتحدة':'US','أستراليا':'AU','الكويت':'KW','قطر':'QA','بريطانيا':'UK',
-    'إسبانيا':'ES','هولندا':'NL','اليونان':'GR'};
+  /* Jooble and EURES do not always use the same country code: Greece is GR for Jooble and EL for EURES. */
+  var CODES = {'مصر':{j:'EG'},'السعودية':{j:'SA'},'الإمارات':{j:'AE'},'ألمانيا':{j:'DE'},'فرنسا':{j:'FR'},
+    'إيطاليا':{j:'IT'},'بلجيكا':{j:'BE'},'الولايات المتحدة':{j:'US'},'أستراليا':{j:'AU'},'الكويت':{j:'KW'},
+    'قطر':{j:'QA'},'بريطانيا':{j:'UK'},'إسبانيا':{j:'ES',e:'ES'},'هولندا':{j:'NL',e:'NL'},'اليونان':{j:'GR',e:'EL'}};
   function L(ar, en){ return (typeof T2 === 'function') ? T2(ar, en) : ((document.documentElement.lang === 'en') ? en : ar); }
   function esc(s){ return (typeof escapeHtml === 'function') ? escapeHtml(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function load(){
@@ -17,10 +18,11 @@
       .then(function(j){ D = j; loading = false; try { if(state && state.view === 'jobs') render(); } catch(e){} })
       .catch(function(){ loading = false; });
   }
-  function sourceFor(country){
-    var code = CODES[country];
+  function sourceFor(country, kind){
+    var entry = CODES[country];
+    var code = entry && entry[kind === 'EURES' ? 'e' : 'j'];
     if(!code || !D || !Array.isArray(D.sources)) return null;
-    var want = 'Jooble ' + code;
+    var want = kind + ' ' + code;
     for(var i = 0; i < D.sources.length; i++){ if(D.sources[i] && D.sources[i].name === want) return D.sources[i]; }
     return null;
   }
@@ -33,7 +35,10 @@
   function html(country){
     if(!country || !CODES[country]) return '';
     if(!D){ load(); return ''; }
-    var s = sourceFor(country);
+    /* A working source of any kind means no notice: EURES covers the countries without a Jooble key. */
+    var eu = sourceFor(country, 'EURES');
+    if(eu && eu.ok && eu.count > 0) return '';
+    var s = sourceFor(country, 'Jooble');
     if(!s || s.ok !== false) return '';
     var n = localCount(country);
     var msg;
