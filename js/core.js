@@ -1006,13 +1006,15 @@ function jobsSourcesNote(f){
   let h = '';
   if(okSrc.length){
     const grp = {}; okSrc.forEach(x => { (grp[x.source_name] = grp[x.source_name] || []); if(grp[x.source_name].indexOf(x.country) === -1) grp[x.source_name].push(x.country); });
+    const euC = (window.GM_LOCALSRC && GM_LOCALSRC.euresCountries) ? GM_LOCALSRC.euresCountries() : [];
+    if(euC.length) grp['EURES'] = euC;
     const names = Object.keys(grp).map(n => n + ' (' + (grp[n].length > 3 ? grp[n].length + ' دولة' : grp[n].join('، ')) + ')');
     const last = Math.max(Math.max.apply(null, okSrc.map(x => Date.parse(x.last_ok) || 0)), SL.liveJobsAt || 0);
     h += '<p class="muted small">وظائف مستوردة من مصادر خارجية: ' + names.map(escapeHtml).join('، ') + '. كل إعلان مستورد عليه اسم مصدره ورابط الإعلان الأصلي، والتقديم يتم على موقع المصدر. آخر تحديث ' + escapeHtml(timeAgo(last)) + '.' + (grp['Adzuna'] ? ' وظائف Adzuna من <a href="https://www.adzuna.com" target="_blank" rel="noopener noreferrer">Adzuna</a>.' : '') + '</p>';
   }
   if(bad.length) h += '<p class="muted small">تعذّر آخر تحديث من: ' + bad.map(x => escapeHtml(x.source_name + ' (' + x.country + ')')).slice(0, 6).join('، ') + '. تظهر آخر نسخة محفوظة.</p>';
   if(SL.impFailed) h += '<p class="muted small">تعذّر تحميل الوظائف المستوردة الآن.</p>';
-  if(f.country && f.country !== 'عن بعد' && !okSrc.some(x => x.country === f.country))
+  if(f.country && f.country !== 'عن بعد' && !okSrc.some(x => x.country === f.country) && !(window.GM_LOCALSRC && GM_LOCALSRC.ok(f.country)))
     h += '<p class="muted small">لا يوجد مصدر وظائف مستورد شغّال لـ ' + escapeHtml(f.country) + ' حتى الآن.</p>';
   return h;
 }

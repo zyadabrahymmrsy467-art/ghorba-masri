@@ -54,5 +54,21 @@
     }
     return '<div class="demo-banner" style="border-color:#f59e0b;margin-bottom:10px">' + msg + '</div>';
   }
-  window.GM_LOCALSRC = {html: html, load: load, data: function(){ return D; }};
+  /* True when some source is actually delivering local jobs for this country, so the jobs screen's
+     "no working imported source" line must not be printed for it. */
+  function ok(country){
+    if(!D) { load(); return false; }
+    var eu = sourceFor(country, 'EURES');
+    if(eu && eu.ok && eu.count > 0) return true;
+    var jo = sourceFor(country, 'Jooble');
+    return !!(jo && jo.ok && jo.count > 0);
+  }
+  /* The countries EURES is currently delivering, so the sources line can name it like the others. */
+  function euresCountries(){
+    if(!D || !Array.isArray(D.sources)) return [];
+    var out = [];
+    for(var c in CODES){ var e = sourceFor(c, 'EURES'); if(e && e.ok && e.count > 0) out.push(c); }
+    return out;
+  }
+  window.GM_LOCALSRC = {html: html, load: load, ok: ok, euresCountries: euresCountries, data: function(){ return D; }};
 })();
