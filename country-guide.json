@@ -83,7 +83,8 @@
      ],
      "watch_ar": [
       "قايمة الورق بتتحدث، والقايمة النهائية هي اللي على صفحة السفارة الألمانية في القاهرة.",
-      "أي بيانات غلط أو مستندات مزورة معناها رفض، وممكن تتسجل في قاعدة بيانات شنغن."
+      "أي بيانات غلط أو مستندات مزورة معناها رفض، وممكن تتسجل في قاعدة بيانات شنغن.",
+      "مبلغ ١٠٩١ يورو هو مبلغ ٢٠٢٦ لكارت الفرص. إعلان وزارة الداخلية الرسمي لسنة ٢٠٢٧ (BAnz AT 31.08.2026 B1) ثبّت الاحتياج الشهري للطالب على ٩٩٢ يورو زي ٢٠٢٦، ومذكرش مبلغ كارت الفرص، فمفيش رقم ٢٠٢٧ منشور للمبلغ ده. وفيه مشروع قانون لتعديل BAföG (مجلس الوزراء وافق عليه ١٢ أغسطس ٢٠٢٦) بيدخل التنفيذ على مراحل، ١ أبريل ٢٠٢٧ و١ أغسطس ٢٠٢٧؛ لو البرلمان وافق عليه، الأساس اللي بيتحسب منه المبلغ هيتغير. المشروع ده لسه مش قانون."
      ],
      "sources": [
       {
@@ -105,6 +106,18 @@
        "name_ar": "السفارة الألمانية في القاهرة — المستندات المطلوبة (بالعربي)",
        "url": "https://kairo.diplo.de/eg-ar/service/05-visaeinreise/1587302-1587302",
        "name_en": "German embassy in Cairo - required documents (in Arabic)"
+      },
+      {
+       "name_ar": "وزارة البحث والتكنولوجيا والفضاء الألمانية — مشروع تعديل BAföG (١٢ أغسطس ٢٠٢٦)",
+       "url": "https://www.bmftr.bund.de/SharedDocs/Pressemitteilungen/DE/2026/08/120826-BAfoeG.html",
+       "date": "2026-08-12",
+       "name_en": "German Federal Ministry for Research, Technology and Space - the draft BAföG amendment (12 August 2026)"
+      },
+      {
+       "name_ar": "الجريدة الاتحادية — إعلان وزارة الداخلية عن مبلغ المعيشة لسنة ٢٠٢٧ (BAnz AT 31.08.2026 B1)",
+       "url": "https://www.bundesanzeiger.de/pub/publication/rcu95YOitFNtByLRPOj/content/rcu95YOitFNtByLRPOj/BAnz%20AT%2031.08.2026%20B1.pdf?inline=",
+       "date": "2026-08-31",
+       "name_en": "Bundesanzeiger - Interior Ministry announcement of the 2027 minimum amount (BAnz AT 31.08.2026 B1)"
       }
      ],
      "lead_en": "If you are going to work you need a national visa (for a stay longer than 90 days) from the German embassy in your country, not a Schengen visa.",
@@ -119,7 +132,8 @@
      ],
      "watch_en": [
       "The document list changes, and the final list is the one on the German embassy in Cairo's page.",
-      "Any wrong detail or forged document means refusal, and can be recorded in the Schengen database."
+      "Any wrong detail or forged document means refusal, and can be recorded in the Schengen database.",
+      "The 1,091 euros is the 2026 Opportunity Card figure. The Interior Ministry's official 2027 announcement (BAnz AT 31.08.2026 B1) kept the monthly student need at 992 euros, the same as 2026, and does not state an Opportunity Card amount, so no 2027 figure has been published for it. A draft law amending the BAföG (approved by the cabinet on 12 August 2026) would come into force in stages, on 1 April 2027 and 1 August 2027; if parliament passes it, the rate this amount is calculated from will change. That draft is not law."
      ]
     },
     {
