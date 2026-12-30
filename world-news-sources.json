@@ -987,15 +987,6 @@
       "lang": "it",
       "enabled": false,
       "_disabled_reason": "crime and local incident feed: fails the \"would an Egyptian act differently\" test"
-    },
-    {
-      "id": "be-hln-geld",
-      "country": "بلجيكا",
-      "name": "HLN",
-      "url": "https://www.hln.be/geld/rss.xml",
-      "lang": "nl",
-      "enabled": false,
-      "_disabled_reason": "404 on 25 Dec 2026"
     }
   ]
 }
