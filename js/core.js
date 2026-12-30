@@ -2425,6 +2425,7 @@ function gsSignature(){
   return [data.jobs.length, data.housing.length, data.posts.length, data.news.length, data.world.length,
     shared('jobs'), shared('housing'),
     SVC.data ? ((SVC.data.countries || []).length) : 0,
+    (window.SVC && SVC.en) ? 1 : 0,
     CG.data ? ((CG.data.countries || []).length) : 0,
     TIPS.data ? ((TIPS.data.sections || []).length) : 0,
     LNG.data ? 1 : 0,
@@ -2447,11 +2448,13 @@ function gsBuild(){
         const body = [svcTxt(s.what_ar), svcTxt(s.who_ar), svcTxt(s.authority_ar)]
           .concat(svcArr(s.stages_ar), svcArr(s.steps_ar), svcArr(s.documents_ar), [svcTxt(s.fees_ar), svcTxt(s.timing_ar)])
           .filter(Boolean).join(' ');
-        const titleEn = svcTxt(s.title_en);
-        const bodyEn = [svcTxt(s.what_en), svcTxt(s.who_en), svcTxt(s.authority_en)]
-          .concat(svcArr(s.stages_en), svcArr(s.steps_en), svcArr(s.documents_en), [svcTxt(s.fees_en), svcTxt(s.timing_en)])
-          .filter(Boolean).join(' ');
-        const cnEn = svcTxt(c.name_en);
+        /* النص الإنجليزي الحقيقي بييجي من guides-en.json (نفس اللي الصفحة بتعرضه)، مش ترجمة وقت البحث */
+        const enRec = (SVC.en && SVC.en[svcTxt(s.id)]) || null;
+        const titleEn = enRec ? svcTxt(enRec.title) : '';
+        const bodyEn = enRec ? [svcTxt(enRec.what), svcTxt(enRec.who), svcTxt(enRec.authority)]
+          .concat(svcArr(enRec.stages), svcArr(enRec.steps), svcArr(enRec.documents), [svcTxt(enRec.fees), svcTxt(enRec.timing)])
+          .filter(Boolean).join(' ') : '';
+        const cnEn = svcTxt(c.name_en) || (typeof window.GM_tr === 'function' ? String(window.GM_tr(cn) || '') : '');
         add('svc', svcTxt(s.id) || title, cn ? cn + ' — ' + title : title, body, cn, '', {v:'svc', c:svcTxt(c.code), id:svcTxt(s.id)},
           {t: titleEn ? (cnEn ? cnEn + ' — ' + titleEn : titleEn) : '', x: bodyEn});
       });
@@ -2711,7 +2714,7 @@ function advRow(x, toks){
   const enMode = (typeof gmEn === 'function') && gmEn();
   const title = (enMode && x.title_en) ? x.title_en : x.title;
   const text = (enMode && x.text_en) ? x.text_en : x.text;
-  const meta = [x.country, x.city].filter(Boolean).join(' · ');
+  const meta = [(enMode && x.country) ? (gsTr(x.country) || x.country) : x.country, x.city].filter(Boolean).join(' · ');
   const inner = '<button type="button" class="gs-row" data-action="gsOpen"' + gsAttrs(x.act) + '>'
     + '<span class="gs-badge">' + escapeHtml(gsTypeName(x.type)) + '</span>'
     + '<span class="gs-t" dir="auto">' + escapeHtml(String(title || '').slice(0, 150)) + '</span>'
