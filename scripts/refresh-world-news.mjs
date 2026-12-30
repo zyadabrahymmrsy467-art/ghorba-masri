@@ -54,9 +54,12 @@ function parseFeed(xml){
     let link = grab(/<link[^>]*>([\s\S]*?)<\/link>/i);
     if(!link){ const m = b.match(/<link[^>]*href="([^"]+)"/i); if(m) link = decode(m[1]); }
     const cats = [...b.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)].map(m => decode(m[1]));
+    const published = b.match(/<(pubDate|dc:date|published|date)\b[^>]*>([\s\S]*?)<\/\1\s*>/i);
+    const publicationMs = published ? Date.parse(decode(published[2])) : NaN;
+    const publicationDate = Number.isFinite(publicationMs) ? new Date(publicationMs).toISOString() : null;
     const desc = grab(/<description[^>]*>([\s\S]*?)<\/description>/i) || grab(/<summary[^>]*>([\s\S]*?)<\/summary>/i);
     if(!title || !/^https:\/\//i.test(link)) continue;
-    out.push({ title, link, cats, desc: desc.replace(/<[^>]+>/g, ' ').slice(0, 400) });
+    out.push({ title, link, cats, desc: desc.replace(/<[^>]+>/g, ' ').slice(0, 400), published_at: publicationDate });
   }
   return out;
 }
@@ -256,7 +259,7 @@ for(const country of Object.keys(byCountry)){
       }
     }
     for(const x of bySrc[sid]){
-      out.push({ t: x.title, l: src.lang, u: x.link, s: src.name, a: HEADLINES_ONLY ? '' : cleanSummary((cache.items[hash(x.title)] || {}).s || '') });
+      out.push({ t: x.title, l: src.lang, u: x.link, s: src.name, a: HEADLINES_ONLY ? '' : cleanSummary((cache.items[hash(x.title)] || {}).s || ''), d: x.published_at });
     }
   }
   if(out.length) countries[country] = { items: out };

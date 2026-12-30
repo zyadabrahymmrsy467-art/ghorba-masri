@@ -786,10 +786,10 @@
       "rank": 2
     },
     {
-      "id": "be-hln",
+      "id": "be-bosa-news",
       "country": "بلجيكا",
-      "name": "HLN",
-      "url": "https://www.hln.be/binnenland/rss.xml",
+      "name": "BOSA",
+      "url": "https://bosa.belgium.be/nl/content-feed/news/rss.xml",
       "lang": "nl",
       "enabled": true,
       "rank": 1

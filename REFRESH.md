@@ -56,7 +56,7 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - Unavailable local Jooble countries may keep their previous Jooble items only while their original `fetched_at` is no more than seven days old. Preserve that timestamp as-is; remove older or missing-timestamp local items and log the affected country. Never keep stale local adverts just to fill a country list.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
    that file; report the failure with the `error` strings from `sources[]`, except that jobs may be written as a pruned snapshot when the seven-day retention rule removes expired cached local items.
-6. Commit only `live/` (and `scripts/` or `REFRESH.md` if they changed): `live: refresh <UTC date>`, push to `main`.
+6. Commit only `live/`, `world-news-sources.json`, and `scripts/` or `REFRESH.md` if they changed: `live: refresh <UTC date>`, push to `main`.
 7. Delete all temporary key files.
 8. Wait about 45 s, then confirm the live site serves the new snapshot:
    `curl -s https://zyadabrahymmrsy467-art.github.io/ghorba-masri/live/jobs.json | jq -r .generated_at`
@@ -75,6 +75,7 @@ EURES is not used. Its vacancy disclaimer says job-vacancy data may not be extra
 
 | What | Source | Notes |
 |---|---|---|
+| Residence-country news | BOSA (Belgium) | Official Dutch-language federal news RSS. Site reuse terms permit reuse without conditions unless item-specific restrictions are stated; they recommend naming the source and date. Source name, original headline, article link, and the source publication timestamp (`d`, ISO 8601 or null if missing/unparseable) stay in the snapshot. The practical-topic filter keeps only relevant headlines; the feed is narrow public-sector news, so leave Belgium with fewer items rather than padding it. Terms: https://bosa.belgium.be/fr/conditions-dutilisation. Feed: https://bosa.belgium.be/nl/content-feed/news/rss.xml. Checked 2026-12-30. |
 | News | مصراوي | Arabic Egypt-local feed. Its Egypt section (`news_egypt`) or a clear Egypt-related headline is the scope signal; source and original link remain visible. |
 | News | Egypt Independent | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
 | News | Daily News Egypt | English RSS; accept exact Egypt category tags or headlines clearly about Egypt or named Egyptian places. |
