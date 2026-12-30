@@ -878,8 +878,8 @@
     {
       "id": "sa-ajel",
       "country": "السعودية",
-      "name": "عاجل",
-      "url": "https://ajel.sa/rss",
+      "name": "صحيفة عاجل",
+      "url": "https://ajel.sa/api/agents/v1/latest?lang=ar&section=economy&limit=50",
       "lang": "ar",
       "enabled": true,
       "rank": 1,

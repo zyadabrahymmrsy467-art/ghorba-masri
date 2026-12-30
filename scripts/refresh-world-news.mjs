@@ -45,9 +45,27 @@ const decode = s => String(s == null ? '' : s)
 /* opinion, columns, live blogs and analysis never get summarised as if they were news */
 const NOT_NEWS = /(opinion|opinione|editoriale|commento|column|editorial|live ?blog|liveblog|diretta|analysis|analisi|briefing|podcast|video|fotogallery|photo|رأي|مقال|مقالات|افتتاحية|تحليل|مباشر|بث مباشر|فيديو|صور|حوار)/i;
 
-function parseFeed(xml){
+function parseFeed(payload){
+  const raw = String(payload);
+  if(raw.trimStart().startsWith('{')){
+    const data = JSON.parse(raw);
+    if(!Array.isArray(data.items)) return [];
+    return data.items.slice(0, 40).flatMap(item => {
+      const title = String(item?.title || '').trim();
+      const link = String(item?.url || '').trim();
+      const published = item?.publishedAt || item?.dateModified || '';
+      const publicationMs = Date.parse(published);
+      const publicationDate = Number.isFinite(publicationMs) ? new Date(publicationMs).toISOString() : null;
+      const section = item?.section;
+      const sectionName = typeof section === 'string' ? section : (section?.name || section?.slug || '');
+      const cats = sectionName ? [String(sectionName)] : [];
+      const desc = String(item?.summary || '').replace(/<[^>]+>/g, ' ').slice(0, 400);
+      if(!title || !/^https:\/\//i.test(link)) return [];
+      return [{ title, link, cats, desc, published_at: publicationDate }];
+    });
+  }
   const out = [];
-  const blocks = String(xml).split(/<item[\s>]|<entry[\s>]/i).slice(1);
+  const blocks = raw.split(/<item[\s>]|<entry[\s>]/i).slice(1);
   for(const b of blocks.slice(0, 40)){
     const grab = re => { const m = b.match(re); return m ? decode(m[1]) : ''; };
     const title = grab(/<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -201,7 +219,7 @@ const report = [];
 for(const src of enabled){
   let items = [];
   try {
-    const r = await fetch(src.url, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/rss+xml,application/xml,text/xml,*/*' } });
+    const r = await fetch(src.url, { headers: { 'User-Agent': 'ghorba-masri/1.0 (+https://zyadabrahymmrsy467-art.github.io/ghorba-masri/)', 'Accept': 'application/json,application/rss+xml,application/xml,text/xml,*/*' } });
     if(!r.ok) throw new Error('http ' + r.status);
     items = parseFeed(await r.text());
   } catch(e){
