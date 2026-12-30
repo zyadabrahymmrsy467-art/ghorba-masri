@@ -2341,7 +2341,7 @@ function renderCountry(){
     ${sec('سوق العمل', 'briefcase', g.jobs)}
     ${sec('السكن', 'building', g.housing)}
     ${sec('الإقامة (أساسيات)', 'lock', g.residency)}${window.GM_SALARY ? GM_SALARY.html(c) : ''}${g.immi ? '<p class="muted small" style="margin:-6px 4px 12px">البوابة الرسمية: <a href="' + escapeHtml(g.immi) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.immiName) + '</a></p>' : ''}
-    <div class="card guide-sec"><h3>${ic('alert')} ${T2('أرقام الطوارئ','Emergency numbers')}</h3><p dir="auto">${escapeHtml(gmEn() && EMG_EN[n] ? EMG_EN[n] : g.emergency)}</p>${g.src ? '<p class="muted small">' + T2('المصدر الرسمي: ','Official source: ') + '<a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(gmEn() ? cgHostOf(g.src) : g.srcName) + '</a></p>' : ''}</div>
+    <div class="card guide-sec"><h3>${ic('alert')} ${T2('أرقام الطوارئ','Emergency numbers')}</h3><p dir="auto">${escapeHtml(gmEn() && EMG_EN[c] ? EMG_EN[c] : g.emergency)}</p>${g.src ? '<p class="muted small">' + T2('المصدر الرسمي: ','Official source: ') + '<a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(gmEn() ? cgHostOf(g.src) : g.srcName) + '</a></p>' : ''}</div>
     <div class="row">
       <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="guideHousing" data-c="${escapeHtml(c)}">سكن في ${escapeHtml(c)}</button>
@@ -2745,8 +2745,8 @@ function advRow(x, toks){
   const meta = [(enMode && x.country) ? (gsTr(x.country) || x.country) : x.country, x.city].filter(Boolean).join(' · ');
   const inner = '<button type="button" class="gs-row" data-action="gsOpen"' + gsAttrs(x.act) + '>'
     + '<span class="gs-badge">' + escapeHtml(gsTypeName(x.type)) + '</span>'
-    + '<span class="gs-t" dir="auto">' + escapeHtml(String(title || '').slice(0, 150)) + '</span>'
-    + (text ? '<span class="gs-s" dir="auto">' + escapeHtml(gsSnippet(text, toks)) + '</span>' : '')
+    + '<span class="gs-t" dir="auto" data-no-i18n>' + escapeHtml(String(title || '').slice(0, 150)) + '</span>'
+    + (text ? '<span class="gs-s" dir="auto" data-no-i18n>' + escapeHtml(gsSnippet(text, toks)) + '</span>' : '')
     + (meta ? '<span class="gs-meta">' + escapeHtml(meta) + '</span>' : '')
     + '</button>';
   const sv = gsSaveBtn(x);
