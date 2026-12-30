@@ -1241,7 +1241,7 @@ const SCAM_DATA = {
  'الإمارات': [['تحذير','الأمن السيبراني والسلامة الرقمية - البوابة الرسمية u.ae','https://u.ae/en/information-and-services/justice-safety-and-the-law/safety/cyber-safety-and-digital-security'],['بلاغ','الإبلاغ عن الجرائم الاقتصادية - البوابة الرسمية u.ae','https://u.ae/en/information-and-services/business/important-digital-services/reporting-economic-crimes'],['بلاغ','الإبلاغ عن جريمة إلكترونية - شرطة دبي (eCrime)','https://www.dubaipolice.gov.ae/app/services/ecrime']],
  'الكويت': [['تحذير','إدارة حماية المستهلك - وزارة التجارة والصناعة','https://www.moci.gov.kw/MociSite/e-services/index.html'],['بلاغ','خدمات حماية المستهلك والشكاوى - البوابة الإلكترونية الرسمية لدولة الكويت','https://e.gov.kw/sites/kgoarabic/Pages/eServices/MOCI/ConsumerProtectionServices.aspx']],
  'قطر': [['تحذير','إدارة حماية المستهلك ومكافحة الغش التجاري - وزارة التجارة والصناعة','https://www.moci.gov.qa/departments/adart-hmayt-almsthlk-wmkafht-alghsh-altjary'],['بلاغ','الخط الساخن لمكافحة الاحتيال والإبلاغ "بلاغ" - بوابة حكومي','https://hukoomi.gov.qa/en/services/antifraud-and-whistleblowing-hotline-service-balagh']],
- 'ألمانيا': [['تحذير','تحذير مراكز حماية المستهلك من إعلانات الوظائف المزيفة (Job-Scamming)','https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/gefaelschte-stellenanzeigen-was-ist-jobscamming-28475'],['بلاغ','تقديم بلاغ جنائي (Onlinewache) - الشرطة الجنائية الاتحادية BKA','https://www.bka.de/DE/KontaktAufnehmen/Strafanzeige/strafanzeige_node.html']],
+ 'ألمانيا': [['تحذير','مراكز حماية المستهلك الألمانية تحذّر من إعلانات الوظائف المزيفة (Job-Scamming)','https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/gefaelschte-stellenanzeigen-was-ist-jobscamming-28475'],['بلاغ','تقديم بلاغ جنائي (Onlinewache) - الشرطة الجنائية الاتحادية BKA','https://www.bka.de/DE/KontaktAufnehmen/Strafanzeige/strafanzeige_node.html']],
  'فرنسا': [['تحذير','مساعدة ضحايا الجرائم الإلكترونية - Cybermalveillance (حكومي)','https://www.cybermalveillance.gouv.fr/'],['بلاغ','الإبلاغ عن نصب أو ممارسات تجارية مسيئة - SignalConso (حكومي)','https://signal.conso.gouv.fr/fr/arnaque-escroquerie']],
  'إيطاليا': [['تحذير','نصائح الشرطة البريدية ضد النصب الإلكتروني - شرطة الدولة','https://www.poliziadistato.it/articolo/falso-trading-online--i-consigli-della-polizia-postale'],['بلاغ','بلاغ إلكتروني عن الجرائم المعلوماتية - الشرطة البريدية','https://www.commissariatodips.it/special/denuncia-per-reati-telematici/index.html']],
  'إسبانيا': [['تحذير','كيف تبلّغ لو وقعت ضحية احتيال - المعهد الوطني للأمن السيبراني INCIBE','https://www.incibe.es/ciudadania/ayuda/denuncia'],['بلاغ','البلاغ الإلكتروني - الشرطة الوطنية','https://denuncias.policia.es/home']],
@@ -1348,7 +1348,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '194';
+if(!window.GM_BUILD) window.GM_BUILD = '195';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
