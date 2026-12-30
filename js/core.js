@@ -2144,14 +2144,28 @@ const FAQS_EN = [
 ];
 function faqAt(i){ const e = FAQS_EN[i] || []; return [T2(FAQS[i][0], e[0] || FAQS[i][0]), T2(FAQS[i][1], e[1] || FAQS[i][1])]; }
 const SEARCH_PAGES = [
- ['jobs','الوظائف','وظائف شغل عمل توظيف'],['housing','السكن','سكن ايجار شقة اوضة'],['cities','المجتمع','مجتمع مدينة منشورات اسئلة'],
- ['news','أخبار بلدي','اخبار'],['assistant','اسأل غربة مصري','مساعد سؤال شات'],['country','دليل الدولة','دولة ارقام طوارئ سفارة قنصلية'],
- ['first30','أول 30 يوم','اول شهر وصول وصلت'],['saved','المحفوظات','محفوظ مفضلة'],['tools','الأدوات والحاسبة والمهام','حاسبة مصروفات مهام ميزانية'],
- ['prayer','أوقات الصلاة والقبلة','صلاة اذان قبلة'],['apps','متابعة طلباتي','طلبات تقديم مقابلة'],['docs','مستنداتي وتذكير الانتهاء','مستندات جواز اقامة تاشيرة انتهاء'],
- ['checklists','قوائم الإجراءات','قوائم اجراءات'],['scams','احذر النصب','نصب احتيال تحذير بلاغ'],['account','حسابي','حساب حذف اسم'],
- ['profile','الملف الشخصي','ملف بيانات'],['support','الدعم والمساعدة','دعم مساعدة مشكلة تواصل'],['settings','الإعدادات والخصوصية','اعدادات خصوصية مظهر ليلي'],
- ['svc','أدلة الخدمات','دليل خدمة تصريح اقامة فيزا اوراق حكومة'],['lang','تعلّم اللغة','لغة ايطالي الماني كلمات عبارات'],
- ['tips','نصائح للمغتربين','نصيحة نصايح ارشاد'],['inbox','الإشعارات','اشعارات تنبيه']
+ ['jobs','الوظائف','وظائف شغل عمل توظيف','Jobs','jobs work employment hiring'],
+ ['housing','السكن','سكن ايجار شقة اوضة','Housing','housing rent flat apartment room'],
+ ['cities','المجتمع','مجتمع مدينة منشورات اسئلة','Community','community city posts questions'],
+ ['news','أخبار بلدي','اخبار','My country news','news'],
+ ['assistant','اسأل غربة مصري','مساعد سؤال شات','Ask Ghorba Masri','assistant question chat help'],
+ ['country','دليل الدولة','دولة ارقام طوارئ سفارة قنصلية','Country guide','country emergency numbers embassy consulate'],
+ ['first30','أول 30 يوم','اول شهر وصول وصلت','First 30 days','first month arrival arrived'],
+ ['saved','المحفوظات','محفوظ مفضلة','Saved','saved favourites'],
+ ['tools','الأدوات والحاسبة والمهام','حاسبة مصروفات مهام ميزانية','Tools and calculator','calculator expenses tasks budget'],
+ ['prayer','أوقات الصلاة والقبلة','صلاة اذان قبلة','Prayer times and qibla','prayer adhan qibla'],
+ ['apps','متابعة طلباتي','طلبات تقديم مقابلة','My applications','applications interview'],
+ ['docs','مستنداتي وتذكير الانتهاء','مستندات جواز اقامة تاشيرة انتهاء','My documents','documents passport residence visa expiry'],
+ ['checklists','قوائم الإجراءات','قوائم اجراءات','Action checklists','checklists procedures'],
+ ['scams','احذر النصب','نصب احتيال تحذير بلاغ','Beware of scams','scam fraud warning report'],
+ ['account','حسابي','حساب حذف اسم','My account','account delete name'],
+ ['profile','الملف الشخصي','ملف بيانات','Profile','profile data'],
+ ['support','الدعم والمساعدة','دعم مساعدة مشكلة تواصل','Support and help','support help problem contact'],
+ ['settings','الإعدادات والخصوصية','اعدادات خصوصية مظهر ليلي','Settings and privacy','settings privacy theme dark'],
+ ['svc','أدلة الخدمات','دليل خدمة تصريح اقامة فيزا اوراق حكومة','Service guides','service guide permit residence visa paperwork government'],
+ ['lang','تعلّم اللغة','لغة ايطالي الماني كلمات عبارات','Learn the language','language Italian German words phrases'],
+ ['tips','نصائح للمغتربين','نصيحة نصايح ارشاد','Expat tips','tip tips advice'],
+ ['inbox','الإشعارات','اشعارات تنبيه','Notifications','notifications alert']
 ];
 Object.assign(state, {worldCountry:'', guideCountry:'', f30Country:'', savedTab:'all', gsMore:{}, adv:{q:'', scope:'all', country:'', city:'', savedOnly:false}});
 
@@ -2369,10 +2383,18 @@ const GS_PER = 5;
 const GS = {sig:'', items:null};
 const GS_QUICK = [['إقامة','Residence'],['سكن','Housing'],['وظائف','Jobs'],['طوارئ','Emergency'],['نصائح','Tips'],['إيطالي','Italian']];
 
-function gsItem(type, id, title, text, country, city, act){
+function gsTr(s){
+  /* الترجمة الإنجليزية في التطبيق قاموس على مستوى الواجهة (window.GM_tr)، فبنستخدمه عشان الفهرس يبقى فيه نسخة إنجليزية */
+  try { return (typeof window.GM_tr === 'function') ? String(window.GM_tr(String(s || '')) || '') : ''; } catch(e){ return ''; }
+}
+function gsItem(type, id, title, text, country, city, act, en){
+  /* كل عنصر في الفهرس بيشيل نسخته الإنجليزية كمان، عشان البحث بالإنجليزي يلاقي نفس المحتوى */
   const t = String(title || ''), x = String(text || '');
-  return {type:type, id:String(id || ''), title:t, text:x, country:country || '', city:city || '', act:act || {},
-    _t:normAr(t), _h:normAr(t + ' ' + x + ' ' + (country || '') + ' ' + (city || ''))};
+  let et = String((en && en.t) || ''), ex = String((en && en.x) || '');
+  if(!et) et = gsTr(t);
+  if(!ex) ex = gsTr(x);
+  return {type:type, id:String(id || ''), title:t, text:x, title_en:et, text_en:ex, country:country || '', city:city || '', act:act || {},
+    _t:normAr(t + ' ' + et), _h:normAr(t + ' ' + x + ' ' + et + ' ' + ex + ' ' + (country || '') + ' ' + (city || ''))};
 }
 function gsTokens(raw){
   const base = qGroups(raw);
@@ -2410,9 +2432,9 @@ function gsSignature(){
 }
 function gsBuild(){
   const out = [];
-  const add = function(type, id, title, text, country, city, act){ out.push(gsItem(type, id, title, text, country, city, act)); };
+  const add = function(type, id, title, text, country, city, act, en){ out.push(gsItem(type, id, title, text, country, city, act, en)); };
   /* 1) أقسام التطبيق */
-  SEARCH_PAGES.forEach(function(p){ add('page', p[0], p[1], p[2], '', '', {v:p[0]}); });
+  SEARCH_PAGES.forEach(function(p){ add('page', p[0], p[1], p[2], '', '', {v:p[0]}, {t:p[3] || '', x:p[4] || ''}); });
   /* 2) أدلة الخدمات الرسمية (guides.json) */
   try {
     const cs = (SVC.data && Array.isArray(SVC.data.countries)) ? SVC.data.countries : [];
@@ -2425,7 +2447,13 @@ function gsBuild(){
         const body = [svcTxt(s.what_ar), svcTxt(s.who_ar), svcTxt(s.authority_ar)]
           .concat(svcArr(s.stages_ar), svcArr(s.steps_ar), svcArr(s.documents_ar), [svcTxt(s.fees_ar), svcTxt(s.timing_ar)])
           .filter(Boolean).join(' ');
-        add('svc', svcTxt(s.id) || title, cn ? cn + ' — ' + title : title, body, cn, '', {v:'svc', c:svcTxt(c.code), id:svcTxt(s.id)});
+        const titleEn = svcTxt(s.title_en);
+        const bodyEn = [svcTxt(s.what_en), svcTxt(s.who_en), svcTxt(s.authority_en)]
+          .concat(svcArr(s.stages_en), svcArr(s.steps_en), svcArr(s.documents_en), [svcTxt(s.fees_en), svcTxt(s.timing_en)])
+          .filter(Boolean).join(' ');
+        const cnEn = svcTxt(c.name_en);
+        add('svc', svcTxt(s.id) || title, cn ? cn + ' — ' + title : title, body, cn, '', {v:'svc', c:svcTxt(c.code), id:svcTxt(s.id)},
+          {t: titleEn ? (cnEn ? cnEn + ' — ' + titleEn : titleEn) : '', x: bodyEn});
       });
     });
   } catch(e){}
@@ -2435,7 +2463,10 @@ function gsBuild(){
       const cn = cgTxt(c.name_ar);
       cgTopics(c).forEach(function(t){
         const body = [cgTxt(t.lead_ar)].concat(cgArr(t.points_ar), cgArr(t.steps_ar), cgArr(t.watch_ar)).filter(Boolean).join(' ');
-        add('cg', cgTxt(t.id), cn + ' — ' + cgTxt(t.title_ar), body, cn, '', {v:'cg', c:cgTxt(c.code), id:cgTxt(t.id)});
+        const bodyEn = [cgTxt(t.lead_en)].concat(cgArr(t.points_en), cgArr(t.steps_en), cgArr(t.watch_en)).filter(Boolean).join(' ');
+        const titleEn = cgTxt(t.title_en), cnEn = cgTxt(c.name_en);
+        add('cg', cgTxt(t.id), cn + ' — ' + cgTxt(t.title_ar), body, cn, '', {v:'cg', c:cgTxt(c.code), id:cgTxt(t.id)},
+          {t: titleEn ? (cnEn ? cnEn + ' — ' + titleEn : titleEn) : '', x: bodyEn});
       });
     });
   } catch(e){}
@@ -2676,11 +2707,15 @@ function gsSaveBtn(x){
   return '<button type="button" class="btn btn-ghost btn-sm gs-save" data-action="' + act + '" data-id="' + escapeHtml(x.id) + '">' + (isSavedItem(x.type, x.id) ? 'ملغي' : 'حفظ') + '</button>';
 }
 function advRow(x, toks){
+  /* في الوضع الإنجليزي بنعرض عنوان ونص إنجليزي لو موجودين، ومابنخلطش لغتين في سطر واحد */
+  const enMode = (typeof gmEn === 'function') && gmEn();
+  const title = (enMode && x.title_en) ? x.title_en : x.title;
+  const text = (enMode && x.text_en) ? x.text_en : x.text;
   const meta = [x.country, x.city].filter(Boolean).join(' · ');
   const inner = '<button type="button" class="gs-row" data-action="gsOpen"' + gsAttrs(x.act) + '>'
     + '<span class="gs-badge">' + escapeHtml(gsTypeName(x.type)) + '</span>'
-    + '<span class="gs-t" dir="auto">' + escapeHtml(String(x.title || '').slice(0, 150)) + '</span>'
-    + (x.text ? '<span class="gs-s" dir="auto">' + escapeHtml(gsSnippet(x.text, toks)) + '</span>' : '')
+    + '<span class="gs-t" dir="auto">' + escapeHtml(String(title || '').slice(0, 150)) + '</span>'
+    + (text ? '<span class="gs-s" dir="auto">' + escapeHtml(gsSnippet(text, toks)) + '</span>' : '')
     + (meta ? '<span class="gs-meta">' + escapeHtml(meta) + '</span>' : '')
     + '</button>';
   const sv = gsSaveBtn(x);
