@@ -34,10 +34,11 @@
   }
   /* تاريخ الخبر نفسه لو الملف فيه تاريخ لكل خبر؛ ولو مفيش، بنقول تاريخ آخر تحديث للقسم بدل ما نسيب الكارت بلا تاريخ */
   function cardDate(it){
+    /* تاريخ الخبر بس لو الملف فيه تاريخ للخبر نفسه. لو مفيش، الكارت مابيعرضش تاريخ خالص
+       وسطر «آخر تحديث للقسم» فوق بيكفي. */
     var raw = (it && (it.d || it.date || it.published || it.pub || it.pubDate || it.ts || it.iso)) || '';
     var d = raw ? new Date(raw) : null;
     if(d && !isNaN(d.getTime())) return {own:true, s:fmtDay(d)};
-    if(D && D.generated_at){ var g = new Date(D.generated_at); if(!isNaN(g.getTime())) return {own:false, s:fmtDay(g)}; }
     return null;
   }
   function card(it){
@@ -49,7 +50,7 @@
       + '<div dir="auto" data-no-i18n class="small muted" style="margin-bottom:8px">' + esc(it.t) + '</div>'
       + (function(){ var cd = cardDate(it); if(!cd) return '';
           return '<div class="small muted" dir="auto" style="margin-bottom:8px">'
-            + (cd.own ? L('نُشر: ', 'Published: ') : L('آخر تحديث للقسم: ', 'Section last updated: '))
+            + L('نُشر: ', 'Published: ')
             + '<span dir="ltr" data-no-i18n>' + esc(cd.s) + '</span></div>'; })()
       + '<div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">'
       + '<a class="small" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">'
