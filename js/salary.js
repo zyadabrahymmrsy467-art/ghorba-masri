@@ -172,6 +172,8 @@
     if(window.GM_SALARY_FR && (country === 'فرنسا' || c === 'france' || c === 'frankreich')) return window.GM_SALARY_FR.html(country);
     if(window.GM_SALARY_SE && (country === 'السويد' || c === 'sweden' || c === 'sverige')) return window.GM_SALARY_SE.html(country);
     if(window.GM_SALARY_BE && (country === 'بلجيكا' || c === 'belgium' || c === 'belgië' || c === 'belgique')) return window.GM_SALARY_BE.html(country);
+    /* الخليج: مفيش ضريبة دخل على المرتب، فالصافي = الإجمالي، والكارت بيقول اللي بيتخصم واللي مش محسوب */
+    if(window.GM_SALARY_GULF && window.GM_SALARY_GULF.countries && window.GM_SALARY_GULF.countries.indexOf(country) !== -1) return window.GM_SALARY_GULF.html(country);
     if(c === 'هولندا' || c === 'netherlands' || c === 'the netherlands' || c === 'holland') return nlHtml();
     var key = country === 'إيطاليا' || c === 'italy';
     if(!key) return '';
