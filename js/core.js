@@ -2514,9 +2514,11 @@ function gsBuild(){
       const g = COUNTRY_GUIDES[n] || {};
       if(g.emergency) add('country', 'emg-' + n, 'أرقام الطوارئ في ' + n, g.emergency + ' ' + (g.srcName || ''), n, '', {v:'country', c:n},
         {t: 'Emergency numbers in ' + (gsTr(n) || n), x: (EMG_EN[n] || '')});
-      if(g.jobs && g.jobs.length) add('country', 'jobs-' + n, 'الشغل في ' + n, g.jobs.join(' '), n, '', {v:'country', c:n});
-      if(g.housing && g.housing.length) add('country', 'house-' + n, 'السكن في ' + n, g.housing.join(' '), n, '', {v:'country', c:n});
-      if(g.residency && g.residency.length) add('country', 'res-' + n, 'الإقامة في ' + n, g.residency.join(' ') + ' ' + (g.immiName || ''), n, '', {v:'country', c:n});
+      /* العنوان الإنجليزي بيتكتب كامل هنا، مش بترجمة أجزاء من العربي (كان بيطلع «الإقامة in Qatar») */
+      const enN = gsTr(n) || n;
+      if(g.jobs && g.jobs.length) add('country', 'jobs-' + n, 'الشغل في ' + n, g.jobs.join(' '), n, '', {v:'country', c:n}, {t:'Jobs in ' + enN, x:''});
+      if(g.housing && g.housing.length) add('country', 'house-' + n, 'السكن في ' + n, g.housing.join(' '), n, '', {v:'country', c:n}, {t:'Housing in ' + enN, x:''});
+      if(g.residency && g.residency.length) add('country', 'res-' + n, 'الإقامة في ' + n, g.residency.join(' ') + ' ' + (g.immiName || ''), n, '', {v:'country', c:n}, {t:'Residence in ' + enN, x:''});
     });
   } catch(e){}
   /* 4) أول 30 يوم */
@@ -2536,7 +2538,8 @@ function gsBuild(){
       const title = tipEsc(s.title_ar || '') || 'نصيحة';
       (Array.isArray(s.items) ? s.items : []).forEach(function(it, i){
         if(!it) return;
-        add('tip', (s.id || 'tip') + '-' + i, title, (it.ar || '') + ' ' + (it.src_ar || ''), '', '', {v:'tips', id:s.id || ''});
+        add('tip', (s.id || 'tip') + '-' + i, title, (it.ar || '') + ' ' + (it.src_ar || ''), '', '', {v:'tips', id:s.id || ''},
+          {t: tipEsc(s.title_en || '') || gsTr(title), x: ''});
       });
     });
   } catch(e){}
