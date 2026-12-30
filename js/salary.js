@@ -171,6 +171,7 @@
     if(window.GM_SALARY_ES && (country === 'إسبانيا' || c === 'spain' || c === 'españa')) return window.GM_SALARY_ES.html(country);
     if(window.GM_SALARY_FR && (country === 'فرنسا' || c === 'france' || c === 'frankreich')) return window.GM_SALARY_FR.html(country);
     if(window.GM_SALARY_SE && (country === 'السويد' || c === 'sweden' || c === 'sverige')) return window.GM_SALARY_SE.html(country);
+    if(window.GM_SALARY_BE && (country === 'بلجيكا' || c === 'belgium' || c === 'belgië' || c === 'belgique')) return window.GM_SALARY_BE.html(country);
     if(c === 'هولندا' || c === 'netherlands' || c === 'the netherlands' || c === 'holland') return nlHtml();
     var key = country === 'إيطاليا' || c === 'italy';
     if(!key) return '';
