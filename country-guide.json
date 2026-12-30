@@ -1,6 +1,6 @@
 {
  "version": 5,
- "reviewed": "2026-12-23",
+ "reviewed": "2026-12-30",
  "notice_ar": "كل معلومة هنا متأخدة من صفحة رسمية مكتوبة تحت كل قسم، وتاريخ آخر تحديثها مكتوب. القوانين والرسوم بتتغير، فقبل أي خطوة أو دفع افتح الصفحة الرسمية بنفسك. ده دليل للاسترشاد وليس نصيحة قانونية.",
  "notice_en": "Every fact here comes from an official page listed under each section, with the date we last checked it. Rules and fees change, so open the official page yourself before you act or pay. This is a guide, not legal advice.",
  "countries": [
@@ -1795,17 +1795,18 @@
      "icon": "checklist",
      "title_ar": "أول شهر",
      "title_en": "First month",
-     "lead_ar": "أول شهر في قطر بيتوقف على البطاقة الصحية: من غيرها العلاج الحكومي مش مدعوم، وهي بتطلع من تطبيق واحد.",
+     "lead_ar": "أول شهر في قطر أهم حاجتين فيه: بطاقة التأمين الصحي اللي بتخلي العلاج والوصفة مدعومين، وراتبك يوصل على البنك في معاده.",
      "steps_ar": [
-      "نزّل تطبيق نرعاكم، ودخل بالرقم الشخصي (QID) وكلمة السر على نظام التوثيق الوطني، واختار خدمة تسجيل بطاقة صحية جديدة.",
-      "الأوراق: صورة من الرقم الشخصي، وعقد إيجار أو فاتورة كهرماء.",
-      "الرسوم ١٠٠ ريال للمقيمين و٥٠ ريال للعمالة اليدوية.",
-      "التجديد فوري في أي مستشفى من مستشفيات مؤسسة حمد، أو أونلاين من بوابة حكومة قطر بالرقم الشخصي.",
-      "لو ضاعت البطاقة: ١٠٠ ريال بديل لغير القطريين لو سارية، و٢٠٠ ريال لو منتهية."
+      "بطاقة التأمين الصحي بتتعمل من تطبيق «نرعاكم» (Nar'aakom): تدخل برقمك الشخصي (QID) وكلمة سر النظام الوطني للمصادقة (NAS)، تختار «تسجيل بطاقة صحية جديدة»، وترفع صورة QID وصورة عقد الإيجار أو فاتورة كهرماء، وبعدها تبعت الطلب.",
+      "رسوم البطاقة ١٠٠ ريال للمقيمين و٥٠ ريال للعمالة اليدوية، والتجديد بتختار فيه عدد السنين اللي عايز تجددها.",
+      "تجديد البطاقة بيتم في أي مستشفى من مستشفيات مؤسسة حمد أو أونلاين من بوابة حكومي، ولازم QID بإقامة سارية.",
+      "البطاقة بتخلي الاستشارات والعلاج غير الطارئ والوصفات مدعومة في المرافق الحكومية.",
+      "صاحب العمل ملزم يحوّل راتبك على حسابك في مؤسسة مالية داخل الدولة خلال ٧ أيام من تاريخ استحقاقه، عن طريق نظام حماية الأجور (WPS)، والراتب الشهري أو السنوي مستحق أول يوم في الشهر الميلادي.",
+      "لو ضاعت البطاقة: البديل ١٠٠ ريال لغير القطريين لو البطاقة لسه سارية، و٢٠٠ ريال لو منتهية."
      ],
      "watch_ar": [
-      "من غير عقد إيجار أو فاتورة كهرماء باسمك الطلب بيترفض، فجهز واحد منهم في أول أسبوع.",
-      "متقدمش طلب تاني لنفس الشخص وهو تحت التنفيذ؛ لازم تلغي الطلب الأول الأول."
+      "لو فيه طلب بطاقة صحي معلّق لنفس الشخص، مش هتقدر تقدّم طلب تاني لحد ما تلغيه.",
+      "السبعة أيام دي هي المهلة اللي حددها قرار وزير العمل رقم ٥٠ لسنة ٢٠٢٦، فالتأخير بعدها خروج عن القرار."
      ],
      "sources": [
       {
@@ -1819,17 +1820,18 @@
        "name_en": "Qatar Ministry of Interior - Expatriates Affairs Department (ID number and card)"
       }
      ],
-     "lead_en": "The first month in Qatar depends on the health card: without it, government treatment is not subsidised, and it comes out of a single app.",
+     "lead_en": "Two things matter most in your first month in Qatar: the health card that makes treatment and prescriptions subsidised, and your wage reaching your bank account on time.",
      "steps_en": [
-      "Install the Nar'aakom app, log in with your QID number and password through the National Authentication System, and choose the service for registering a new health card.",
-      "Documents: a copy of the QID, and a rental contract or a KAHRAMAA bill.",
-      "The fees are QR 100 for residents and QR 50 for manual workers.",
-      "Renewal is immediate at any Hamad Medical Corporation hospital, or online through the Government of Qatar portal using your QID number.",
-      "If the card is lost: QR 100 for a replacement for non-Qataris while it is valid, and QR 200 if it has expired."
+      "The health card is issued through the Nar'aakom app: sign in with your QID and your National Authentication System password, choose to register a new health card, upload a copy of your QID and of your rental contract or a KAHRAMAA bill, then submit.",
+      "The card costs QR 100 for residents and QR 50 for manual workers, and renewal asks how many years you want to renew for.",
+      "Renew it at any HMC hospital or online through the Hukoomi portal; you need a QID with a valid residence permit.",
+      "The card makes consultations, non-emergency treatment and prescriptions subsidised at government facilities.",
+      "An employer must transfer your wage to your account at a financial institution in the country within seven days of the due date, through the wage protection system (WPS); a monthly or yearly wage falls due on the first day of the calendar month.",
+      "If the card is lost: a replacement costs QR 100 for non-Qataris while the card is still valid, and QR 200 once it has expired."
      ],
      "watch_en": [
-      "Without a rental contract or a KAHRAMAA bill in your name the application is refused, so get one of them in the first week.",
-      "Do not file a second application for the same person while one is in progress; the first one has to be cancelled first."
+      "If an application for the same person is still pending, a second one cannot be submitted until the first is cancelled.",
+      "Those seven days are the limit set by Minister of Labour Decision No. 50 of 2026; a later transfer falls outside it."
      ]
     }
    ]
