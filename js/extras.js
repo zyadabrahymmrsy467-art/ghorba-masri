@@ -903,8 +903,9 @@ function jaNewList(country){
   if(!country) return [];
   const l = slList('jobs'); if(!l) return [];
   const m = jaSeenMap();
-  /* أول زيارة: الوظايف اللي اتنشرت في آخر 24 ساعة بس، مش الكتالوج كله. */
-  const seen = (country in m) ? m[country] : Date.now() - 86400000;
+  /* أول زيارة: مفيش «منذ آخر زيارة» لسه، فمفيش جديد نعلن عنه — بنسجّل الزيارة وبس. */
+  if(!(country in m)){ jaMarkSeen(country); return []; }
+  const seen = m[country];
   return l.filter(j => j.country === country && jaPostedTs(j) > seen);
 }
 function jaMarkSeen(country){
@@ -1347,7 +1348,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '190';
+if(!window.GM_BUILD) window.GM_BUILD = '191';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
