@@ -2094,6 +2094,32 @@ function setTheme(t, save){
 /* ===================== الأقسام الجديدة ===================== */
 const SEED_WORLD = [];
 const WORLD_COUNTRIES = ['السعودية','الإمارات','الكويت','قطر','ألمانيا','كندا'];
+/* أرقام الطوارئ بالإنجليزي — نفس الأرقام والخدمات اللي في النص العربي، عشان شاشة الإنجليزي تفضل إنجليزي */
+const EMG_EN = {
+ 'السعودية':'Police 999 • Ambulance 997 • Civil defence 998 • Unified number 911',
+ 'الإمارات':'Police 999 • Ambulance 998 • Fire (civil defence) 997',
+ 'الكويت':'Police, ambulance and fire 112',
+ 'قطر':'Police, civil defence and emergencies 999',
+ 'ألمانيا':'Police 110 • Medical emergencies and fire 112',
+ 'كندا':'Emergencies 911 (police, ambulance, fire)',
+ 'بريطانيا':'999 or 112 (the national emergency numbers)',
+ 'إيطاليا':'112 the single European number (active in some regions only; the other numbers work across Italy) • 113 Police • 115 Fire • 118 Ambulance • 1530 Coast guard',
+ 'فرنسا':'15 Ambulance (SAMU) • 17 Police • 18 Fire • 114 for deaf and hard-of-hearing callers • 112 the European number',
+ 'الولايات المتحدة':'911',
+ 'هولندا':'112',
+ 'النمسا':'112 the European number • Fire 122 • Police 133 • Ambulance 144 • Emergency doctor 141',
+ 'سويسرا':'112 • Police 117 • Fire 118 • Ambulance 144',
+ 'إسبانيا':'112',
+ 'السويد':'112 • Police (non-emergency) 114 14',
+ 'أستراليا':'000 (112 also works from a mobile)',
+ 'البحرين':'Ambulance, civil defence and police 999 • Traffic accidents 199',
+ 'عمان':'Emergencies (police operations centre) 9999',
+ 'الأردن':'Unified emergency and police 911 • Ambulance 193 • Civil defence 199',
+ 'بلجيكا':'112 (fire and ambulance) • Police 101',
+ 'أيرلندا':'112 (999 also works)',
+ 'اليونان':'112',
+ 'تركيا':'112 (health, police, gendarmerie, fire and disasters)'
+};
 const COUNTRY_GUIDES = {
   'السعودية':{emergency:'الشرطة 999 • الإسعاف 997 • الدفاع المدني 998 • الرقم الموحد 911',src:'https://my.gov.sa/en/emergency-contact',srcName:'بوابة الخدمات الحكومية السعودية',jobs:['سوق العمل متنوع: بناء، مبيعات، ضيافة، صيانة، وظائف فنية وطبية.','غالبًا يرتبط العمل بعقد مع صاحب عمل.','احذر من أي وسيط يطلب مبالغ مقابل وعد بوظيفة.'],housing:['الإيجار يختلف كثيرًا حسب المدينة والحي.','بعض الشركات توفر سكنًا للعاملين، اسأل عنه قبل التوقيع.'],residency:['الإقامة والعمل عادة مرتبطان بصاحب العمل.','اقرأ العقد جيدًا واحتفظ بنسخة.','للتفاصيل الرسمية راجع المصادر الحكومية والسفارة.']},
   'الإمارات':{emergency:'الشرطة 999 • الإسعاف 998 • الإطفاء (الدفاع المدني) 997',src:'https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies',srcName:'البوابة الرسمية لحكومة الإمارات u.ae',jobs:['قطاعات كثيرة: ضيافة، عقارات، لوجستيات، تقنية، مبيعات.','المنافسة قوية، جهز سيرة ذاتية محدثة.','تأكد من ترخيص مكتب التوظيف قبل دفع أي رسوم.'],housing:['الأسعار تتفاوت بين الإمارات وبين الأحياء.','السكن المشترك شائع للتوفير.'],residency:['تأشيرة الإقامة غالبًا ترتبط بالعمل أو بالاستثمار أو بالأسرة.','تحقق من الشروط الحالية من الجهات الرسمية.']},
@@ -2315,7 +2341,7 @@ function renderCountry(){
     ${sec('سوق العمل', 'briefcase', g.jobs)}
     ${sec('السكن', 'building', g.housing)}
     ${sec('الإقامة (أساسيات)', 'lock', g.residency)}${window.GM_SALARY ? GM_SALARY.html(c) : ''}${g.immi ? '<p class="muted small" style="margin:-6px 4px 12px">البوابة الرسمية: <a href="' + escapeHtml(g.immi) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.immiName) + '</a></p>' : ''}
-    <div class="card guide-sec"><h3>${ic('alert')} أرقام الطوارئ</h3><p>${escapeHtml(g.emergency)}</p>${g.src ? '<p class="muted small">المصدر الرسمي: <a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.srcName) + '</a></p>' : ''}</div>
+    <div class="card guide-sec"><h3>${ic('alert')} ${T2('أرقام الطوارئ','Emergency numbers')}</h3><p dir="auto">${escapeHtml(gmEn() && EMG_EN[n] ? EMG_EN[n] : g.emergency)}</p>${g.src ? '<p class="muted small">' + T2('المصدر الرسمي: ','Official source: ') + '<a href="' + escapeHtml(g.src) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(gmEn() ? cgHostOf(g.src) : g.srcName) + '</a></p>' : ''}</div>
     <div class="row">
       <button class="btn btn-primary btn-sm" type="button" data-action="guideJobs" data-c="${escapeHtml(c)}">وظائف في ${escapeHtml(c)}</button>
       <button class="btn btn-ghost btn-sm" type="button" data-action="guideHousing" data-c="${escapeHtml(c)}">سكن في ${escapeHtml(c)}</button>
@@ -2383,6 +2409,7 @@ const GS_PER = 5;
 const GS = {sig:'', items:null};
 const GS_QUICK = [['إقامة','Residence'],['سكن','Housing'],['وظائف','Jobs'],['طوارئ','Emergency'],['نصائح','Tips'],['إيطالي','Italian']];
 
+function cgHostOf(u){ try { return String(new URL(u).host || '').replace(/^www\./, ''); } catch(e){ return ''; } }
 function gsTr(s){
   /* الترجمة الإنجليزية في التطبيق قاموس على مستوى الواجهة (window.GM_tr)، فبنستخدمه عشان الفهرس يبقى فيه نسخة إنجليزية */
   try { return (typeof window.GM_tr === 'function') ? String(window.GM_tr(String(s || '')) || '') : ''; } catch(e){ return ''; }
@@ -2477,7 +2504,8 @@ function gsBuild(){
   try {
     Object.keys(COUNTRY_GUIDES).forEach(function(n){
       const g = COUNTRY_GUIDES[n] || {};
-      if(g.emergency) add('country', 'emg-' + n, 'أرقام الطوارئ في ' + n, g.emergency + ' ' + (g.srcName || ''), n, '', {v:'country', c:n});
+      if(g.emergency) add('country', 'emg-' + n, 'أرقام الطوارئ في ' + n, g.emergency + ' ' + (g.srcName || ''), n, '', {v:'country', c:n},
+        {t: 'Emergency numbers in ' + (gsTr(n) || n), x: (EMG_EN[n] || '')});
       if(g.jobs && g.jobs.length) add('country', 'jobs-' + n, 'الشغل في ' + n, g.jobs.join(' '), n, '', {v:'country', c:n});
       if(g.housing && g.housing.length) add('country', 'house-' + n, 'السكن في ' + n, g.housing.join(' '), n, '', {v:'country', c:n});
       if(g.residency && g.residency.length) add('country', 'res-' + n, 'الإقامة في ' + n, g.residency.join(' ') + ' ' + (g.immiName || ''), n, '', {v:'country', c:n});
