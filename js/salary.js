@@ -175,6 +175,7 @@
     /* الخليج: مفيش ضريبة دخل على المرتب، فالصافي = الإجمالي، والكارت بيقول اللي بيتخصم واللي مش محسوب */
     if(window.GM_SALARY_GULF && window.GM_SALARY_GULF.countries && window.GM_SALARY_GULF.countries.indexOf(country) !== -1) return window.GM_SALARY_GULF.html(country);
     if(window.GM_SALARY_UK && (country === 'بريطانيا' || c === 'uk' || c === 'united kingdom' || c === 'britain')) return window.GM_SALARY_UK.html(country);
+    if(window.GM_SALARY_AU && (country === 'أستراليا' || c === 'australia')) return window.GM_SALARY_AU.html(country);
     if(c === 'هولندا' || c === 'netherlands' || c === 'the netherlands' || c === 'holland') return nlHtml();
     var key = country === 'إيطاليا' || c === 'italy';
     if(!key) return '';
