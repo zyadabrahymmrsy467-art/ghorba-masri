@@ -2461,6 +2461,7 @@ function gsSignature(){
     shared('jobs'), shared('housing'),
     SVC.data ? ((SVC.data.countries || []).length) : 0,
     (window.SVC && SVC.en) ? 1 : 0,
+    (typeof LNG !== 'undefined' && LNG && LNG.en) ? 1 : 0,
     CG.data ? ((CG.data.countries || []).length) : 0,
     TIPS.data ? ((TIPS.data.sections || []).length) : 0,
     LNG.data ? 1 : 0,
@@ -2566,14 +2567,23 @@ function gsBuild(){
             vs.map(function(v){ return [v.target, v.ar, v.roman].filter(Boolean).join(' '); }).join(' '),
             ss.map(function(s){ return [s.target, s.ar].filter(Boolean).join(' '); }).join(' ')].filter(Boolean).join(' ');
           const lvl = (lngTxt(l.code) || lngTxt(l.id) || '').toUpperCase();
-          add('lang', id, cn + (lvl ? ' ' + lvl : '') + ' — ' + (lngTxt(u.title_ar) || 'وحدة'), body, '', '', {v:'lang', c:ccode, id:id});
+          /* نفس مصدر عنوان الوحدة اللي شاشة الدرس بتستخدمه: title من language-en.json في وضع الإنجليزي */
+          const enLang = (typeof LNG !== 'undefined' && LNG && LNG.en && LNG.en.langs) ? LNG.en.langs[String(ccode).toLowerCase()] : null;
+          const enU = (enLang && enLang.units && enLang.units[id]) || null;
+          const cnEn = (typeof lngName === 'function') ? lngName(c) : '';
+          const tEn = enU && lngTxt(enU.title) ? (cnEn || cn) + (lvl ? ' ' + lvl : '') + ' — ' + lngTxt(enU.title) : '';
+          add('lang', id, cn + (lvl ? ' ' + lvl : '') + ' — ' + (lngTxt(u.title_ar) || 'وحدة'), body, '', '', {v:'lang', c:ccode, id:id}, {t:tEn, x:''});
         });
       });
+      const enLangP = (typeof LNG !== 'undefined' && LNG && LNG.en && LNG.en.langs) ? LNG.en.langs[String(ccode).toLowerCase()] : null;
       const ph = lngArr(c.phrasebook).length ? lngArr(c.phrasebook) : lngArr(LNG.data && LNG.data.phrasebook);
       ph.forEach(function(p, i){
         if(!p) return;
         const target = lngTxt(p.t || p.target || p.text); if(!target) return;
-        add('lang', 'phr-' + ccode + '-' + i, lngTxt(p.ar || p.meaning_ar) || target, [target, lngTxt(p.p || p.roman), lngTxt(p.category_ar)].filter(Boolean).join(' '), '', '', {v:'lang', c:ccode, screen:'phrase'});
+        /* العبارات: النص الإنجليزي موجود في language-en.json (en)، بنستخدمه زي شاشة العبارات */
+        const enPh = (enLangP && enLangP.phrasebook && enLangP.phrasebook[i]) || null;
+        const tPh = (enPh && lngTxt(enPh.en)) ? lngTxt(enPh.en) : '';
+        add('lang', 'phr-' + ccode + '-' + i, lngTxt(p.ar || p.meaning_ar) || target, [target, lngTxt(p.p || p.roman), lngTxt(p.category_ar)].filter(Boolean).join(' '), '', '', {v:'lang', c:ccode, screen:'phrase'}, {t:tPh, x:''});
       });
     });
   } catch(e){}
