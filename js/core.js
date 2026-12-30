@@ -835,7 +835,15 @@ function getRegionNews(){
 function homeLiveNews(){
   const out = [];
   try { feedsForView().forEach(f => { const e = live.cache[f.key]; if(e) e.items.forEach(i => out.push(i)); }); } catch(e){}
-  return out.sort((a,b) => newsTs(b) - newsTs(a)).slice(0, 3);
+  /* اليومية اللي بيجددها الريبو كل يوم (live/news.json) كانت بتتعرض في شاشة الأخبار بس،
+     فالصفحة الرئيسية كانت بتفضل على كاش الـRSS القديم. بنضمها هنا كمان. */
+  try {
+    const srv = (window.GM_LIVE_NEWS && window.GM_LIVE_NEWS.items) || [];
+    srv.forEach(n => out.push({id:'srv-' + (n.link || n.title), kind:'news', scope:'egypt', country:'', gov:'', title:n.title, content:n.summary || '', source:n.source, ts:n.ts || 0, link:n.link, live:true, srv:true}));
+  } catch(e){}
+  const seen = {};
+  const uniq = out.filter(i => { const t = i.title || ''; if(!t || seen[t]) return false; seen[t] = 1; return true; });
+  return uniq.sort((a,b) => newsTs(b) - newsTs(a)).slice(0, 3);
 }
 function renderHome(){
   const p = data.profile;
