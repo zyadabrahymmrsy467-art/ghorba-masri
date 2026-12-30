@@ -41,6 +41,16 @@
     if(!D){ load(); return ''; }
     /* A working source of any kind means no notice: EURES covers the countries without a Jooble key. */
     if(EURES_ON){ var eu = sourceFor(country, 'EURES'); if(eu && eu.ok && eu.count > 0) return ''; }
+    /* لو الشاشة بتعرض قائمة الوظايف المشتركة (الخادم) وفيها وظايف للبلد ده،
+       فمفيش معنى إننا نحذّر إن «اللي فوق نسخة قديمة» — اللي فوق مش من الملف ده أصلًا. */
+    try {
+      var shared = (window.EXT && EXT.sb && EXT.sb.slList) ? EXT.sb.slList('jobs') : null;
+      if(shared && shared.length){
+        var sc = 0;
+        for(var i = 0; i < shared.length; i++){ if(shared[i] && shared[i].country === country) sc++; }
+        if(sc > 0) return '';
+      }
+    } catch(e){}
     var s = sourceFor(country, 'Jooble');
     if(!s || s.ok !== false) return '';
     var n = localCount(country);
