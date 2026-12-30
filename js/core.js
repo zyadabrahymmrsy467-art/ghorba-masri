@@ -846,9 +846,9 @@ function renderHome(){
   let regionNews = getRegionNews().slice(0,3);
   if(!regionNews.length) regionNews = homeLiveNews();
   const jobsHtml = `<div class="section-header"><h2>${p.lookingForJob ? 'وظائف مقترحة لك' : 'وظائف'}</h2><button type="button" data-view="jobs">عرض الكل</button></div>
-    ${jobs.length ? jobs.map(jobCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.jobsLoading || !EXT.sb.SL.jobsAt)) ? 'جارٍ تحميل الوظائف...' : 'لا توجد وظائف مقترحة حاليًا. استعرض قسم الوظائف.') + '</div>'}`;
+    ${jobs.length ? jobs.map(jobCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.jobsLoading || !EXT.sb.SL.jobsAt)) ? T2('جارٍ تحميل الوظائف...','Loading jobs...') : 'لا توجد وظائف مقترحة حاليًا. استعرض قسم الوظائف.') + '</div>'}`;
   const housingHtml = `<div class="section-header"><h2>${p.lookingForHousing ? 'سكن مقترح لك' : 'سكن'}</h2><button type="button" data-view="housing">عرض الكل</button></div>
-    ${housing.length ? housing.map(housingCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.housingLoading || !EXT.sb.SL.housingAt)) ? 'جارٍ تحميل السكن...' : 'لا يوجد سكن مقترح حاليًا. استعرض قسم السكن.') + '</div>'}`;
+    ${housing.length ? housing.map(housingCardBrief).join('') : '<div class="empty">' + ((window.EXT && EXT.sb && EXT.sb.SL && (EXT.sb.SL.housingLoading || !EXT.sb.SL.housingAt)) ? T2('جارٍ تحميل السكن...','Loading housing...') : 'لا يوجد سكن مقترح حاليًا. استعرض قسم السكن.') + '</div>'}`;
   const housingFirst = p.lookingForHousing && !p.lookingForJob;
   return `
   <div class="container">
@@ -3075,7 +3075,7 @@ function newsListHtml(){
   const main = v.live.concat(v.user).sort((a,b) => newsTs(b) - newsTs(a));
   let h = '';
   if(main.length) h += main.map(newsItemCard).join('');
-  else h += '<div class="empty">' + (live.loading ? 'جارٍ تحميل الأخبار...' : (live.error ? 'لا توجد أخبار لعرضها. ' + escapeHtml(live.error) : 'لا توجد أخبار حقيقية لعرضها حاليًا في هذا القسم.')) + '</div>';
+  else h += '<div class="empty">' + (live.loading ? T2('جارٍ تحميل الأخبار...','Loading news...') : (live.error ? 'لا توجد أخبار لعرضها. ' + escapeHtml(live.error) : 'لا توجد أخبار حقيقية لعرضها حاليًا في هذا القسم.')) + '</div>';
   return h;
 }
 function updateNewsDynamic(){

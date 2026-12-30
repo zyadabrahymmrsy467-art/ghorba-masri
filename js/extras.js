@@ -496,6 +496,19 @@ function localCitiesView(offline){
 /* ---- المجتمع المشترك (Supabase) ---- */
 const SB = {url:'https://lxcrfmfakwkyropfpgut.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4Y3JmbWZha3dreXJvcGZwZ3V0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTcxNTAsImV4cCI6MjExMTczMzE1MH0.XBMK_xUsGCEXzy2pXBwI2QxfGH8EDhAzqfrJKkZGlyQ'};
 const SB_SESS = 'ghorba_sb_session', SB_CACHE = 'ghorba_sb_cache';
+/* كاش مجتمعات المدن كان بيكبر لحد 4.8 ميجا مقابل حد 5 ميجا للمتصفح. بنحفظ آخر 3 مدن بس،
+   ولو لسه فوق الحد بنشيل أقدم واحدة، عشان الكتابة ماتفشلش في نص الاستخدام. */
+const SB_CACHE_MAX_CITIES = 3, SB_CACHE_MAX_CHARS = 1200000;
+function sbCacheSave(){
+  try {
+    const keys = Object.keys(SH.cache || {});
+    while(keys.length > SB_CACHE_MAX_CITIES){ delete SH.cache[keys.shift()]; }
+    let out = JSON.stringify(SH.cache);
+    while(out.length > SB_CACHE_MAX_CHARS && keys.length > 1){ delete SH.cache[keys.shift()]; out = JSON.stringify(SH.cache); }
+    if(out.length > SB_CACHE_MAX_CHARS){ SH.cache = {}; out = '{}'; }
+    localStorage.setItem(SB_CACHE, out);
+  } catch(e){ try { SH.cache = {}; localStorage.removeItem(SB_CACHE); } catch(e2){} }
+}
 const SB_SITE = location.origin + location.pathname;
 const SH = {data:{}, loading:{}, failed:{}, session:null};
 try { SH.session = JSON.parse(localStorage.getItem(SB_SESS) || 'null'); } catch(e){ SH.session = null; }
@@ -599,7 +612,7 @@ async function shLoad(city){
     }
     SH.data[city] = {posts:pr.json, answers:ans, at:Date.now()};
     SH.failed[city] = false;
-    SH.cache[city] = SH.data[city]; try { localStorage.setItem(SB_CACHE, JSON.stringify(SH.cache)); } catch(e){}
+    SH.cache[city] = SH.data[city]; sbCacheSave();
   } catch(e){ SH.failed[city] = true; }
   SH.loading[city] = false;
   if(state.view === 'cities') render();
@@ -836,7 +849,7 @@ async function slLoad(kind){
     SL[kind + 'At'] = Date.now();
     SL[kind + 'Failed'] = false;
     SH.cache['_' + kind] = {list:SL[kind], at:Date.now()};
-    try { localStorage.setItem(SB_CACHE, JSON.stringify(SH.cache)); } catch(e){}
+    sbCacheSave();
   } catch(e){ SL[kind + 'Failed'] = true; SL[kind + 'FailAt'] = Date.now(); }
   SL[kind + 'Loading'] = false;
   if(kind === 'jobs' && window.jaUpdateBadge) jaUpdateBadge();
@@ -1113,7 +1126,7 @@ EXT.actions.x_cityPicker = function(){
   const draw = function(){
     const list = document.getElementById('cpList'), cs = document.getElementById('cpCountry'), q = document.getElementById('cpQ'); if(!list || !cs || !q) return;
     state.cityPickCountry = cs.value;
-    if(!CITYDATA.p){ list.innerHTML = '<div class="empty">جارٍ تحميل المدن...</div>'; cityData().then(draw, function(){ const l2 = document.getElementById('cpList'); if(l2) l2.innerHTML = '<div class="empty">تعذّر تحميل قائمة المدن. تأكد من الإنترنت أو استخدم "+ مدينة".</div>'; }); return; }
+    if(!CITYDATA.p){ list.innerHTML = '<div class="empty">' + T2('جارٍ تحميل المدن...','Loading cities...') + '</div>'; cityData().then(draw, function(){ const l2 = document.getElementById('cpList'); if(l2) l2.innerHTML = '<div class="empty">تعذّر تحميل قائمة المدن. تأكد من الإنترنت أو استخدم "+ مدينة".</div>'; }); return; }
     const own = Object.keys(CITY_ISO).map(k => CITY_ISO[k]);
     let items = [];
     if(cs.value === 'أخرى'){ Object.keys(CITYDATA.p).forEach(cc => { if(own.indexOf(cc) === -1) CITYDATA.p[cc].forEach(e => items.push([e, cc])); }); items.sort((a,b) => (b[0][3]||0) - (a[0][3]||0)); }
@@ -1348,7 +1361,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '197';
+if(!window.GM_BUILD) window.GM_BUILD = '198';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
