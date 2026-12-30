@@ -279,7 +279,7 @@ EXT.views.prayer = function(){
     <div class="muted">الصلاة القادمة${np.tomorrow ? ' (غدًا)' : ''} في ${esc(city.name)}</div>
     <h1 style="font-size:30px;margin:2px 0">${esc(PRAYER_NAMES[np.key])} <span style="direction:ltr;display:inline-block;font-size:22px">${esc(fmt12(np.at, city.tz))}</span></h1>
     <div style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:center;margin-top:6px" id="pCount" data-at="${np.at.getTime()}">${fmtCountdown(np.at.getTime() - now)}</div>
-    <div class="muted" style="text-align:center">المتبقي حتى الأذان</div>
+    <div class="muted" style="text-align:center">${T2('المتبقي حتى الأذان بتوقيت ' + city.name, 'Time left until the call to prayer, ' + city.name + ' time')}</div>
   </div>
   <div class="card"><h3>مواقيت اليوم${np.tomorrow ? ' (وبعد العشاء الفجر غدًا أعلاه)' : ''}</h3>${rows}
     ${np.today.adjusted ? '<p class="muted small">ملاحظة: في هذه المدينة والوقت من السنة لا تبلغ الشمس الزاوية المطلوبة للفجر أو العشاء، فحُسب الوقت بطريقة تقريبية لخطوط العرض العالية.</p>' : ''}
@@ -1348,7 +1348,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '191';
+if(!window.GM_BUILD) window.GM_BUILD = '192';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
