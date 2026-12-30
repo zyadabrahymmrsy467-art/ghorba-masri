@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<script>window.GM_BUILD = '185';</script>
+<script>window.GM_BUILD = '186';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
 <meta name="description" content="غربة مصري: وظائف وسكن وخريطة وأوقات صلاة وقوائم إجراءات للمصريين في الخارج. Jobs, housing, map and prayer times for Egyptians abroad.">
@@ -1134,7 +1134,12 @@ var h=location.hash+location.search;
 /* never cover an OAuth return, a notification deep link or a QA/screenshot run */
 if(/access_token|code=|[?&]go=|nosplash/.test(h)){sp.parentNode.removeChild(sp);return;}
 var t0=Date.now(),done=false;
-function hide(){if(done)return;done=true;sp.classList.add("gm-out");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);maybeWelcome();},500);}
+function hide(){if(done)return;done=true;sp.classList.add("gm-out");setTimeout(function(){
+if(sp.parentNode)sp.parentNode.removeChild(sp);
+/* The onboarding is only shown once its buttons work, which means once the core has run; before that the
+   boot screen underneath is what the person sees, and nothing on it looks tappable but isn't. */
+if(document.readyState==="complete")maybeWelcome();else window.addEventListener("load",maybeWelcome,{once:true});
+},500);}
 function ready(){var w=Math.max(0,1300-(Date.now()-t0));setTimeout(hide,w);}
 /* The splash is a cover, not a loader: once the document is parsed the boot screen underneath already
    shows the app's shape, so the splash goes then instead of waiting for every byte. */
@@ -1196,14 +1201,14 @@ el.querySelector(".gw-skip").addEventListener("click",close);
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 
-<script defer src="js/core.js?v=185"></script>
-<script defer src="js/remote.js?v=185"></script>
-<script defer src="js/worldnews.js?v=185"></script><script defer src="js/housinglinks.js?v=185"></script><script defer src="js/salary.js?v=185"></script><script defer src="js/salary-de.js?v=185"></script><script defer src="js/salary-es.js?v=185"></script><script defer src="js/salary-fr.js?v=185"></script><script defer src="js/localsrc.js?v=185"></script><script defer src="js/salary-se.js?v=185"></script><script defer src="js/salary-be.js?v=185"></script>
+<script defer src="js/core.js?v=186"></script>
+<script defer src="js/remote.js?v=186"></script>
+<script defer src="js/worldnews.js?v=186"></script><script defer src="js/housinglinks.js?v=186"></script><script defer src="js/salary.js?v=186"></script><script defer src="js/salary-de.js?v=186"></script><script defer src="js/salary-es.js?v=186"></script><script defer src="js/salary-fr.js?v=186"></script><script defer src="js/localsrc.js?v=186"></script><script defer src="js/salary-se.js?v=186"></script><script defer src="js/salary-be.js?v=186"></script>
 <script>
 /* Everything except the core loads after the first screen has painted: the splash and the first screen
    answer immediately, and the rest of the app arrives while the person is still reading it. */
 (function(){
-  var files=['js/extras.js?v=185','js/sources.js?v=185','js/lang.js?v=185','js/guides-push.js?v=185','js/ios-demo.js?v=185','js/tips.js?v=185'];
+  var files=['js/extras.js?v=186','js/sources.js?v=186','js/lang.js?v=186','js/guides-push.js?v=186','js/ios-demo.js?v=186','js/tips.js?v=186'];
   function next(i){
     if(i>=files.length){ try{ if(typeof render==='function') render(); }catch(e){} return; }
     var el=document.createElement('script'); el.src=files[i]; el.async=false;
