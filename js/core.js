@@ -525,6 +525,9 @@ async function loadAll(){
 }
 
 function render(){
+  /* The boot screen is static markup that paints before this file arrives; the first real render replaces it. */
+  const boot = document.getElementById('gmBoot');
+  if(boot) boot.parentNode.removeChild(boot);
   const app = document.getElementById('app');
   const topbar = document.querySelector('.topbar');
   const nav = document.querySelector('.bottomnav');
