@@ -511,7 +511,14 @@ async function sbFetch(path, opts, token){
     let j = null; const t = await r.text(); if(t){ try { j = JSON.parse(t); } catch(e){} }
     if(window.gmNet) gmNet(true);
     return {ok:r.ok, status:r.status, json:j};
-  } catch(e){ if(window.gmNet) gmNet(false); throw e; } finally { clearTimeout(to); }
+  } catch(e){
+    /* بلاغ انقطاع الشبكة للاتصال الحقيقي بس: أي رد من الخادم (401/403/500) معناه إن الشبكة شغالة */
+    const offline = (typeof navigator !== 'undefined' && navigator.onLine === false)
+      || (e && (e.name === 'TypeError' || e.name === 'AbortError'))
+      || /Failed to fetch|NetworkError|Load failed|network|aborted/i.test(String((e && e.message) || ''));
+    if(offline && window.gmNet) gmNet(false);
+    throw e;
+  } finally { clearTimeout(to); }
 }
 async function sbToken(){
   const s = SH.session; if(!s) return null;
@@ -1340,7 +1347,7 @@ EXT.actions.x_admDelete = async function(el){ if(!confirm('حذف هذا الم�
 EXT.actions.x_admDelFb = function(el){ if(!confirm('حذف هذه الملاحظة؟')) return; admDo('admin_delete_feedback', {fid:el.id}, 'اتحذفت الملاحظة'); };
 EXT.actions.x_admBan = function(el){ if(!confirm('حظر هذا العضو من النشر والإبلاغ؟')) return; admDo('admin_ban_user', {uid:el.id, why:''}, 'اتحظر العضو'); };
 EXT.actions.x_admUnban = function(el){ admDo('admin_unban_user', {uid:el.id}, 'اتلغى الحظر'); };
-if(!window.GM_BUILD) window.GM_BUILD = '189';
+if(!window.GM_BUILD) window.GM_BUILD = '190';
 (function(){
   var down = false, t0 = 0;
   function el(){ return document.getElementById('gmOff'); }
