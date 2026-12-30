@@ -2969,7 +2969,13 @@ function newsPrefs(){
   if(!s.newsPrefs) s.newsPrefs = {enabled:true, gov:(data.profile && data.profile.homeGovernorate) || '', city:(data.profile && data.profile.homeCity) || '', village:'', showDemo:true};
   return s.newsPrefs;
 }
-function newsTs(n){ return n.createdAt || (n.date ? Date.parse(n.date) : 0) || 0; }
+function newsTs(n){
+  /* ts هو وقت النشر اللي بييجي من المصادر واللقطة اليومية؛ كان بيتجاهله فكان الترتيب بيقع على createdAt بس
+     والصفحة الرئيسية كانت بتعرض أقدم خبر بدل الأحدث. */
+  const t = n && (n.createdAt || n.ts);
+  if(t) return typeof t === 'number' ? t : (Date.parse(t) || 0);
+  return (n && n.date) ? (Date.parse(n.date) || 0) : 0;
+}
 function newsScope(n){ return n.scope === 'abroad' ? 'abroad' : 'egypt'; }
 function newsKind(n){ return n.kind === 'alert' || n.kind === 'post' ? n.kind : 'news'; }
 function safeUrl(u){ return /^https?:\/\//i.test(u || '') ? u : ''; }
