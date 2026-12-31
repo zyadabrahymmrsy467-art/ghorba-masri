@@ -3005,7 +3005,6 @@ function feedsForView(){
   const tab = state.newsTab, p = newsPrefs(), out = [];
   if(tab !== 'abroad'){
     out.push({key:'eg-youm7-65', url:'https://www.youm7.com/rss/SectionRss?SectionID=65', scope:'egypt', gov:'', country:'', src:'اليوم السابع', raw:true});
-    out.push({key:'eg-youm7-203', url:'https://www.youm7.com/rss/SectionRss?SectionID=203', scope:'egypt', gov:'', country:'', src:'اليوم السابع', raw:true});
     out.push({key:'eg-egyind', url:'https://www.egyptindependent.com/feed/', scope:'egypt', gov:'', country:'', src:'Egypt Independent', raw:true});
     out.push({key:'eg-dne', url:'https://www.dailynewsegypt.com/feed/', scope:'egypt', gov:'', country:'', src:'Daily News Egypt', raw:true});
     if(p.enabled && p.gov) out.push({key:'gov-' + p.gov, url:'https://news.google.com/rss/search?q=' + encodeURIComponent('محافظة ' + p.gov + ' when:7d') + '&hl=ar&gl=EG&ceid=EG:ar', scope:'egypt', gov:p.gov, country:'', src:'أخبار Google'});
