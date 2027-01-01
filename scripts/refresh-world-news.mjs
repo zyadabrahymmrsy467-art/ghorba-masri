@@ -20,6 +20,7 @@ const MAX_PER_SOURCE = 6;      /* per feed */
 const MAX_PER_COUNTRY = 10;    /* one block */
 const MAX_MODEL_REQUESTS = 20; // hard per-run cap, including retries and fallback models
 const CACHE_DAYS = 45;
+const CARRY_FORWARD_DAYS = 7; // keep a quiet country visible briefly, using its real publication dates
 const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const QUOTA_BILLING_RATE_LIMIT = /\b(?:402|403|429)\b|resource[\s_-]*exhausted|\bquota\b|rate[\s_-]*limit|\bbilling\b|payment required/i;
 const HEADLINES_ONLY = process.argv.includes('--headlines-only');
@@ -212,6 +213,14 @@ cache.items = cache.items || {};
 const cutoff = Date.now() - CACHE_DAYS * 86400000;
 for(const k of Object.keys(cache.items)) if((cache.items[k].at || 0) < cutoff || !cache.items[k].s) delete cache.items[k];   /* an empty summary is a miss, not a result: retry it next run */
 
+/* The summary cache deliberately stores no source metadata. Keep the last published snapshot long enough
+   to carry a quiet country's recent, dated stories without inventing or renewing their dates. */
+let previousSnapshot = null;
+if(!only.length && !HEADLINES_ONLY){
+  try { previousSnapshot = JSON.parse(await fs.readFile('live/world-news.json', 'utf8')); }
+  catch(e){ if(e.code !== 'ENOENT') console.log('world-news: prior snapshot unavailable for carry-forward'); }
+}
+
 const byCountry = {};
 const report = [];
 
@@ -283,6 +292,29 @@ for(const country of Object.keys(byCountry)){
   if(out.length) countries[country] = { items: out };
 }
 
+/* Keep an empty country block from flickering off when it has no new practical stories. Use only the
+   prior published item, with its original source/date/link, and only while that publication date is
+   within the short carry window. The article cache supplies summaries, not item metadata. */
+const carriedCounts = {};
+if(previousSnapshot && previousSnapshot.countries){
+  const nowMs = Date.parse(iso);
+  const carryCutoff = nowMs - CARRY_FORWARD_DAYS * 86400000;
+  for(const [country, prior] of Object.entries(previousSnapshot.countries)){
+    if((countries[country]?.items || []).length) continue;
+    const recent = (prior.items || []).filter(x => {
+      if(!x || !x.t || !x.s || !/^https:\/\//i.test(x.u || '')) return false;
+      const published = Date.parse(x.d || '');
+      return Number.isFinite(published) && published <= nowMs && published >= carryCutoff;
+    }).sort((a, b) => Date.parse(b.d) - Date.parse(a.d)).slice(0, MAX_PER_COUNTRY);
+    if(!recent.length) continue;
+    countries[country] = { items: recent.map(x => {
+      const cached = cleanSummary(cache.items[hash(x.t)]?.s || '');
+      return { t:x.t, l:x.l, u:x.u, s:x.s, a:cached || cleanSummary(x.a || ''), d:x.d };
+    })};
+    carriedCounts[country] = recent.length;
+  }
+}
+
 const data = {
   generated_at: iso,
   notice_ar: HEADLINES_ONLY
@@ -303,4 +335,5 @@ if(!HEADLINES_ONLY) await fs.writeFile('live/world-news-cache.json', JSON.string
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
 console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', HEADLINES_ONLY ? 'headline-only mode,' : 'translated mode,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
 for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ' of ' + r.fetched + ' fetched') : ('FAILED ' + r.error));
+for(const [country, count] of Object.entries(carriedCounts)) console.log('  carried forward', country, count, 'item(s) within', CARRY_FORWARD_DAYS, 'days');
 for(const c of Object.keys(dupDropped)) console.log('  dupes dropped', c, dupDropped[c]);

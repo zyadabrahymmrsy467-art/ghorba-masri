@@ -51,7 +51,9 @@ after the push. The token can push code and `live/` files, but it cannot push `.
    - `live/housing.json`: `generated_at` minutes old, `items` > 0, and no item carries an image address
      (see the housing rule below);
    - `live/world-news.json`: `generated_at` matches the run, and `live/world-news-cache.json` retains its
-     prior unexpired hash entries plus new summaries rather than being replaced with an empty cache;
+     prior unexpired hash entries plus new summaries rather than being replaced with an empty cache.
+     If a country has no new practical stories, its recent prior items may stay for up to 7 days, always
+     with their original publication dates and links; never carry one past that window or relabel it new.
    - every `sources[].ok` you expected is true, or you can say which source failed and why.
    - Unavailable local Jooble countries may keep their previous Jooble items only while their original `fetched_at` is no more than seven days old. Preserve that timestamp as-is; remove older or missing-timestamp local items and log the affected country. Never keep stale local adverts just to fill a country list.
 5. If a whole file's sources all failed, the script keeps the previous file on purpose. Do not commit
