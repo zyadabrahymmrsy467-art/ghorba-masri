@@ -223,6 +223,7 @@ if(!only.length && !HEADLINES_ONLY){
 
 const byCountry = {};
 const report = [];
+const fallbackResults = {};
 
 /* phase one: read every feed and keep only items that pass the subject, country and shape filters */
 for(const src of enabled){
@@ -232,7 +233,11 @@ for(const src of enabled){
     if(!r.ok) throw new Error('http ' + r.status);
     items = parseFeed(await r.text());
   } catch(e){
-    report.push({ id: src.id, ok: false, error: String(e.message || e).slice(0, 80) });
+    const row = { id: src.id, ok: false, error: String(e.message || e).slice(0, 80) };
+    report.push(row);
+    if(src.fallback_group){
+      (fallbackResults[src.fallback_group] = fallbackResults[src.fallback_group] || []).push({ src, items: [], reportRow: row });
+    }
     continue;
   }
   const seenT = new Set();
@@ -246,8 +251,26 @@ for(const src of enabled){
     if(seenT.has(k)) return false;
     seenT.add(k); return true;
   }).slice(0, MAX_PER_SOURCE);
-  report.push({ id: src.id, ok: true, fetched: items.length, kept: kept.length });
-  (byCountry[src.country] = byCountry[src.country] || []).push(...kept.map(x => Object.assign({}, x, { src })));
+  const row = { id: src.id, ok: true, fetched: items.length, kept: kept.length };
+  report.push(row);
+  if(src.fallback_group){
+    (fallbackResults[src.fallback_group] = fallbackResults[src.fallback_group] || []).push({ src, items: kept, reportRow: row });
+  }else{
+    (byCountry[src.country] = byCountry[src.country] || []).push(...kept.map(x => Object.assign({}, x, { src })));
+  }
+}
+
+/* Sources in the same fallback group are retried on every run, but only the highest-ranked
+   source with eligible items supplies the country block. This keeps backups from blending into
+   the primary feed's cards. */
+for(const [group, candidates] of Object.entries(fallbackResults)){
+  const ordered = candidates.slice().sort((a, b) => (a.src.rank || 2) - (b.src.rank || 2));
+  const chosen = ordered.find(x => x.items.length > 0) || null;
+  for(const candidate of ordered) if(candidate.reportRow) candidate.reportRow.selected = candidate === chosen;
+  if(!chosen) continue;
+  const { src, items } = chosen;
+  (byCountry[src.country] = byCountry[src.country] || []).push(...items.map(x => Object.assign({}, x, { src })));
+  console.log(' world-news: fallback group', group, 'selected', src.id, 'with', items.length, 'eligible item(s)');
 }
 
 /* phase two: one story per event, then the ten slots, then the summaries */
@@ -334,6 +357,6 @@ await fs.writeFile(OUT, JSON.stringify(data), 'utf8');
 if(!HEADLINES_ONLY) await fs.writeFile('live/world-news-cache.json', JSON.stringify(cache), 'utf8');
 const n = Object.values(countries).reduce((a, c) => a + c.items.length, 0);
 console.log('world-news:', Object.keys(countries).length, 'countries,', n, 'items,', HEADLINES_ONLY ? 'headline-only mode,' : 'translated mode,', 'actual model requests', modelRequests + '/' + MAX_MODEL_REQUESTS);
-for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ' of ' + r.fetched + ' fetched') : ('FAILED ' + r.error));
+for(const r of report) console.log(' ', r.id, r.ok ? ('kept ' + r.kept + ' of ' + r.fetched + ' fetched' + (r.selected === true ? ' [selected]' : (r.selected === false ? ' [not selected]' : ''))) : ('FAILED ' + r.error));
 for(const [country, count] of Object.entries(carriedCounts)) console.log('  carried forward', country, count, 'item(s) within', CARRY_FORWARD_DAYS, 'days');
 for(const c of Object.keys(dupDropped)) console.log('  dupes dropped', c, dupDropped[c]);

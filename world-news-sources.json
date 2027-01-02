@@ -867,13 +867,24 @@
       "rank": 2
     },
     {
+      "id": "tr-trthaber-turkiye",
+      "country": "تركيا",
+      "name": "TRT Haber",
+      "url": "https://www.trthaber.com/turkiye_articles.rss",
+      "lang": "tr",
+      "enabled": true,
+      "rank": 1,
+      "fallback_group": "tr-turkey"
+    },
+    {
       "id": "tr-hurriyet",
       "country": "تركيا",
       "name": "Hürriyet",
       "url": "https://www.hurriyet.com.tr/rss/gundem",
       "lang": "tr",
       "enabled": true,
-      "rank": 1
+      "rank": 2,
+      "fallback_group": "tr-turkey"
     },
     {
       "id": "sa-ajel",
